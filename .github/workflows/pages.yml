@@ -24,8 +24,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      # This repo uses Git SHA-256. actions/checkout fetch-by-SHA fails on that.
+      # Clone the branch by name instead.
+      - name: Clone docs branch
+        run: |
+          git clone --depth 1 --branch docs \
+            https://github.com/${{ github.repository }}.git repo
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -33,7 +37,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: web-docs
+          path: repo/web-docs
 
       - name: Deploy to GitHub Pages
         id: deployment
