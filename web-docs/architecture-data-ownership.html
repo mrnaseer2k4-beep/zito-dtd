@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture &amp; data ownership · DTD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">DTD <span>Web docs</span></a>
+      <div class="crumb"><a href="index.html">Client review pack</a></div>
+    </header>
+    
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Architecture &amp; data ownership</h1>
+      <p>Which system owns what (DTD, ZiP, Beck) · Source: <code>architecture-data-ownership.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — Architecture and data-ownership decision record (M1)</h1>
+<p><strong>Status:</strong> Ready for Zito review (share 2026-11-27)   <strong>Date:</strong> 2026-11-27 (updated 2026-12-01 — Jim org/admin principles; offline map tiles demo note)   <strong>Related:</strong> <a href="glossary.html">glossary</a> · <a href="index.html">rules</a> · <a href="zito-clarifications.html">zito-clarifications</a> · <a href="client-decisions.html">client-decisions</a> · <a href="environments.html">environments</a> (staging Base URL / Health) · <a href="rnd-org-control-hierarchy.html">org-control-hierarchy</a> · <a href="rnd-maps-google-vs-mapbox.html">maps Google vs Mapbox</a> · <a href="rnd-maps-google-vs-mapbox.html">offline map download demo</a></p>
+<hr>
+<h2>1. Purpose</h2>
+<p>Record which system owns which data and integration concerns for the Door-to-Door (DTD) MVP so Flutter, backend, ZiP, and Beck work against a shared model before feature milestones.</p>
+<hr>
+<h2>2. Systems in scope</h2>
+<table>
+<thead><tr><th>System</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><strong>DTD Flutter app</strong></td><td>Field UI (reps / managers); talks to DTD backend</td></tr>
+<tr><td><strong>DTD backend</strong></td><td>Nest API; <strong>DTD Postgres</strong> planned for operational data (not iDempiere)</td></tr>
+<tr><td><strong>ZiP (Zito Portal)</strong></td><td>Extended/modified iDempiere — authoritative ERP for users, customers, products, pricing, orders, appointments</td></tr>
+<tr><td><strong>Beck</strong></td><td>Campaign / eligibility input; consumes outbound visit/sale field events</td></tr>
+</tbody></table>
+<hr>
+<h2>3. Data ownership</h2>
+<table>
+<thead><tr><th>Concern</th><th>System of record</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>User login identity (username / password)</td><td><strong>ZiP / AD_User</strong></td><td>CSR-style; authenticate via Zito portal APIs. OIDC not implemented yet</td></tr>
+<tr><td>DTD Role / who may use the field app</td><td><strong>ZiP</strong> (DTD Role) + DTD session context</td><td>Staging DTD Role + test user provided by Leeanne</td></tr>
+<tr><td>Session after login (JWT, refresh, me, logout)</td><td><strong>DTD backend</strong></td><td>Portal credentials → role/context → JWT</td></tr>
+<tr><td>Manager ↔ reps ↔ territories/addresses (org roster + reassignment)</td><td><strong>DTD Postgres</strong> (planned)</td><td><strong>Client decided 2026-11-27:</strong> owned/managed in DTD. <strong>DTD path (2026-11-30):</strong> ZiP = <strong>login/auth only</strong> for app users (no ZiP ERP functions for DTD reps in-app). <strong>Jim 2026-12-01:</strong> managers self-serve own reps/assignments; Zito full visibility + admin; keep assignment/sales history; light <strong>admin before production</strong> (<strong>D-10</strong>); keep admin simple. See <a href="client-decisions.html">client-decisions</a> · <a href="admin-provisioning-assignment-flow.html">draft ask</a></td></tr>
+<tr><td>Light DTD admin (roster CRUD, ZiP auth link, deactivate)</td><td><strong>DTD</strong> (before production)</td><td>Jim Option A + 2026-12-01 principles; M2 may seed (<strong>D-07</strong>); Leeanne + Nick detailed Qs pending</td></tr>
+</tbody></table>
+<p>| Contractors, reps (<code>AD_User_ID</code> keys), territory codes, assignment events | <strong>DTD Postgres</strong> (planned) | Schema not applied yet — current build is auth without DTD DB; <code>AD_User_ID</code> still links login identity to ZiP |</p>
+<p>| Visits, corrections, sync events | <strong>DTD Postgres</strong> (planned) | Not in use yet |</p>
+<p>| External ID mappings (<code>dtd_request_id</code> ↔ ZiP entities) | <strong>DTD Postgres</strong> (planned) | Bridge keys; not implemented yet |</p>
+<p>| Customer master, matching | <strong>ZiP</strong> | Route TBD in integration matrix |</p>
+<p>| Serviceability, products, pricing | <strong>ZiP</strong> | Authoritative for sale path |</p>
+<p>| Order creation | <strong>ZiP</strong> | Idempotent order path TBD in matrix |</p>
+<p>| Appointment booking / <strong>rescheduling</strong> | <strong>ZiP</strong> (reuse or narrow OSGi) | In MVP; path confirmed in matrix |</p>
+<p>| Campaign / eligibility / suppression | <strong>Beck</strong> → DTD | Contract requested 2026-11-26; awaiting schemas |</p>
+<p>| Outbound visit / sale events | <strong>DTD</strong> → <strong>Beck</strong> | Same; stable correlation id + retry TBD with Beck |</p>
+<p>| Missing-address exception | <strong>DTD</strong> capture · <strong>Zito</strong> validation | Clarification accepted; no new approval module |</p>
+<p>| Customer legal forms | <strong>Existing Zito forms & delivery</strong> | M5; no new document system |</p>
+<hr>
+<h2>4. Authentication decision (current)</h2>
+<ol>
+<li>Username / password (ZiP-style).  </li>
+<li>DTD backend validates via Zito portal / OSGi credentials → role/context selection → <strong>JWT</strong>.  </li>
+<li>Endpoints: login, select context, refresh, me, logout, health.  </li>
+<li><strong>As of 2026-11-27 (today’s work treated complete for handoff):</strong> Nest auth deployed to <strong>staging</strong>; Flutter app wired to staging auth for integration/testing with the DTD test role.  </li>
+<li>OIDC: not used until client implements it.  </li>
+<li>No DTD database required for this auth path.</li>
+</ol>
+<hr>
+<h2>5. Integration routing (M1)</h2>
+<p>Each required ZiP capability must be recorded in the <strong>integration decision matrix</strong> as:</p>
+<ul>
+<li>reuse existing WS/API, or  </li>
+<li>Nest-owned operation, or  </li>
+<li>new narrow OSGi transaction  </li>
+</ul>
+<p><strong>Must include:</strong> authentication, customer matching, serviceability, products/pricing, order creation, appointment booking, <strong>rescheduling</strong>.</p>
+<table>
+<thead><tr><th>Capability</th><th>Route (current)</th></tr></thead>
+<tbody>
+<tr><td>Authentication</td><td><strong>Confirmed</strong> — Zito portal APIs via Nest (CSR pattern)</td></tr>
+<tr><td>Customer matching</td><td>TBD</td></tr>
+<tr><td>Serviceability</td><td>TBD</td></tr>
+<tr><td>Products / pricing</td><td>TBD</td></tr>
+<tr><td>Order creation</td><td>TBD</td></tr>
+<tr><td>Appointment booking</td><td>TBD</td></tr>
+<tr><td>Rescheduling</td><td>TBD (reuse ZiP or narrow OSGi)</td></tr>
+</tbody></table>
+<p><em>Completing the TBD rows remains an M1 exit item.</em></p>
+<hr>
+<h2>6. Explicit non-ownership (MVP)</h2>
+<p>DTD MVP does <strong>not</strong> own: advanced territory drawing, automatic workload balancing, commissions, campaign authoring, historical FieldOS migration, advanced dashboards, or a new document-management system.</p>
+<hr>
+<h2>7. Progress vs open items</h2>
+<h3>Done / in place for M1 foundation (auth track)</h3>
+<ul>
+<li>Flutter clickable journey reviewed by client  </li>
+<li>Auth design agreed (username/password + DTD Role)  </li>
+<li>Backend auth service + staging deploy + Flutter staging login integration  </li>
+<li>This architecture / ownership draft for Zito review  </li>
+</ul>
+<h3>Still open</h3>
+<table>
+<thead><tr><th>Item</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td>ZiP integration decision matrix (all TBD rows + reschedule)</td><td>Backend + Zito tech</td></tr>
+<tr><td>Versioned Beck in/out schemas + retry policy</td><td>Awaiting Leeanne/Beck (ask sent)</td></tr>
+<tr><td>DTD Postgres schema / migrations (M1-B02)</td><td>Backend</td></tr>
+<tr><td>Contractor boundary proof at API</td><td>Backend + QA (needs DTD data model)</td></tr>
+<tr><td>Map provider (Google Maps vs Mapbox)</td><td>CodesOrbit recommends <strong>Mapbox</strong> → James / Leeanne confirm (<strong>D-02</strong>); see <a href="rnd-maps-google-vs-mapbox.html">maps R&D</a></td></tr>
+<tr><td>Offline basemap tiles / territory packs (Mapbox TileStore)</td><td><strong>Demo path</strong> (Faisal → Uzair): home card when pack missing → background download + notify; homes for territory → local DB if missing (<a href="rnd-maps-google-vs-mapbox.html">demo</a>). <strong>Not</strong> M2 exit; product still confirms offline basemap requirement. Pack geography open (<strong>D-14</strong> / <strong>R-01</strong>). Packs = <strong>basemap only</strong> — not turn-by-turn</td></tr>
+<tr><td>Turn-by-turn navigation</td><td><strong>Out of app</strong> — deep-link to <strong>Google Maps / Apple Maps</strong> (clarifications M2-F03 launch-to-navigation). <strong>Mapbox Navigation SDK</strong> / offline in-app TBT <strong>out of scope</strong> (possible later with Routing tiles + Navigation SKU; <strong>not feasible</strong> for current plan) — <a href="rnd-maps-google-vs-mapbox.html">maps R&D</a> · RAID <strong>A-06</strong> / <strong>R-07</strong></td></tr>
+<tr><td>Territory homes / addresses for offline browse</td><td><strong>DTD Postgres</strong> via backend snapshot/homes APIs → Flutter local store; demo may call a territory-homes pull alongside Mapbox pack</td></tr>
+<tr><td>Production event bus / <code>critical-history</code> audit delivery (NATS JetStream vs Redpanda vs Postgres outbox + Redis Streams / LISTEN-NOTIFY)</td><td><strong>Hold</strong> — Jim year-1 volumes in (<strong>D-12</strong> partial); still need audit retention / access patterns before lock (see <a href="rnd-critical-history-broker.html">critical-history-broker</a> · <a href="client-decisions.html">client-decisions</a> · <a href="raid-log.html">raid-log</a> · <a href="index.html">rules</a>)</td></tr>
+<tr><td>Timezones → sync / cron intervals</td><td><strong>Internal planning</strong> — single-region <strong>deploy</strong> + UTC cron; Jim: field work may span <strong>4 continental US TZs</strong>, peak 3–8pm local, sync storms after offline (see <a href="index.html">timezone-sync-cron-planning</a>)</td></tr>
+<tr><td>Light DTD admin milestone / permissions (<strong>D-10</strong>)</td><td><strong>Before production</strong> (Jim principles accepted); detailed Qs → Leeanne + Nick + Faisal (<a href="client-decisions.html">client-decisions 2026-12-01</a> · <a href="admin-provisioning-assignment-flow.html">draft ask</a>)</td></tr>
+</tbody></table>
+<h3>Closed / accepted (commitment kept)</h3>
+<table>
+<thead><tr><th>Item</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Ease-of-use check with a real DTD rep on the journey</td><td>Closed — M1. Walkthrough reviewed; client no blocking UX issues; CodesOrbit confirms. (Was Demo/UAT clarification — not a new feature.)</td></tr>
+</tbody></table>
+<hr>
+<h2>8. Handover / acceptance</h2>
+<table>
+<thead><tr><th>Step</th><th>Who</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Share this record</td><td>Faisal → Leeanne / James</td><td>Mattermost + this file</td></tr>
+<tr><td>Acknowledge ownership model</td><td>Zito</td><td>Written ack</td></tr>
+<tr><td>File as M1 deliverable</td><td>PM</td><td>Library + Documents; M1 exit pack</td></tr>
+<tr><td>Revise when matrix / Beck / DB land</td><td>Backend lead</td><td>Update sections 3–5</td></tr>
+</tbody></table>
+<p><strong>Approvers:</strong> CodesOrbit — Fahad / Faisal · Zito — James / Leeanne  </p>
+    </article>
+
+    <footer class="footer">
+      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code>.
+    </footer>
+  </div>
+</body>
+</html>

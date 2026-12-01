@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R&amp;D — Manager / reps / territories · DTD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">DTD <span>Web docs</span></a>
+      <div class="crumb"><a href="index.html">Client review pack</a></div>
+    </header>
+    
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>R&amp;D — Manager / reps / territories</h1>
+      <p>DTD-owned roster; ZiP auth; reassignment · Source: <code>rnd/manager-reps-territory-access.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD R&D — Manager / reps / territories access (M2 org roster)</h1>
+<p><strong>Status:</strong> Decided (2026-11-27) — DTD owns manager ↔ reps ↔ territories/addresses roster and reassignment; ZiP = <strong>DTD login/auth only</strong> (no ZiP ERP functions for DTD reps in-app). <strong>Jim agrees with Leeanne</strong> on DTD data ownership. <strong>Jim org/admin principles 2026-12-01</strong> — see below.   <strong>Date:</strong> 2026-12-01   <strong>Audience:</strong> Client share (product + ops) + Flutter / backend implementation   <strong>Related:</strong> <a href="architecture-data-ownership.html">architecture / data ownership</a> · <a href="client-decisions.html">client-decisions</a> · <a href="index.html">M2 sprint</a> · <a href="raid-log.html">RAID D-03 / D-07 / D-08 / D-10 / D-13 / R-03 / A-01</a> · <a href="glossary.html">glossary</a></p>
+<hr>
+<h2>Executive summary (client share)</h2>
+<p>M2 needs a <strong>contractor manager</strong> to pick a target <strong>rep</strong> when reassigning a territory or address group — and only within that manager’s <strong>contractor boundary</strong>. High-level requirements already state the manager sees their own contractor’s reps and territory assignments, with no access to another contractor’s data.</p>
+<p><strong>Client decision (2026-11-27):</strong> Manager ↔ reps ↔ territories/addresses (including joiners, leavers, and reassignment) are managed <strong>inside the DTD application</strong>. Historical client wording referenced ZiP for sales-rep ERP access requirements; <strong>DTD product assumption (2026-11-30):</strong> ZiP is used for <strong>DTD login/auth only</strong> — no ZiP ERP functions for DTD reps through this app. <strong>Jim agrees with Leeanne</strong> on DTD data-ownership posture for the roster.</p>
+<p>Login identity still comes from <strong>ZiP</strong> (<code>AD_User</code> + DTD Role). Org structure for M2 is <strong>not</strong> listed or provisioned from ZiP.</p>
+<table>
+<thead><tr><th>Approach</th><th>What it does</th><th>Fit after client decision</th></tr></thead>
+<tbody>
+<tr><td><strong>A. Live ZiP API</strong> (org list)</td><td>Backend asks ZiP on each manager “list my reps / territories”</td><td><strong>Not chosen</strong> for manager/rep/territory management</td></tr>
+<tr><td><strong>B. Cron / batch sync from ZiP</strong></td><td>Scheduled pull of org roster from ZiP into DTD</td><td><strong>Not chosen</strong> as org SoR; obsolete for M2 roster path</td></tr>
+<tr><td><strong>C. SCIM provisioning</strong></td><td>IdP pushes user/group changes into DTD</td><td>Not required for M2 org roster; revisit only if Zito later standardizes IdP</td></tr>
+<tr><td><strong>D. DTD-owned roster</strong> (chosen)</td><td>DTD Postgres holds contractor / manager / rep / territory links; managers maintain assignments in DTD</td><td><strong>Chosen path</strong> for M2</td></tr>
+</tbody></table>
+<p><strong>Recommendation (locked):</strong> Build and maintain the contractor manager ↔ reps ↔ territories roster <strong>in DTD</strong>. Do <strong>not</strong> wait on a ZiP live list or extract for org structure. Keep ZiP for <strong>DTD auth/login only</strong>. Assignment <strong>operations</strong> (effective-dated reassignment + audit) stay in DTD as already planned.</p>
+<p>Commercial amounts are intentionally omitted.</p>
+<hr>
+<h2>1. Purpose (historical ask → decision)</h2>
+<p>Originally CodesOrbit asked whether ZiP could list reps under a contractor / related territories, and preferred discovering a live ZiP list (Option A) or thin cron sync (Option B).</p>
+<p><strong>Client reply:</strong> Scope review concluded this should be managed inside DTD; ZiP covers sales-rep ERP data access only.</p>
+<p><strong>Closed for M2 org structure:</strong> “Confirm with Ahmad whether ZiP can list reps under contractor” — no longer the path for roster/org. Identity still authenticates via ZiP <code>AD_User</code>.</p>
+<p>This note supports RAID <strong>D-03</strong> (remaining non-auth ZiP matrix), <strong>D-07</strong> (DTD seed reps/territories), <strong>D-08</strong> (manager staging user), <strong>R-03</strong> / <strong>A-01</strong> (DTD owns roster + assignment ops).</p>
+<p><strong>Out of scope for this R&D:</strong> Full HR/IdP rollout; commissions/settlement rosters; advanced territory polygon editing; Zito-wide manager cross-contractor dashboards beyond MVP isolation rules.</p>
+<hr>
+<h2>2. Product need (manager UX + authz)</h2>
+<p>From high-level requirements and the M2 sprint:</p>
+<table>
+<thead><tr><th>Actor</th><th>Must be able to</th><th>Must not</th></tr></thead>
+<tbody>
+<tr><td><strong>Contractor manager</strong></td><td>See own contractor’s <strong>reps</strong>; reassign territory / address group to a rep; require effective date + reason</td><td>See or reassign another contractor’s data</td></tr>
+<tr><td><strong>Rep</strong></td><td>See own assignments</td><td>Enumerate other contractors’ reps</td></tr>
+<tr><td><strong>Zito sales management</strong> (later / broader)</td><td>Cross-contractor visibility as authorized</td><td>Bypass audit on assignment changes</td></tr>
+</tbody></table>
+<p><strong>Minimum data for M2 manager picker</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Stable user id (ZiP <code>AD_User_ID</code> or agreed Rep ID)</td><td>Reassignment target; audit; sale attribution; login tie</td></tr>
+<tr><td>Display name</td><td>Manager UI</td></tr>
+<tr><td>Active / DTD-eligible flag</td><td>Hide disabled users</td></tr>
+<tr><td>Contractor id</td><td>Boundary checks</td></tr>
+<tr><td>Optional: current territory codes</td><td>Helps picker / workload view; assignment detail still from DTD</td></tr>
+</tbody></table>
+<p>Territory <strong>assignment history</strong> (effective-dated events, prior visit history for the new assignee) remains a <strong>DTD</strong> concern. Joiner/leaver/territory changes are applied in DTD’s own store (admin/manager flows), not awaited from a ZiP org feed.</p>
+<hr>
+<h2>3. Ownership split (locked)</h2>
+<table>
+<thead><tr><th>Concern</th><th>System of record</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Login identity, password, DTD Role</td><td><strong>ZiP</strong></td><td><strong>Auth only</strong> for DTD app login — no ZiP ERP functions in DTD</td></tr>
+<tr><td>Org membership: manager ↔ contractor ↔ reps</td><td><strong>DTD</strong></td><td>Client decided 2026-11-27; not ZiP-listed</td></tr>
+<tr><td>Territory / address operational roster + reassignment</td><td><strong>DTD Postgres</strong></td><td>Managers maintain in DTD</td></tr>
+<tr><td>Territory <strong>tech-region codes ↔ Beck mapping</strong></td><td>Confirm in Beck/matrix as needed</td><td>Separate from DTD org roster ownership</td></tr>
+<tr><td>Operational <strong>assignments</strong> (who works which addresses when)</td><td><strong>DTD Postgres</strong></td><td>Reassignment + immutable audit</td></tr>
+<tr><td>Visit / sale events</td><td><strong>DTD</strong> → Beck</td><td>Separate from roster</td></tr>
+<tr><td>ZiP ERP / OSGi sales functions for DTD field reps</td><td><strong>Out of DTD app path</strong></td><td>DTD does not call ZiP ERP for rep fieldwork</td></tr>
+</tbody></table>
+<hr>
+<h2>4. Option A — Live ZiP API (org list) — not chosen</h2>
+<p><strong>Idea (historical):</strong> On manager login / reassignment screen, the DTD backend calls ZiP and receives the allowed rep list (and territory list if available).</p>
+<p><strong>Status:</strong> <strong>Obsolete for M2 org structure</strong> after client decision. Do not block M2 on discovering or building a ZiP “list reps under contractor” API.</p>
+<p>Auth still uses ZiP portal APIs; that path is unchanged.</p>
+<hr>
+<h2>5. Option B — Cron / batch sync from ZiP — not chosen for org SoR</h2>
+<p><strong>Idea (historical):</strong> Scheduled pull of contractor/user/territory membership from ZiP into DTD tables.</p>
+<p><strong>Status:</strong> <strong>Not the org system of record.</strong> DTD owns and edits the roster. A future one-way helper import (e.g. seed assist) is optional ops convenience only — not required to justify M2 design.</p>
+<p>Useful tables below still apply to <strong>DTD-side</strong> assignment ops and seed (D-07), independent of ZiP sync.</p>
+<p><strong>Freshness (product) — now a DTD ops concern</strong></p>
+<table>
+<thead><tr><th>Change type</th><th>Guidance for M2</th></tr></thead>
+<tbody>
+<tr><td>Rep deactivated / moved contractor</td><td>Update in DTD roster; hide from old manager picker</td></tr>
+<tr><td>New hire needs reassignment target</td><td>Add in DTD with ZiP <code>AD_User_ID</code> after they can log in</td></tr>
+<tr><td>Territory code rename / map change</td><td>Coordinate with Beck mapping as needed; DTD holds operational codes</td></tr>
+</tbody></table>
+<hr>
+<h2>6. Option C — SCIM (provisioning)</h2>
+<p><strong>Idea:</strong> SCIM or equivalent push so an identity source creates/updates/deactivates users and group membership in DTD.</p>
+<p><strong>Status:</strong> Not required for M2 org roster given DTD-owned management. Park unless Zito later standardizes enterprise provisioning.</p>
+<p><strong>Note:</strong> OIDC for <strong>login</strong> remains deferred until the client implements it. SCIM is <strong>provisioning</strong>, not a substitute for today’s username/password + DTD Role login.</p>
+<hr>
+<h2>7. Chosen path — DTD-owned roster + assignment ops</h2>
+<table>
+<thead><tr><th>Dimension</th><th>Locked approach</th></tr></thead>
+<tbody>
+<tr><td>Org roster (manager / reps / contractor boundary)</td><td><strong>DTD Postgres</strong> + manager/admin UI/API</td></tr>
+<tr><td>Assignment writes (effective date, reason, audit)</td><td><strong>DTD Postgres</strong> — keep <strong>territory-assignment + sales</strong> history</td></tr>
+<tr><td>Login</td><td><strong>ZiP</strong> <code>AD_User</code> + DTD Role</td></tr>
+<tr><td>ZiP role for DTD users</td><td><strong>Auth/login only</strong></td></tr>
+<tr><td>Manager day-to-day</td><td>Self-serve own contractor’s reps + assignments <strong>without routine Zito intervention</strong> (Jim 2026-12-01)</td></tr>
+<tr><td>Zito / Admin</td><td>Full visibility + admin across all contractors; light admin <strong>before production</strong> (<strong>D-10</strong>); keep org/admin <strong>simple</strong>; minimize duplicate entry</td></tr>
+<tr><td>Offline manager reassignment</td><td><strong>Decided (Jim 2026-11-30, D-13)</strong> + CodesOrbit notify: manager reassignment <strong>online-only</strong>; soft concurrent-manager <strong>warning</strong> if easy; <strong>after change, notify other manager(s)</strong> that XYZ reassigned; <strong>notify reps on reconnect</strong> if territory changed offline; <strong>preserve offline visit/sales</strong>; email/approval optional (draft ask)</td></tr>
+<tr><td>Contractor boundary enforcement</td><td>Check DTD roster + assignment write; never trust client-only target list</td></tr>
+</tbody></table>
+<p><strong>M2 implementation sketch</strong></p>
+<ol>
+<li>Manager JWT carries ZiP user id + selected DTD context.  </li>
+<li><code>GET …/managers/me/reps</code> (DTD) → read DTD roster filtered by contractor.  </li>
+<li>Reassignment write validates contractor boundary server-side.  </li>
+<li>Schema tables for <code>contractor</code>, <code>rep</code> (<code>ad_user_id</code>), <code>manager</code> link, <code>territory</code> / address assignment — seed for staging (<strong>D-07</strong>).</li>
+</ol>
+<hr>
+<h2>8. What CodesOrbit builds for M2</h2>
+<ol>
+<li>Schema tables for <code>contractor</code>, <code>rep</code> (<code>ad_user_id</code>), <code>manager</code> link, <code>territory</code> code — populated from <strong>seed/mock</strong> or DTD admin (<strong>D-07</strong>).  </li>
+<li>Reassignment API enforces <strong>contractor_id</strong> on manager session vs target rep.  </li>
+<li>Roster source for org = <strong>DTD</strong> (not <code>zip_live</code> / <code>zip_sync</code> for org structure).  </li>
+<li>Staging <strong>manager</strong> user from Leeanne (<strong>D-08</strong>) for QA.  </li>
+<li>Document joiner/leaver as DTD roster updates (no ZiP org feed lag).</li>
+</ol>
+<hr>
+<h2>9. Remaining open items (narrowed)</h2>
+<p>Org-structure questions for ZiP list/API are <strong>closed</strong>. Still useful:</p>
+<ol>
+<li>Staging pilot: <strong>one contractor, ≥2 reps, manager user</strong> + seed territories/addresses (<strong>D-07</strong> / <strong>D-08</strong>).  </li>
+<li>Non-auth ZiP matrix rows still open (<strong>D-03</strong>) — customer match, serviceability, orders, appointments, etc.  </li>
+<li>Beck territory-code mapping where sale/install path needs it — separate from DTD org roster ownership.  </li>
+<li>Optional later: whether any IdP/SCIM program should provision <em>login-eligible</em> users into DTD (not required to unblock M2).  </li>
+<li>Concurrent reassignment vs offline snapshot — <strong>closed (D-13, Jim 2026-11-30)</strong> + peer-manager notify: online-only; soft warning if easy; <strong>notify other managers</strong> after XYZ reassigns; reconnect notify; preserve offline visit/sales; email/approval TBD in draft ask.  </li>
+<li><strong>D-10 admin before production</strong> — Jim principles accepted; <strong>Leeanne + Nick</strong> still answering detailed provisioning Qs (<a href="admin-provisioning-assignment-flow.html">draft ask</a>).</li>
+</ol>
+<hr>
+<h2>10. Decision path (completed)</h2>
+<ol>
+<li>Client decided DTD manages manager/reps/territories inside the app.  </li>
+<li>Close ZiP-list path for M2 org structure; keep ZiP for <strong>DTD auth only</strong>.  </li>
+<li>Recorded in <a href="client-decisions.html">client-decisions</a>; RAID <strong>R-03</strong> / <strong>A-01</strong> aligned.  </li>
+<li>Proceed with DTD schema + seed + manager reassignment APIs.  </li>
+<li><strong>D-13 (Jim 2026-11-30):</strong> online-only; soft warning; peer-manager notify after reassignment; reconnect notify; preserve offline visit/sales.</li>
+</ol>
+<hr>
+<h2>11. Version</h2>
+<table>
+<thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>0.1</td><td>2026-11-27</td><td>Initial R&D: manager → reps under contractor + territories; live ZiP API vs cron sync vs SCIM; open questions for Chad/Leeanne</td></tr>
+<tr><td>0.2</td><td>2026-11-27</td><td>Client decided DTD-owned roster/org; Option A/B not chosen for org; ZiP = auth/ERP access only; Ahmad ZiP-list ask closed for M2 org structure</td></tr>
+<tr><td>0.3</td><td>2026-11-30</td><td>Jim agrees with Leeanne on DTD data ownership for roster; push D-09 spike noted in M2 sprint docs</td></tr>
+<tr><td>0.4</td><td>2026-11-30</td><td><strong>D-13 decided (Jim):</strong> manager reassignment online-only; prefer concurrent-manager warning if easy; notify reps on reconnect if territory changed offline; preserve offline visit/sales</td></tr>
+<tr><td>0.5</td><td>2026-11-30</td><td>ZiP = <strong>DTD auth only</strong> (no in-app ZiP ERP for reps); D-13 + <strong>notify other managers</strong> after XYZ reassigns; email/approval optional in draft ask</td></tr>
+<tr><td>0.6</td><td>2026-12-01</td><td>Jim org/admin principles: simple admin; manager self-serve; Zito full visibility; history; <strong>admin before production</strong> (<strong>D-10</strong>); Leeanne/Nick detailed Qs</td></tr>
+</tbody></table>
+    </article>
+
+    <footer class="footer">
+      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code>.
+    </footer>
+  </div>
+</body>
+</html>

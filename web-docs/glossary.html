@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary · DTD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">DTD <span>Web docs</span></a>
+      <div class="crumb"><a href="index.html">Client review pack</a></div>
+    </header>
+    
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Glossary</h1>
+      <p>Shared terminology (DTD, ZiP, Beck, …) · Source: <code>glossary.md</code></p>
+    </div>
+    <article class="panel">
+<h1>Zito — Common terminology</h1>
+<table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>DTD</strong></td><td>Door-to-Door app — field sales / inspections & dispositions (Flutter + backend)</td></tr>
+<tr><td><strong>Contractor</strong></td><td>Org <strong>boundary</strong> unit in DTD (company/vendor). Managers and reps belong under it. Not a field-app login role.</td></tr>
+<tr><td><strong>Contractor manager</strong></td><td>DTD app user under one contractor; manages that contractor’s reps and territory assignments (self-serve; no routine Zito intervention — Jim 2026-12-01)</td></tr>
+<tr><td><strong>Rep</strong></td><td>DTD field user under one contractor; works assigned territories/addresses</td></tr>
+<tr><td><strong>DTD Admin</strong></td><td>Light dashboard operator (Option A / <strong>D-10</strong>) for contractor/user CRUD, membership, ZiP <strong>auth</strong> link, territory assign, deactivate-with-history. Must be available <strong>before production</strong> (Jim). Not the same as Zito CSR.</td></tr>
+<tr><td><strong>Zito CSR</strong></td><td>Customer Service / admin panel built by CodesOrbit on top of ZiP (separate from DTD Admin)</td></tr>
+<tr><td><strong>ZiP</strong></td><td>Zito Portal — Zito’s extended/modified <strong>iDempiere</strong> ERP. For DTD field users: <strong>login/auth only</strong> (no ZiP ERP functions in the DTD app path)</td></tr>
+<tr><td><strong>iDempiere</strong></td><td>Open-source ERP that ZiP is based on</td></tr>
+<tr><td><strong>Beck</strong></td><td>Analytics / campaign side (eligibility in, visit/sale events out)</td></tr>
+<tr><td><strong>OSGi</strong></td><td>ZiP/iDempiere plugin layer used for some server transactions</td></tr>
+<tr><td><strong>AD_User</strong></td><td>iDempiere/ZiP user identity (login principal)</td></tr>
+<tr><td><strong>backend</strong></td><td>CodesOrbit API layer for DTD (client-facing: say “backend”, not Nest)</td></tr>
+<tr><td><strong>critical-history</strong></td><td>Immutable who/what/when history for reassignment, roster/admin changes, deactivate, territory assignment (and sales history on reassignment)</td></tr>
+</tbody></table>
+    </article>
+
+    <footer class="footer">
+      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code>.
+    </footer>
+  </div>
+</body>
+</html>
