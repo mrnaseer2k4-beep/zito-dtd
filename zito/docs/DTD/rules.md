@@ -66,6 +66,14 @@ Maintain a **history of critical actions** (who did what, when) for operational 
 5. **Inside MVP:** minimum reassignment workflow, appointment rescheduling, and Beck campaign/suppression consumption.
 6. Ops covered by **`critical-history`** (above) must ship with audit/history — tag those backlog items accordingly.
 
+## Sprint planning
+
+When planning a sprint, each story or task that has **Acceptance criteria** also gets a separate **Edge cases** section beside it. Do not fold edge cases into the acceptance list.
+
+- **Acceptance criteria** stay the bar for done on the main path.
+- **Edge cases** name the boundaries and failures around that story and the expected behavior: empty or missing data, overlapping writes, offline and reconnect, permission and contractor boundaries, and partial failure.
+- If a case is out of scope, say so in **Edge cases** instead of leaving it unstated.
+
 ## Recommended delivery ceremonies
 
 | Cadence | Participants | Outcome |
