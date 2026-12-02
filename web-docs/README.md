@@ -14,10 +14,11 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - RAID (log + overview)  
 - R&D (org hierarchy, manager/reps, cardinality, maps, critical-history)  
 - Zito clarifications · Definition of done  
+- Sprints readout (`#/sprints`) — folder tab per sprint, task cards, acceptance, tag colors from [`metadata.json`](metadata.json)
 
 ## Excluded
 
-- **Sprints** (`docs/DTD/sprints/**`) — delivery-only  
+- Full sprint markdown (`docs/DTD/sprints/**`) is not pasted into the topic pages. The readout above is the client view of M1 and M2.  
 - Internal-only R&D (e.g. `timezone-sync-cron-planning.md`)  
 - Client-requirements binary uploads (PDF/DOCX stay in `client-requirements/`)
 

@@ -1,0 +1,3024 @@
+{
+  "store": "web-docs/metadata.json",
+  "updated": "2026-12-02",
+  "description": "Sprint readout for the docs pack, plus the tag color map. The Sprints page reads this file. Chip colors are not set in the page script.",
+  "sources": [
+    "zito/docs/DTD/sprints/m1/sprint-summary.md",
+    "zito/docs/DTD/sprints/m1/README.md",
+    "zito/docs/DTD/sprints/m2/sprint-2026-11-30-m2-territories.md"
+  ],
+  "tagGroups": {
+    "control": {
+      "label": "Control",
+      "summary": "Delivery tags from the sprint rules. Reassignment, assignment writes, and audit use critical-history. The push assessment uses spike.",
+      "color": "#0f5c4c",
+      "soft": "#e4f1ed",
+      "ink": "#08382e",
+      "tags": [
+        "critical-history",
+        "spike"
+      ]
+    },
+    "stream": {
+      "label": "Stream",
+      "summary": "Who builds or checks the item. Every stream tag uses this color.",
+      "color": "#1d4e89",
+      "soft": "#e7eef8",
+      "ink": "#14365f",
+      "tags": [
+        "backend",
+        "flutter",
+        "qa",
+        "devops"
+      ]
+    },
+    "kind": {
+      "label": "Kind",
+      "summary": "Backlog shape from the sprint pack: proof, exit, user story, system story, or subtask.",
+      "color": "#6b3fa0",
+      "soft": "#f4eefb",
+      "ink": "#4a2870",
+      "tags": [
+        "proof",
+        "exit",
+        "user-story",
+        "system-story",
+        "subtask"
+      ]
+    },
+    "dependency": {
+      "label": "Dependency",
+      "summary": "RAID ids and predecessor tasks named on the item. They share one color.",
+      "color": "#8f2d3a",
+      "soft": "#fdecee",
+      "ink": "#6c1f2c",
+      "tags": [
+        "D-01",
+        "D-02",
+        "D-04",
+        "D-05",
+        "D-07",
+        "D-09",
+        "D-14",
+        "I-02",
+        "BE-1",
+        "BE-3",
+        "BE-4",
+        "BE-5",
+        "BE-6",
+        "BE-7",
+        "SP-1",
+        "SP-2"
+      ]
+    }
+  },
+  "sprints": [
+    {
+      "id": "m1",
+      "name": "M1 Foundation",
+      "title": "M1 — Foundation",
+      "goal": "Platform and integration proof: auth, shell, a clickable journey, and a staging API. Not the full DTD feature set.",
+      "sections": [
+        "Done",
+        "Still open"
+      ],
+      "facts": [
+        {
+          "group": "Schedule",
+          "items": [
+            {
+              "label": "Plan weeks",
+              "value": "1–2"
+            },
+            {
+              "label": "Status",
+              "value": "Nearly complete"
+            }
+          ]
+        },
+        {
+          "group": "Scope",
+          "items": [
+            {
+              "label": "Milestone",
+              "value": "M1 Foundation Architecture and Interface Validation"
+            },
+            {
+              "label": "Done so far",
+              "value": "Auth on staging and Flutter integrate (26 Nov)"
+            },
+            {
+              "label": "Still open",
+              "value": "ZiP matrix, Postgres, Beck contract, contractor-boundary proof"
+            }
+          ]
+        },
+        {
+          "group": "Record",
+          "items": [
+            {
+              "label": "Source",
+              "value": "zito/docs/DTD/sprints/m1/sprint-summary.md"
+            },
+            {
+              "label": "Exit",
+              "value": "Login for test roles. Contractor boundaries at the API. Every ZiP operation has a route. No critical foundation defect."
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "m1-shell",
+          "name": "Flutter shell + clickable sales-rep journey",
+          "completed": true,
+          "section": "Done",
+          "details": "Static and demo data. The client reviewed the clickable sales-rep journey. This is the platform proof, not the full DTD feature set.",
+          "acceptance": [
+            {
+              "text": "Client reviewed the clickable sales-rep journey on static and demo data.",
+              "met": true
+            }
+          ],
+          "tags": [
+            {
+              "label": "proof",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-shell"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Done"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-offline-stub",
+          "name": "Offline and sync UI stubs",
+          "completed": true,
+          "section": "Done",
+          "details": "Offline and sync UI is stubs only. That limit was clarified with the client.",
+          "acceptance": [
+            {
+              "text": "Offline and sync UI is present as a stub and was clarified with the client.",
+              "met": true
+            }
+          ],
+          "tags": [
+            {
+              "label": "proof",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-offline-stub"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Done"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-auth-design",
+          "name": "Auth design",
+          "completed": true,
+          "section": "Done",
+          "details": "Username and password through ZiP portal APIs, with a DTD Role and a test user from Leeanne.",
+          "acceptance": [
+            {
+              "text": "Auth uses ZiP portal username and password, a DTD Role, and Leeanne’s test user.",
+              "met": true
+            }
+          ],
+          "tags": [
+            {
+              "label": "proof",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-auth-design"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Done"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-nest-auth",
+          "name": "Nest auth on staging and Flutter wire-up",
+          "completed": true,
+          "section": "Done",
+          "details": "Login, select-context, refresh, me, logout, and health. Staging deploy and Flutter wire-up are in the 26 Nov plan.",
+          "acceptance": [
+            {
+              "text": "Login for test roles (M1 exit).",
+              "met": true
+            },
+            {
+              "text": "Staging auth endpoints are deployed and Flutter is wired (26 Nov).",
+              "met": true
+            }
+          ],
+          "tags": [
+            {
+              "label": "proof",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-nest-auth"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Done"
+                },
+                {
+                  "label": "Endpoints",
+                  "value": "login, select-context, refresh, me, logout, health"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-architecture",
+          "name": "Architecture and data-ownership draft",
+          "completed": true,
+          "section": "Done",
+          "details": "Architecture and data-ownership draft prepared for Zito review.",
+          "acceptance": [
+            {
+              "text": "Architecture and data-ownership draft is ready for Zito review.",
+              "met": true
+            }
+          ],
+          "tags": [
+            {
+              "label": "proof",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-architecture"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Done"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-beck-ask",
+          "name": "Beck contract ask sent",
+          "completed": true,
+          "section": "Done",
+          "details": "The Beck contract ask has been sent. Schemas are still awaited. Signing the contract is a separate open item.",
+          "acceptance": [
+            {
+              "text": "Beck contract ask has been sent.",
+              "met": true
+            }
+          ],
+          "tags": [
+            {
+              "label": "proof",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-beck-ask"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Done"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-walkthrough",
+          "name": "Walkthrough feedback accepted",
+          "completed": true,
+          "section": "Done",
+          "details": "Dispositions, contrast, and serviceability follow-through were accepted from the walkthrough. Manager views come later.",
+          "acceptance": [
+            {
+              "text": "Walkthrough feedback on dispositions, contrast, and serviceability follow-through is accepted. Manager views are later.",
+              "met": true
+            }
+          ],
+          "tags": [
+            {
+              "label": "proof",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-walkthrough"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Done"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-zip-matrix",
+          "name": "ZiP integration decision matrix",
+          "completed": false,
+          "section": "Still open",
+          "details": "Non-auth routes and reschedule. Still required for M1 exit.",
+          "acceptance": [
+            {
+              "text": "Every ZiP operation has a route (M1 exit).",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "exit",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-zip-matrix"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Still open"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-postgres",
+          "name": "DTD Postgres schema and migrations",
+          "completed": false,
+          "section": "Still open",
+          "details": "DTD Postgres schema and migrations are still open for M1 exit.",
+          "acceptance": [
+            {
+              "text": "DTD Postgres schema and migrations are in place.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "exit",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-postgres"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Still open"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-boundary",
+          "name": "Contractor and role boundary proof at the API",
+          "completed": false,
+          "section": "Still open",
+          "details": "Needs the data model before the API can prove contractor and role boundaries.",
+          "acceptance": [
+            {
+              "text": "Contractor boundaries hold at the API (M1 exit).",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "exit",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-boundary"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Still open"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-beck-contract",
+          "name": "Versioned Beck contract signed or agreed",
+          "completed": false,
+          "section": "Still open",
+          "details": "A versioned Beck contract is not signed or agreed yet. The ask itself is already sent.",
+          "acceptance": [
+            {
+              "text": "A versioned Beck contract is signed or agreed.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "exit",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-beck-contract"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Still open"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-role-ux",
+          "name": "Login role UX",
+          "completed": false,
+          "section": "Still open",
+          "details": "Post-login picker versus the CSR checkbox. Waiting on the client.",
+          "acceptance": [
+            {
+              "text": "Client chooses a post-login picker or the CSR checkbox.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "exit",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-role-ux"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Still open"
+                },
+                {
+                  "label": "Waiting on",
+                  "value": "Leeanne"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-ease",
+          "name": "Ease-of-use check with a real DTD rep",
+          "completed": false,
+          "section": "Still open",
+          "details": "Clarification item for demo and UAT. It is not a product feature.",
+          "acceptance": [
+            {
+              "text": "A real DTD rep completes an ease-of-use check (demo and UAT, not a feature).",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "exit",
+              "group": "kind"
+            },
+            {
+              "label": "qa",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Work",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "m1-ease"
+                },
+                {
+                  "label": "Record",
+                  "value": "Sprint summary — Still open"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "name": "M2 Territories",
+      "title": "M2 — Territories, Assignments, Maps and Reassignment",
+      "goal": "Field reps can see territories and assigned addresses on a list and a map, managers can reassign work without losing history, and reps can browse assigned work offline (read-only) when connectivity is weak.",
+      "sections": [
+        "User stories",
+        "System stories",
+        "Backend",
+        "Flutter",
+        "QA",
+        "DevOps",
+        "Spike"
+      ],
+      "facts": [
+        {
+          "group": "Schedule",
+          "items": [
+            {
+              "label": "Start",
+              "value": "Monday 2026-11-30 (Asia/Karachi)"
+            },
+            {
+              "label": "End",
+              "value": "Friday 2026-12-11"
+            },
+            {
+              "label": "Length",
+              "value": "Two weeks (plan weeks 3–4)"
+            }
+          ]
+        },
+        {
+          "group": "Scope",
+          "items": [
+            {
+              "label": "Milestone",
+              "value": "M2 — Territories, assignments, maps, and reassignment"
+            },
+            {
+              "label": "Objective",
+              "value": "Rep work queue (dashboard, list, map) and a minimal manager reassignment that keeps history"
+            },
+            {
+              "label": "Definition of done",
+              "value": "Global definition of done, for every story and subtask"
+            },
+            {
+              "label": "Push",
+              "value": "D-09 spike. Not an exit until it recommends inclusion"
+            }
+          ]
+        },
+        {
+          "group": "Record",
+          "items": [
+            {
+              "label": "Source",
+              "value": "zito/docs/DTD/sprints/m2/sprint-2026-11-30-m2-territories.md"
+            },
+            {
+              "label": "RAID",
+              "value": "Global log. D-01 through D-07, D-09 push spike, D-14 offline-map demo. D-12 holds audit delivery."
+            },
+            {
+              "label": "Offline map demo",
+              "value": "Parallel. Not an M2 exit."
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "US-M2-01",
+          "name": "US-M2-01 — Rep sees my work",
+          "completed": false,
+          "section": "User stories",
+          "details": "As a DTD sales rep, I want a dashboard of my assignment totals, visits, follow-ups, sync queue, and current territory, so that I know what to work today.",
+          "acceptance": [
+            {
+              "text": "Shows only data for the logged-in rep and contractor context.",
+              "met": false
+            },
+            {
+              "text": "Totals match list and API for visits, follow-ups, queued sync, and current territory.",
+              "met": false
+            },
+            {
+              "text": "Loading, empty, and error states on the phone layout.",
+              "met": false
+            },
+            {
+              "text": "After a snapshot exists, opens from cache if offline, with last-sync shown.",
+              "met": false
+            },
+            {
+              "text": "Global definition of done satisfied.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "user-story",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "US-M2-01"
+                },
+                {
+                  "label": "Milestone",
+                  "value": "M2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "US-M2-02",
+          "name": "US-M2-02 — Rep browses addresses",
+          "completed": false,
+          "section": "User stories",
+          "details": "As a rep, I want a searchable and filterable territory and address list with status and assignment detail, so that I can pick the next door.",
+          "acceptance": [
+            {
+              "text": "Search and filters work on staging seed data.",
+              "met": false
+            },
+            {
+              "text": "Status and assignment detail are visible per row.",
+              "met": false
+            },
+            {
+              "text": "Suppressed or do-not-contact addresses are not startable as a visit, or are clearly blocked.",
+              "met": false
+            },
+            {
+              "text": "Scoped to assignments. No other contractor’s addresses.",
+              "met": false
+            },
+            {
+              "text": "Usable from the cached snapshot when offline (read-only).",
+              "met": false
+            },
+            {
+              "text": "Global definition of done satisfied.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "user-story",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "US-M2-02"
+                },
+                {
+                  "label": "Milestone",
+                  "value": "M2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "US-M2-03",
+          "name": "US-M2-03 — Rep uses map and list",
+          "completed": false,
+          "section": "User stories",
+          "details": "As a rep, I want map markers, a map and list switch, and open-in-maps navigation, so that I can navigate my turf.",
+          "acceptance": [
+            {
+              "text": "Markers match the list for the same assignment set.",
+              "met": false
+            },
+            {
+              "text": "Switching map and list keeps the selection context.",
+              "met": false
+            },
+            {
+              "text": "Launch-to-navigation opens external maps (Google Maps, Apple Maps, or geo) with coordinates or address. The user leaves the app. In-app Mapbox turn-by-turn is out of scope (RAID A-06).",
+              "met": false
+            },
+            {
+              "text": "If the map key is missing, the list still works and the map shows a clear unavailable state.",
+              "met": false
+            },
+            {
+              "text": "Global definition of done satisfied.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "user-story",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "US-M2-03"
+                },
+                {
+                  "label": "Milestone",
+                  "value": "M2"
+                },
+                {
+                  "label": "RAID",
+                  "value": "A-06"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "US-M2-04",
+          "name": "US-M2-04 — Rep works from cached assignments",
+          "completed": false,
+          "section": "User stories",
+          "details": "As a rep, I want a cached assignment snapshot with last-sync and freshness, so that I can see assigned work when connectivity is weak.",
+          "acceptance": [
+            {
+              "text": "Backend serves an approved snapshot plus an incremental cursor or version.",
+              "met": false
+            },
+            {
+              "text": "Client persists the snapshot locally. The UI reads the cache first when offline.",
+              "met": false
+            },
+            {
+              "text": "Freshness and last-sync are visible. Pull-to-refresh works when online.",
+              "met": false
+            },
+            {
+              "text": "Does not claim a full offline visit or sale. Assignment browse only.",
+              "met": false
+            },
+            {
+              "text": "Global definition of done satisfied.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "user-story",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "US-M2-04"
+                },
+                {
+                  "label": "Milestone",
+                  "value": "M2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "US-M2-05",
+          "name": "US-M2-05 — Manager reassigns work",
+          "completed": false,
+          "section": "User stories",
+          "details": "As a contractor manager, I want to reassign a territory or address group to a rep with an effective date and a reason, so that coverage stays correct without losing history.",
+          "acceptance": [
+            {
+              "text": "Only authorized manager roles can reassign within the contractor boundary.",
+              "met": false
+            },
+            {
+              "text": "Cross-contractor reassignment is rejected with a clear error.",
+              "met": false
+            },
+            {
+              "text": "Effective date and reason are required. An immutable audit event is stored (critical-history: who, what, when).",
+              "met": false
+            },
+            {
+              "text": "The newly assigned rep sees permitted prior visit history for those addresses.",
+              "met": false
+            },
+            {
+              "text": "Online-first for M2. Reassignment needs connectivity unless a later story queues it (D-13 decided).",
+              "met": false
+            },
+            {
+              "text": "Prefer a warning if another manager already changed the assignment, when that is easy (D-13).",
+              "met": false
+            },
+            {
+              "text": "On reconnect, notify the rep if the territory changed while offline, and preserve offline visit and sales (D-13).",
+              "met": false
+            },
+            {
+              "text": "Global definition of done satisfied.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "user-story",
+              "group": "kind"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "US-M2-05"
+                },
+                {
+                  "label": "Milestone",
+                  "value": "M2"
+                },
+                {
+                  "label": "RAID",
+                  "value": "D-13"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "US-M2-06",
+          "name": "US-M2-06 — Campaign and suppression visibility",
+          "completed": false,
+          "section": "User stories",
+          "details": "As a rep, I want campaign, priority, eligibility, and suppression attributes on assignments when Beck provides them, so that I do not work do-not-contact or wrong-campaign doors.",
+          "acceptance": [
+            {
+              "text": "Fields are shown when the Beck contract and data are present.",
+              "met": false
+            },
+            {
+              "text": "Suppressed addresses cannot enter the actionable visit flow.",
+              "met": false
+            },
+            {
+              "text": "If Beck is late, the feature is flagged off with no crash, and the deferral is documented.",
+              "met": false
+            },
+            {
+              "text": "Global definition of done satisfied.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "user-story",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "US-M2-06"
+                },
+                {
+                  "label": "Milestone",
+                  "value": "M2"
+                },
+                {
+                  "label": "RAID",
+                  "value": "D-01"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS-M2-01",
+          "name": "SS-M2-01 — Scoped read APIs",
+          "completed": false,
+          "section": "System stories",
+          "details": "Territory, assignment, address, and workload reads with contractor and rep scoping (M2-B01).",
+          "acceptance": [
+            {
+              "text": "Territory, assignment, address, and workload reads enforce contractor and rep scoping (M2-B01).",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "system-story",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "SS-M2-01"
+                },
+                {
+                  "label": "Plan id",
+                  "value": "M2-B01"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS-M2-02",
+          "name": "SS-M2-02 — Reassignment transaction",
+          "completed": false,
+          "section": "System stories",
+          "details": "Atomic reassignment with effective date, reason, and target (M2-B02).",
+          "acceptance": [
+            {
+              "text": "Reassignment is atomic and stores effective date, reason, and target (M2-B02).",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "system-story",
+              "group": "kind"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "SS-M2-02"
+                },
+                {
+                  "label": "Plan id",
+                  "value": "M2-B02"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS-M2-03",
+          "name": "SS-M2-03 — History and audit",
+          "completed": false,
+          "section": "System stories",
+          "details": "Address-level visit history stays independent of assignment. Assignment audit is immutable (M2-B03).",
+          "acceptance": [
+            {
+              "text": "Address-level visit history is independent of assignment, and assignment audit is immutable (M2-B03).",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "system-story",
+              "group": "kind"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "SS-M2-03"
+                },
+                {
+                  "label": "Plan id",
+                  "value": "M2-B03"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS-M2-04",
+          "name": "SS-M2-04 — Offline snapshot API",
+          "completed": false,
+          "section": "System stories",
+          "details": "Approved assignment snapshot plus an incremental cursor or version (M2-B04).",
+          "acceptance": [
+            {
+              "text": "Approved assignment snapshot and incremental cursor or version are served (M2-B04).",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "system-story",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "SS-M2-04"
+                },
+                {
+                  "label": "Plan id",
+                  "value": "M2-B04"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS-M2-05",
+          "name": "SS-M2-05 — Beck field consumption",
+          "completed": false,
+          "section": "System stories",
+          "details": "Ingest and store campaign, suppression, priority, eligibility, and effective date (M2-B05). Enforce suppression (M2-B06).",
+          "acceptance": [
+            {
+              "text": "Campaign, suppression, priority, eligibility, and effective date are ingested and stored (M2-B05).",
+              "met": false
+            },
+            {
+              "text": "Suppression is enforced (M2-B06).",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "system-story",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "SS-M2-05"
+                },
+                {
+                  "label": "Plan id",
+                  "value": "M2-B05 / M2-B06"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SS-M2-06",
+          "name": "SS-M2-06 — Observability and map config",
+          "completed": false,
+          "section": "System stories",
+          "details": "Map keys and environment restrictions. Metrics for latency, sync, and reassignment failures. Backup and restore for assignment and audit (M2-D01 through M2-D03).",
+          "acceptance": [
+            {
+              "text": "Map keys and environment restrictions are in place (M2-D01).",
+              "met": false
+            },
+            {
+              "text": "Metrics cover API latency, sync, and reassignment failures (M2-D02).",
+              "met": false
+            },
+            {
+              "text": "Backup and restore cover assignment and audit tables (M2-D03).",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "system-story",
+              "group": "kind"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Story",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "SS-M2-06"
+                },
+                {
+                  "label": "Plan id",
+                  "value": "M2-D01–D03"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BE-1",
+          "name": "BE-1 — Finalize M1-B02 DTD schema and staging migrations",
+          "completed": false,
+          "section": "Backend",
+          "details": "Contractors, reps, territories, assignments, addresses, visits, audit, and sync, plus migrations on staging.",
+          "acceptance": [
+            {
+              "text": "DTD schema (contractors, reps, territories, assignments, addresses, visits, audit, sync) and migrations are on staging.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            },
+            {
+              "label": "D-04",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "BE-1"
+                },
+                {
+                  "label": "Story",
+                  "value": "SS-M2-01"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "D-04"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Backend"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman + Ahmad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BE-2",
+          "name": "BE-2 — Seed script and fixtures for the pilot contractor",
+          "completed": false,
+          "section": "Backend",
+          "details": "Seed script or fixtures for the pilot contractor.",
+          "acceptance": [
+            {
+              "text": "A seed script or fixtures exist for the pilot contractor.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "D-07",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "BE-2"
+                },
+                {
+                  "label": "Story",
+                  "value": "SS-M2-01"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "D-07"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Backend"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman + Ahmad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BE-3",
+          "name": "BE-3 — Read APIs for territories, assignments, addresses, and workload",
+          "completed": false,
+          "section": "Backend",
+          "details": "Read APIs with scoping for territories, assignments, addresses, and workload.",
+          "acceptance": [
+            {
+              "text": "Scoped read APIs exist for territories, assignments, addresses, and workload.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "BE-1",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "BE-3"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-01 / US-M2-02"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-1"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Backend"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman + Ahmad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BE-4",
+          "name": "BE-4 — Reassignment API and authorization",
+          "completed": false,
+          "section": "Backend",
+          "details": "Reassignment API and authorization. Cross-contractor reassignment is rejected.",
+          "acceptance": [
+            {
+              "text": "Reassignment API enforces authorization and rejects cross-contractor moves.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            },
+            {
+              "label": "BE-1",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "BE-4"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-05"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-1"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Backend"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman + Ahmad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BE-5",
+          "name": "BE-5 — Visit history read and assignment audit events",
+          "completed": false,
+          "section": "Backend",
+          "details": "Visit history read plus assignment audit events.",
+          "acceptance": [
+            {
+              "text": "Visit history can be read and assignment audit events are stored.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            },
+            {
+              "label": "BE-1",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "BE-5"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-05"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-1"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Backend"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman + Ahmad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BE-6",
+          "name": "BE-6 — Assignment snapshot and incremental sync endpoints",
+          "completed": false,
+          "section": "Backend",
+          "details": "Assignment snapshot and incremental sync endpoints.",
+          "acceptance": [
+            {
+              "text": "Assignment snapshot and incremental sync endpoints are available.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "BE-3",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "BE-6"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-04"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-3"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Backend"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman + Ahmad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BE-7",
+          "name": "BE-7 — Beck field columns and ingest",
+          "completed": false,
+          "section": "Backend",
+          "details": "Beck field columns plus an ingest stub or the real ingest, behind a flag.",
+          "acceptance": [
+            {
+              "text": "Beck field columns and a flagged ingest stub or real ingest are in place.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "D-01",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "BE-7"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-06"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "D-01"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Backend"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman + Ahmad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BE-8",
+          "name": "BE-8 — Suppression enforcement in the visit-entry guard",
+          "completed": false,
+          "section": "Backend",
+          "details": "The visit-entry guard enforces suppression.",
+          "acceptance": [
+            {
+              "text": "The visit-entry guard enforces suppression.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "BE-7",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "BE-8"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-06"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-7"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Backend"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman + Ahmad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BE-9",
+          "name": "BE-9 — Contract tests and Postman updates",
+          "completed": false,
+          "section": "Backend",
+          "details": "Contract tests and Postman updates for the sprint APIs.",
+          "acceptance": [
+            {
+              "text": "Contract tests and Postman collections cover the sprint APIs.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "BE-9"
+                },
+                {
+                  "label": "Story",
+                  "value": "All stories"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Backend"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman + Ahmad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-1",
+          "name": "FL-1 — Staging env and post-login role flow",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Wire the staging environment and the post-login role flow to the client decision. Carried from M1.",
+          "acceptance": [
+            {
+              "text": "Staging environment is wired and the post-login role flow follows the client decision.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "D-05",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-1"
+                },
+                {
+                  "label": "Story",
+                  "value": "M1 carry"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "D-05"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-2",
+          "name": "FL-2 — Dashboard",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Totals, follow-ups, sync count, and territory.",
+          "acceptance": [
+            {
+              "text": "Dashboard shows totals, follow-ups, sync count, and territory.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "BE-3",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-2"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-01"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-3"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-3",
+          "name": "FL-3 — Address and territory list",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Address and territory list with search, filters, and status.",
+          "acceptance": [
+            {
+              "text": "Address and territory list supports search, filters, and status.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "BE-3",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-3"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-02"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-3"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-4",
+          "name": "FL-4 — Map view, markers, list switch, and navigate",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Map view with markers, list switch, and navigate.",
+          "acceptance": [
+            {
+              "text": "Map view shows markers, switches with the list, and navigates out to external maps.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "D-02",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-4"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-03"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "D-02"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-4b",
+          "name": "FL-4b — Offline map download demo",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Demo, not an M2 exit. Home card when the assigned territory map is missing offline. Download starts a background Mapbox pack and a success notification. Homes API writes the local database when it is missing.",
+          "acceptance": [
+            {
+              "text": "Demo only: missing offline territory map offers Download, then a background Mapbox pack and local homes data.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "D-02",
+              "group": "dependency"
+            },
+            {
+              "label": "D-14",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-4b"
+                },
+                {
+                  "label": "Story",
+                  "value": "Offline map demo"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "D-02, D-14"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-5",
+          "name": "FL-5 — Local assignment store, snapshot cache, and freshness",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Local assignment store, snapshot cache, and freshness UI after BE-3 is stable. Parallel to FL-2 and FL-3 polish.",
+          "acceptance": [
+            {
+              "text": "Local assignment store, snapshot cache, and freshness UI are in place.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "BE-6",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-5"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-04"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-6"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-6",
+          "name": "FL-6 — Manager reassignment UI",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Manager reassignment UI.",
+          "acceptance": [
+            {
+              "text": "Manager reassignment UI is available.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            },
+            {
+              "label": "BE-4",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-6"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-05"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-4"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-7",
+          "name": "FL-7 — Prior visit history for the new assignee",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Show prior visit history for the new assignee.",
+          "acceptance": [
+            {
+              "text": "The new assignee can see permitted prior visit history.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            },
+            {
+              "label": "BE-5",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-7"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-05"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-5"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-8",
+          "name": "FL-8 — Campaign and suppression badges",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Campaign and suppression badges when the fields are ready.",
+          "acceptance": [
+            {
+              "text": "Campaign and suppression badges show when the fields are ready.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "BE-7",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-8"
+                },
+                {
+                  "label": "Story",
+                  "value": "US-M2-06"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "BE-7"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "FL-9",
+          "name": "FL-9 — Walkthrough UX fixes",
+          "completed": false,
+          "section": "Flutter",
+          "details": "Contrast and dispositions, if capacity allows.",
+          "acceptance": [
+            {
+              "text": "Walkthrough UX fixes for contrast and dispositions land if capacity allows.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "I-02",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "FL-9"
+                },
+                {
+                  "label": "Story",
+                  "value": "I-02"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "I-02"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Flutter"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "QA-1",
+          "name": "QA-1 — Visibility boundaries",
+          "completed": false,
+          "section": "QA",
+          "details": "Rep, contractor manager, and Zito manager visibility (M2-Q01).",
+          "acceptance": [
+            {
+              "text": "Visibility boundaries hold for rep, contractor manager, and Zito manager.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "qa",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "QA-1"
+                },
+                {
+                  "label": "Story",
+                  "value": "M2-Q01"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "QA"
+                },
+                {
+                  "label": "People",
+                  "value": "Usman"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "QA-2",
+          "name": "QA-2 — Reassignment, effective date, history, and audit",
+          "completed": false,
+          "section": "QA",
+          "details": "Reassignment with effective date, history, and audit (M2-Q02).",
+          "acceptance": [
+            {
+              "text": "Reassignment, effective date, history, and audit are verified.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "qa",
+              "group": "stream"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "QA-2"
+                },
+                {
+                  "label": "Story",
+                  "value": "M2-Q02"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "QA"
+                },
+                {
+                  "label": "People",
+                  "value": "Usman"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "QA-3",
+          "name": "QA-3 — Map, list, filters, suppression, and snapshot freshness",
+          "completed": false,
+          "section": "QA",
+          "details": "Map and list consistency, filters, suppression, and snapshot freshness (M2-Q03).",
+          "acceptance": [
+            {
+              "text": "Map and list stay consistent, and filters, suppression, and snapshot freshness are verified.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "qa",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "QA-3"
+                },
+                {
+                  "label": "Story",
+                  "value": "M2-Q03"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "QA"
+                },
+                {
+                  "label": "People",
+                  "value": "Usman"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "QA-4",
+          "name": "QA-4 — Auth regression from M1",
+          "completed": false,
+          "section": "QA",
+          "details": "Auth regression carried from M1 (M2-Q04).",
+          "acceptance": [
+            {
+              "text": "M1 auth regression is re-run.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "qa",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "QA-4"
+                },
+                {
+                  "label": "Story",
+                  "value": "M2-Q04"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "QA"
+                },
+                {
+                  "label": "People",
+                  "value": "Usman"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DO-1",
+          "name": "DO-1 — Map keys and environment restrictions",
+          "completed": false,
+          "section": "DevOps",
+          "details": "Map keys and per-environment restrictions.",
+          "acceptance": [
+            {
+              "text": "Map keys and environment restrictions are provisioned.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "devops",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "DO-1"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "DevOps"
+                },
+                {
+                  "label": "People",
+                  "value": "DevOps"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DO-2",
+          "name": "DO-2 — Staging metrics",
+          "completed": false,
+          "section": "DevOps",
+          "details": "Staging metrics for API latency, sync, and reassignment failures.",
+          "acceptance": [
+            {
+              "text": "Staging metrics cover API latency, sync, and reassignment failures.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "devops",
+              "group": "stream"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "DO-2"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "DevOps"
+                },
+                {
+                  "label": "People",
+                  "value": "DevOps"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "DO-3",
+          "name": "DO-3 — Backup and restore for assignment and audit tables",
+          "completed": false,
+          "section": "DevOps",
+          "details": "Backup and restore check for assignment and audit tables.",
+          "acceptance": [
+            {
+              "text": "Backup and restore are checked for assignment and audit tables.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "devops",
+              "group": "stream"
+            },
+            {
+              "label": "critical-history",
+              "group": "control"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "DO-3"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "DevOps"
+                },
+                {
+                  "label": "People",
+                  "value": "DevOps"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D-09",
+          "name": "D-09 — Push notifications spike",
+          "completed": false,
+          "section": "Spike",
+          "details": "Tag spike. Not an M2 exit until the spike recommends inclusion. Jim: basic push is useful for new assignments, reassignments, and scheduled customer follow-up reminders. About two days of app and backend work plus one day of testing. Milestone decision comes after the spike.",
+          "acceptance": [
+            {
+              "text": "Identify the provider path and a device-token registration sketch that is safe on staging.",
+              "met": false
+            },
+            {
+              "text": "Event triggers are listed for assignment create, reassignment, and scheduled follow-up reminder.",
+              "met": false
+            },
+            {
+              "text": "A thin frontend and backend path is exercised end to end, or is clearly blocked with residual risks.",
+              "met": false
+            },
+            {
+              "text": "A one-day test pass documents what works, what fails, and the M2 capacity impact.",
+              "met": false
+            },
+            {
+              "text": "A written recommendation says include in M2 or defer, with the rationale.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "spike",
+              "group": "control"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "qa",
+              "group": "stream"
+            },
+            {
+              "label": "D-09",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Spike",
+              "items": [
+                {
+                  "label": "RAID",
+                  "value": "D-09"
+                },
+                {
+                  "label": "Effort",
+                  "value": "About 2 days app and backend, plus 1 day testing"
+                },
+                {
+                  "label": "Outcome",
+                  "value": "Include in M2 or defer, after the spike"
+                },
+                {
+                  "label": "Out of spike",
+                  "value": "Production polish, preference center, rich media, unrelated types"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "People",
+                  "value": "Uzair, Noman, Usman"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SP-1",
+          "name": "SP-1 — Device token registration and send-path stub",
+          "completed": false,
+          "section": "Spike",
+          "details": "Backend: device token registration and a send-path stub for the three event types.",
+          "acceptance": [
+            {
+              "text": "Device token registration and a send-path stub exist for the three event types.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "backend",
+              "group": "stream"
+            },
+            {
+              "label": "spike",
+              "group": "control"
+            },
+            {
+              "label": "D-09",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "SP-1"
+                },
+                {
+                  "label": "Story",
+                  "value": "D-09"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "D-09"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Spike"
+                },
+                {
+                  "label": "People",
+                  "value": "Noman (Ahmad if staging)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SP-2",
+          "name": "SP-2 — Flutter permission, token, and receive smoke",
+          "completed": false,
+          "section": "Spike",
+          "details": "Permission, token register, and receive smoke for the three events.",
+          "acceptance": [
+            {
+              "text": "Flutter can request permission, register a token, and receive a smoke notification for the three events.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "flutter",
+              "group": "stream"
+            },
+            {
+              "label": "spike",
+              "group": "control"
+            },
+            {
+              "label": "SP-1",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "SP-2"
+                },
+                {
+                  "label": "Story",
+                  "value": "D-09"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "SP-1 or a parallel contract"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Spike"
+                },
+                {
+                  "label": "People",
+                  "value": "Uzair"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SP-3",
+          "name": "SP-3 — Spike test and M2 fit note",
+          "completed": false,
+          "section": "Spike",
+          "details": "Happy path, failure modes, and an M2 fit note (include versus defer).",
+          "acceptance": [
+            {
+              "text": "Spike test covers the happy path and failure modes, and records include versus defer.",
+              "met": false
+            }
+          ],
+          "tags": [
+            {
+              "label": "subtask",
+              "group": "kind"
+            },
+            {
+              "label": "qa",
+              "group": "stream"
+            },
+            {
+              "label": "spike",
+              "group": "control"
+            },
+            {
+              "label": "SP-1",
+              "group": "dependency"
+            },
+            {
+              "label": "SP-2",
+              "group": "dependency"
+            }
+          ],
+          "fields": [
+            {
+              "group": "Links",
+              "items": [
+                {
+                  "label": "Id",
+                  "value": "SP-3"
+                },
+                {
+                  "label": "Story",
+                  "value": "D-09"
+                },
+                {
+                  "label": "Depends on",
+                  "value": "SP-1, SP-2"
+                }
+              ]
+            },
+            {
+              "group": "Owners",
+              "items": [
+                {
+                  "label": "Stream",
+                  "value": "Spike"
+                },
+                {
+                  "label": "People",
+                  "value": "Usman"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

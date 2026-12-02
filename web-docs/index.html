@@ -10,16 +10,16 @@
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="#/">DTD <span>Web docs</span></a>
-      <div class="crumb"><a href="#/">All topics</a></div>
+      <nav class="crumb" aria-label="Sections"><a href="#/">All topics</a> · <a href="#/sprints">Sprints</a></nav>
     </header>
 
     <section data-route="home" data-title="Client review pack">
     <div class="hero">
       <div class="badge">Zito DTD</div>
       <h1>Client review — web docs</h1>
-      <p>One page for client review. Sprint plans are not included. Open a topic below. The address after # is only for the browser, so GitHub Pages does not have to route it.</p>
+      <p>One page for client review. Open a topic below, or the Sprints readout. The address after # is only for the browser, so GitHub Pages does not have to route it.</p>
     </div>
-    <div class="note">Source markdown is <code>zito/docs/DTD</code>. Rebuild with <code>python3 build.py</code> from <code>web-docs</code>.</div>
+    <div class="note">Source markdown for topics is <code>zito/docs/DTD</code>. The Sprints page reads <code>metadata.json</code>. Rebuild topics with <code>python3 build.py</code> from <code>web-docs</code>.</div>
     <section class="decision">
       <div class="badge">Mapbox vs Google Maps</div>
       <h2>Map decision</h2>
@@ -32,7 +32,7 @@
       <p><a href="#/mapbox">Open Mapbox vs Google Maps</a> — client-facing tab first, R&amp;D tab second.</p>
     </section>
     <div class="grid">
-      <a class="card" href="#/mapbox"><h2>Mapbox vs Google Maps</h2><p>Decision, 1 Dec demo, licensing cost, native-maps assumption. Client tab first; R&amp;D second.</p></a><a class="card" href="#/admin"><h2>Admin provisioning &amp; territory assignment</h2><p>Client ask — who uses the app, Admin later, manager assignment rules</p></a><a class="card" href="#/decisions"><h2>Client decisions &amp; chat log</h2><p>Requirements and decisions from Mattermost / client chat</p></a><a class="card" href="#/architecture"><h2>Architecture &amp; data ownership</h2><p>Which system owns what (DTD, ZiP, Beck)</p></a><a class="card" href="#/glossary"><h2>Glossary</h2><p>Shared terminology (DTD, ZiP, Beck, …)</p></a><a class="card" href="#/environments"><h2>Environments</h2><p>Staging backend URL / health for the field app</p></a><a class="card" href="#/stakeholders"><h2>Stakeholders</h2><p>Zito and CodesOrbit contacts</p></a><a class="card" href="#/raid"><h2>RAID log</h2><p>Risks, assumptions, issues, dependencies</p></a><a class="card" href="#/raid-overview"><h2>RAID overview</h2><p>How the global RAID log is maintained</p></a><a class="card" href="#/org"><h2>R&amp;D — Org control hierarchy</h2><p>Contractor boundary; manager and rep roles</p></a><a class="card" href="#/manager-reps"><h2>R&amp;D — Manager / reps / territories</h2><p>DTD-owned roster; ZiP auth; reassignment</p></a><a class="card" href="#/cardinality"><h2>R&amp;D — Manager / rep / territory cardinality</h2><p>How many managers, reps, territories relate</p></a><a class="card" href="#/critical-history"><h2>R&amp;D — Critical-history delivery</h2><p>Audit bus options (gated on capacity / retention)</p></a><a class="card" href="#/clarifications"><h2>Zito clarifications</h2><p>Accepted product clarifications</p></a><a class="card" href="#/definition-of-done"><h2>Definition of done</h2><p>Shared acceptance bar</p></a>
+      <a class="card" href="#/sprints"><h2>Sprints</h2><p>M1 Foundation and M2 Territories. Task cards, acceptance, and tag colors.</p></a><a class="card" href="#/mapbox"><h2>Mapbox vs Google Maps</h2><p>Decision, 1 Dec demo, licensing cost, native-maps assumption. Client tab first; R&amp;D second.</p></a><a class="card" href="#/admin"><h2>Admin provisioning &amp; territory assignment</h2><p>Client ask — who uses the app, Admin later, manager assignment rules</p></a><a class="card" href="#/decisions"><h2>Client decisions &amp; chat log</h2><p>Requirements and decisions from Mattermost / client chat</p></a><a class="card" href="#/architecture"><h2>Architecture &amp; data ownership</h2><p>Which system owns what (DTD, ZiP, Beck)</p></a><a class="card" href="#/glossary"><h2>Glossary</h2><p>Shared terminology (DTD, ZiP, Beck, …)</p></a><a class="card" href="#/environments"><h2>Environments</h2><p>Staging backend URL / health for the field app</p></a><a class="card" href="#/stakeholders"><h2>Stakeholders</h2><p>Zito and CodesOrbit contacts</p></a><a class="card" href="#/raid"><h2>RAID log</h2><p>Risks, assumptions, issues, dependencies</p></a><a class="card" href="#/raid-overview"><h2>RAID overview</h2><p>How the global RAID log is maintained</p></a><a class="card" href="#/org"><h2>R&amp;D — Org control hierarchy</h2><p>Contractor boundary; manager and rep roles</p></a><a class="card" href="#/manager-reps"><h2>R&amp;D — Manager / reps / territories</h2><p>DTD-owned roster; ZiP auth; reassignment</p></a><a class="card" href="#/cardinality"><h2>R&amp;D — Manager / rep / territory cardinality</h2><p>How many managers, reps, territories relate</p></a><a class="card" href="#/critical-history"><h2>R&amp;D — Critical-history delivery</h2><p>Audit bus options (gated on capacity / retention)</p></a><a class="card" href="#/clarifications"><h2>Zito clarifications</h2><p>Accepted product clarifications</p></a><a class="card" href="#/definition-of-done"><h2>Definition of done</h2><p>Shared acceptance bar</p></a>
     </div>
     </section>
     <section data-route="missing" hidden>
@@ -1542,8 +1542,19 @@
     </article>
 </section>
 
+<section data-route="sprints" data-title="Sprints" hidden>
+    <div class="hero">
+      <div class="badge">Delivery</div>
+      <h1>Sprints</h1>
+      <p>One folder tab per sprint. Each item is a card. The check stays on the task name. Details, tags, and acceptance stay in the accordion until you open it. Colors come from <code>metadata.json</code>.</p>
+    </div>
+    <div id="sprints-app" data-metadata="metadata.json">
+      <p class="note">Loading sprint metadata…</p>
+    </div>
+</section>
+
     <footer class="footer">
-      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under zito/docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code> from web-docs.
+      CodesOrbit · Zito DTD — client review pack. Topics rebuild with <code>python3 build.py</code>. Sprint colors and tasks are read from <code>metadata.json</code>.
     </footer>
   </div>
 
@@ -1599,5 +1610,6 @@ document.querySelectorAll("[data-tabs]").forEach(function (root) {
   });
 });
 </script>
+<script src="sprints.js"></script>
 </body>
 </html>
