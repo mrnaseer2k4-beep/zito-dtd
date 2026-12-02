@@ -1,8 +1,30 @@
-# DTD R&D — Google Maps vs Mapbox (Flutter, offline-first)
+# Mapbox vs Google Maps — client summary
 
-**Audience:** Zito (product / ops)  
-**Date:** 2026-12-01  
-**Recommendation:** **Mapbox** for the DTD Flutter field app
+**Audience:** James / Zito (product / ops)  
+**Date:** 2026-12-02 (demo shown 2026-12-01)  
+**Recommendation:** **Mapbox** for the in-app map
+
+---
+
+## Demo shown to James (2026-12-01)
+
+CodesOrbit showed James the Mapbox downloadable map. A territory basemap can be downloaded for use without cellular, and the assigned-address **markers are listed on that map**.
+
+## Question from James — licensing and cost
+
+James asked for the anticipated ongoing cost of Mapbox, including licensing and usage fees.
+
+- No separate up-front Maps SDK license on standard self-serve.
+- Billing is by **monthly active users (MAU)**. A device that opens the map counts once per month.
+- Free through **25,000 MAUs / month**. Year-1 DTD is about **50 reps**, inside that tier, so the anticipated Maps SDK cost is **about $0 / month**.
+- Offline basemap downloads on this Maps SDK path are included in that MAU billing.
+- The Navigation SDK, Search, and Geocoding are not in this cost. They are not in the current scope.
+
+The full price table is in section 4. Rates can change; re-check [mapbox.com/pricing](https://www.mapbox.com/pricing) when the account is opened.
+
+## Assumption — navigation
+
+Turn-by-turn is **not** inside DTD. The phone’s **native map apps** handle it: **Google Maps** or **Apple Maps**. Tapping Navigate leaves the app. Mapbox in DTD is the basemap and the markers, including the downloadable territory map. In-app Mapbox turn-by-turn is out of scope.
 
 ---
 

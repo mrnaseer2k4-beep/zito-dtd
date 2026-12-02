@@ -1,9 +1,12 @@
 # DTD — Web docs (client review pack)
 
-HTML pack for **client review**. Open [`index.html`](index.html) in a browser.
+HTML pack for **client review**. It is one page: open [`index.html`](index.html). Topics use hash addresses (`#/mapbox`), so GitHub Pages only serves this file and `styles.css`.
+
+[`404.html`](404.html) is the GitHub Pages missing-page file. A known old address (for example `rnd-maps-google-vs-mapbox.html`) is sent to the matching hash. Anything else shows the not-found note.
 
 ## Included
 
+- Mapbox vs Google Maps (homepage decision + page with Client facing / R&D tabs)
 - Admin provisioning & territory assignment ask  
 - Client decisions / chat log  
 - Architecture & data ownership  
@@ -23,9 +26,9 @@ HTML pack for **client review**. Open [`index.html`](index.html) in a browser.
 Source of truth = Library markdown under `docs/DTD`. After editing those sources:
 
 ```bash
-python3 docs/DTD/web-docs/build.py
+python3 build.py
 ```
 
-Then run `~/Documents/projects/zito/sync-docs.sh` so the Documents mirror updates.
+Run that from `web-docs`. It rewrites `index.html` and `404.html` and removes the old per-topic HTML files.
 
 See **Web docs (client review pack)** in [`../rules.md`](../rules.md).

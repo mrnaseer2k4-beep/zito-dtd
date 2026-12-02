@@ -1,0 +1,110 @@
+# DTD — Cross-account context
+
+**Read this file first** in a new chat or on another account. It records what is already verified so the next session does not repeat the same reading.
+
+**Last verified:** 2026-12-02  
+**Repo:** `Github/zito-dtd` · branch **`zito-req`** · https://github.com/mrnaseer2k4-beep/zito-dtd  
+**Active sprint:** **Sprint 2 / M2** (2026-11-30 → 2026-12-11)
+
+Internal only. Do not add `history/` to the client web-docs pack.
+
+---
+
+## 1. Where things live (verified 2026-12-01)
+
+The old Documents folder `~/Documents/projects/zito` was **moved** into this repo. It is no longer at that path.
+
+| Role | Path now | Notes |
+|------|----------|--------|
+| Working markdown | `zito/docs/DTD/` | Decisions, architecture, RAID, R&D, sprints, rules |
+| Client HTML | `web-docs/` | Generated. Open `index.html`. Do not hand-edit HTML |
+| This session log | `zito/docs/DTD/history/` | Later sessions and other accounts |
+| CSR (other product) | `zito/docs/CSR/` | Commercial Business security thread. Not DTD |
+
+`rules.md` still names the Agent Store as the markdown source of truth and `~/Documents/projects/zito/docs/DTD/` as the mirror. That Documents path is **gone**. Treat `zito/docs/DTD/` in this repo as the copy to edit until the rules are updated.
+
+`web-docs/build.py` reads markdown from `zito/docs/DTD/` (`DTD_DOCS_ROOT` overrides that). Run `python3 build.py` from `web-docs/` after a client-pack source changes.
+
+**In the client pack:** admin provisioning ask, client decisions, architecture, glossary, environments, stakeholders, RAID, shareable R&D, Zito clarifications, definition of done.
+
+**Out of the pack:** sprint plans, `history/`, `rules.md`, `status-reports/`, `rnd/timezone-sync-cron-planning.md`, PDF/DOCX in `client-requirements/`.
+
+Client-facing copy says **backend**, not Nest. Never use the § symbol; write “section”.
+
+---
+
+## 2. Where to log a client message or a requirement change
+
+Do not invent a new log. Use the file that matches the change.
+
+| Kind of change | Log it in |
+|----------------|-----------|
+| Mattermost message, decision, or requirement change | `zito/docs/DTD/chats/client-decisions.md` (newest first). Client sees `web-docs/client-decisions.html` |
+| Draft not yet the decision record | `zito/docs/DTD/chats/draft-*.md` |
+| Formal plan clarification already accepted | `zito/docs/DTD/zito-clarifications.md` |
+| Signed requirement file (DOCX/PDF) | `zito/docs/DTD/client-requirements/` |
+| Ownership or route change | `zito/docs/DTD/architecture-data-ownership.md` |
+| Risk, dependency, assumption, issue | `zito/docs/DTD/raid/raid-log.md` (one global RAID) |
+| Status already sent to client or leadership | `zito/docs/DTD/status-reports/status-log.md` |
+| Working context for the next chat or another account | `zito/docs/DTD/history/` |
+| New file created in a session | **This file**, section 6, with date, path, and purpose |
+
+If a decision also changes RAID, architecture, or an R&D note, update those in the same change. Rebuild `web-docs` only after `build.py` can see `zito/docs/DTD/`, and only when the edited file is in the pack.
+
+CSR messages stay in `zito/docs/CSR/chats/client-decisions.md`.
+
+---
+
+## 3. Product context already verified
+
+**M1 (foundation) is largely done.** Sales-rep clickable journey was client-reviewed (static data; offline there is a stub). Staging login is live: `http://zipsand-csr-staging-base.zito.media/dtd-api` (health on `/health`). Auth is ZiP username/password plus DTD Role, then a backend session (login, select context, refresh, me, logout). Disposition colors are on the home list card; the sale sheet is names only. Still open from M1: ZiP route matrix beyond auth, DTD Postgres, Beck contract, contractor-boundary proof at the API, post-login role UX (picker vs checkbox).
+
+**Locked decisions (do not re-ask):**
+
+- DTD Postgres owns contractor, manager, rep, territory, and assignment. ZiP is **login only** for this app.
+- Contractor is the org boundary, not a login. Managers and reps sit under one contractor. A manager cannot see another contractor.
+- Jim principles (2026-12-01): keep admin simple; contractor managers self-serve; Zito keeps full visibility and admin; keep assignment and sales history; minimize duplicate data entry; light admin **before production** (RAID **D-10**). M2 may still **seed** the roster.
+- Reassignment is **online-only**. Warn if another manager already changed it, when cheap. Notify the other managers. On reconnect, tell the rep if territory changed, and keep offline visit/sale work (RAID **D-13**). Tag those stories `critical-history`.
+- Maps: CodesOrbit recommends **Mapbox** for the in-app map and offline basemap packs (~25–80 MB). Turn-by-turn opens **Google Maps or Apple Maps**. Mapbox Navigation is out of scope. Vendor confirm is still open (RAID **D-02**).
+- Year-1 baseline from Jim: ~50 reps via contractors, peak 10–15 concurrent (≤20), 3–5 managers, 30–40 visits and 2–5 sales per rep per day, four continental US time zones, peak 3–8pm local, sync storms after rural offline. Server cron stays UTC on one region.
+- Push (new assignment, reassignment, follow-up reminder) is a **spike** (RAID **D-09**), not an M2 exit until the spike says so.
+- Outside MVP: territory drawing, auto workload balancing, commissions, campaign authoring, FieldOS migration, advanced dashboards.
+
+**Sprint 2 exit:** rep dashboard, address list, map with list switch, read-only assignment snapshot, manager reassignment with audit. The offline Mapbox pack demo (`sprints/m2/offline-map-download-demo.md`) is parallel work, not the exit. Full offline visit/sale writes are Milestone 3.
+
+Sprint detail: `zito/docs/DTD/sprints/m2/`.
+
+---
+
+## 4. People
+
+Zito: James Rigas (owner), Leeanne Bertrand (day-to-day), Nick (admin detail with Leeanne and Faisal), Beck (analytics), Chad (tech, unconfirmed).  
+CodesOrbit: Fahad (CEO), Faisal Naseer (PM), Ahmad Imran (CSR / staging), Noman (backend), Uzair (Flutter), Muhammad Usman (QA).
+
+---
+
+## 5. Working rule (2026-12-02)
+
+Before implementing, ask any open question and include a suggested option. This is in `rules.md` under **Ask before implementing**. Do not build while those questions are unanswered.
+
+## 6. Do not repeat
+
+- Do not re-scan the whole doc set to rediscover the log locations in section 2.
+- Do not look for docs in `~/Documents/projects/zito`. That folder was moved.
+- Do not treat `web-docs/*.html` as the source of truth.
+- The client pack is one page: `web-docs/index.html` with hash routes (`#/mapbox`, `#/decisions`, …). `web-docs/404.html` sends a known old address into that hash and shows a not-found note otherwise. Do not add per-topic HTML files back. Mapbox still has Client facing and R&D tabs inside `#/mapbox`.
+- GitHub Pages workflow (`.github/workflows/pages.yml`) publishes `web-docs` as a static site (`index.html`, `404.html`, `styles.css`, `.nojekyll`). Automatic deploys run on pushes to the **`docs`** branch. A manual run publishes the branch selected in the workflow UI. The SHA-256 repo still clones by branch name, not `actions/checkout`.
+- Do not put sprint plans or `history/` into the client pack.
+- Do not commit unless the user asks.
+
+---
+
+## 7. Files created in chat (log new files here)
+
+When a session creates a file, append a row before the session ends: date, path, purpose. One row per file. Edits to an existing file do not need a new row unless the purpose of that file changed.
+
+| Date | Path | Purpose |
+|------|------|---------|
+| 2026-12-01 | `zito/docs/DTD/history/README.md` | States that `history/` is the shared chat context for later sessions and across accounts, and that it stays out of the client web pack |
+| 2026-12-01 | `zito/docs/DTD/history/cross-account-context.md` | Verified layout, log locations, Sprint 2 context, and this file registry so the next account does not repeat the same reading |
+| 2026-12-02 | `web-docs/404.html` | GitHub Pages missing-page file. Known old doc addresses redirect into the hash app; other addresses show not found |

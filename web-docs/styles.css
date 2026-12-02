@@ -212,6 +212,74 @@ blockquote {
   color: var(--muted);
 }
 
+.decision {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem 0.4rem;
+  margin: 0 0 1.25rem;
+}
+
+.decision h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.35rem;
+}
+
+.decision p, .decision li {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+}
+
+/* Folder tabs. Do not use pill tabs in this pack. */
+.panel:has(.tabs) {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.35rem;
+  margin: 0 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tablist button {
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: #efeae1;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  padding: 0.55rem 1.05rem 0.45rem;
+  margin-bottom: -1px;
+  cursor: pointer;
+}
+
+.tablist button[aria-selected="true"] {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+  padding-bottom: 0.65rem;
+  position: relative;
+  z-index: 1;
+}
+
+.tabs [role="tabpanel"] {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0 12px 12px 12px;
+  padding: 0.4rem 1.3rem 1.45rem;
+}
+
+.tabs [role="tabpanel"][hidden],
+section[hidden] { display: none; }
+
 .note {
   font-family: var(--sans);
   font-size: 0.86rem;

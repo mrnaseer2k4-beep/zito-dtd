@@ -4,6 +4,12 @@ Source: [Zito_DTD_Minimal_Clarifications_Final_review.pdf](/cursor/stores/self/d
 
 **Writing rule:** Never use the § symbol. Always write “section” or “sections” (e.g. sections 3–5).
 
+## Ask before implementing
+
+Before implementing, ask any open question. With each question, give a **suggestion**: the option you recommend and why. Do not only list questions.
+
+Do not start the implementation while those questions are unanswered. Proceed without asking only when the request already names the file, the behavior, and the content, or the user says to proceed.
+
 ## Document locations (edit here)
 
 | What | Path | Notes |
@@ -12,7 +18,7 @@ Source: [Zito_DTD_Minimal_Clarifications_Final_review.pdf](/cursor/stores/self/d
 | **Documents mirror** | `~/Documents/projects/zito/docs/DTD/` | Same CSR/DTD layout; run `~/Documents/projects/zito/sync-docs.sh` after Library edits |
 | **Client HTML pack** | **`Github/zito-dtd/web-docs/`** | Repo [`zito-dtd`](https://github.com/mrnaseer2k4-beep/zito-dtd); rebuild with `python3 build.py` after Library markdown that feeds the pack changes |
 | **Do not treat as markdown SoT** | `docs/DTD/web-docs/` | Pointer only — HTML no longer lives here |
-| **Chat session history** | `docs/DTD/history/` | Context for later sessions and across accounts. Dated markdown. Internal — do not add to the client web-docs pack |
+| **Chat session history** | `docs/DTD/history/` | Context for later sessions and across accounts. Start with `history/cross-account-context.md`. Internal — do not add to the client web-docs pack |
 
 **Edit rule:** Change **Library** `.md` under `docs/DTD/…` first. Then (1) sync Documents mirror, (2) rebuild **`Github/zito-dtd/web-docs`** if the file is in the web-docs catalog. Do **not** edit only the generated `.html` in Github and skip the Library `.md`.
 
@@ -20,8 +26,9 @@ Source: [Zito_DTD_Minimal_Clarifications_Final_review.pdf](/cursor/stores/self/d
 
 All history maintained from chat sessions lives in **`docs/DTD/history/`**. That folder is the shared chat context for **later sessions** and **across accounts**. A new chat, or a chat on another account, reads this folder instead of depending on a transcript it cannot see.
 
-- Write a dated markdown note in that folder when a session records something later sessions or another account must see (decisions, changes, open follow-ups, working context).
-- Read `docs/DTD/history/` at the start of DTD work, including when the chat is new or the account is different. Do not treat one chat transcript as the only record.
+- Read **`docs/DTD/history/cross-account-context.md`** at the start of DTD work, including when the chat is new or the account is different. Do not treat one chat transcript as the only record. Do not repeat discovery already recorded there.
+- Write a dated markdown note in `history/` when a session records something later sessions or another account must see (decisions, changes, open follow-ups, working context).
+- **New file rule:** whenever a session creates a file, append one row to the registry in `history/cross-account-context.md` (section “Files created in chat”) with the date, path, and purpose, before the session ends. An edit to an existing file does not need a new row unless that file’s purpose changed.
 - Product **`critical-history`** (reassignment, roster, deactivate, territory assignment) stays in the delivery rules below. `history/` is the session log, not the product audit store.
 - Do **not** add `history/` to the client web-docs pack.
 
@@ -71,6 +78,8 @@ Maintain a **history of critical actions** (who did what, when) for operational 
 ## Web docs (client review pack)
 
 Client-facing HTML lives in the GitHub repo **`zito-dtd`** under [`web-docs/`](https://github.com/mrnaseer2k4-beep/zito-dtd/tree/docs/web-docs) (`index.html` hub). Local path: **`Github/zito-dtd/web-docs`**. **Sprint plans are excluded** from this pack.
+
+**Tabs:** always folder tabs (flat bottom, attached to the panel). Do not use pill tabs.
 
 Library markdown under `docs/DTD/` remains the source of truth. The former `docs/DTD/web-docs/` folder is only a pointer — do not regenerate HTML there.
 

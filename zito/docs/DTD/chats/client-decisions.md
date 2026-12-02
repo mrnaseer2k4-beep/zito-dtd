@@ -4,6 +4,18 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-01 — Mapbox downloadable map demo (James)
+
+**We showed (CodesOrbit → James):** Mapbox downloadable territory map, with assigned-address **markers listed on that map**.
+
+**Client question already on record:** ongoing Mapbox licensing and usage cost (see the 2026-11-30 entry below). No new cost question was logged from the demo itself.
+
+**Assumption stated with the demo:** turn-by-turn navigation is handled by the phone’s **native map apps** (Google Maps or Apple Maps). The user leaves DTD. Mapbox in the app is the basemap and the markers.
+
+**Decision / impact:** Demo delivered. Vendor confirm still open (**D-02**). Navigation assumption unchanged (**A-06**). Client summary is the first tab on the Mapbox vs Google Maps page.
+
+---
+
 ## 2026-11-30 — James: Mapbox ongoing cost indication
 
 **Client asked (James / Jim):**  

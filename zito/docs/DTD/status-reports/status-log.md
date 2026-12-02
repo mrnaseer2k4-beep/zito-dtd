@@ -4,6 +4,17 @@ Living log of statuses shared with client / leadership. Newest first under each 
 
 ---
 
+## 2026-12-01 — Mapbox downloadable map demo (James)
+
+**Audience:** Client (James)  
+**Focus:** Downloadable Mapbox territory map with markers
+
+- Showed James a Mapbox territory map that can be downloaded, with assigned-address markers listed on it.
+- Licensing question already on record (Maps SDK MAU; year-1 about $0 / month at ~50 reps). Navigation assumption: native Google Maps / Apple Maps, not in-app Mapbox turn-by-turn.
+- Client web page: Mapbox vs Google Maps, client-facing tab first, R&D tab second. Vendor confirm still open (**D-02**).
+
+---
+
 ## 2026-12-01 — Mapbox client brief (final deliverable)
 
 **Audience:** Client (Zito)  

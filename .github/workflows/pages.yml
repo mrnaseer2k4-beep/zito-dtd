@@ -25,11 +25,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # This repo uses Git SHA-256. actions/checkout fetch-by-SHA fails on that.
-      # Clone the branch by name instead.
-      - name: Clone docs branch
+      # Clone the branch that triggered the run. A push to docs deploys docs.
+      # A manual run deploys the branch selected in the workflow UI.
+      - name: Clone branch
         run: |
-          git clone --depth 1 --branch docs \
+          git clone --depth 1 --branch "${{ github.ref_name }}" \
             https://github.com/${{ github.repository }}.git repo
+
+      - name: Prepare static site
+        run: |
+          mkdir -p site
+          cp -a repo/web-docs/. site/
+          rm -f site/build.py site/README.md
+          touch site/.nojekyll
+          test -f site/index.html
+          test -f site/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -37,7 +47,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: repo/web-docs
+          path: site
 
       - name: Deploy to GitHub Pages
         id: deployment

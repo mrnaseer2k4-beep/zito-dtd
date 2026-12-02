@@ -9,23 +9,1574 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="index.html">DTD <span>Web docs</span></a>
-      <div class="crumb">Client review pack</div>
+      <a class="brand" href="#/">DTD <span>Web docs</span></a>
+      <div class="crumb"><a href="#/">All topics</a></div>
     </header>
-    
+
+    <section data-route="home" data-title="Client review pack">
     <div class="hero">
       <div class="badge">Zito DTD</div>
       <h1>Client review — web docs</h1>
-      <p>Shareable HTML pack for client review. Sprint plans are intentionally excluded. Open a topic below, or start with the admin provisioning ask.</p>
+      <p>One page for client review. Sprint plans are not included. Open a topic below. The address after # is only for the browser, so GitHub Pages does not have to route it.</p>
     </div>
-    <div class="note">These pages mirror Library markdown under <code>docs/DTD</code>. When source docs change, re-run <code>python3 docs/DTD/web-docs/build.py</code> (see <code>docs/DTD/rules.md</code>).</div>
+    <div class="note">Source markdown is <code>zito/docs/DTD</code>. Rebuild with <code>python3 build.py</code> from <code>web-docs</code>.</div>
+    <section class="decision">
+      <div class="badge">Mapbox vs Google Maps</div>
+      <h2>Map decision</h2>
+      <p>CodesOrbit recommends <strong>Mapbox</strong> for the in-app map. Google Maps was the other option for that embedded map. It does not offer a supported way to download a custom offline territory pack.</p>
+      <ul>
+        <li><strong>Demo (1 Dec 2026, James):</strong> a Mapbox territory map that can be downloaded, with assigned-address markers listed on it.</li>
+        <li><strong>James’s question — licensing cost:</strong> the Maps SDK is billed by monthly active users. It is free through 25,000 a month. About 50 reps in year 1 sits inside that tier, so the anticipated cost is about $0 / month. Offline basemap downloads are included. The Navigation SDK is not included.</li>
+        <li><strong>Assumption:</strong> turn-by-turn navigation is handled by the phone’s native map apps (Google Maps or Apple Maps). The user leaves DTD.</li>
+      </ul>
+      <p><a href="#/mapbox">Open Mapbox vs Google Maps</a> — client-facing tab first, R&amp;D tab second.</p>
+    </section>
     <div class="grid">
-      <a class="card" href="admin-provisioning-assignment-flow.html"><h2>Admin provisioning &amp; territory assignment</h2><p>Client ask — who uses the app, Admin later, manager assignment rules</p></a><a class="card" href="client-decisions.html"><h2>Client decisions &amp; chat log</h2><p>Requirements and decisions from Mattermost / client chat</p></a><a class="card" href="architecture-data-ownership.html"><h2>Architecture &amp; data ownership</h2><p>Which system owns what (DTD, ZiP, Beck)</p></a><a class="card" href="glossary.html"><h2>Glossary</h2><p>Shared terminology (DTD, ZiP, Beck, …)</p></a><a class="card" href="environments.html"><h2>Environments</h2><p>Staging backend URL / health for the field app</p></a><a class="card" href="stakeholders.html"><h2>Stakeholders</h2><p>Zito and CodesOrbit contacts</p></a><a class="card" href="raid-log.html"><h2>RAID log</h2><p>Risks, assumptions, issues, dependencies</p></a><a class="card" href="raid-overview.html"><h2>RAID overview</h2><p>How the global RAID log is maintained</p></a><a class="card" href="rnd-org-control-hierarchy.html"><h2>R&amp;D — Org control hierarchy</h2><p>Contractor boundary; manager and rep roles</p></a><a class="card" href="rnd-manager-reps-territory-access.html"><h2>R&amp;D — Manager / reps / territories</h2><p>DTD-owned roster; ZiP auth; reassignment</p></a><a class="card" href="rnd-manager-rep-territory-cardinality.html"><h2>R&amp;D — Manager / rep / territory cardinality</h2><p>How many managers, reps, territories relate</p></a><a class="card" href="rnd-maps-google-vs-mapbox.html"><h2>R&amp;D — Maps (Google vs Mapbox)</h2><p>CodesOrbit Mapbox recommendation</p></a><a class="card" href="rnd-critical-history-broker.html"><h2>R&amp;D — Critical-history delivery</h2><p>Audit bus options (gated on capacity / retention)</p></a><a class="card" href="zito-clarifications.html"><h2>Zito clarifications</h2><p>Accepted product clarifications</p></a><a class="card" href="definition-of-done.html"><h2>Definition of done</h2><p>Shared acceptance bar</p></a>
+      <a class="card" href="#/mapbox"><h2>Mapbox vs Google Maps</h2><p>Decision, 1 Dec demo, licensing cost, native-maps assumption. Client tab first; R&amp;D second.</p></a><a class="card" href="#/admin"><h2>Admin provisioning &amp; territory assignment</h2><p>Client ask — who uses the app, Admin later, manager assignment rules</p></a><a class="card" href="#/decisions"><h2>Client decisions &amp; chat log</h2><p>Requirements and decisions from Mattermost / client chat</p></a><a class="card" href="#/architecture"><h2>Architecture &amp; data ownership</h2><p>Which system owns what (DTD, ZiP, Beck)</p></a><a class="card" href="#/glossary"><h2>Glossary</h2><p>Shared terminology (DTD, ZiP, Beck, …)</p></a><a class="card" href="#/environments"><h2>Environments</h2><p>Staging backend URL / health for the field app</p></a><a class="card" href="#/stakeholders"><h2>Stakeholders</h2><p>Zito and CodesOrbit contacts</p></a><a class="card" href="#/raid"><h2>RAID log</h2><p>Risks, assumptions, issues, dependencies</p></a><a class="card" href="#/raid-overview"><h2>RAID overview</h2><p>How the global RAID log is maintained</p></a><a class="card" href="#/org"><h2>R&amp;D — Org control hierarchy</h2><p>Contractor boundary; manager and rep roles</p></a><a class="card" href="#/manager-reps"><h2>R&amp;D — Manager / reps / territories</h2><p>DTD-owned roster; ZiP auth; reassignment</p></a><a class="card" href="#/cardinality"><h2>R&amp;D — Manager / rep / territory cardinality</h2><p>How many managers, reps, territories relate</p></a><a class="card" href="#/critical-history"><h2>R&amp;D — Critical-history delivery</h2><p>Audit bus options (gated on capacity / retention)</p></a><a class="card" href="#/clarifications"><h2>Zito clarifications</h2><p>Accepted product clarifications</p></a><a class="card" href="#/definition-of-done"><h2>Definition of done</h2><p>Shared acceptance bar</p></a>
     </div>
+    </section>
+    <section data-route="missing" hidden>
+      <div class="hero">
+        <div class="badge">Not found</div>
+        <h1>That topic is not in the pack</h1>
+        <p><a href="#/">Back to all topics</a></p>
+      </div>
+    </section>
+
+<section data-route="mapbox" data-title="Mapbox vs Google Maps" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Mapbox vs Google Maps</h1>
+      <p>Decision, 1 Dec demo, licensing cost, native-maps assumption. Client tab first; R&amp;D second. · Client summary first. R&amp;D comparison on the second tab.</p>
+    </div>
+    <article class="panel">
+<div class="tabs" data-tabs>
+  <div class="tablist" role="tablist" aria-label="Mapbox vs Google Maps">
+    <button type="button" role="tab" id="rnd-maps-google-vs-mapbox-client-tab" aria-selected="true" aria-controls="rnd-maps-google-vs-mapbox-client">Client facing</button><button type="button" role="tab" id="rnd-maps-google-vs-mapbox-rnd-tab" aria-selected="false" aria-controls="rnd-maps-google-vs-mapbox-rnd">R&amp;D</button>
+  </div>
+<div role="tabpanel" id="rnd-maps-google-vs-mapbox-client" aria-labelledby="rnd-maps-google-vs-mapbox-client-tab">
+<h1>Mapbox vs Google Maps — client summary</h1>
+<p><strong>Audience:</strong> James / Zito (product / ops)   <strong>Date:</strong> 2026-12-02 (demo shown 2026-12-01)   <strong>Recommendation:</strong> <strong>Mapbox</strong> for the in-app map</p>
+<hr>
+<h2>Demo shown to James (2026-12-01)</h2>
+<p>CodesOrbit showed James the Mapbox downloadable map. A territory basemap can be downloaded for use without cellular, and the assigned-address <strong>markers are listed on that map</strong>.</p>
+<h2>Question from James — licensing and cost</h2>
+<p>James asked for the anticipated ongoing cost of Mapbox, including licensing and usage fees.</p>
+<ul>
+<li>No separate up-front Maps SDK license on standard self-serve.</li>
+<li>Billing is by <strong>monthly active users (MAU)</strong>. A device that opens the map counts once per month.</li>
+<li>Free through <strong>25,000 MAUs / month</strong>. Year-1 DTD is about <strong>50 reps</strong>, inside that tier, so the anticipated Maps SDK cost is <strong>about $0 / month</strong>.</li>
+<li>Offline basemap downloads on this Maps SDK path are included in that MAU billing.</li>
+<li>The Navigation SDK, Search, and Geocoding are not in this cost. They are not in the current scope.</li>
+</ul>
+<p>The full price table is in section 4. Rates can change; re-check <a href="https://www.mapbox.com/pricing">mapbox.com/pricing</a> when the account is opened.</p>
+<h2>Assumption — navigation</h2>
+<p>Turn-by-turn is <strong>not</strong> inside DTD. The phone’s <strong>native map apps</strong> handle it: <strong>Google Maps</strong> or <strong>Apple Maps</strong>. Tapping Navigate leaves the app. Mapbox in DTD is the basemap and the markers, including the downloadable territory map. In-app Mapbox turn-by-turn is out of scope.</p>
+<hr>
+<h2>1. Solution summary</h2>
+<p>DTD is a <strong>mobile-first</strong> field app for intermittent cellular. CodesOrbit recommends <strong>Mapbox</strong> for the <strong>in-app map</strong>.</p>
+<table>
+<thead><tr><th>Capability</th><th>How DTD will handle it</th></tr></thead>
+<tbody>
+<tr><td>Address markers on a map</td><td>Mapbox Maps SDK in Flutter (marker positions come from DTD assignment data)</td></tr>
+<tr><td>Map ↔ list switch</td><td>Same assignment data; shared selection</td></tr>
+<tr><td>Offline <strong>assignment / home</strong> data (list + markers)</td><td>While <strong>online</strong>, pull an approved <strong>snapshot</strong> into the local DTD store → then <strong>browse offline</strong> (M2; read-only)</td></tr>
+<tr><td>Offline <strong>basemap</strong> (streets still draw without cell)</td><td>While <strong>online</strong>, download a Mapbox <strong>territory pack</strong> → then map draws offline</td></tr>
+<tr><td>Turn-by-turn driving directions</td><td><strong>Not</strong> inside DTD — native <strong>Google Maps / Apple Maps</strong> (section 3)</td></tr>
+<tr><td>Record visits/sales while offline</td><td><strong>Milestone 3 (M3)</strong> write queue — not M2 / not the Mapbox pack (section 6)</td></tr>
+</tbody></table>
+<p><strong>Why Mapbox (vs Google Maps for the embedded map):</strong> Google Maps Platform does not offer a supported path for custom offline territory basemap packs (bulk tile caching is restricted). Mapbox provides first-class offline region APIs for Flutter, which matches the need for reps to download turf maps and work when cellular is weak.</p>
+<p>Google Maps / Apple Maps remain the apps used for <strong>navigation</strong> (section 3). They are not required for drawing the in-app basemap once Mapbox is in place.</p>
+<hr>
+<h2>2. What Mapbox covers in the app</h2>
+<ol>
+<li><strong>Online map tab</strong> — pan/zoom basemap with markers for assigned addresses.  </li>
+<li><strong>Offline basemap packs</strong> — when a territory is assigned, the rep can download that territory’s <strong>Mapbox map</strong> while online for use without internet. Typical territory pack size target is roughly <strong>25–80 MB</strong> (streets style, precise territory geometry).  </li>
+<li><strong>Credentials</strong> — Zito-owned Mapbox account; public access token in the app (restricted by bundle / package); secret tokens stay server-side / CI only.</li>
+</ol>
+<p><strong>Alongside Mapbox (DTD backend / local store, not Mapbox tiles):</strong> assignment and homes data are downloaded as a <strong>snapshot</strong> while online so list and markers work offline.</p>
+<p>Mapbox offline packs are <strong>basemap tiles and style assets</strong> only. They do <strong>not</strong> replace turn-by-turn navigation, and they do <strong>not</strong> by themselves enable recording visits/sales offline.</p>
+<hr>
+<h2>3. Navigation — native apps only (Mapbox Navigation excluded)</h2>
+<p><strong>Design:</strong> Turn-by-turn is handled by the phone’s <strong>native maps apps</strong> — <strong>Google Maps</strong> or <strong>Apple Maps</strong>. Tapping Navigate opens that app with the address or coordinates and <strong>takes the user outside DTD</strong>.</p>
+<p><strong>Why Mapbox in-app turn-by-turn is out of scope</strong></p>
+<table>
+<thead><tr><th>Reason</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Product fit</td><td>Reps already trust Google Maps / Apple Maps for driving directions</td></tr>
+<tr><td>Scope</td><td>Clarifications call for a <strong>launch-to-navigation</strong> action, not an in-app Navigation SDK</td></tr>
+<tr><td>Effort</td><td>Mapbox <strong>Navigation SDK</strong> is a separate product surface (routing UI, voice, reroute, Flutter/native wiring)</td></tr>
+<tr><td>Data size</td><td>Offline turn-by-turn needs <strong>routing tiles</strong> in addition to basemap packs — larger downloads and more disk</td></tr>
+<tr><td>Commercial</td><td>Navigation meters separately from Maps SDK usage</td></tr>
+</tbody></table>
+<p>Mapbox <strong>can</strong> support offline turn-by-turn with the Navigation SDK and routing tiles, but that path is <strong>not planned</strong> and is <strong>not feasible</strong> for the current DTD delivery. Offline Mapbox in DTD means <strong>see the map without cell</strong>, not <strong>navigate inside the app without cell</strong>.</p>
+<p>External Google/Apple Maps may still need their own connectivity (or their own offline downloads) for turn-by-turn — that is outside the DTD Mapbox pack.</p>
+<hr>
+<h2>4. Anticipated ongoing Mapbox cost</h2>
+<p>Based on Mapbox’s public <strong>Maps SDKs for Mobile</strong> price list (<a href="https://www.mapbox.com/pricing">mapbox.com/pricing</a>; rates can change):</p>
+<table>
+<thead><tr><th>Topic</th><th>Indication</th></tr></thead>
+<tbody>
+<tr><td>Up-front Maps SDK license</td><td>None on standard self-serve pay-as-you-go</td></tr>
+<tr><td>How billing works</td><td><strong>Monthly active users (MAU)</strong> — a device that opens/uses the map counts once per billing month</td></tr>
+<tr><td>Free tier</td><td>Up to <strong>25,000 MAUs / month</strong></td></tr>
+<tr><td>Beyond free tier</td><td>Published bands roughly <strong>$4 / $3.20 / $2.40 per 1,000 MAUs</strong> (see live price list)</td></tr>
+<tr><td>Offline basemap packs</td><td>Included in Maps MAU billing on the current mobile Maps path</td></tr>
+<tr><td>Year-1 DTD scale (~50 field reps)</td><td>Well inside the free MAU tier → anticipated Maps SDK ongoing cost <strong>essentially $0 / month</strong> at pilot scale</td></tr>
+<tr><td>Not included (and not in current scope)</td><td><strong>Navigation SDK</strong>, Search, Geocoding, or web tile APIs if added later</td></tr>
+</tbody></table>
+<p><strong>Ops:</strong> Prefer a <strong>Zito-owned</strong> Mapbox account with billing alerts; CodesOrbit uses restricted tokens. Confirm current rates on the live pricing page when the account is opened.</p>
+<hr>
+<h2>5. What Zito should provision</h2>
+<ol>
+<li>Confirm <strong>Mapbox</strong> as the embedded map vendor for DTD.  </li>
+<li>Create a <strong>Zito Mapbox account</strong> and grant CodesOrbit access.  </li>
+<li>Issue <strong>staging</strong> (and later production) access tokens with app restrictions.  </li>
+<li>Keep billing alerts on the Zito account.</li>
+</ol>
+<p>Staging interim tokens are enough for Flutter map work to proceed while account setup finishes.</p>
+<hr>
+<h2>6. Offline clarity — download online, use offline</h2>
+<h3>6.1 Two separate downloads (both while online)</h3>
+<table>
+<thead><tr><th>Layer</th><th>What is downloaded while <strong>online</strong></th><th>What works <strong>offline</strong> after that</th></tr></thead>
+<tbody>
+<tr><td><strong>A. Assignment / addresses (list + markers)</strong></td><td>Approved <strong>snapshot</strong> (and homes) into the local DTD store</td><td><strong>Browse</strong> list and map <strong>markers</strong> from cache (read-only in <strong>M2</strong>)</td></tr>
+<tr><td><strong>B. Mapbox basemap (streets / style)</strong></td><td>Territory <strong>offline map pack</strong> (Mapbox TileStore / style pack)</td><td>Map <strong>still draws</strong> the basemap without cell</td></tr>
+</tbody></table>
+<p><strong>Important:</strong> Markers are <strong>DTD assignment data</strong>, not Mapbox tiles. Seeing markers offline does <strong>not</strong> mean the street map is available — that needs layer <strong>B</strong>. Completing a visit or sale offline needs layer <strong>C</strong> below (M3).</p>
+<h3>6.2 What each milestone covers</h3>
+<table>
+<thead><tr><th>Milestone</th><th>Offline capability</th></tr></thead>
+<tbody>
+<tr><td><strong>M2</strong> — Territories, assignments, maps</td><td>Online map/list; offline <strong>browse</strong> of assignments after snapshot; optional Mapbox <strong>basemap</strong> pack so the map draws offline; Navigate → Google/Apple</td></tr>
+<tr><td><strong>M3</strong> — Visits, outcomes, follow-ups and <strong>reliable offline</strong></td><td>Full <strong>visit</strong> (and related) <strong>write queue</strong>: create offline, survive restart, retry, sync on reconnect</td></tr>
+<tr><td>Later (e.g. M4+)</td><td>Sale / pricing / order flows with their own online/offline rules (e.g. authoritative price before submit)</td></tr>
+</tbody></table>
+<p><strong>Full offline visit/sale write queue</strong> = <strong>Milestone 3 (M3)</strong> in the clarifications plan (<em>Visits, Outcomes, Follow-ups and Reliable Offline</em> — encrypted local event queue, offline create + reconnect tests). It is <strong>after M2</strong> and is <strong>not</strong> decided by the Mapbox basemap choice.</p>
+<h3>6.3 Boundaries at a glance</h3>
+<table>
+<thead><tr><th>Included with Mapbox + M2</th><th>Not implied until M3 (or later)</th></tr></thead>
+<tbody>
+<tr><td>Download snapshot online → browse list/markers offline</td><td><strong>Recording</strong> visits/sales offline and syncing later</td></tr>
+<tr><td>Download Mapbox pack online → basemap draws offline</td><td>In-app Mapbox turn-by-turn</td></tr>
+<tr><td>Launch Google/Apple Maps for directions</td><td>That Google/Apple navigation works offline without their own setup</td></tr>
+</tbody></table>
+<hr>
+<p><em>CodesOrbit — DTD maps recommendation for client review.</em></p>
+</div>
+<div role="tabpanel" id="rnd-maps-google-vs-mapbox-rnd" aria-labelledby="rnd-maps-google-vs-mapbox-rnd-tab" hidden>
+<h1>DTD R&D — Google Maps vs Mapbox (Flutter, offline-first)</h1>
+<p><strong>Status:</strong> RND done — CodesOrbit recommends <strong>Mapbox</strong> for DTD; awaiting client confirm (James / Leeanne)   <strong>Date:</strong> 2026-11-27 (recommendation locked; assessment dated 2026-11-26; updated 2026-12-01 — cost reply + navigation scope)   <strong>Audience:</strong> Client share (product + ops) + Flutter / DevOps implementation   <strong>Related:</strong> <strong>Client deliverable (clean):</strong> <a href="#/mapbox">maps-mapbox-client-brief</a> · <a href="#/architecture">architecture / data ownership</a> · <a href="#/decisions">client-decisions</a> · <a href="#/">M2 sprint</a> · <a href="#/mapbox">Offline map download demo</a> · <a href="#/raid">RAID D-02 / D-14 / A-06 / R-01 / R-07</a> · <a href="#/environments">environments</a></p>
+<hr>
+<h2>Executive summary (client share)</h2>
+<p>DTD’s field app is Flutter, mobile-first, and designed for <strong>intermittent cellular</strong>. Mapping has two different jobs:</p>
+<ol>
+<li><strong>M2 (near-term):</strong> Show assigned addresses as markers, switch map ↔ list, and hand off turn-by-turn to the phone’s external maps app. If the map API key is missing, <strong>list still works</strong> and the map shows a clear unavailable state. Assignment data can be browsed offline from an <strong>approved snapshot</strong>; that is <strong>not</strong> the same as offline map tiles.</li>
+<li><strong>Later milestones:</strong> Fuller offline work (visit/sale write queue) plus, if product requires it, <strong>downloadable map tiles / offline packs</strong> so the basemap still draws without network.</li>
+</ol>
+<table>
+<thead><tr><th>Dimension</th><th>Google Maps Platform</th><th>Mapbox</th></tr></thead>
+<tbody>
+<tr><td>M2 markers + list ↔ map</td><td>Strong — mature Flutter plugin</td><td>Strong — official Flutter Maps SDK</td></tr>
+<tr><td>“Open in Maps” navigation</td><td>Strong — deep-link to Google / Apple Maps</td><td>Same pattern (external app; Mapbox is not required for turn-by-turn)</td></tr>
+<tr><td>Offline <strong>assignment</strong> snapshot</td><td>Independent of map vendor (DTD local store + backend snapshot)</td><td>Same</td></tr>
+<tr><td>Offline <strong>basemap tiles</strong></td><td>Not a supported product path for custom offline packs; ToS restricts bulk tile caching</td><td>First-class offline regions / TileStore / style packs in Flutter</td></tr>
+<tr><td>Rural basemap completeness</td><td>Generally strong in US markets; field check still needed for pilot turf</td><td>Generally strong; vector styles tunable; field check still needed</td></tr>
+<tr><td>Credentials / ops</td><td>GCP project + Maps API keys; often paired with Firebase for other mobile services</td><td>Mapbox access tokens (public vs secret); no Firebase requirement for maps</td></tr>
+<tr><td>Fit for James’s offline concern</td><td>Fine for <strong>online</strong> map UI in M2; weak for <strong>true offline basemap</strong> later</td><td>Better aligned if DTD will auto-download territory basemaps for no-cell work</td></tr>
+</tbody></table>
+<p><strong>CodesOrbit recommendation (locked for client confirm):</strong> <strong>Mapbox</strong> for DTD — mobile-first Flutter field app with a clear path to <strong>offline territory basemap packs</strong> (TileStore / style packs) when product needs basemap without cellular. For M2 alone, either vendor can ship markers + list switch + external navigation; Mapbox is the better fit for the offline/mobile-first product direction James raised. <strong>Status:</strong> RND done; awaiting James / Leeanne confirm, then Zito Mapbox account + tokens (staging interim keys OK so US-M2-03 is not blocked).</p>
+<p><strong>Navigation (design locked):</strong> Turn-by-turn is <strong>not</strong> in-app Mapbox Navigation. DTD <strong>hands off</strong> to native maps apps (<strong>Google Maps / Apple Maps</strong>), which take the user <strong>outside the app</strong>. Offline Mapbox packs = <strong>basemap</strong> only (see section 4a / 7a).</p>
+<p><strong>Commercial indication:</strong> James asked 2026-11-30 for ongoing Mapbox cost — public MAU indication and reply logged in <a href="#/decisions">client-decisions</a> and section 7a below.</p>
+<hr>
+<h2>1. Purpose and decision ask</h2>
+<p>James asked CodesOrbit to compare Google Maps vs Mapbox for DTD before settling on Google / Firebase access: rep UX, rural accuracy/completeness, offline (auto-download territories / work without cellular), development effort, and ongoing commercial shape (without fee amounts).</p>
+<p>This note supports RAID <strong>D-02</strong> (map provider + credentials) and bounds risk <strong>R-01</strong> (offline/map expectations creeping into M2).</p>
+<p><strong>Out of scope for this R&D:</strong> Full visit/sale offline write queue design (later milestone); ZiP geocoding as system of record; advanced territory polygon editing.</p>
+<hr>
+<h2>2. What “offline-first” means for DTD maps</h2>
+<p>Keep three layers separate so demos and acceptance stay honest:</p>
+<table>
+<thead><tr><th>Layer</th><th>M2</th><th>Later</th><th>Network needed?</th></tr></thead>
+<tbody>
+<tr><td><strong>A. Assignment / address data</strong></td><td>Approved snapshot + local cache; last-sync UI</td><td>Incremental sync; visit/sale queue</td><td>Snapshot download when online; browse offline</td></tr>
+<tr><td><strong>B. Map basemap (tiles / style)</strong></td><td>Online SDK cache incidental to browsing</td><td>Optional offline packs per territory; <strong>CodesOrbit demo</strong> (Faisal → Uzair): home card when pack missing → background Mapbox download + notify (<a href="#/mapbox">demo note</a>) — <strong>not</strong> M2 exit</td><td>Packs: download when online; render offline if vendor supports</td></tr>
+<tr><td><strong>C. Turn-by-turn navigation</strong></td><td><strong>Design locked:</strong> launch <strong>Google Maps / Apple Maps</strong> (or geo URI) — user leaves DTD. <strong>Not</strong> Mapbox Navigation SDK</td><td>Same; in-app Mapbox TBT remains <strong>out of scope</strong> (see section 4a)</td><td>External apps need their own connectivity / their own offline packs</td></tr>
+</tbody></table>
+<p><strong>Product rule (existing DoD):</strong> Never imply full offline if only snapshot/cache reads are implemented. M2 exit = assignment snapshot usable offline, <strong>not</strong> full offline visit/sale, and <strong>not</strong> a promise of offline map tiles unless explicitly chosen and built.</p>
+<hr>
+<h2>3. M2 requirements (maps)</h2>
+<p>From US-M2-03 and M2 test plan:</p>
+<table>
+<thead><tr><th>Need</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Markers consistent with list</td><td>Same assignment set; QA: map/list consistency</td></tr>
+<tr><td>Map ↔ list switch keeps selection</td><td>Shared selection context</td></tr>
+<tr><td>Navigate</td><td>Open <strong>external</strong> maps with coordinates/address</td></tr>
+<tr><td>Missing API key</td><td>List works; map shows clear unavailable state</td></tr>
+<tr><td>Not required in M2</td><td>Full offline tile packs (thin vendor check only if decision needs it)</td></tr>
+</tbody></table>
+<p><strong>Implementation implication:</strong> M2 can ship with an online map SDK + deep links, while assignment offline is a separate Flutter local store fed by the backend snapshot API.</p>
+<hr>
+<h2>4. Later milestones (maps + offline)</h2>
+<table>
+<thead><tr><th>Capability</th><th>Timing</th><th>Map vendor impact</th></tr></thead>
+<tbody>
+<tr><td>Visit / sale offline write queue + sync</td><td>After M2 (foundation + sync contracts)</td><td>Independent of Google vs Mapbox</td></tr>
+<tr><td>Downloadable / cached <strong>basemap</strong> for assigned territories</td><td>R&D now; thin <strong>demo</strong> path in M2 window (<a href="#/mapbox">offline-map-download-demo</a>); product confirm still required for exit/production</td><td><strong>Mapbox</strong> has supported Flutter offline APIs; <strong>Google</strong> restricts bulk tile store/cache</td></tr>
+<tr><td>In-app Mapbox turn-by-turn</td><td><strong>Out of scope</strong> (design)</td><td>Separate product + <strong>Navigation SDK</strong> + routing tiles if ever reconsidered — <strong>not feasible</strong> for current plan (section 4a)</td></tr>
+</tbody></table>
+<p>James’s ask about <strong>auto-download territories / work without cellular</strong> spans layers A and B. CodesOrbit should confirm whether “work without cellular” means <strong>list + visit forms</strong> only, or <strong>basemap still visible</strong> on the Map tab.</p>
+<hr>
+<h2>4a. Turn-by-turn navigation — design decision (locked)</h2>
+<p><strong>According to design / M2 delivery interpretation of clarifications M2-F03 (“launch-to-navigation”):</strong></p>
+<table>
+<thead><tr><th>Topic</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>In-app Mapbox turn-by-turn</td><td><strong>Out of scope</strong></td></tr>
+<tr><td>How navigation works</td><td>Deep-link / intent to <strong>native map provider apps</strong> — <strong>Google Maps</strong> or <strong>Apple Maps</strong> — which take the user <strong>outside</strong> the DTD app</td></tr>
+<tr><td>Embedded Mapbox role</td><td>Markers, basemap, optional offline <strong>basemap</strong> packs only</td></tr>
+<tr><td>Client HLR wording</td><td>“Navigation where practical” — does <strong>not</strong> require an in-app Navigation SDK</td></tr>
+</tbody></table>
+<p><strong>Could Mapbox offline turn-by-turn be built?</strong> Yes, technically: Mapbox <strong>Navigation SDK</strong> can download <strong>routing tiles</strong> into the same TileStore family as map tiles, then generate routes / reroute offline. That is <strong>not</strong> the same as downloading a Maps SDK basemap pack.</p>
+<p><strong>Why we are not doing it now (not feasible for current scope):</strong></p>
+<ol>
+<li><strong>Extra product surface</strong> — Navigation SDK integration, voice/maneuver UI, off-route handling, Flutter/native wiring.  </li>
+<li><strong>Extra tiles / larger packs</strong> — routing tiles on top of basemap packs; disk, download time, and Wi‑Fi/cellular UX grow quickly.  </li>
+<li><strong>Separate commercial metering</strong> — Navigation is a different Mapbox SKU from Maps SDKs for Mobile MAU; would change the cost indication given to James.  </li>
+<li><strong>Reps already trust phone maps</strong> — external hand-off matches M2 acceptance (US-M2-03) and keeps CodesOrbit focused on territory work, not competing with Google/Apple navigation.</li>
+</ol>
+<p><strong>RAID:</strong> Assumption <strong>A-06</strong> (external nav locked) · Risk <strong>R-07</strong> (don’t conflate offline basemap with offline TBT).</p>
+<hr>
+<h2>5. Flutter plugins and platform fit</h2>
+<h3>Google Maps</h3>
+<ul>
+<li>Primary plugin: <strong><code>google_maps_flutter</code></strong> (Google-maintained).</li>
+<li>Needs Maps SDK enabled in a <strong>Google Cloud</strong> project; Android + iOS API keys with app restrictions (package name / SHA-1, bundle ID).</li>
+<li>Firebase is <strong>not required</strong> for Maps alone, but Zito was asked for Firebase + GCP Admin if Google is chosen (useful for other mobile services and console hygiene).</li>
+<li>Markers, camera, clustering patterns are well documented for Flutter field apps.</li>
+<li>Offline: SDK may retain a short-lived display cache while online browsing; <strong>productized offline region download for custom territory packs is not the Google Maps mobile path</strong>. Bulk pre-fetch / store of tiles is restricted by Maps Platform terms (see section 7).</li>
+</ul>
+<h3>Mapbox</h3>
+<ul>
+<li>Primary plugin: <strong><code>mapbox_maps_flutter</code></strong> (official Mapbox Maps SDK for Flutter).</li>
+<li>Older community <code>mapbox_gl</code> should be treated as legacy; prefer the official package for new work.</li>
+<li>Access token model (public token in app with URL/bundle restrictions; secret tokens stay server-side / CI only).</li>
+<li>Offline: <strong><code>OfflineManager</code></strong> (style packs) + <strong><code>TileStore</code></strong> / tile regions — documented Flutter examples for downloading regions for offline render (mobile; not web).</li>
+<li>Default account limit: <strong>~750 unique tile packs</strong> across regions (raise with Mapbox). Zoom comes in bands (<strong>0–5 / 6–10 / 11–14 / 15–16</strong>). No fixed MB-per-region cap — size follows geometry + zoom + style; set <code>TileStore</code> <strong>diskQuota</strong>. DTD target: <strong>~25–80 MB</strong> per territory (warn >100 MB; redesign >150–200 MB). See <a href="#/mapbox">offline-map-download-demo</a> section 7.</li>
+</ul>
+<h3>Shared M2 pattern (either vendor)</h3>
+<ol>
+<li>Config flag / missing key → hide or stub map surface; keep list.</li>
+<li>Markers from local assignment store (same source as list).</li>
+<li>“Navigate” → <code>url_launcher</code> / platform intents to Google Maps, Apple Maps, or geo: URI — <strong>does not require</strong> the embedded SDK vendor to match the external app.</li>
+</ol>
+<hr>
+<h2>6. Offline behavior: what works vs needs network</h2>
+<table>
+<thead><tr><th>Scenario</th><th>Google Maps embedded</th><th>Mapbox embedded</th><th>Assignment snapshot (DTD)</th></tr></thead>
+<tbody>
+<tr><td>Online: pan/zoom basemap + markers</td><td>Works</td><td>Works</td><td>N/A (data layer)</td></tr>
+<tr><td>Offline: markers from last sync on blank/unavailable basemap</td><td>Markers can still be plotted if app draws them; <strong>basemap often unavailable</strong> once tile cache cold</td><td>Markers + <strong>downloaded tile region</strong> can still show basemap</td><td>List/dashboard from cache with last-sync</td></tr>
+<tr><td>Offline: first open of a never-visited area</td><td>Needs network for tiles</td><td>Needs prior pack download</td><td>Snapshot still lists addresses</td></tr>
+<tr><td>“Navigate” button</td><td>Hands off to external app</td><td>Same</td><td>Same</td></tr>
+<tr><td>Missing key / revoked token</td><td>Map unavailable UI; list OK</td><td>Same</td><td>Unaffected</td></tr>
+</tbody></table>
+<p><strong>Evidence lean:</strong> For true offline basemap of a rep’s turf after a Wi‑Fi/cellular download, Mapbox matches the product story James described. Google remains viable if M2+ stay “online map when cell is up; offline = list/snapshot only.”</p>
+<hr>
+<h2>7. Licensing / ToS constraints</h2>
+<p><strong>Google Maps Platform</strong></p>
+<ul>
+<li>License requires displaying Google attribution and complying with Maps End User terms / privacy notices in the app.</li>
+<li><strong>No scraping / bulk download</strong> of tiles and related Maps content for use outside the Services.</li>
+<li><strong>No caching</strong> of Maps content except where Service Specific Terms expressly allow (narrow exceptions such as Place IDs; limited temporary coordinate caching for some APIs — not a green light for offline tile packs).</li>
+<li>Practical consequence for DTD: <strong>do not design a custom “download territory tiles” feature on Google</strong>. Rely on online SDK use, or choose another vendor for offline basemaps.</li>
+</ul>
+<p><strong>Mapbox</strong></p>
+<ul>
+<li>Offline <strong>basemap</strong> packs are a <strong>documented, supported</strong> product path (style packs + tile regions), subject to Mapbox ToS, attribution, and account offline-pack limits.</li>
+<li>Maps SDKs for Mobile = <strong>MAU</strong>-based self-serve on the public price list; offline basemap region downloads on the current mobile Maps path are included in that MAU model (per Mapbox offline help). <strong>Navigation SDK</strong>, Search, Geocoding, and web tile APIs meter separately if ever added.</li>
+<li>Still must not misuse tiles outside Mapbox’s allowed offline mechanisms.</li>
+</ul>
+<p><strong>Neither vendor replaces DTD’s right to store its own assignment coordinates and address strings</strong> from ZiP/DTD Postgres — that is application data, not map tiles. Keep geocoding/vendor content rules separate from DTD-owned operational data.</p>
+<h3>7a. James ask — anticipated ongoing Mapbox cost (2026-11-30)</h3>
+<p><strong>Ask (verbatim sense):</strong> indication of anticipated ongoing cost of using Mapbox, including licensing and usage fees.</p>
+<p><strong>Indication (public list prices — confirm on <a href="https://www.mapbox.com/pricing">mapbox.com/pricing</a>; rates change):</strong></p>
+<table>
+<thead><tr><th>Topic</th><th>Indication</th></tr></thead>
+<tbody>
+<tr><td>Up-front Maps SDK “license”</td><td>None on standard self-serve pay-as-you-go</td></tr>
+<tr><td>Primary meter</td><td><strong>Maps SDKs for Mobile MAUs</strong> (device that uses the map ≈ 1 MAU / billing month)</td></tr>
+<tr><td>Free tier</td><td>Up to <strong>25,000 MAUs / month</strong></td></tr>
+<tr><td>Beyond free tier</td><td>Published bands roughly <strong>$4 / $3.20 / $2.40 per 1,000 MAUs</strong> (see live price list)</td></tr>
+<tr><td>Offline basemap packs</td><td>Included in Maps MAU billing on the current mobile Maps path (not a separate offline license)</td></tr>
+<tr><td>Year-1 DTD (~50 reps, Jim capacity)</td><td>Well inside free MAU tier → anticipated Maps SDK ongoing cost <strong>essentially $0 / month</strong> at pilot scale</td></tr>
+<tr><td>Adds cost if chosen later</td><td><strong>Navigation SDK</strong> (in-app TBT — <strong>out of scope</strong>), Search, Geocoding, web tiles, or enterprise contract</td></tr>
+<tr><td>Account</td><td>Prefer <strong>Zito-owned</strong> Mapbox account + billing alerts; CodesOrbit restricted tokens</td></tr>
+</tbody></table>
+<p>Full reply text: <a href="#/decisions">client-decisions</a> · RAID <strong>D-02</strong>.</p>
+<hr>
+<h2>8. Credentials, Firebase/GCP vs Mapbox, CI secrets</h2>
+<table>
+<thead><tr><th>Concern</th><th>Google path</th><th>Mapbox path</th></tr></thead>
+<tbody>
+<tr><td>Account ownership</td><td>Zito GCP (and Firebase if used) project; grant CodesOrbit Editors as asked</td><td>Zito Mapbox account; grant CodesOrbit access</td></tr>
+<tr><td>Keys in app</td><td>Android + iOS Maps API keys, restricted by app identity</td><td>Public access token, restricted by bundle / URL</td></tr>
+<tr><td>Secrets in CI</td><td>Store keys in CI secret store / secure files; never commit; rotate on leak</td><td>Same for secret tokens; public token still treat as sensitive config</td></tr>
+<tr><td>Staging vs prod</td><td>Separate keys / restrictions per env</td><td>Separate tokens / scopes per env</td></tr>
+<tr><td>Missing key behavior</td><td>Required by US-M2-03 — feature-detect at runtime</td><td>Same</td></tr>
+<tr><td>Backend role</td><td>Backend does not need to proxy map tiles for M2; may later issue short-lived tokens if design requires</td><td>Optional token minting via backend for tighter control</td></tr>
+</tbody></table>
+<p><strong>Compliance checklist (either choice)</strong></p>
+<ul>
+<li>Keys only in CI secrets / secure env injection; not in git history or Mattermost.</li>
+<li>Restrict keys to package/bundle; disable unused Maps APIs on GCP.</li>
+<li>Document who owns billing alerts and rotation (Zito vs CodesOrbit).</li>
+<li>Staging can use interim keys so Flutter map work is not blocked while procurement finishes (sprint input: “or interim Google for staging”).</li>
+</ul>
+<hr>
+<h2>9. Rep UX, rural completeness, effort</h2>
+<h3>Rep UX</h3>
+<ul>
+<li>Both support marker-heavy territory views and outdoor-readable contrast if we style carefully (client already asked for outdoor button readability).</li>
+<li>List ↔ map parity is an app design problem, not a vendor differentiator.</li>
+<li>Navigation UX is dominated by the <strong>external</strong> maps app the rep already trusts.</li>
+</ul>
+<h3>Rural accuracy / completeness</h3>
+<ul>
+<li>For US fiber/cable DTD turf, both basemaps are generally adequate at street level; <strong>pilot-area spot checks</strong> beat vendor marketing.</li>
+<li>Address <strong>placement</strong> quality depends more on ZiP/DTD coordinate quality and geocoding process than on which SDK draws the basemap.</li>
+<li>Satellite / hybrid views: both can expose; useful for missing-home / driveway context (M3 missing-address exception uses GPS + note — map is supporting, not authoritative).</li>
+</ul>
+<h3>Development effort / complexity</h3>
+<table>
+<thead><tr><th>Work</th><th>Google</th><th>Mapbox</th></tr></thead>
+<tbody>
+<tr><td>M2 markers + switch + navigate + missing-key</td><td>Low–moderate</td><td>Low–moderate</td></tr>
+<tr><td>Team familiarity</td><td>Often higher (common default)</td><td>Slightly higher if team is Google-only today</td></tr>
+<tr><td>Later offline basemap packs</td><td>High risk / likely non-starter under ToS</td><td>Moderate (supported APIs; pack lifecycle, disk, zoom strategy)</td></tr>
+<tr><td>Account setup</td><td>GCP + possible Firebase</td><td>Mapbox dashboard + token hygiene</td></tr>
+</tbody></table>
+<hr>
+<h2>10. Options, tradeoffs, open questions for Leeanne / James</h2>
+<h3>Option A — Google Maps for embedded map (M2+)</h3>
+<p><strong>Pros:</strong> Familiar stack; strong US basemap; Firebase/GCP may already fit other mobile needs; sufficient for online M2 map UI.   <strong>Cons:</strong> Weak path to downloadable territory basemaps; ToS blocks the offline-tile story James highlighted; offline Map tab may degrade to markers-without-basemap or unavailable map.</p>
+<p><strong>Best if:</strong> Zito confirms offline success = assignment list/snapshot (+ later visit queue), and basemap may require network.</p>
+<h3>Option B — Mapbox for embedded map (M2+, offline packs later)</h3>
+<p><strong>Pros:</strong> Strongest match to offline basemap R&D; official Flutter offline APIs; same M2 feature set achievable.   <strong>Cons:</strong> New vendor account/process; offline pack UX (download Wi‑Fi preferred, storage, expiry) must be designed; team learns Mapbox styling/tokens.</p>
+<p><strong>Best if:</strong> Reps must <strong>see the map</strong> in low/no-cell areas after a prior download of their territory.</p>
+<h3>Option C — Hybrid (interim)</h3>
+<p>Ship M2 list + external navigate first; embed online map with <strong>interim</strong> keys (either vendor) while Zito decides; avoid investing in offline packs until Option A/B is locked.</p>
+<p><strong>Pros:</strong> Unblocks sprint Week 2 map story; reduces wrong-vendor rework on packs.   <strong>Cons:</strong> Possible one-time plugin swap if final vendor differs from interim.</p>
+<h3>Open questions (need Leeanne / James)</h3>
+<ol>
+<li>For “work without cellular,” must the <strong>Map tab basemap</strong> render offline, or is <strong>list + visit forms</strong> enough once snapshot exists?</li>
+<li>Who owns the cloud account and billing alerts — Zito GCP/Firebase, Zito Mapbox, or both during evaluation?</li>
+<li>Pilot geography for a rural completeness spot-check (counties / contractor turf)?</li>
+<li>Accept <strong>interim staging keys</strong> so Flutter map can proceed before final vendor lock?</li>
+<li>Any enterprise preference or existing Google/Mapbox relationship that should bias Option A or B?</li>
+<li>Confirm M2 will <strong>not</strong> include offline tile packs in <strong>exit criteria</strong> (aligns with current sprint/test plan) even if Mapbox is chosen — a parallel <strong>demo</strong> may still exercise packs (<a href="#/mapbox">offline-map-download-demo</a>).</li>
+<li>Confirm acceptance of <strong>external</strong> Google/Apple turn-by-turn (Mapbox Navigation <strong>out of scope</strong>) — CodesOrbit design locked; client ack welcome (<strong>A-06</strong>).</li>
+</ol>
+<hr>
+<h2>11. Suggested decision path</h2>
+<ol>
+<li><strong>CodesOrbit recommendation:</strong> <strong>Option B (Mapbox)</strong> for DTD (offline <strong>basemap</strong> packs / mobile-first). RND complete.  </li>
+<li>Leeanne/James <strong>confirm</strong> Mapbox (or override with rationale); answer open questions on account ownership and whether Map-tab basemap must render offline later.  </li>
+<li>Provision <strong>Mapbox</strong> staging tokens immediately (or interim keys) so US-M2-03 is not blocked; M2 still ships online map + assignment snapshot + <strong>external</strong> navigate — offline basemap packs after M2 if confirmed (thin demo may run in parallel; see <a href="#/mapbox">demo note</a>).  </li>
+<li>Keep <strong>Navigation SDK / in-app TBT out of scope</strong>; cost indication already provided (section 7a).  </li>
+<li>Record client confirm in <a href="#/decisions">client-decisions</a> and close RAID <strong>D-02</strong>.</li>
+</ol>
+<hr>
+<h2>12. Version</h2>
+<table>
+<thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>0.1</td><td>2026-11-26</td><td>Initial R&D from James ask, M2 scope, architecture open item, and Flutter/offline plugin review</td></tr>
+<tr><td>0.2</td><td>2026-11-27</td><td>CodesOrbit recommendation locked: <strong>Mapbox</strong> for DTD (offline packs / mobile-first). Status: RND done; awaiting client confirm</td></tr>
+<tr><td>0.3</td><td>2026-12-01</td><td>Cross-link Faisal → Uzair offline map download <strong>demo</strong> (home card + Mapbox pack + homes local DB); still not M2 exit</td></tr>
+<tr><td>0.4</td><td>2026-12-01</td><td>James cost ask/reply (section 7a); <strong>Mapbox in-app TBT out of scope</strong> — native Google/Apple hand-off; offline TBT possible but not feasible (section 4a); RAID A-06 / R-07</td></tr>
+</tbody></table>
+</div>
+</div>
+    </article>
+</section>
+
+<section data-route="admin" data-title="Admin provisioning &amp; territory assignment" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Admin provisioning &amp; territory assignment</h1>
+      <p>Client ask — who uses the app, Admin later, manager assignment rules · Source: <code>chats/draft-ask-admin-provisioning-assignment-flow.md</code></p>
+    </div>
+    <article class="panel">
+<h1>Admin provisioning & territory assignment flow</h1>
+<p><strong>To:</strong> Leeanne / Jim (James) / Nick   <strong>From:</strong> CodesOrbit (Faisal / team)   <strong>Status:</strong> Sent — Jim principles accepted 2026-12-01; detailed Qs with <strong>Leeanne + Nick</strong>   <strong>Date:</strong> 2026-11-30 (reply logged 2026-12-01)   <strong>Note:</strong> Conversational use-case check. <strong>Seed</strong> for current milestone app flows; <strong>admin required before production</strong> (Jim principle / <strong>D-10</strong>). App users from <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Jim capacity</a> (<strong>D-12</strong>). Principles: <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Jim reply</a>.</p>
+<hr>
+<h2>Message (paste)</h2>
+<p>Hi Leeanne / Jim —</p>
+<p>Wanted to walk through how we’re picturing the DTD people/org flow, and confirm a few points before we lock schema and seed data for territories / reassignment.</p>
+<p><strong>Upfront:</strong> For the <strong>current milestone</strong> we will <strong>seed</strong> the contractor org, managers, reps, and territories the app needs. A <strong>functional admin panel</strong> ships on a milestone that lands <strong>before production</strong> (Jim: admin needed to operate DTD must be available before prod) — same rules; M2 may still seed for field-app demos.</p>
+<p><strong>Jim guiding principles (accepted 2026-12-01 — Leeanne/Nick may challenge):</strong> keep org/admin simple; contractor managers run their own reps + assignments without routine Zito help; Zito keeps full visibility + admin across all contractors/reps/territories/sales; keep history of territory assignments and sales on reassignment; minimize duplicate data entry; admin before production.</p>
+<hr>
+<h3>0) Who uses the DTD app</h3>
+<p>From Jim’s capacity note, field/app users are:</p>
+<table>
+<thead><tr><th>Who</th><th>In the app?</th><th>How we read it</th></tr></thead>
+<tbody>
+<tr><td><strong>Reps</strong></td><td><strong>Yes</strong></td><td>Work through contractors (not Zito employees); primary field users</td></tr>
+<tr><td><strong>Contractor managers</strong></td><td><strong>Yes</strong></td><td>See / reassign that contractor’s reps and territories</td></tr>
+<tr><td><strong>Contractor</strong></td><td><strong>No login</strong></td><td>Org / company boundary only — Admin maintains the record later</td></tr>
+<tr><td><strong>Admin</strong></td><td><strong>Dashboard only</strong> (later)</td><td>Provisions people and links; not a field-app role</td></tr>
+</tbody></table>
+<p>Cross-contractor isolation is assumed throughout (managers only see resources under their own contractor) — we won’t re-ask that.</p>
+<hr>
+<h3>1) Admin (later) — provisioning</h3>
+<p><strong>Use case — stand up a contractor team</strong></p>
+<ol>
+<li>Admin creates a <strong>Contractor</strong> org record (boundary only — not a login).</li>
+<li>Admin adds <strong>Managers</strong> under that contractor (they log into the DTD app).</li>
+<li>Admin adds <strong>Reps</strong> under that contractor and <strong>links</strong> each to a <strong>ZiP login</strong> so they can sign into DTD.</li>
+<li>Admin and/or managers set initial territories / address assignments.</li>
+<li>On leave, Admin <strong>deactivates</strong> in DTD; visit/sales history is kept.</li>
+</ol>
+<p><strong>What we’re assuming</strong></p>
+<ul>
+<li><strong>ZiP = login / auth only for DTD.</strong> Reps (and managers, if they also use ZiP) authenticate with ZiP username/password so DTD can issue its own session. The DTD app does <strong>not</strong> use ZiP for ERP functions for these users — no ZiP ERP screens or ERP APIs as part of DTD field work.</li>
+<li><strong>DTD</strong> owns contractor ↔ manager ↔ rep ↔ territory/assignment.</li>
+<li>Day-to-day joiners/leavers later run through light <strong>DTD admin</strong>, not ongoing CodesOrbit seed.</li>
+</ul>
+<p><strong>Questions</strong></p>
+<ol>
+<li>Confirm: <strong>Contractor</strong> is org-only (no contractor person login on the DTD app)?</li>
+<li>Do <strong>managers</strong> also log in via <strong>ZiP auth</strong> (same pattern as reps), or DTD-only accounts (invite email + password)?</li>
+<li>Who is <strong>Admin</strong> — DTD-only operator, or reuse an existing ZiP/iDempiere admin for the dashboard?</li>
+<li>When Admin adds a <strong>rep</strong>, is it always “link an existing ZiP user,” or can Admin create someone who is not in ZiP yet?</li>
+<li>Please confirm <strong>ZiP auth-only for DTD</strong> (no ZiP ERP functions for DTD reps through this app) — or tell us if any ZiP ERP use is still expected for reps.</li>
+</ol>
+<hr>
+<h3>2) Managers assigning territories</h3>
+<p><strong>Use case — manager runs turf</strong></p>
+<ol>
+<li>Manager (online) sees reps under their contractor.</li>
+<li>Manager assigns / <strong>reassigns</strong> a territory or address group to a rep (effective date + reason + who/what/when audit).</li>
+<li>New assignee gets permitted history; prior assignee loses that turf after the change.</li>
+<li>Manager reassignment stays <strong>online-only</strong>; offline reps keep last snapshot until sync; offline visit/sales are preserved (as Jim confirmed).</li>
+</ol>
+<p><strong>What we’re assuming for assignment rules</strong></p>
+<ul>
+<li>A <strong>rep can hold more than one territory</strong> at once (same contractor), unless you say otherwise.</li>
+<li><strong>One primary assignee</strong> per territory / address group at a time; reassignment moves it (unless you want shared turf).</li>
+<li><strong>Two managers under the same contractor</strong> can both reassign that contractor’s reps (with audit). Per Jim: show a <strong>warning</strong> when another manager already changed the assignment, if easy. <strong>After the reassignment completes</strong>, we will <strong>notify the other manager(s)</strong> that an already-assigned rep / territory was reassigned by <strong>Manager XYZ</strong> (e.g. in-app and/or push once that channel exists).</li>
+</ul>
+<p><strong>Questions</strong></p>
+<ol>
+<li>Can one <strong>rep</strong> hold <strong>multiple territories</strong> at once? (Default: <strong>yes</strong>.)</li>
+<li>Can <strong>two managers</strong> (same contractor) both assign territories to the <strong>same</strong> rep? (Default: <strong>yes</strong>, with audit + warning + peer notify as above.)</li>
+<li>Is territory ownership <strong>exclusive</strong> (one primary assignee), or can two reps share overlapping turf? (Default: <strong>exclusive</strong> / one primary.)</li>
+<li>Who does the <strong>first</strong> assignment of a new territory — <strong>Admin</strong>, <strong>Manager</strong>, or both?</li>
+<li>For the peer-manager notify after reassignment — is <strong>in-app + push</strong> (when push lands) enough, or do you also want <strong>email</strong>?</li>
+<li>Should any reassignment require <strong>approval</strong> (e.g. second manager or Admin) before it sticks, or is notify-after-the-fact enough?</li>
+</ol>
+<hr>
+<h3>3) Current milestone vs before production</h3>
+<table>
+<thead><tr><th>Now (field-app milestone)</th><th>Before production (<strong>D-10</strong>)</th></tr></thead>
+<tbody>
+<tr><td>Seed: ≥1 contractor org, manager(s), ≥2 reps, territories, sample assignments</td><td>Functional <strong>admin</strong> CRUD, ZiP <strong>auth</strong> link, deactivate-with-history</td></tr>
+<tr><td>Field app: <strong>reps</strong> + <strong>managers</strong>; ZiP used for <strong>login only</strong></td><td>Managers self-serve own reps/assignments; Zito cross-contractor visibility + admin; stop relying on CodesOrbit seed for routine roster changes</td></tr>
+</tbody></table>
+<p>We’ll seed what the app needs to demo and test. Detailed answers on <strong>1, 2, 5, 6–8, 10, 11</strong> (and any challenge to Jim’s principles) from <strong>Leeanne / Nick</strong> unblock architecture.</p>
+<p>Thanks,   CodesOrbit</p>
+    </article>
+</section>
+
+<section data-route="decisions" data-title="Client decisions &amp; chat log" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Client decisions &amp; chat log</h1>
+      <p>Requirements and decisions from Mattermost / client chat · Source: <code>chats/client-decisions.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — Client requirements & decisions (from chat)</h1>
+<p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
+<hr>
+<h2>2026-12-01 — Mapbox downloadable map demo (James)</h2>
+<p><strong>We showed (CodesOrbit → James):</strong> Mapbox downloadable territory map, with assigned-address <strong>markers listed on that map</strong>.</p>
+<p><strong>Client question already on record:</strong> ongoing Mapbox licensing and usage cost (see the 2026-11-30 entry below). No new cost question was logged from the demo itself.</p>
+<p><strong>Assumption stated with the demo:</strong> turn-by-turn navigation is handled by the phone’s <strong>native map apps</strong> (Google Maps or Apple Maps). The user leaves DTD. Mapbox in the app is the basemap and the markers.</p>
+<p><strong>Decision / impact:</strong> Demo delivered. Vendor confirm still open (<strong>D-02</strong>). Navigation assumption unchanged (<strong>A-06</strong>). Client summary is the first tab on the Mapbox vs Google Maps page.</p>
+<hr>
+<h2>2026-11-30 — James: Mapbox ongoing cost indication</h2>
+<p><strong>Client asked (James / Jim):</strong>  </p>
+<blockquote><p>can you give us an indication of the anticipated ongoing cost of using Mapbox, including any licensing and usage fees?</p></blockquote>
+<p><strong>CodesOrbit reply (draft / logged 2026-12-01):</strong></p>
+<p>James — short indication on Mapbox ongoing cost for DTD (public list prices; re-check <a href="https://www.mapbox.com/pricing">mapbox.com/pricing</a> when you open the account — rates change):</p>
+<ul>
+<li><strong>Model:</strong> No separate up-front “Maps SDK license” on standard self-serve. Flutter field maps use <strong>Maps SDKs for Mobile</strong>, billed by <strong>monthly active users (MAU)</strong> — a device that opens/uses the map counts once per billing month. Current Mapbox docs: offline <strong>basemap</strong> region downloads on the mobile Maps SDK path are <strong>included in that MAU billing</strong>. Attribution / ToS still apply.</li>
+<li><strong>Published Maps SDK MAU tiers (public price list):</strong> up to <strong>25,000 MAUs / month — free</strong>; then roughly <strong>$4 / $3.20 / $2.40 per 1,000 MAUs</strong> in the next volume bands; very large volume → contact Mapbox sales.</li>
+<li><strong>DTD year-1 scale</strong> (your capacity baseline ~50 reps): well inside the free MAU tier, so <strong>anticipated ongoing Maps SDK cost is essentially $0 / month</strong> at pilot scale, as long as we stay on Maps SDK (online map + offline territory <strong>basemap</strong> packs) and don’t add other Mapbox products.</li>
+<li><strong>What would add cost later:</strong> crossing the free MAU tier; extra SKUs if product adds them (<strong>Navigation SDK</strong>, Search, Geocoding, or web tile APIs); optional enterprise agreement.</li>
+<li><strong>Ops:</strong> Recommend a <strong>Zito-owned Mapbox account</strong> with billing alerts; CodesOrbit uses restricted tokens.</li>
+<li><strong>Navigation note:</strong> Per design, <strong>in-app Mapbox turn-by-turn is out of scope</strong> — DTD hands off to <strong>Google Maps / Apple Maps</strong> (takes the user outside the app). True offline Mapbox turn-by-turn is technically possible via Navigation SDK + routing tiles, but that is <strong>extra effort, larger downloads, and separate metering</strong> and is <strong>not planned</strong> (not feasible for current scope). See <a href="#/mapbox">maps R&D</a> · RAID <strong>D-02</strong> / <strong>A-06</strong> / <strong>R-07</strong>.</li>
+</ul>
+<p><strong>Decision / impact:</strong> Cost indication recorded for James. Vendor confirm still open (<strong>D-02</strong>). In-app Mapbox Navigation locked <strong>out of scope</strong> (external native maps apps).</p>
+<hr>
+<h2>2026-12-01 — Jim: admin / org principles (on provisioning ask)</h2>
+<p><strong>Client replied (James / Jim)</strong> — <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Mattermost</a> — on the admin provisioning / territory assignment ask:</p>
+<ul>
+<li>Direction is <strong>headed the right way</strong>.</li>
+<li><strong>Leeanne</strong> + <strong>Nick</strong> (new to the channel) to work the <strong>detailed questions</strong> with Faisal.</li>
+<li><strong>Guiding principles</strong> (Nick/Leeanne should challenge if they disagree):</li>
+</ul>
+<p>  1. Keep org/admin <strong>as simple as possible</strong>.   2. <strong>Contractor managers</strong> manage their <strong>own reps + territory assignments</strong> without routine Zito intervention.   3. <strong>Zito</strong> retains <strong>full visibility + admin control</strong> across all contractors / reps / territories / sales.   4. <strong>Maintain history</strong> of territory assignments <strong>and sales</strong> on reassignment.   5. <strong>Minimize duplicate data entry</strong> / unnecessary admin work.   6. <strong>Admin functionality needed to operate DTD must be available before production.</strong></p>
+<ul>
+<li>Wants these answered <strong>quickly</strong> so architecture / development are not blocked.</li>
+</ul>
+<p><strong>Status:</strong> <strong>Principles accepted</strong> (Jim) — pending <strong>Leeanne + Nick</strong> on the detailed numbered questions in the ask. Admin-before-production <strong>tightens D-10</strong> timing (not “any later milestone”).</p>
+<p><strong>Decision / impact:</strong> Treat Jim’s six principles as the working org/admin bar. M2 can still <strong>seed</strong> for app flows (<strong>D-07</strong>), but <strong>production</strong> requires the light DTD admin surface that ops need (<strong>D-10</strong>). Faisal drives detailed Qs with Leeanne/Nick. See <a href="#/admin">draft ask</a> · RAID <strong>D-10</strong>.</p>
+<hr>
+<h2>2026-11-30 — Draft ask: admin provisioning + territory assignment rules</h2>
+<p><strong>We prepared (CodesOrbit → Leeanne / Jim):</strong> Conversational use-case message — how Admin (later) provisions contractors / managers / reps; how managers assign territories (multi-territory, multi-manager, contractor boundary); clarify <strong>seed for current milestone</strong>, <strong>functional admin panel = later milestone</strong>.</p>
+<p><strong>Updated:</strong> App users = <strong>reps</strong> + <strong>contractor managers</strong>; <strong>contractor</strong> = org only. <strong>ZiP = auth/login only for DTD</strong> (no ZiP ERP functions for DTD reps in-app). Cross-contractor isolation treated as understood (not re-asked). Concurrent managers: soft warning + <strong>notify other manager(s)</strong> that XYZ reassigned; asks for email vs in-app/push and optional <strong>approval</strong>. See <a href="#/admin">draft-ask-admin-provisioning-assignment-flow</a>.</p>
+<p><strong>Status:</strong> Ask sent / Jim replied 2026-12-01 — principles OK; <strong>detailed Qs → Leeanne + Nick</strong> (see section above).</p>
+<p><strong>Decision / impact:</strong> M2 seed (<strong>D-07</strong>) continues; ZiP-auth-only for DTD; peer-manager notify (<strong>D-13</strong>). Admin timing now <strong>before production</strong> per Jim principles (<strong>D-10</strong> tightened). Related: RAID <strong>D-09</strong> / <strong>D-10</strong> / <strong>D-12</strong> / <strong>D-13</strong> · org-control-hierarchy · manager-reps R&D.</p>
+<hr>
+<h2>2026-11-30 — Jim: DTD roster ownership + basic push (D-09)</h2>
+<p><strong>Client (James / Jim):</strong> Agrees with <strong>Leeanne</strong> that contractor manager ↔ reps ↔ territories/addresses are <strong>owned and managed in DTD</strong> (ZiP stays login / ERP access only). Wants <strong>basic push notifications</strong> for: <strong>new assignments</strong>, <strong>reassignments</strong>, and <strong>follow-up reminders</strong>. Asks whether push should land in <strong>M2 vs a later milestone</strong>.</p>
+<p><strong>CodesOrbit plan:</strong> ~<strong>2-day</strong> Flutter + backend <strong>spike</strong> (device registration, send path, triggers for the three event types) + <strong>1 day</strong> testing. <strong>Milestone (M2 vs later) decided after the spike</strong>, once effort and risks are clearer.</p>
+<p><strong>Status:</strong> Client replied on scope preference; milestone open pending spike. Roster ownership confirmed by Jim (aligns with Leeanne 2026-11-27).</p>
+<p><strong>Decision / impact:</strong> Basic push is in product interest for the three event types above. Do <strong>not</strong> commit push into M2 exit until spike completes. See RAID <strong>D-09</strong>. Related roster: <a href="#/manager-reps">manager-reps-territory-access</a>.</p>
+<hr>
+<h2>2026-11-30 — Concurrent manager reassignment + offline conflicts (D-13)</h2>
+<p><strong>We asked (Leeanne):</strong> How should DTD handle <strong>concurrent manager reassignment</strong> when a rep may be <strong>offline</strong> with a prior assignment snapshot (e.g. two managers acting close together, rapid reassigns, or offline lag before the next sync)?</p>
+<p><strong>CodesOrbit suggestion:</strong> Treat <strong>manager critical ops</strong> (territory / address <strong>reassignment</strong>) as <strong>online-only</strong>. Reps keep their <strong>offline assignment snapshot</strong> until the next successful sync pulls the updated assignment — no offline reassignment writes.</p>
+<p><strong>Client replied (James / Jim):</strong> Agrees — <strong>manager reassignment is online-only</strong>. Prefers a <strong>warning</strong> when another manager already changed the assignment, <strong>if easy</strong> to implement. On reconnect, <strong>notify reps</strong> if their territory changed while they were offline. <strong>Preserve offline visit / sales</strong> (do not drop local visit/sale work when the assignment snapshot updates).</p>
+<p><strong>Status:</strong> Decided.</p>
+<p><strong>Decision / impact:</strong> Manager critical reassignment stays <strong>online-only</strong>. Soft preference: concurrent-manager <strong>stale-write warning</strong> when cheap. <strong>After a reassignment completes</strong>, notify the <strong>other manager(s)</strong> under the same contractor that Manager <strong>XYZ</strong> reassigned an already-assigned rep/territory (in-app and/or push when available; email/approval optional — see <a href="#/admin">draft ask</a>). Reps keep offline assignment snapshot until sync; on reconnect, notify if territory changed; <strong>preserve offline visit/sales</strong> across that sync. See RAID <strong>D-13</strong>. Related: <a href="#/manager-reps">manager-reps-territory-access</a>.</p>
+<hr>
+<h2>2026-11-30 — OpenTelemetry on DTD backend (production planning)</h2>
+<p><strong>We (CodesOrbit → client R&D):</strong> FYI for <strong>production</strong> planning — CodesOrbit intends <strong>OpenTelemetry</strong> instrumentation on the DTD backend (traces/metrics for ops visibility in production). <strong>Production-intent / decision-table only — not staging now.</strong> <strong>PII excluded</strong> from OTel telemetry (no personal data in spans/metrics/attributes). Logged here for production planning. Not a product feature ask. Client may R&D and reply on sink / retention / egress, or skip; no blocker for staging work.</p>
+<p><strong>Status:</strong> Logged in decision table for production planning only; OTel <strong>not</strong> on staging now. <strong>PII excluded</strong> from telemetry. Awaiting optional client reply on sink / retention / egress (or skip).</p>
+<p><strong>Decision / impact:</strong> OTel = <strong>production-intent / decision-table only</strong> — <strong>not</strong> a staging build or prerequisite. <strong>PII excluded</strong> from OTel telemetry. See RAID <strong>D-11</strong>.</p>
+<hr>
+<h2>2026-11-30 — Capacity planning volumes (year-1)</h2>
+<p><strong>We asked (capacity sizing):</strong> Approximate volumes so we can size sync / load assumptions:</p>
+<ul>
+<li>Active sales <strong>reps</strong> (year-1)</li>
+<li>Active <strong>managers</strong></li>
+<li>Typical <strong>sync patterns</strong> (how often / how much data per session or day)</li>
+<li><strong>Contractor</strong> count (active)</li>
+<li>Geography / time zones (map + sync planning)</li>
+</ul>
+<p><strong>Client replied (James / Jim, 2026-11-30)</strong> — <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Mattermost</a> — initial planning assumptions; asked Leeanne to supplement/modify:</p>
+<table>
+<thead><tr><th>Assumption</th><th>Jim figure</th></tr></thead>
+<tbody>
+<tr><td>Employment model</td><td>All DTD reps work through <strong>contractors</strong> (not Zito employees)</td></tr>
+<tr><td>Active reps (year-1)</td><td>~<strong>50</strong></td></tr>
+<tr><td>Peak concurrent reps</td><td><strong>10–15</strong> (certainly ≤<strong>20</strong>)</td></tr>
+<tr><td>Contractor managers</td><td>~<strong>3–5</strong></td></tr>
+<tr><td>Home visits / rep / day</td><td>~<strong>30–40</strong></td></tr>
+<tr><td>Sales / rep / day</td><td>~<strong>2–5</strong></td></tr>
+<tr><td>Geography / time zones</td><td>Potential activity across <strong>all four continental US</strong> time zones</td></tr>
+<tr><td>Peak field hours</td><td><strong>3 PM–8 PM local</strong></td></tr>
+<tr><td>Offline / sync</td><td>Rural markets: reps may work <strong>offline several hours</strong>; <strong>multiple reps may reconnect and sync around the same time</strong></td></tr>
+<tr><td>Growth</td><td>Volumes modest now; design so the app can <strong>accommodate significant growth</strong> without substantial rework</td></tr>
+</tbody></table>
+<p><strong>Status:</strong> Volumes / sync-shape reply received from Jim (<strong>D-12</strong> partially closed). Awaiting optional <strong>Leeanne</strong> supplement/modify. Still open for architecture: audit <strong>retention</strong> / history <strong>access patterns</strong> (event-bus hold).</p>
+<p><strong>Decision / impact:</strong> Use Jim’s table as year-1 planning baseline for sync timing, field-hour windows, Mapbox geography risk, and RAID load assumptions. Plan for <strong>sync storms</strong> after multi-hour offline. Keep <strong>UTC</strong> server/cron; treat multi-TZ as <strong>field local peak</strong>, not multi-region deploy yet — see <a href="#/">timezone-sync-cron-planning</a>. Event-bus / <code>critical-history</code> delivery still not locked until retention/access guidance (or CodesOrbit picks on modest QPS + growth note) — see <a href="#/critical-history">critical-history-broker</a> · RAID <strong>D-12</strong>.</p>
+<hr>
+<h2>2026-11-27 — Post go-live roster maintenance (admin vs seed)</h2>
+<p><strong>We confirmed (CodesOrbit → client):</strong> Understanding of the prior decision — <strong>DTD</strong> owns contractor managers / reps / territories; <strong>ZiP</strong> = login / ERP access only; a manager sees only that contractor’s reps.</p>
+<p><strong>We asked:</strong> After go-live, how should joiners / leavers / contractor membership be maintained?</p>
+<ul>
+<li><strong>Option A</strong> — light admin dashboard (capabilities TBD)</li>
+<li><strong>Option B</strong> — manual seeding / ops</li>
+</ul>
+<p>Prefer which? If <strong>A</strong>, which capabilities in first release?</p>
+<p><strong>Client replied (James / Jim):</strong> Favors <strong>Option A</strong>. Goal: manage contractors / managers / reps / assignments without CodesOrbit or internal tech for routine changes. Simple admin: add / modify / deactivate contractors & users; contractor membership; link ZiP accounts; territory assignments. On deactivate, preserve historical visit / sales. Leeanne + Faisal to define admin permissions and which milestone.</p>
+<p><strong>Status:</strong> Decided.</p>
+<p><strong>Decision / impact:</strong> Post go-live roster maintenance = <strong>light DTD admin (Option A)</strong>, not ongoing manual seed/ops. First-release admin surface covers contractor/user CRUD (incl. deactivate with history retained), membership, ZiP account link, and territory assignments. <strong>Updated 2026-12-01 (Jim):</strong> admin needed to operate DTD must land <strong>before production</strong>; Leeanne + Nick work detailed Qs with Faisal. M2 can still use seed (<strong>D-07</strong>) for field-app flows until that admin lands. See <a href="#/org">org-control-hierarchy</a> · <a href="#/manager-reps">manager-reps-territory-access</a>. RAID <strong>D-10</strong>.</p>
+<hr>
+<h2>2026-11-27 — Manager reps / territories roster</h2>
+<p><strong>We asked:</strong> For M2 manager reassignment — can ZiP list <strong>reps under a manager’s contractor</strong> and related <strong>territories</strong>? CodesOrbit posture at ask time: DTD keeps a <strong>roster copy refreshed from ZiP</strong> (not a permanent parallel people master), and we needed confirmation of <strong>change cadence</strong> (refresh interval / joiner–mover–leaver lag) if a live list API was unavailable.</p>
+<p><strong>Client replied (2026-11-27):</strong> In reviewing project scope, they believe this needs to be managed <strong>inside the DTD application</strong>. ZiP only manages the “sales reps” access to the ERP systems data requirements.</p>
+<p><strong>Client confirmed (James / Jim, 2026-11-30):</strong> Agrees with Leeanne — roster ownership stays in <strong>DTD</strong>; ZiP stays login + ERP access only.</p>
+<p><strong>Status:</strong> Decided (Leeanne + Jim aligned).</p>
+<p><strong>Decision / impact:</strong> Contractor manager ↔ reps ↔ territories/addresses (and reassignment) are <strong>owned and managed in DTD</strong>, not provisioned or listed from ZiP as org structure. ZiP role remains <strong>identity/login + ERP data access</strong> for sales reps — not the DTD team/territory roster. Close the “ask Ahmad if ZiP can list reps under contractor” path for M2 org structure; DTD builds and maintains that roster in its own store. Login still ties users to ZiP <code>AD_User</code> for auth. See R&D <a href="#/manager-reps">manager-reps-territory-access</a>. RAID <strong>D-03</strong> / <strong>D-07</strong> / <strong>R-03</strong> / <strong>A-01</strong> updated to match.</p>
+<hr>
+<h2>2026-11-27 — Device / push notifications scope (ask to Leeanne) — <strong>D-09</strong></h2>
+<p><strong>We asked (Leeanne):</strong> Are <strong>device / push notifications</strong> in scope for DTD (e.g. assignment, reassignment, and related events)? If yes, which <strong>milestone</strong> should they land in?</p>
+<p><strong>Client replied (Jim / James, 2026-11-30):</strong> Basic push is useful for <strong>new assignments</strong>, <strong>reassignments</strong>, and <strong>scheduled customer follow-up reminders</strong>. Asks whether that should land in <strong>M2</strong> or a later milestone.</p>
+<p><strong>CodesOrbit plan:</strong> ~<strong>2-day</strong> spike (app FE + backend) + <strong>1 day</strong> testing to assess M2 fit; <strong>milestone decision after the spike</strong>.</p>
+<p><strong>Status:</strong> Client replied — CodesOrbit adding <strong>2-day spike</strong> (FE+BE) + <strong>1 day testing</strong> to assess M2 fit; milestone decision after spike.</p>
+<p><strong>Decision / impact:</strong> Useful event set is scoped (new assignments / reassignments / scheduled customer follow-up reminders). Full channel build not committed to M2 until the spike reports fit. See RAID <strong>D-09</strong> · <a href="sprints/m2/sprint-2026-11-30-m2-territories.md#spike-push-notifications-d-09">M2 sprint spike</a> · <a href="sprints/m2/parallel-two-week-plan.md#11-spike-push-notifications-d-09">parallel plan</a>.</p>
+<hr>
+<h2>2026-11-27 — M2 Manager role on staging (ask to Leeanne)</h2>
+<p><strong>We asked (Leeanne):</strong> Staging <strong>M2 Manager</strong> DTD role + test username/password so CodesOrbit can exercise manager reassignment (authz, history/audit, contractor boundary) on staging.</p>
+<p><strong>Status:</strong> Ask logged; awaiting staging user/role + credentials (send privately, same pattern as prior DTD test user).</p>
+<p><strong>Decision / impact:</strong> Manager reassignment QA/demo depends on this account. Do not store passwords in Project docs. See RAID <strong>D-08</strong>.</p>
+<hr>
+<h2>2026-11-27 — Disposition list + colors (Leeanne CR)</h2>
+<p><strong>Client (Leeanne CR):</strong> Disposition list with colors on the home list card — tinted background + colored text. Sale sheet: names only; no color marks.</p>
+<p><strong>Our delivery:</strong> CodesOrbit implemented in M1 deliverables (walkthrough / Flutter journey).</p>
+<p><strong>Decision / impact:</strong> Home list cards show disposition with tint background + colored text. Sale sheet shows disposition/sale names only without color marks. Locked for M1 UX; contrast/outdoor readability and remaining role flows still follow earlier walkthrough notes.</p>
+<hr>
+<h2>2026-11-26 — Milestone 1 Foundation</h2>
+<p><strong>Client:</strong> M1 (Weeks 1–2) — platform + integration proof: backend foundation, DTD schema, ZiP routes, Beck contracts, Flutter shell, auth, clickable journey (mock OK). Exit: login, contractor boundaries, ZiP routes known, Beck agreed, no critical foundation defects.</p>
+<p><strong>Our reply:</strong> Captured as delivery baseline; Flutter walkthrough already provided by team.</p>
+<p><strong>Decision / impact:</strong> M1 Flutter journey is walkthrough/mock, not full offline.</p>
+<hr>
+<h2>2026-11-26 — Walkthrough review feedback</h2>
+<p><strong>Client:</strong> Liked agent flow and missing-home serviceability. Asks: expand dispositions (Vacant, Business + full reference); button contrast/size for outdoors; offline demo controls not found; serviceability follow-through flag + sale linked to original rep; looking forward to Zito/vendor manager views and reporting; “static data” = sample walkthrough data.</p>
+<p><strong>Our reply:</strong> Thank + accept dispositions/contrast/serviceability. Clarify M1 is clickable walkthrough; synced-items is a visual stub; real offline later after backend foundation + sync contracts. Role-flow docs per user role for approval before deeper build. Future demos label mocked vs live. (No offline walkthrough call — not built yet.)</p>
+<p><strong>Decision / impact:</strong> Do not present walkthrough as functional offline. Expand dispositions. Improve outdoor button readability. Manager views + reporting later. Role-flow approval before remaining roles / offline-sync depth. Client-facing copy says “backend” not Nest.</p>
+<hr>
+<h2>2026-11-26 — Map / Firebase access</h2>
+<p><strong>Client (ask to Leeanne):</strong> Map in design — preferred map service? If Google Maps, create Firebase project (+ Google Cloud) and grant <code>codesorbitdevelopers@gmail.com</code> Admin/Editor.</p>
+<p><strong>Decision / impact:</strong> Map provider and GCP/Firebase ownership TBD until client responds.</p>
+<hr>
+<h2>2026-11-26 — Initial DTD requirement docs filed</h2>
+<p><strong>Client:</strong> Provided initial DTD requirements packages:</p>
+<ul>
+<li>High Level Requirements v19</li>
+<li>Project Overview v6</li>
+</ul>
+<p><strong>Filed:</strong> <a href="client-requirements/">client-requirements</a> as <code>DTD_Sales_Application_High_Level_Requirements_v19.docx</code>, <code>DTD_Sales_Application_Project_Overview_v6.docx</code>.</p>
+<hr>
+<h2>2026-11-26 — Milestone / planning doc (boss → client)</h2>
+<p><strong>Source:</strong> CodesOrbit planning/milestone document sent to client: <code>Zito_DTD_Minimal_Clarifications_Final_review.pdf</code>.</p>
+<p><strong>Status:</strong> Team reports Milestone 1 nearly done; chat + decisions on top of this doc to follow.</p>
+<p><strong>Filed:</strong> <a href="client-requirements/Zito_DTD_Minimal_Clarifications_Final_review.pdf">Zito_DTD_Minimal_Clarifications_Final_review.pdf</a></p>
+<hr>
+<h2>2026-11-17 — M1 Flutter UI prototype update (CodesOrbit → client)</h2>
+<p><strong>Thread:</strong> <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/1bu7b5ce5by7jny3qi9xrefr6c">Mattermost</a> — @faisal_naseer → @leeanne.bertrand</p>
+<p><strong>We said:</strong> M1 Flutter UI prototype for sales-rep journey done (role selection, login, shell: Homes/Map/Follow-ups/More, visit outcomes, new-sale stepper, missing-home / customer-request / sync sheets, offline/manager demo controls). Static/demo data only; no live APIs. QA verifying; demo after QA. Backend/API M1 still in progress.</p>
+<p><strong>Impact:</strong> Client expectations set: UI prototype ≠ live backend.</p>
+<hr>
+<h2>~2026-11-25 — M1 build shared + client review + our replies</h2>
+<p><strong>We shared:</strong> Interactive build https://ioair.link/y3kmgv after QA; same static-data scope reminder. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/imubujb3mpbntdw4ggdmwy44ky">post</a> (Leeanne feedback).</p>
+<p><strong>Client (Leeanne):</strong> Agent flow clear; liked missing-home serviceability. Notes: expand dispositions (Vacant, Business + full reference); button contrast/size outdoors; offline demo controls not found; serviceability follow-through flag + sale→original rep/invoicing; wants Zito/vendor manager views + reporting; static data = sample walkthrough data.</p>
+<p><strong>We replied:</strong> Offline/sync = M1 walkthrough stub, not functional offline; real offline later after backend foundation + sync contracts; role-flow docs for approval before deepening; demos will label mock vs live. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/7gpc46mod7fh8b8z6moasbygho">offline reply</a>. Accepted dispositions, contrast, serviceability follow-through, manager/reporting next. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/grcsaycchpndppb7ihmuykhbkw">product replies</a>.</p>
+<p><strong>Internal:</strong> @faisal_naseer → @uzairaziz: review Leeanne recommendations and meet to align. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/5hq7siccyt8uirccaxoh9i7aso">post</a></p>
+<p><strong>Decisions locked:</strong> Expand dispositions to client reference; outdoor readability pass; no claim of working offline in M1; role-flow docs before remaining roles/offline depth; manager views + reporting later; sale attribution to original rep for invoicing.</p>
+<hr>
+<h2>~2026-11-05 — Minimal clarifications on development plan (James)</h2>
+<p><strong>Thread:</strong> <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/ijbm58jqjiffu89tsp4x3wdaky">Mattermost</a> — @james.rigas → @faahd5388 (Fahad)</p>
+<p><strong>Client:</strong> Development plan looks good overall. Attached copy with three small clarifications (highlighted blue), focused on sales-rep ease of use; meant to stay within reduced first-release scope without meaningful extra effort. Asked CodesOrbit to review for concerns and confirm scope including QA and the previously discussed installation rescheduling functionality.</p>
+<p><strong>Doc:</strong> <a href="client-requirements/Zito_DTD_Minimal_Clarifications_Final_review.pdf">Zito_DTD_Minimal_Clarifications_Final_review.pdf</a></p>
+<p><strong>Stakeholders:</strong> See <a href="#/stakeholders">stakeholders</a>.</p>
+<hr>
+<h2>~2026-11-05 — Fahad accepts James clarifications</h2>
+<p><strong>Reply to James</strong> (@faahd5388): All three clarifications acceptable.</p>
+<ul>
+<li>M1: include actual DTD rep in clickable-journey review; validate routine visit/sale = minimal taps/typing/duplicate entry.</li>
+<li>M3: keep simple missing-address exception (address, GPS if available, brief note) → Zito validation exception only; not authoritative location / no new approval module.</li>
+<li>M5: consent/confirmation reuses existing approved forms & delivery; Zito provides forms + confirms delivery process at interface validation. No separate DMS.</li>
+<li>No meaningful extra effort; within agreed scope.</li>
+<li><strong>Confirmed in-scope:</strong> Flutter, backend + ZiP/iDempiere, QA/regression, DevOps/deploy, minimal territory reassignment, installation booking + agreed minimal rescheduling, the three clarifications. Rescheduling included whether reuse ZiP or narrow Java/OSGi from validation.</li>
+</ul>
+<hr>
+<h2>~2026-11-12 — Updated UI flow + actor flows doc; James prototype note</h2>
+<p><strong>We shared:</strong> UI flow https://zito-dtd-mobile-flow-e7nuo6olta-uc.a.run.app/ and <code>Zito_DTD_Development_Milestone_Task_Plan_and_Actor_Flows.pdf</code> (@faisal_naseer @james.rigas).</p>
+<p><strong>James:</strong> Clickable prototype useful. Client iterating designs with ChatGPT/Claude for rep simplicity + offline; reviewing with sales/tech; will consolidate feedback.</p>
+<hr>
+<h2>2026-11-24 (week of) — DTD login decision + maps follow-up</h2>
+<p><strong>We asked:</strong> Does DTD mobile login use same ZiP/iDempiere users? Same AD_User as CSR/BP reps? How is DTD role/contractor/assignments determined? Pilot usernames?</p>
+<p><strong>Leeanne:</strong> Will review with Chad. Then confirmed for DTD app login:</p>
+<ol>
+<li>Username / password</li>
+<li>App needs user’s <strong>DTD Role</strong> — she will create new DTD Role on staging</li>
+<li>New DTD test username/password — details sent privately to Uzair (and later to Faisal)</li>
+</ol>
+<p><strong>We confirmed:</strong> Username/password pattern same as Zito CSR (@james @leeanne).</p>
+<p><strong>Maps:</strong> We asked Leeanne preferred map service / Google Maps + Firebase Admin for <code>codesorbitdevelopers@gmail.com</code>.</p>
+<p><strong>James:</strong> Before settling on Google Maps, wants Google Maps vs Mapbox comparison for DTD: rep UX, rural accuracy/completeness, offline (auto-download territories / work without cellular), development effort/complexity, and ongoing commercial considerations (assess without logging fee amounts here). Believes Mapbox may be stronger offline; wants CodesOrbit assessment + recommendation.</p>
+<p><strong>We replied:</strong> Will document the comparison.</p>
+<p><strong>Decision / impact so far:</strong> Auth path = ZiP-style username/password + DTD Role on staging; test creds with client. Map provider <strong>open</strong> pending Mapbox vs Google evaluation.</p>
+<hr>
+<h2>2026-11-25 — Auth approach (internal) + Nest auth backend</h2>
+<p><strong>Decision:</strong> OIDC not yet implemented by client. Flutter app authenticates via <strong>Zito portal APIs</strong> only (CSR-style), not OIDC for now.</p>
+<p><strong>Noman Zahid (internal):</strong> NestJS auth backend under <code>dtd-sales-app-flutter/backend</code> on branch <code>backend</code>, CSR login pattern: OSGi credentials → role/context selection → JWT. Endpoints: login, select context, refresh, me, logout, health. Postman collection attached with examples. <a href="https://mattermost.codesorbit.com/codesorbit/pl/5u1zx9f7f3bq3minozas6bs67e">Mattermost</a></p>
+<hr>
+<h2>2026-11-26 — Staging deploy for Flutter auth integration</h2>
+<p><strong>Plan today:</strong> Deploy Nest auth backend to staging. Ahmad Imran owns staging deploy/work so Flutter can integrate against it (Zito portal API login pattern).</p>
+<hr>
+<h2>2026-11-26 — Ahmad Imran staging deploy (DTD Sales API)</h2>
+<p><strong>Team:</strong> Ahmad Imran — NestJS DTD Sales API from <code>dtd-sales-app-flutter</code> (<code>backend/</code> branch) on staging (systemd + Apache reverse proxy, CSR-style).</p>
+<p><strong>Base URL:</strong> <code>http://zipsand-csr-staging-base.zito.media/dtd-api</code></p>
+<p><strong>Health:</strong> <code>http://zipsand-csr-staging-base.zito.media/dtd-api/health</code></p>
+<p><strong>Impact:</strong> Flutter points at this base; auth integration next (Uzair). Client-facing docs say “backend” not Nest.</p>
+<p><strong>Mattermost:</strong> <a href="https://mattermost.codesorbit.com/codesorbit/pl/c1ftxukxhty3mg8zs3ow71jyde">post ~12:27 Asia/Karachi</a></p>
+<p><strong>Ops:</strong> See <a href="#/environments">environments</a>.</p>
+<hr>
+<h2>Clarifications index</h2>
+<p>Plan markers <code>ZITO CLARIFICATION</code> (Ease of Use / Missing Locations / Customer Documents) and Fahad acceptances: <a href="#/clarifications">zito-clarifications</a>.</p>
+<p><strong>Ease of Use:</strong> Closed — M1. Walkthrough reviewed; client no blocking UX issues; CodesOrbit confirms.</p>
+<hr>
+<h2>2026-11-26 — Beck contract ask sent</h2>
+<p><strong>We (@faisal_naseer):</strong> Asked Leeanne for versioned Beck ↔ DTD schemas (inbound campaign/eligibility/suppression; outbound visit/sale; <code>dtd_request_id</code>; retry/delivery). Sample payloads welcome. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/wgbj6tw4dinqfpw3496yb7a96r">Mattermost</a></p>
+<p><strong>Status:</strong> Awaiting client/Beck reply.</p>
+<hr>
+<h2>2026-11-26 — DTD Postgres not in use yet</h2>
+<p><strong>Internal (developer):</strong> No DTD DB yet. Auth uses Zito APIs only (Nest wraps portal credentials → JWT). M1-B02 schema/migrations still outstanding for later foundation work.</p>
+    </article>
+</section>
+
+<section data-route="architecture" data-title="Architecture &amp; data ownership" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Architecture &amp; data ownership</h1>
+      <p>Which system owns what (DTD, ZiP, Beck) · Source: <code>architecture-data-ownership.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — Architecture and data-ownership decision record (M1)</h1>
+<p><strong>Status:</strong> Ready for Zito review (share 2026-11-27)   <strong>Date:</strong> 2026-11-27 (updated 2026-12-01 — Jim org/admin principles; offline map tiles demo note)   <strong>Related:</strong> <a href="#/glossary">glossary</a> · <a href="#/">rules</a> · <a href="#/clarifications">zito-clarifications</a> · <a href="#/decisions">client-decisions</a> · <a href="#/environments">environments</a> (staging Base URL / Health) · <a href="#/org">org-control-hierarchy</a> · <a href="#/mapbox">maps Google vs Mapbox</a> · <a href="#/mapbox">offline map download demo</a></p>
+<hr>
+<h2>1. Purpose</h2>
+<p>Record which system owns which data and integration concerns for the Door-to-Door (DTD) MVP so Flutter, backend, ZiP, and Beck work against a shared model before feature milestones.</p>
+<hr>
+<h2>2. Systems in scope</h2>
+<table>
+<thead><tr><th>System</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><strong>DTD Flutter app</strong></td><td>Field UI (reps / managers); talks to DTD backend</td></tr>
+<tr><td><strong>DTD backend</strong></td><td>Nest API; <strong>DTD Postgres</strong> planned for operational data (not iDempiere)</td></tr>
+<tr><td><strong>ZiP (Zito Portal)</strong></td><td>Extended/modified iDempiere — authoritative ERP for users, customers, products, pricing, orders, appointments</td></tr>
+<tr><td><strong>Beck</strong></td><td>Campaign / eligibility input; consumes outbound visit/sale field events</td></tr>
+</tbody></table>
+<hr>
+<h2>3. Data ownership</h2>
+<table>
+<thead><tr><th>Concern</th><th>System of record</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>User login identity (username / password)</td><td><strong>ZiP / AD_User</strong></td><td>CSR-style; authenticate via Zito portal APIs. OIDC not implemented yet</td></tr>
+<tr><td>DTD Role / who may use the field app</td><td><strong>ZiP</strong> (DTD Role) + DTD session context</td><td>Staging DTD Role + test user provided by Leeanne</td></tr>
+<tr><td>Session after login (JWT, refresh, me, logout)</td><td><strong>DTD backend</strong></td><td>Portal credentials → role/context → JWT</td></tr>
+<tr><td>Manager ↔ reps ↔ territories/addresses (org roster + reassignment)</td><td><strong>DTD Postgres</strong> (planned)</td><td><strong>Client decided 2026-11-27:</strong> owned/managed in DTD. <strong>DTD path (2026-11-30):</strong> ZiP = <strong>login/auth only</strong> for app users (no ZiP ERP functions for DTD reps in-app). <strong>Jim 2026-12-01:</strong> managers self-serve own reps/assignments; Zito full visibility + admin; keep assignment/sales history; light <strong>admin before production</strong> (<strong>D-10</strong>); keep admin simple. See <a href="#/decisions">client-decisions</a> · <a href="#/admin">draft ask</a></td></tr>
+<tr><td>Light DTD admin (roster CRUD, ZiP auth link, deactivate)</td><td><strong>DTD</strong> (before production)</td><td>Jim Option A + 2026-12-01 principles; M2 may seed (<strong>D-07</strong>); Leeanne + Nick detailed Qs pending</td></tr>
+</tbody></table>
+<p>| Contractors, reps (<code>AD_User_ID</code> keys), territory codes, assignment events | <strong>DTD Postgres</strong> (planned) | Schema not applied yet — current build is auth without DTD DB; <code>AD_User_ID</code> still links login identity to ZiP |</p>
+<p>| Visits, corrections, sync events | <strong>DTD Postgres</strong> (planned) | Not in use yet |</p>
+<p>| External ID mappings (<code>dtd_request_id</code> ↔ ZiP entities) | <strong>DTD Postgres</strong> (planned) | Bridge keys; not implemented yet |</p>
+<p>| Customer master, matching | <strong>ZiP</strong> | Route TBD in integration matrix |</p>
+<p>| Serviceability, products, pricing | <strong>ZiP</strong> | Authoritative for sale path |</p>
+<p>| Order creation | <strong>ZiP</strong> | Idempotent order path TBD in matrix |</p>
+<p>| Appointment booking / <strong>rescheduling</strong> | <strong>ZiP</strong> (reuse or narrow OSGi) | In MVP; path confirmed in matrix |</p>
+<p>| Campaign / eligibility / suppression | <strong>Beck</strong> → DTD | Contract requested 2026-11-26; awaiting schemas |</p>
+<p>| Outbound visit / sale events | <strong>DTD</strong> → <strong>Beck</strong> | Same; stable correlation id + retry TBD with Beck |</p>
+<p>| Missing-address exception | <strong>DTD</strong> capture · <strong>Zito</strong> validation | Clarification accepted; no new approval module |</p>
+<p>| Customer legal forms | <strong>Existing Zito forms & delivery</strong> | M5; no new document system |</p>
+<hr>
+<h2>4. Authentication decision (current)</h2>
+<ol>
+<li>Username / password (ZiP-style).  </li>
+<li>DTD backend validates via Zito portal / OSGi credentials → role/context selection → <strong>JWT</strong>.  </li>
+<li>Endpoints: login, select context, refresh, me, logout, health.  </li>
+<li><strong>As of 2026-11-27 (today’s work treated complete for handoff):</strong> Nest auth deployed to <strong>staging</strong>; Flutter app wired to staging auth for integration/testing with the DTD test role.  </li>
+<li>OIDC: not used until client implements it.  </li>
+<li>No DTD database required for this auth path.</li>
+</ol>
+<hr>
+<h2>5. Integration routing (M1)</h2>
+<p>Each required ZiP capability must be recorded in the <strong>integration decision matrix</strong> as:</p>
+<ul>
+<li>reuse existing WS/API, or  </li>
+<li>Nest-owned operation, or  </li>
+<li>new narrow OSGi transaction  </li>
+</ul>
+<p><strong>Must include:</strong> authentication, customer matching, serviceability, products/pricing, order creation, appointment booking, <strong>rescheduling</strong>.</p>
+<table>
+<thead><tr><th>Capability</th><th>Route (current)</th></tr></thead>
+<tbody>
+<tr><td>Authentication</td><td><strong>Confirmed</strong> — Zito portal APIs via Nest (CSR pattern)</td></tr>
+<tr><td>Customer matching</td><td>TBD</td></tr>
+<tr><td>Serviceability</td><td>TBD</td></tr>
+<tr><td>Products / pricing</td><td>TBD</td></tr>
+<tr><td>Order creation</td><td>TBD</td></tr>
+<tr><td>Appointment booking</td><td>TBD</td></tr>
+<tr><td>Rescheduling</td><td>TBD (reuse ZiP or narrow OSGi)</td></tr>
+</tbody></table>
+<p><em>Completing the TBD rows remains an M1 exit item.</em></p>
+<hr>
+<h2>6. Explicit non-ownership (MVP)</h2>
+<p>DTD MVP does <strong>not</strong> own: advanced territory drawing, automatic workload balancing, commissions, campaign authoring, historical FieldOS migration, advanced dashboards, or a new document-management system.</p>
+<hr>
+<h2>7. Progress vs open items</h2>
+<h3>Done / in place for M1 foundation (auth track)</h3>
+<ul>
+<li>Flutter clickable journey reviewed by client  </li>
+<li>Auth design agreed (username/password + DTD Role)  </li>
+<li>Backend auth service + staging deploy + Flutter staging login integration  </li>
+<li>This architecture / ownership draft for Zito review  </li>
+</ul>
+<h3>Still open</h3>
+<table>
+<thead><tr><th>Item</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td>ZiP integration decision matrix (all TBD rows + reschedule)</td><td>Backend + Zito tech</td></tr>
+<tr><td>Versioned Beck in/out schemas + retry policy</td><td>Awaiting Leeanne/Beck (ask sent)</td></tr>
+<tr><td>DTD Postgres schema / migrations (M1-B02)</td><td>Backend</td></tr>
+<tr><td>Contractor boundary proof at API</td><td>Backend + QA (needs DTD data model)</td></tr>
+<tr><td>Map provider (Google Maps vs Mapbox)</td><td>CodesOrbit recommends <strong>Mapbox</strong> → James / Leeanne confirm (<strong>D-02</strong>); see <a href="#/mapbox">maps R&D</a></td></tr>
+<tr><td>Offline basemap tiles / territory packs (Mapbox TileStore)</td><td><strong>Demo path</strong> (Faisal → Uzair): home card when pack missing → background download + notify; homes for territory → local DB if missing (<a href="#/mapbox">demo</a>). <strong>Not</strong> M2 exit; product still confirms offline basemap requirement. Pack geography open (<strong>D-14</strong> / <strong>R-01</strong>). Packs = <strong>basemap only</strong> — not turn-by-turn</td></tr>
+<tr><td>Turn-by-turn navigation</td><td><strong>Out of app</strong> — deep-link to <strong>Google Maps / Apple Maps</strong> (clarifications M2-F03 launch-to-navigation). <strong>Mapbox Navigation SDK</strong> / offline in-app TBT <strong>out of scope</strong> (possible later with Routing tiles + Navigation SKU; <strong>not feasible</strong> for current plan) — <a href="#/mapbox">maps R&D</a> · RAID <strong>A-06</strong> / <strong>R-07</strong></td></tr>
+<tr><td>Territory homes / addresses for offline browse</td><td><strong>DTD Postgres</strong> via backend snapshot/homes APIs → Flutter local store; demo may call a territory-homes pull alongside Mapbox pack</td></tr>
+<tr><td>Production event bus / <code>critical-history</code> audit delivery (NATS JetStream vs Redpanda vs Postgres outbox + Redis Streams / LISTEN-NOTIFY)</td><td><strong>Hold</strong> — Jim year-1 volumes in (<strong>D-12</strong> partial); still need audit retention / access patterns before lock (see <a href="#/critical-history">critical-history-broker</a> · <a href="#/decisions">client-decisions</a> · <a href="#/raid">raid-log</a> · <a href="#/">rules</a>)</td></tr>
+<tr><td>Timezones → sync / cron intervals</td><td><strong>Internal planning</strong> — single-region <strong>deploy</strong> + UTC cron; Jim: field work may span <strong>4 continental US TZs</strong>, peak 3–8pm local, sync storms after offline (see <a href="#/">timezone-sync-cron-planning</a>)</td></tr>
+<tr><td>Light DTD admin milestone / permissions (<strong>D-10</strong>)</td><td><strong>Before production</strong> (Jim principles accepted); detailed Qs → Leeanne + Nick + Faisal (<a href="#/decisions">client-decisions 2026-12-01</a> · <a href="#/admin">draft ask</a>)</td></tr>
+</tbody></table>
+<h3>Closed / accepted (commitment kept)</h3>
+<table>
+<thead><tr><th>Item</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Ease-of-use check with a real DTD rep on the journey</td><td>Closed — M1. Walkthrough reviewed; client no blocking UX issues; CodesOrbit confirms. (Was Demo/UAT clarification — not a new feature.)</td></tr>
+</tbody></table>
+<hr>
+<h2>8. Handover / acceptance</h2>
+<table>
+<thead><tr><th>Step</th><th>Who</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Share this record</td><td>Faisal → Leeanne / James</td><td>Mattermost + this file</td></tr>
+<tr><td>Acknowledge ownership model</td><td>Zito</td><td>Written ack</td></tr>
+<tr><td>File as M1 deliverable</td><td>PM</td><td>Library + Documents; M1 exit pack</td></tr>
+<tr><td>Revise when matrix / Beck / DB land</td><td>Backend lead</td><td>Update sections 3–5</td></tr>
+</tbody></table>
+<p><strong>Approvers:</strong> CodesOrbit — Fahad / Faisal · Zito — James / Leeanne  </p>
+    </article>
+</section>
+
+<section data-route="glossary" data-title="Glossary" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Glossary</h1>
+      <p>Shared terminology (DTD, ZiP, Beck, …) · Source: <code>glossary.md</code></p>
+    </div>
+    <article class="panel">
+<h1>Zito — Common terminology</h1>
+<table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>DTD</strong></td><td>Door-to-Door app — field sales / inspections & dispositions (Flutter + backend)</td></tr>
+<tr><td><strong>Contractor</strong></td><td>Org <strong>boundary</strong> unit in DTD (company/vendor). Managers and reps belong under it. Not a field-app login role.</td></tr>
+<tr><td><strong>Contractor manager</strong></td><td>DTD app user under one contractor; manages that contractor’s reps and territory assignments (self-serve; no routine Zito intervention — Jim 2026-12-01)</td></tr>
+<tr><td><strong>Rep</strong></td><td>DTD field user under one contractor; works assigned territories/addresses</td></tr>
+<tr><td><strong>DTD Admin</strong></td><td>Light dashboard operator (Option A / <strong>D-10</strong>) for contractor/user CRUD, membership, ZiP <strong>auth</strong> link, territory assign, deactivate-with-history. Must be available <strong>before production</strong> (Jim). Not the same as Zito CSR.</td></tr>
+<tr><td><strong>Zito CSR</strong></td><td>Customer Service / admin panel built by CodesOrbit on top of ZiP (separate from DTD Admin)</td></tr>
+<tr><td><strong>ZiP</strong></td><td>Zito Portal — Zito’s extended/modified <strong>iDempiere</strong> ERP. For DTD field users: <strong>login/auth only</strong> (no ZiP ERP functions in the DTD app path)</td></tr>
+<tr><td><strong>iDempiere</strong></td><td>Open-source ERP that ZiP is based on</td></tr>
+<tr><td><strong>Beck</strong></td><td>Analytics / campaign side (eligibility in, visit/sale events out)</td></tr>
+<tr><td><strong>OSGi</strong></td><td>ZiP/iDempiere plugin layer used for some server transactions</td></tr>
+<tr><td><strong>AD_User</strong></td><td>iDempiere/ZiP user identity (login principal)</td></tr>
+<tr><td><strong>backend</strong></td><td>CodesOrbit API layer for DTD (client-facing: say “backend”, not Nest)</td></tr>
+<tr><td><strong>critical-history</strong></td><td>Immutable who/what/when history for reassignment, roster/admin changes, deactivate, territory assignment (and sales history on reassignment)</td></tr>
+</tbody></table>
+    </article>
+</section>
+
+<section data-route="environments" data-title="Environments" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Environments</h1>
+      <p>Staging backend URL / health for the field app · Source: <code>environments.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — Environments</h1>
+<p>Staging URLs and deploy notes for the DTD Sales API (field app backend). Client-facing copy says “backend” not Nest.</p>
+<p><strong>Related:</strong> <a href="#/architecture">architecture / data ownership</a> · <a href="#/decisions">client-decisions</a></p>
+<hr>
+<h2>Staging</h2>
+<table>
+<thead><tr><th></th><th></th></tr></thead>
+<tbody>
+<tr><td><strong>Base URL</strong></td><td><code>http://zipsand-csr-staging-base.zito.media/dtd-api</code></td></tr>
+<tr><td><strong>Health</strong></td><td><code>http://zipsand-csr-staging-base.zito.media/dtd-api/health</code></td></tr>
+</tbody></table>
+<p><strong>Setup:</strong> Same pattern as the CSR API — systemd service + Apache reverse proxy.</p>
+<p><strong>Source:</strong> DTD Sales API from repo <code>dtd-sales-app-flutter</code>, backend branch (deployed by Ahmad Imran, 2026-11-26).</p>
+<p><strong>Flutter:</strong> Point the app at the <strong>Base URL</strong> above for staging integration (auth wiring next — Uzair).</p>
+<p><strong>Observability:</strong> OpenTelemetry is <strong>production-intent / decision-table only</strong> — <strong>not</strong> on staging now. <strong>PII excluded</strong> from OTel telemetry. See <a href="#/decisions">client-decisions</a> (2026-11-30 OTel) · RAID <strong>D-11</strong>.</p>
+<p><strong>Mattermost:</strong> <a href="https://mattermost.codesorbit.com/codesorbit/pl/c1ftxukxhty3mg8zs3ow71jyde">staging deploy note</a></p>
+    </article>
+</section>
+
+<section data-route="stakeholders" data-title="Stakeholders" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Stakeholders</h1>
+      <p>Zito and CodesOrbit contacts · Source: <code>stakeholders.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — Stakeholders</h1>
+<h2>Client (Zito)</h2>
+<table>
+<thead><tr><th>Person</th><th>Role (our understanding)</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>James Rigas</td><td>Owner</td><td>Approves plan/scope; clarifications on development plan</td></tr>
+<tr><td>Leeanne Bertrand</td><td>Director</td><td>Day-to-day contact for resources, configuration, walkthrough feedback; detailed admin/org Qs with Faisal</td></tr>
+<tr><td>Nick</td><td>(new to residential-customer-app-review channel, 2026-12-01)</td><td>Jim asked Nick + Leeanne to work detailed admin/provisioning questions with Faisal</td></tr>
+<tr><td>Beck</td><td>Analytics</td><td>Beck integration / visit-sale events / reporting side</td></tr>
+<tr><td>Chad</td><td>Tech (unconfirmed)</td><td>Appears technical; exact ownership TBD</td></tr>
+</tbody></table>
+<h2>CodesOrbit</h2>
+<table>
+<thead><tr><th>Person</th><th>Role</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Fahad</td><td>CEO</td><td>Initial requirements, deal close</td></tr>
+<tr><td>Faisal Naseer</td><td>Project manager</td><td>Client updates, M1 coordination</td></tr>
+<tr><td>Ahmad Imran</td><td>Zito CSR</td><td>CSR work; support to Noman</td></tr>
+<tr><td>Noman</td><td>DTD backend developer</td><td>Nest/backend foundation</td></tr>
+<tr><td>Uzair</td><td>Mobile apps developer</td><td>Flutter / DTD UI</td></tr>
+<tr><td>Muhammad Usman</td><td>QA</td><td>M1 UI test plan / verification</td></tr>
+</tbody></table>
+    </article>
+</section>
+
+<section data-route="raid" data-title="RAID log" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>RAID log</h1>
+      <p>Risks, assumptions, issues, dependencies · Source: <code>raid/raid-log.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — RAID log (global)</h1>
+<p><strong>RAID</strong> = Risks · Assumptions · Issues · Dependencies   Update when status changes. Link from sprint plans by id.</p>
+<table>
+<thead><tr><th>Id</th><th>Type</th><th>Description</th><th>Owner</th><th>Impact</th><th>Sprint / M</th><th>Status</th><th>Mitigation / next step</th></tr></thead>
+<tbody>
+<tr><td>D-01</td><td>Dependency</td><td>Beck inbound/outbound schemas + retry policy</td><td>Leeanne / Beck</td><td>Blocks M2-B05 campaign/suppression fields</td><td>M1→M2</td><td>Open — ask sent 2026-11-26</td><td>Follow up; stub UI flags until contract lands</td></tr>
+<tr><td>D-02</td><td>Dependency</td><td>Map provider decision (Google vs Mapbox) + keys / Firebase-GCP access; James asked ongoing Mapbox cost indication 2026-11-30</td><td>James / Leeanne / DevOps</td><td>Blocks M2-F03 / M2-D01; also blocks offline-map <strong>demo</strong> pack download</td><td>M2</td><td>Open — RND done; CodesOrbit recommends Mapbox; cost reply logged; <strong>demo shown to James 2026-12-01</strong> (downloadable map + markers); awaiting client confirm</td><td>See <a href="#/mapbox">maps-google-vs-mapbox</a> · <a href="#/decisions">client-decisions</a>; provision Mapbox (or interim) keys after confirm; demo: <a href="#/mapbox">offline-map-download-demo</a></td></tr>
+<tr><td>D-03</td><td>Dependency</td><td>ZiP integration matrix (non-auth routes)</td><td>Backend + Chad/Leeanne</td><td>Affects later M2+ ZiP calls (non-org); org roster no longer awaits ZiP list</td><td>M1→M2</td><td>Open</td><td>Complete matrix for non-auth routes; manager↔reps↔territories owned in DTD (client 2026-11-27)</td></tr>
+<tr><td>D-04</td><td>Dependency</td><td>DTD Postgres schema + staging DB</td><td>Backend / Ahmad</td><td>Blocks M2-B01–B04 persistence & offline snapshot</td><td>M2</td><td>Open</td><td>Start schema week 1 of sprint; no DB today (auth-only)</td></tr>
+<tr><td>D-05</td><td>Dependency</td><td>Login role UX decision (post-login picker vs CSR checkbox)</td><td>Leeanne</td><td>Affects Flutter auth shell polish</td><td>M1/M2</td><td>Open — message to client</td><td>Implement after client prefer</td></tr>
+<tr><td>D-06</td><td>Dependency</td><td>Staging Nest URL stable + Flutter env config</td><td>Ahmad / Uzair</td><td>Auth regression for M2</td><td>M1</td><td>Assumed done 26 Nov</td><td>Confirm URL in sprint kickoff</td></tr>
+<tr><td>D-07</td><td>Dependency</td><td>Sample territories / addresses / reps for staging</td><td>Leeanne / Zito</td><td>Needed to demo M2</td><td>M2</td><td>Open</td><td>Seed into <strong>DTD</strong> store (DTD-owned roster); not a ZiP org extract</td></tr>
+<tr><td>D-08</td><td>Dependency</td><td>M2 Manager staging user/role + credentials (reassignment testing)</td><td>Leeanne</td><td>Blocks manager reassignment QA/demo</td><td>M2</td><td>Open — ask logged 2026-11-27</td><td>Follow up; creds private (not in docs); see client-decisions 27 Nov</td></tr>
+<tr><td>D-09</td><td>Dependency</td><td>Device / push notifications — Jim: basic push useful (new assignments, reassignments, scheduled customer follow-up reminders); M2 vs later TBD</td><td>Jim / CodesOrbit</td><td>Milestone fit undecided until spike; full build not committed to M2 yet</td><td>M2 spike → TBD</td><td>Client replied — <strong>spike</strong> (~2d FE+BE + 1d testing) to assess M2 fit; milestone decision after spike</td><td>Run tagged <strong>spike</strong> in M2 sprint docs; decide M2 vs later from spike outcome; see client-decisions push section · <a href="sprints/m2/sprint-2026-11-30-m2-territories.md#spike-push-notifications-d-09">sprint spike</a></td></tr>
+<tr><td>D-10</td><td>Dependency</td><td>Light DTD admin (Option A) — contractors/users CRUD + deactivate (keep visit/sales history), membership, ZiP auth link, territory assignments; managers self-serve own reps; Zito full visibility/admin across contractors</td><td>Leeanne + Nick + Faisal (detailed Qs / permissions); Jim principles</td><td><strong>Must be available before production</strong> (Jim 2026-12-01); M2 may still seed (<strong>D-07</strong>) for field-app flows</td><td>Pre-production (milestone TBD with Leeanne/Nick)</td><td>Option A + <strong>Jim principles accepted</strong>; detailed Qs pending Leeanne/Nick</td><td>Drive numbered Qs with Leeanne/Nick quickly; schedule admin before prod; keep org simple; history on reassignment; minimize duplicate entry — see client-decisions 2026-12-01 · draft ask · org-control-hierarchy</td></tr>
+<tr><td>D-11</td><td>Dependency</td><td>OpenTelemetry on DTD backend — <strong>production-intent / decision-table only</strong> (not staging now); <strong>PII excluded</strong> from telemetry</td><td>Client R&D / CodesOrbit</td><td>OTel logged for prod planning only — not a staging prerequisite; PII excluded; client may reply on sink/retention/egress or skip</td><td>Prod planning</td><td>Open — logged 2026-11-30; staging OTel not required; PII excluded</td><td>Optional client R&D (sink/retention/egress) or skip; PII must stay out of spans/metrics; see client-decisions 30 Nov (OTel)</td></tr>
+<tr><td>D-12</td><td>Dependency</td><td>Capacity planning — year-1 volumes / sync shape / geography</td><td>Jim (volumes); Leeanne may supplement; CodesOrbit</td><td>Informs sync design, field-hour & map planning, ops baselines; event-bus still needs retention/access guidance</td><td>Prod planning / M2+</td><td><strong>Partial</strong> — Jim replied 2026-11-30 (~50 reps, peak 10–15≤20 concurrent, 3–5 managers, 30–40 visits & 2–5 sales/rep/day, 4 US TZs, peak 3–8pm local, multi-hour offline + concurrent reconnect sync, design for growth; all reps via contractors)</td><td>Apply Jim baseline; wait Leeanne if any modify; size for sync storms; retention/access still open for bus lock — see <a href="#/critical-history">critical-history-broker</a> · client-decisions 30 Nov (capacity) · <a href="#/">timezone-sync-cron</a></td></tr>
+<tr><td>D-13</td><td>Dependency</td><td>Concurrent manager reassignment vs offline rep snapshot — Jim: online-only; soft warning if easy; notify reps on reconnect; preserve offline visit/sales; <strong>CodesOrbit:</strong> after reassignment, <strong>notify other manager(s)</strong> that XYZ reassigned (in-app/push; email/approval TBD in draft ask)</td><td>Jim / CodesOrbit</td><td>Locks conflict rules, sync UX, manager UX</td><td>M2</td><td>Decided (Jim) + peer-manager notify assumption</td><td>Soft warning; peer-manager notify after change; reconnect notify; preserve visit/sales; confirm email/approval in <a href="#/admin">draft ask</a> · client-decisions · manager-reps R&D</td></tr>
+<tr><td>D-14</td><td>Dependency</td><td>Offline map download <strong>demo</strong> — territory Mapbox pack bounds + homes-for-territory API into local DB (Faisal → Uzair)</td><td>Uzair (Flutter) / Backend (homes API) / Faisal (open Qs)</td><td>Demo path only; not M2 exit. Needs pack geography, homes contract, card-dismiss rule; <strong>size guidance set</strong> (~25–80 MB ideal)</td><td>M2 demo</td><td>Open — size guidance 2026-12-01; bounds/homes/dismiss still open</td><td>See <a href="#/mapbox">offline-map-download-demo</a> section 7 · <a href="#/mapbox">maps R&D</a>; keep separate from M2 assignment-snapshot exit</td></tr>
+<tr><td>R-01</td><td>Risk</td><td>Map offline / rural accuracy expectations</td><td>James raised Mapbox offline</td><td>Scope creep into M2 map</td><td>M2</td><td>Open — demo active</td><td>Keep <strong>M2 exit</strong> to online markers + list + assignment snapshot; offline Mapbox pack is <strong>demo only</strong> (<a href="#/mapbox">offline-map-download-demo</a> · <strong>D-14</strong>); do not expand exit criteria without product confirm</td></tr>
+<tr><td>R-02</td><td>Risk</td><td>Building M2 APIs before Beck contract</td><td>Backend</td><td>Rework on campaign fields</td><td>M2</td><td>Open</td><td>Feature-flag Beck fields; ship core assignment without Beck if delayed</td></tr>
+<tr><td>R-03</td><td>Risk</td><td>Reassignment without clear ZiP vs DTD ownership</td><td>Backend</td><td>Wrong system of record</td><td>M2</td><td>Mitigated — Leeanne 2026-11-27; Jim agree 2026-11-30</td><td>DTD owns manager↔reps↔territories + assignment ops; ZiP = <strong>DTD auth/login only</strong> (no ZiP ERP in DTD app path)</td></tr>
+<tr><td>R-04</td><td>Risk</td><td>Client expects full offline in M2</td><td>Product</td><td>Scope / trust</td><td>M2</td><td>Watch</td><td>M2 exit = approved <strong>assignment snapshot</strong> offline, not full visit/sale offline</td></tr>
+<tr><td>R-05</td><td>Risk</td><td>Building local cache before API contracts stable</td><td>Flutter/Backend</td><td>Rework</td><td>M2</td><td>Mitigated</td><td>Week 1 online APIs; Week 2 snapshot cache (see sprint section 0)</td></tr>
+<tr><td>A-01</td><td>Assumption</td><td>Assignment/territory/address operational data + manager↔reps roster live in <strong>DTD Postgres</strong> (not iDempiere)</td><td>Architecture</td><td>Schema design</td><td>M2</td><td>Confirmed — Leeanne 2026-11-27; Jim 2026-11-30</td><td>DTD-owned roster/org; ZiP login still ties <code>AD_User</code>; see client-decisions / R&D</td></tr>
+<tr><td>A-02</td><td>Assumption</td><td>Staging auth + Flutter login complete as of 26 Nov plan</td><td>PM</td><td>Sprint start</td><td>M2</td><td>Assumed</td><td>Verify at Monday kickoff</td></tr>
+<tr><td>A-03</td><td>Assumption</td><td>M2 weeks 3–4 ≈ one 2-week sprint starting Mon 2026-11-30</td><td>PM</td><td>Planning</td><td>M2</td><td>Assumed</td><td>Adjust if client calendar differs</td></tr>
+<tr><td>A-04</td><td>Assumption</td><td>Year-1 capacity baseline (Jim 2026-11-30): ~50 reps via contractors; peak 10–15≤20 concurrent; 3–5 managers; 30–40 visits & 2–5 sales/rep/day; 4 US TZs; peak 3–8pm local; multi-hour offline + concurrent sync; design for growth</td><td>Jim / Architecture</td><td>Sync, maps, load, event-bus sizing</td><td>Prod / M2+</td><td>Assumed — Leeanne may supplement</td><td>See <strong>D-12</strong> · client-decisions capacity · timezone-sync-cron</td></tr>
+<tr><td>A-05</td><td>Assumption</td><td>Jim org/admin principles (2026-12-01): simple admin; managers self-serve; Zito full visibility/admin; assignment+sales history; minimize duplicate entry; <strong>admin before production</strong></td><td>Jim; Leeanne/Nick may challenge</td><td>Org model, <strong>D-10</strong> timing, schema/audit</td><td>Pre-prod</td><td>Accepted pending detailed Qs</td><td>See client-decisions 2026-12-01 · draft ask · org-control-hierarchy</td></tr>
+<tr><td>A-06</td><td>Assumption</td><td>Turn-by-turn navigation is <strong>out of app</strong> — deep-link to <strong>Google Maps / Apple Maps</strong> (or geo URI); <strong>Mapbox Navigation SDK</strong> (in-app / offline TBT) <strong>not in scope</strong></td><td>Product / Flutter</td><td>Keeps M2-F03 / US-M2-03 as launch-to-external; avoids Navigation SKU + routing-tile packs</td><td>M2+</td><td>Accepted 2026-12-01 (design)</td><td>See <a href="#/mapbox">maps-google-vs-mapbox</a> navigation section · clarifications M2-F03 “launch-to-navigation”</td></tr>
+<tr><td>R-06</td><td>Risk</td><td>Concurrent reconnect sync storms after rural multi-hour offline</td><td>Backend / Flutter</td><td>Spike latency / failed sync at end of field day</td><td>M2+</td><td>Open — Jim flagged</td><td>Size snapshot/incremental APIs for burst; backoff/queue; metrics on sync failures (DO-2)</td></tr>
+<tr><td>R-07</td><td>Risk</td><td>Expectation that Mapbox offline basemap packs also mean <strong>in-app offline turn-by-turn</strong></td><td>Product / client</td><td>Scope / cost / pack-size creep; Navigation SDK + routing tiles</td><td>M2+</td><td>Mitigated — design locked</td><td>Offline Mapbox packs = <strong>basemap only</strong>. TBT stays on native maps apps. Mapbox offline TBT is possible but <strong>not feasible</strong> for current plan (extra effort, larger tiles, separate metering) — <a href="#/mapbox">maps R&D</a></td></tr>
+<tr><td>I-01</td><td>Issue</td><td>Walkthrough had pre-login role select; API is post-login</td><td>Flutter / UX</td><td>Auth UX change</td><td>M1/M2</td><td>Open</td><td>Client decide flow; then Uzair</td></tr>
+<tr><td>I-02</td><td>Issue</td><td>Dispositions / outdoor contrast / offline labeling from walkthrough feedback</td><td>Flutter</td><td>UX debt</td><td>M2</td><td>Open</td><td>Small UX pass early in sprint if capacity</td></tr>
+</tbody></table>
+<p><strong>Types:</strong> R = Risk · A = Assumption · I = Issue · D = Dependency</p>
+    </article>
+</section>
+
+<section data-route="raid-overview" data-title="RAID overview" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>RAID overview</h1>
+      <p>How the global RAID log is maintained · Source: <code>raid/README.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — RAID</h1>
+<p><strong>Recommendation:</strong> Keep <strong>one global RAID</strong> for DTD (<code>raid-log.md</code>), not a separate RAID per sprint.</p>
+<ul>
+<li>Sprint plans link to RAID ids (<code>R-01</code>, <code>A-02</code>, …).</li>
+<li>Each RAID row can note <strong>Sprint</strong> / <strong>Milestone</strong> impact.</li>
+<li>Per-sprint RAID copies go stale and duplicate; a global log stays the source of truth.</li>
+<li>Optional: at sprint start, paste a short “active RAID for this sprint” excerpt into the sprint doc (links only).</li>
+</ul>
+<p>Active log: <a href="#/raid">raid-log.md</a></p>
+    </article>
+</section>
+
+<section data-route="org" data-title="R&amp;D — Org control hierarchy" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>R&amp;D — Org control hierarchy</h1>
+      <p>Contractor boundary; manager and rep roles · Source: <code>rnd/org-control-hierarchy.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — User / org control hierarchy</h1>
+<p><strong>Status:</strong> Locked (client 2026-11-27) + Jim org/admin principles 2026-12-01   <strong>As of:</strong> 2026-12-01   <strong>Audience:</strong> Product, PM, Flutter, backend   <strong>Related:</strong> <a href="#/architecture">architecture / data ownership</a> · <a href="#/manager-reps">manager-reps-territory-access</a> · <a href="#/decisions">client-decisions</a> · RAID <strong>D-10</strong></p>
+<hr>
+<h2>Intro</h2>
+<p>This note states the <strong>requirements-correct</strong> org and control model for Door-to-Door (DTD). <strong>Contractor</strong> is the boundary org unit. Managers and reps belong <strong>under</strong> a contractor; a manager does not sit above contractors as a parent.</p>
+<p>If informal phrasing says “managers manage contractors and assign reps to them,” treat that as incorrect: <strong>contractor is the parent boundary; managers sit under it</strong> and manage that contractor’s reps and territory/address assignments.</p>
+<p><strong>ZiP</strong> = <strong>login / auth only for the DTD app</strong> (username/password → DTD session). DTD does <strong>not</strong> use ZiP ERP functions for reps in this product path. <strong>DTD roster</strong> owns org links (contractor ↔ manager ↔ reps ↔ territories/addresses). <strong>Jim agrees with Leeanne</strong> on that DTD data-ownership posture.</p>
+<p><strong>M2 staging:</strong> seed the roster; no scoped web admin panel required for M2 field-app exit.</p>
+<p><strong>Before production (Jim 2026-12-01):</strong> light DTD admin must be available to operate DTD; contractor managers self-serve own reps/assignments; <strong>Zito</strong> keeps full visibility + admin across contractors; keep assignment/sales history; keep admin simple. Detailed Qs with Leeanne + Nick.</p>
+<hr>
+<h2>1. Org hierarchy</h2>
+<pre><code class="language-mermaid">flowchart TB
+  subgraph zip[&quot;ZiP (DTD auth / login only)&quot;]
+    AD[&quot;AD_User + DTD Role&lt;br/&gt;login principal&quot;]
+  end
+
+  subgraph dtd[&quot;DTD roster (system of record for org links)&quot;]
+    C[&quot;Contractor&lt;br/&gt;(boundary org unit)&quot;]
+    M[&quot;Manager&lt;br/&gt;belongs to contractor&quot;]
+    R1[&quot;Rep A&quot;]
+    R2[&quot;Rep B&quot;]
+    T[&quot;Territories / address groups&quot;]
+  end
+
+  AD -.-&gt;|login identity only| M
+  AD -.-&gt;|login identity only| R1
+  AD -.-&gt;|login identity only| R2
+
+  C --&gt; M
+  C --&gt; R1
+  C --&gt; R2
+  R1 --&gt; T
+  R2 --&gt; T
+  M --&gt;|sees / reassigns within contractor| R1
+  M --&gt;|sees / reassigns within contractor| R2</code></pre>
+<p><strong>Reading tip:</strong> Edges from contractor down to manager and reps are membership. Manager → rep edges are <strong>control within the same contractor</strong>, not a separate parent org above contractors.</p>
+<hr>
+<h2>2. Control / assignment flow (who can do what)</h2>
+<pre><code class="language-mermaid">flowchart LR
+  subgraph actors[&quot;Actors&quot;]
+    Mgr[&quot;Manager&quot;]
+    Rep[&quot;Rep&quot;]
+    Seed[&quot;Ops / seed&lt;br/&gt;(M2 staging)&quot;]
+  end
+
+  subgraph actions[&quot;DTD-owned actions&quot;]
+    SeeReps[&quot;See contractor&#x27;s reps&quot;]
+    Reassign[&quot;Reassign territory / address&lt;br/&gt;(effective date + reason + audit)&quot;]
+    OwnWork[&quot;Own territories / addresses&lt;br/&gt;field visits &amp; sales&quot;]
+    SeedRoster[&quot;Seed contractor / manager / rep / territory links&quot;]
+  end
+
+  Mgr --&gt; SeeReps
+  Mgr --&gt; Reassign
+  Rep --&gt; OwnWork
+  Seed --&gt; SeedRoster
+
+  SeeReps -.-&gt;|scoped to same contractor| Boundary[&quot;Contractor boundary&quot;]
+  Reassign -.-&gt;|target rep must be same contractor| Boundary</code></pre>
+<table>
+<thead><tr><th>Actor</th><th>Control scope</th></tr></thead>
+<tbody>
+<tr><td><strong>Contractor</strong></td><td>Boundary: all managers, reps, and assignments for that unit stay inside it</td></tr>
+<tr><td><strong>Manager</strong></td><td>Under one contractor; sees that contractor’s reps; reassigns territories/addresses among those reps</td></tr>
+<tr><td><strong>Rep</strong></td><td>Under one contractor; owns assigned territories/addresses; does field work</td></tr>
+<tr><td><strong>ZiP user</strong></td><td>Authenticates; may use DTD only with DTD Role; does <strong>not</strong> define org roster</td></tr>
+<tr><td><strong>M2 seed / ops</strong></td><td>Populate staging roster for field-app exit; no scoped web admin required in M2</td></tr>
+<tr><td><strong>DTD Admin (before production)</strong></td><td>Light admin (<strong>D-10</strong>): CRUD contractors/users, membership, ZiP auth link, territory assign; keep history; minimize duplicate entry</td></tr>
+<tr><td><strong>Zito (cross-contractor)</strong></td><td>Full visibility + admin control across all contractors / reps / territories / sales (Jim 2026-12-01) — productized admin surface before production</td></tr>
+</tbody></table>
+<hr>
+<h2>3. Rules — can / cannot</h2>
+<h3>Can</h3>
+<ul>
+<li>A <strong>manager</strong> belongs to a <strong>contractor</strong> and manages that contractor’s <strong>reps</strong> (list them; reassign territories/addresses with effective date, reason, and audit).</li>
+<li>A <strong>rep</strong> belongs to a <strong>contractor</strong>, owns territories/addresses, and performs field work inside those assignments.</li>
+<li><strong>DTD</strong> stores and maintains org links: contractor ↔ manager ↔ reps ↔ territories/addresses.</li>
+<li><strong>ZiP</strong> authenticates the user (<code>AD_User</code> + DTD Role) for <strong>DTD login only</strong> — no ZiP ERP functions for DTD reps in-app.</li>
+<li><strong>Backend</strong> enforces contractor boundary on every reassignment (never trust client-only target lists).</li>
+<li><strong>M2 staging</strong> uses a <strong>seeded</strong> roster for pilot (e.g. one contractor, manager, ≥2 reps, territories/addresses).</li>
+<li><strong>Contractor managers</strong> manage their own reps + territory assignments <strong>without routine Zito intervention</strong> (Jim principle).</li>
+<li><strong>Zito</strong> retains <strong>full visibility + admin</strong> across contractors (Jim principle); light <strong>DTD admin before production</strong> (<strong>D-10</strong>).</li>
+<li>Reassignment / deactivate keep <strong>territory-assignment and sales history</strong> (<code>critical-history</code>).</li>
+</ul>
+<h3>Cannot</h3>
+<ul>
+<li>A manager does <strong>not</strong> “manage contractors” as a parent of contractor orgs.</li>
+<li>A manager <strong>cannot</strong> see or reassign another contractor’s reps, territories, or addresses.</li>
+<li>A rep <strong>cannot</strong> enumerate other contractors’ reps or reassign work outside their role.</li>
+<li><strong>ZiP</strong> does <strong>not</strong> own or list the DTD team/territory org roster.</li>
+<li><strong>M2 field-app exit</strong> does <strong>not</strong> require the scoped web admin panel (seed only) — but admin <strong>must</strong> land <strong>before production</strong>.</li>
+<li>Rely on ongoing CodesOrbit seed for day-to-day joiners/leavers after admin lands (Jim: minimize unnecessary admin / duplicate entry).</li>
+</ul>
+<hr>
+<h2>4. Ownership reminder (one line)</h2>
+<table>
+<thead><tr><th>Concern</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td>Login identity (auth only) for DTD app users</td><td><strong>ZiP</strong></td></tr>
+<tr><td>Contractor / manager / rep / territory-address org links + reassignment</td><td><strong>DTD</strong></td></tr>
+</tbody></table>
+<p>Full matrix: <a href="#/architecture">architecture-data-ownership</a>. Rationale and M2 build sketch: <a href="#/manager-reps">manager-reps-territory-access</a>. Decision log: <a href="#/decisions">client-decisions</a>.</p>
+<hr>
+<h2>5. Version</h2>
+<table>
+<thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>0.1</td><td>2026-11-27</td><td>Initial locked hierarchy + control flow from client decisions; contractor = parent boundary</td></tr>
+<tr><td>0.2</td><td>2026-12-01</td><td>Jim org/admin principles: simple admin; manager self-serve; Zito full visibility; history; <strong>admin before production</strong> (<strong>D-10</strong>)</td></tr>
+</tbody></table>
+    </article>
+</section>
+
+<section data-route="manager-reps" data-title="R&amp;D — Manager / reps / territories" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>R&amp;D — Manager / reps / territories</h1>
+      <p>DTD-owned roster; ZiP auth; reassignment · Source: <code>rnd/manager-reps-territory-access.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD R&D — Manager / reps / territories access (M2 org roster)</h1>
+<p><strong>Status:</strong> Decided (2026-11-27) — DTD owns manager ↔ reps ↔ territories/addresses roster and reassignment; ZiP = <strong>DTD login/auth only</strong> (no ZiP ERP functions for DTD reps in-app). <strong>Jim agrees with Leeanne</strong> on DTD data ownership. <strong>Jim org/admin principles 2026-12-01</strong> — see below.   <strong>Date:</strong> 2026-12-01   <strong>Audience:</strong> Client share (product + ops) + Flutter / backend implementation   <strong>Related:</strong> <a href="#/architecture">architecture / data ownership</a> · <a href="#/decisions">client-decisions</a> · <a href="#/">M2 sprint</a> · <a href="#/raid">RAID D-03 / D-07 / D-08 / D-10 / D-13 / R-03 / A-01</a> · <a href="#/glossary">glossary</a></p>
+<hr>
+<h2>Executive summary (client share)</h2>
+<p>M2 needs a <strong>contractor manager</strong> to pick a target <strong>rep</strong> when reassigning a territory or address group — and only within that manager’s <strong>contractor boundary</strong>. High-level requirements already state the manager sees their own contractor’s reps and territory assignments, with no access to another contractor’s data.</p>
+<p><strong>Client decision (2026-11-27):</strong> Manager ↔ reps ↔ territories/addresses (including joiners, leavers, and reassignment) are managed <strong>inside the DTD application</strong>. Historical client wording referenced ZiP for sales-rep ERP access requirements; <strong>DTD product assumption (2026-11-30):</strong> ZiP is used for <strong>DTD login/auth only</strong> — no ZiP ERP functions for DTD reps through this app. <strong>Jim agrees with Leeanne</strong> on DTD data-ownership posture for the roster.</p>
+<p>Login identity still comes from <strong>ZiP</strong> (<code>AD_User</code> + DTD Role). Org structure for M2 is <strong>not</strong> listed or provisioned from ZiP.</p>
+<table>
+<thead><tr><th>Approach</th><th>What it does</th><th>Fit after client decision</th></tr></thead>
+<tbody>
+<tr><td><strong>A. Live ZiP API</strong> (org list)</td><td>Backend asks ZiP on each manager “list my reps / territories”</td><td><strong>Not chosen</strong> for manager/rep/territory management</td></tr>
+<tr><td><strong>B. Cron / batch sync from ZiP</strong></td><td>Scheduled pull of org roster from ZiP into DTD</td><td><strong>Not chosen</strong> as org SoR; obsolete for M2 roster path</td></tr>
+<tr><td><strong>C. SCIM provisioning</strong></td><td>IdP pushes user/group changes into DTD</td><td>Not required for M2 org roster; revisit only if Zito later standardizes IdP</td></tr>
+<tr><td><strong>D. DTD-owned roster</strong> (chosen)</td><td>DTD Postgres holds contractor / manager / rep / territory links; managers maintain assignments in DTD</td><td><strong>Chosen path</strong> for M2</td></tr>
+</tbody></table>
+<p><strong>Recommendation (locked):</strong> Build and maintain the contractor manager ↔ reps ↔ territories roster <strong>in DTD</strong>. Do <strong>not</strong> wait on a ZiP live list or extract for org structure. Keep ZiP for <strong>DTD auth/login only</strong>. Assignment <strong>operations</strong> (effective-dated reassignment + audit) stay in DTD as already planned.</p>
+<p>Commercial amounts are intentionally omitted.</p>
+<hr>
+<h2>1. Purpose (historical ask → decision)</h2>
+<p>Originally CodesOrbit asked whether ZiP could list reps under a contractor / related territories, and preferred discovering a live ZiP list (Option A) or thin cron sync (Option B).</p>
+<p><strong>Client reply:</strong> Scope review concluded this should be managed inside DTD; ZiP covers sales-rep ERP data access only.</p>
+<p><strong>Closed for M2 org structure:</strong> “Confirm with Ahmad whether ZiP can list reps under contractor” — no longer the path for roster/org. Identity still authenticates via ZiP <code>AD_User</code>.</p>
+<p>This note supports RAID <strong>D-03</strong> (remaining non-auth ZiP matrix), <strong>D-07</strong> (DTD seed reps/territories), <strong>D-08</strong> (manager staging user), <strong>R-03</strong> / <strong>A-01</strong> (DTD owns roster + assignment ops).</p>
+<p><strong>Out of scope for this R&D:</strong> Full HR/IdP rollout; commissions/settlement rosters; advanced territory polygon editing; Zito-wide manager cross-contractor dashboards beyond MVP isolation rules.</p>
+<hr>
+<h2>2. Product need (manager UX + authz)</h2>
+<p>From high-level requirements and the M2 sprint:</p>
+<table>
+<thead><tr><th>Actor</th><th>Must be able to</th><th>Must not</th></tr></thead>
+<tbody>
+<tr><td><strong>Contractor manager</strong></td><td>See own contractor’s <strong>reps</strong>; reassign territory / address group to a rep; require effective date + reason</td><td>See or reassign another contractor’s data</td></tr>
+<tr><td><strong>Rep</strong></td><td>See own assignments</td><td>Enumerate other contractors’ reps</td></tr>
+<tr><td><strong>Zito sales management</strong> (later / broader)</td><td>Cross-contractor visibility as authorized</td><td>Bypass audit on assignment changes</td></tr>
+</tbody></table>
+<p><strong>Minimum data for M2 manager picker</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Stable user id (ZiP <code>AD_User_ID</code> or agreed Rep ID)</td><td>Reassignment target; audit; sale attribution; login tie</td></tr>
+<tr><td>Display name</td><td>Manager UI</td></tr>
+<tr><td>Active / DTD-eligible flag</td><td>Hide disabled users</td></tr>
+<tr><td>Contractor id</td><td>Boundary checks</td></tr>
+<tr><td>Optional: current territory codes</td><td>Helps picker / workload view; assignment detail still from DTD</td></tr>
+</tbody></table>
+<p>Territory <strong>assignment history</strong> (effective-dated events, prior visit history for the new assignee) remains a <strong>DTD</strong> concern. Joiner/leaver/territory changes are applied in DTD’s own store (admin/manager flows), not awaited from a ZiP org feed.</p>
+<hr>
+<h2>3. Ownership split (locked)</h2>
+<table>
+<thead><tr><th>Concern</th><th>System of record</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Login identity, password, DTD Role</td><td><strong>ZiP</strong></td><td><strong>Auth only</strong> for DTD app login — no ZiP ERP functions in DTD</td></tr>
+<tr><td>Org membership: manager ↔ contractor ↔ reps</td><td><strong>DTD</strong></td><td>Client decided 2026-11-27; not ZiP-listed</td></tr>
+<tr><td>Territory / address operational roster + reassignment</td><td><strong>DTD Postgres</strong></td><td>Managers maintain in DTD</td></tr>
+<tr><td>Territory <strong>tech-region codes ↔ Beck mapping</strong></td><td>Confirm in Beck/matrix as needed</td><td>Separate from DTD org roster ownership</td></tr>
+<tr><td>Operational <strong>assignments</strong> (who works which addresses when)</td><td><strong>DTD Postgres</strong></td><td>Reassignment + immutable audit</td></tr>
+<tr><td>Visit / sale events</td><td><strong>DTD</strong> → Beck</td><td>Separate from roster</td></tr>
+<tr><td>ZiP ERP / OSGi sales functions for DTD field reps</td><td><strong>Out of DTD app path</strong></td><td>DTD does not call ZiP ERP for rep fieldwork</td></tr>
+</tbody></table>
+<hr>
+<h2>4. Option A — Live ZiP API (org list) — not chosen</h2>
+<p><strong>Idea (historical):</strong> On manager login / reassignment screen, the DTD backend calls ZiP and receives the allowed rep list (and territory list if available).</p>
+<p><strong>Status:</strong> <strong>Obsolete for M2 org structure</strong> after client decision. Do not block M2 on discovering or building a ZiP “list reps under contractor” API.</p>
+<p>Auth still uses ZiP portal APIs; that path is unchanged.</p>
+<hr>
+<h2>5. Option B — Cron / batch sync from ZiP — not chosen for org SoR</h2>
+<p><strong>Idea (historical):</strong> Scheduled pull of contractor/user/territory membership from ZiP into DTD tables.</p>
+<p><strong>Status:</strong> <strong>Not the org system of record.</strong> DTD owns and edits the roster. A future one-way helper import (e.g. seed assist) is optional ops convenience only — not required to justify M2 design.</p>
+<p>Useful tables below still apply to <strong>DTD-side</strong> assignment ops and seed (D-07), independent of ZiP sync.</p>
+<p><strong>Freshness (product) — now a DTD ops concern</strong></p>
+<table>
+<thead><tr><th>Change type</th><th>Guidance for M2</th></tr></thead>
+<tbody>
+<tr><td>Rep deactivated / moved contractor</td><td>Update in DTD roster; hide from old manager picker</td></tr>
+<tr><td>New hire needs reassignment target</td><td>Add in DTD with ZiP <code>AD_User_ID</code> after they can log in</td></tr>
+<tr><td>Territory code rename / map change</td><td>Coordinate with Beck mapping as needed; DTD holds operational codes</td></tr>
+</tbody></table>
+<hr>
+<h2>6. Option C — SCIM (provisioning)</h2>
+<p><strong>Idea:</strong> SCIM or equivalent push so an identity source creates/updates/deactivates users and group membership in DTD.</p>
+<p><strong>Status:</strong> Not required for M2 org roster given DTD-owned management. Park unless Zito later standardizes enterprise provisioning.</p>
+<p><strong>Note:</strong> OIDC for <strong>login</strong> remains deferred until the client implements it. SCIM is <strong>provisioning</strong>, not a substitute for today’s username/password + DTD Role login.</p>
+<hr>
+<h2>7. Chosen path — DTD-owned roster + assignment ops</h2>
+<table>
+<thead><tr><th>Dimension</th><th>Locked approach</th></tr></thead>
+<tbody>
+<tr><td>Org roster (manager / reps / contractor boundary)</td><td><strong>DTD Postgres</strong> + manager/admin UI/API</td></tr>
+<tr><td>Assignment writes (effective date, reason, audit)</td><td><strong>DTD Postgres</strong> — keep <strong>territory-assignment + sales</strong> history</td></tr>
+<tr><td>Login</td><td><strong>ZiP</strong> <code>AD_User</code> + DTD Role</td></tr>
+<tr><td>ZiP role for DTD users</td><td><strong>Auth/login only</strong></td></tr>
+<tr><td>Manager day-to-day</td><td>Self-serve own contractor’s reps + assignments <strong>without routine Zito intervention</strong> (Jim 2026-12-01)</td></tr>
+<tr><td>Zito / Admin</td><td>Full visibility + admin across all contractors; light admin <strong>before production</strong> (<strong>D-10</strong>); keep org/admin <strong>simple</strong>; minimize duplicate entry</td></tr>
+<tr><td>Offline manager reassignment</td><td><strong>Decided (Jim 2026-11-30, D-13)</strong> + CodesOrbit notify: manager reassignment <strong>online-only</strong>; soft concurrent-manager <strong>warning</strong> if easy; <strong>after change, notify other manager(s)</strong> that XYZ reassigned; <strong>notify reps on reconnect</strong> if territory changed offline; <strong>preserve offline visit/sales</strong>; email/approval optional (draft ask)</td></tr>
+<tr><td>Contractor boundary enforcement</td><td>Check DTD roster + assignment write; never trust client-only target list</td></tr>
+</tbody></table>
+<p><strong>M2 implementation sketch</strong></p>
+<ol>
+<li>Manager JWT carries ZiP user id + selected DTD context.  </li>
+<li><code>GET …/managers/me/reps</code> (DTD) → read DTD roster filtered by contractor.  </li>
+<li>Reassignment write validates contractor boundary server-side.  </li>
+<li>Schema tables for <code>contractor</code>, <code>rep</code> (<code>ad_user_id</code>), <code>manager</code> link, <code>territory</code> / address assignment — seed for staging (<strong>D-07</strong>).</li>
+</ol>
+<hr>
+<h2>8. What CodesOrbit builds for M2</h2>
+<ol>
+<li>Schema tables for <code>contractor</code>, <code>rep</code> (<code>ad_user_id</code>), <code>manager</code> link, <code>territory</code> code — populated from <strong>seed/mock</strong> or DTD admin (<strong>D-07</strong>).  </li>
+<li>Reassignment API enforces <strong>contractor_id</strong> on manager session vs target rep.  </li>
+<li>Roster source for org = <strong>DTD</strong> (not <code>zip_live</code> / <code>zip_sync</code> for org structure).  </li>
+<li>Staging <strong>manager</strong> user from Leeanne (<strong>D-08</strong>) for QA.  </li>
+<li>Document joiner/leaver as DTD roster updates (no ZiP org feed lag).</li>
+</ol>
+<hr>
+<h2>9. Remaining open items (narrowed)</h2>
+<p>Org-structure questions for ZiP list/API are <strong>closed</strong>. Still useful:</p>
+<ol>
+<li>Staging pilot: <strong>one contractor, ≥2 reps, manager user</strong> + seed territories/addresses (<strong>D-07</strong> / <strong>D-08</strong>).  </li>
+<li>Non-auth ZiP matrix rows still open (<strong>D-03</strong>) — customer match, serviceability, orders, appointments, etc.  </li>
+<li>Beck territory-code mapping where sale/install path needs it — separate from DTD org roster ownership.  </li>
+<li>Optional later: whether any IdP/SCIM program should provision <em>login-eligible</em> users into DTD (not required to unblock M2).  </li>
+<li>Concurrent reassignment vs offline snapshot — <strong>closed (D-13, Jim 2026-11-30)</strong> + peer-manager notify: online-only; soft warning if easy; <strong>notify other managers</strong> after XYZ reassigns; reconnect notify; preserve offline visit/sales; email/approval TBD in draft ask.  </li>
+<li><strong>D-10 admin before production</strong> — Jim principles accepted; <strong>Leeanne + Nick</strong> still answering detailed provisioning Qs (<a href="#/admin">draft ask</a>).</li>
+</ol>
+<hr>
+<h2>10. Decision path (completed)</h2>
+<ol>
+<li>Client decided DTD manages manager/reps/territories inside the app.  </li>
+<li>Close ZiP-list path for M2 org structure; keep ZiP for <strong>DTD auth only</strong>.  </li>
+<li>Recorded in <a href="#/decisions">client-decisions</a>; RAID <strong>R-03</strong> / <strong>A-01</strong> aligned.  </li>
+<li>Proceed with DTD schema + seed + manager reassignment APIs.  </li>
+<li><strong>D-13 (Jim 2026-11-30):</strong> online-only; soft warning; peer-manager notify after reassignment; reconnect notify; preserve offline visit/sales.</li>
+</ol>
+<hr>
+<h2>11. Version</h2>
+<table>
+<thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>0.1</td><td>2026-11-27</td><td>Initial R&D: manager → reps under contractor + territories; live ZiP API vs cron sync vs SCIM; open questions for Chad/Leeanne</td></tr>
+<tr><td>0.2</td><td>2026-11-27</td><td>Client decided DTD-owned roster/org; Option A/B not chosen for org; ZiP = auth/ERP access only; Ahmad ZiP-list ask closed for M2 org structure</td></tr>
+<tr><td>0.3</td><td>2026-11-30</td><td>Jim agrees with Leeanne on DTD data ownership for roster; push D-09 spike noted in M2 sprint docs</td></tr>
+<tr><td>0.4</td><td>2026-11-30</td><td><strong>D-13 decided (Jim):</strong> manager reassignment online-only; prefer concurrent-manager warning if easy; notify reps on reconnect if territory changed offline; preserve offline visit/sales</td></tr>
+<tr><td>0.5</td><td>2026-11-30</td><td>ZiP = <strong>DTD auth only</strong> (no in-app ZiP ERP for reps); D-13 + <strong>notify other managers</strong> after XYZ reassigns; email/approval optional in draft ask</td></tr>
+<tr><td>0.6</td><td>2026-12-01</td><td>Jim org/admin principles: simple admin; manager self-serve; Zito full visibility; history; <strong>admin before production</strong> (<strong>D-10</strong>); Leeanne/Nick detailed Qs</td></tr>
+</tbody></table>
+    </article>
+</section>
+
+<section data-route="cardinality" data-title="R&amp;D — Manager / rep / territory cardinality" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>R&amp;D — Manager / rep / territory cardinality</h1>
+      <p>How many managers, reps, territories relate · Source: <code>rnd/manager-rep-territory-cardinality.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD R&D — Manager / Sales Rep / Territory DB cardinality</h1>
+<p><strong>Status:</strong> Evidence extract (not a client lock on every edge)   <strong>As of:</strong> 2026-11-30 (Asia/Karachi)   <strong>Audience:</strong> PM, backend schema, Flutter authz   <strong>Related:</strong> <a href="#/org">org-control-hierarchy</a> · <a href="#/manager-reps">manager-reps-territory-access</a> · <a href="#/decisions">client-decisions</a> · <a href="#/architecture">architecture-data-ownership</a> · <a href="#/">M2 sprint</a> · HLR v19 · Minimal Clarifications PDF (task plan + actor flows)</p>
+<p><strong>Extraction rules applied:</strong> Cite evidence; separate <strong>active assignment</strong> from <strong>change-request / reassignment history</strong>; do <strong>not</strong> invent cardinality where sources only describe visibility or ownership; mark <strong>GAP</strong> when silent.</p>
+<hr>
+<h2>1. Verdict (PM)</h2>
+<table>
+<thead><tr><th>Relationship</th><th>Active / membership cardinality (what sources support)</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td><strong>Contractor → Manager</strong></td><td><strong>1:N</strong> (manager under one contractor; contractor may have managers plural)</td><td>High membership; exact “many managers” not numbered</td></tr>
+<tr><td><strong>Contractor → Rep</strong></td><td><strong>1:N</strong> (rep under one contractor)</td><td>High</td></tr>
+<tr><td><strong>Manager → Rep</strong></td><td><strong>Control via contractor, not a separate org edge</strong> — manager sees / reassigns <strong>that contractor’s</strong> reps. No documented exclusive 1:1 manager–rep reporting line.</td><td>High for control scope; <strong>GAP</strong> on subset reporting</td></tr>
+<tr><td><strong>Rep → Territory / address group (active)</strong></td><td><strong>1:N</strong> plausible (rep owns plural territories/addresses; “assignments” plural). Concurrent <strong>shared</strong> territory across two reps <strong>not</strong> stated. Reassignment UX always picks <strong>one</strong> target rep.</td><td>Medium — exclusive active assignee inferred from reassignment wording, <strong>not</strong> labeled 1:1/M:N in docs</td></tr>
+<tr><td><strong>Manager → Territory</strong></td><td><strong>No ownership edge</strong> — managers reassign; they do not “own” territories as SoR</td><td>High</td></tr>
+<tr><td><strong>Territory ↔ Rep over time</strong></td><td><strong>Effective-dated assignment events</strong> (history) independent of address visit history</td><td>High</td></tr>
+</tbody></table>
+<p><strong>Ownership (locked, not cardinality):</strong> DTD Postgres owns contractor / manager / rep / territory–address org links + reassignment; ZiP = login + ERP access only (Leeanne 2026-11-27; Jim agree 2026-11-30).</p>
+<hr>
+<h2>2. Active assignment vs change requests</h2>
+<p>Keep these in separate tables / concepts in the schema. Do not collapse them into one mutable FK without history.</p>
+<table>
+<thead><tr><th>Concern</th><th>What sources say</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td><strong>Active / operational assignment</strong></td><td>Rep works from <strong>current</strong> assigned territories / addresses / approved offline <strong>assignment snapshot</strong>. Dashboard shows <strong>current territory</strong>. Visit/sale work is scoped to the logged-in rep’s assignments.</td><td>HLR: “Sales rep: assigned addresses…”; Clarifications M2-F01 “current territory”; Clarifications actor flow Rep step 1 “authorized contractor and territory <strong>assignments</strong>”; M2 sprint US-M2-01…04</td></tr>
+<tr><td><strong>Change request / reassignment write</strong></td><td>Manager (within contractor) selects a <strong>territory or address group</strong>, <strong>one</strong> authorized target rep, <strong>effective date + reason</strong>; immutable <strong>assignment audit</strong>; address <strong>visit history</strong> stays on the address and is independent of who is currently assigned.</td><td>Clarifications M2-B02/B03, actor flow Contractor Manager steps 3–5; M2 US-M2-05; HLR section 6 “reassignment, time-bound access, overrides with reasons and historical assignment events”; HLR actor/assignment “effective-dated assignment events”</td></tr>
+<tr><td><strong>Admin roster / territory link (before production)</strong></td><td>Light DTD admin (Option A): contractor/user CRUD, membership, ZiP auth link, <strong>territory assignments</strong> — Jim: <strong>before production</strong>; M2 may still <strong>seed</strong> for field app</td><td>client-decisions 2026-11-27 + Jim principles 2026-12-01 (<strong>D-10</strong>); org-control-hierarchy</td></tr>
+</tbody></table>
+<hr>
+<h2>3. Pairwise evidence table</h2>
+<h3>3.1 Contractor ↔ Manager</h3>
+<table>
+<thead><tr><th>Claim</th><th>Cardinality read</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Manager belongs <strong>under</strong> a contractor (not above contractors)</td><td>Manager <strong>N:1</strong> Contractor</td><td><strong>Supported</strong></td><td>org-control-hierarchy: “Managers and reps belong <strong>under</strong> a contractor”; “Manager \</td><td>Under one contractor…”</td></tr>
+<tr><td>Contractor boundary contains managers</td><td>Contractor <strong>1:N</strong> Manager (at least allowed)</td><td><strong>Supported (plural)</strong></td><td>org-control-hierarchy: “all managers, reps, and assignments for that unit”; Can: “A <strong>manager</strong> belongs to a <strong>contractor</strong>”</td></tr>
+<tr><td>Exactly one manager per contractor</td><td>1:1</td><td><strong>GAP</strong></td><td>Pilot seed example is “one contractor, manager, ≥2 reps” (singular manager for seed) — does <strong>not</strong> forbid multiple managers</td></tr>
+</tbody></table>
+<h3>3.2 Contractor ↔ Sales Rep</h3>
+<table>
+<thead><tr><th>Claim</th><th>Cardinality read</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Rep under one contractor</td><td>Rep <strong>N:1</strong> Contractor</td><td><strong>Supported</strong></td><td>org-control-hierarchy: “Rep \</td><td>Under one contractor…”; Clarifications: manager “Login within <strong>one</strong> contractor boundary”; cross-contractor reassignment rejected for contractor manager</td></tr>
+<tr><td>Contractor has multiple reps</td><td>Contractor <strong>1:N</strong> Rep</td><td><strong>Supported</strong></td><td>HLR: “own contractor’s <strong>reps</strong>”; M2 seed “≥2 reps”; org diagram Rep A / Rep B</td></tr>
+</tbody></table>
+<h3>3.3 Manager ↔ Sales Rep</h3>
+<table>
+<thead><tr><th>Claim</th><th>Cardinality read</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Manager lists / controls reps <strong>of the same contractor</strong></td><td>Control <strong>1:N</strong> within contractor (visibility + reassignment targets)</td><td><strong>Supported</strong></td><td>HLR: “Contractor manager: own contractor’s <strong>reps</strong>, territory assignments…”; Clarifications capability matrix: View assigned addresses = <strong>Contractor</strong>; Reassign = <strong>Within contractor</strong>; manager-reps R&D product table</td></tr>
+<tr><td>Explicit manager–rep membership table separate from contractor</td><td>Dedicated M:N or 1:N reporting line</td><td><strong>GAP</strong></td><td>Sources describe “contractor’s reps,” not “reps reporting only to this manager.” Schema sketch says “<code>manager</code> link” without defining exclusivity (<a href="#/manager-reps">manager-reps-territory-access</a> section 7–8)</td></tr>
+<tr><td>Manager can see another contractor’s reps</td><td>—</td><td><strong>Forbidden</strong></td><td>HLR + org-control-hierarchy Cannot list; Clarifications exit: unauthorized cross-contractor reassignment rejected</td></tr>
+</tbody></table>
+<h3>3.4 Sales Rep ↔ Territory / address group</h3>
+<table>
+<thead><tr><th>Claim</th><th>Cardinality read</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>A rep may have multiple assigned territories/addresses at once</td><td>Active Rep <strong>1:N</strong> Territory/address (group)</td><td><strong>Supported (wording)</strong></td><td>org-control-hierarchy: “owns assigned <strong>territories/addresses</strong>”; Clarifications Rep flow: “territory <strong>assignments</strong>” (plural); HLR “assigned addresses”</td></tr>
+<tr><td>Reassignment targets a single rep</td><td>Write picks <strong>one</strong> target rep for a territory / address group</td><td><strong>Supported</strong></td><td>Clarifications: “choose an authorized <strong>target representative</strong>”; M2-F05 / M2-B02 “target contractor/rep”; US-M2-05</td></tr>
+<tr><td>Two reps may hold the <strong>same</strong> territory as concurrent <strong>active</strong> assignees</td><td>Active M:N</td><td><strong>GAP — not stated</strong></td><td>No sentence asserts concurrent multi-rep active ownership of one territory. Do <strong>not</strong> implement shared active turf without client answer</td></tr>
+<tr><td>Territory exclusive to one active rep after reassignment</td><td>Active Territory <strong>N:1</strong> Rep</td><td><strong>Inferred only from reassignment UX</strong> — <strong>not</strong> labeled</td><td>Treat as <strong>open</strong> for DB unique constraint until client confirms</td></tr>
+<tr><td>Assignment history over time</td><td>Temporal events (effective-dated), not overwrite-only</td><td><strong>Supported</strong></td><td>HLR: “effective-dated assignment events”; “historical assignment events”; Clarifications M2-B03 immutable assignment audit; address visit history <strong>independent</strong> of current assignment</td></tr>
+</tbody></table>
+<h3>3.5 Manager ↔ Territory</h3>
+<table>
+<thead><tr><th>Claim</th><th>Cardinality read</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Manager owns territories as org parent</td><td>—</td><td><strong>Not supported</strong></td><td>Hierarchy: contractor is boundary; manager <strong>reassigns</strong> among that contractor’s reps</td></tr>
+<tr><td>Manager may reassign multiple territories/address groups within contractor</td><td>Operational <strong>1:N</strong> control actions</td><td><strong>Supported</strong></td><td>Clarifications “Move territory or addresses”; capability matrix “Reassign territory/addresses … Within contractor”</td></tr>
+</tbody></table>
+<h3>3.6 Cross-contractor (out of M2 contractor-manager model)</h3>
+<table>
+<thead><tr><th>Claim</th><th>Notes</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Zito sales management may reassign <strong>across</strong> contractors</td><td>Later / broader actor — <strong>not</strong> MVP contractor-manager hierarchy</td><td>Clarifications actor flow 9.3; org-control-hierarchy “Later (out of M2)”</td></tr>
+</tbody></table>
+<hr>
+<h2>4. Source coverage checklist</h2>
+<table>
+<thead><tr><th>Source</th><th>Readable?</th><th>Cardinality-relevant yield</th></tr></thead>
+<tbody>
+<tr><td><a href="#/decisions">client-decisions</a></td><td>Yes</td><td><strong>Ownership</strong> lock (DTD roster); admin territory assignments (D-10); <strong>not</strong> numeric 1:1/M:N labels</td></tr>
+<tr><td><a href="#/org">org-control-hierarchy</a></td><td>Yes</td><td>Strongest membership wording (under one contractor; plural territories on rep; control within contractor)</td></tr>
+<tr><td><a href="#/manager-reps">manager-reps-territory-access</a></td><td>Yes</td><td>Roster SoR + reassignment to one target rep; schema sketch names without FK cardinalities</td></tr>
+<tr><td><a href="#/architecture">architecture-data-ownership</a></td><td>Yes</td><td>DTD Postgres owns roster + assignment events; no pairwise cardinality</td></tr>
+<tr><td>HLR v19 (<code>DTD_Sales_Application_High_Level_Requirements_v19.docx</code>)</td><td>Yes (docx extract)</td><td>Role visibility; assignment workflow; effective-dated events; time-bound access</td></tr>
+<tr><td>Project Overview v6</td><td>Yes</td><td>DTD owns field capture and assignments; no Manager–Rep–Territory numbers</td></tr>
+<tr><td>Minimal Clarifications PDF (task plan + actor flows)</td><td>Yes (PDFKit text extract 2026-11-30)</td><td>M2 reassignment to one target; capability matrix; actor flows</td></tr>
+<tr><td>M2 sprint / parallel plan</td><td>Yes</td><td>Stories match Clarifications; seed ≥2 reps; no new cardinality beyond that</td></tr>
+<tr><td>Postgres schema / migrations</td><td><strong>Not present yet</strong></td><td>architecture: schema not applied; cannot verify implemented FKs</td></tr>
+</tbody></table>
+<hr>
+<h2>5. Gaps (do not guess in schema)</h2>
+<ol>
+<li><strong>Concurrent active assignees:</strong> Can two reps have the <strong>same</strong> territory (or address group) <strong>active</strong> at the same effective date?  </li>
+<li><strong>Rep multi-territory:</strong> Confirmed plural wording — confirm whether <strong>all</strong> of a rep’s territories are active simultaneously or only one “current” for UI.  </li>
+<li><strong>Manager count per contractor:</strong> One vs many managers with equal reassignment rights.  </li>
+<li><strong>Manager–rep subset:</strong> Does a manager see <strong>all</strong> contractor reps, or only a reporting subset?  </li>
+<li><strong>Assignment grain:</strong> Territory-only vs address-group vs single address as first-class assignable units (Clarifications/M2 allow territory <strong>or</strong> address group).  </li>
+<li><strong>Time-bound access:</strong> HLR mentions it; M2 stories require effective date + reason — confirm end-date / temporary grant rules for MVP.  </li>
+<li><strong>Physical DB constraints:</strong> No applied DTD schema yet to verify unique indexes or junction tables.</li>
+</ol>
+<hr>
+<h2>6. Draft client questions</h2>
+<ol>
+<li>At any given effective date, may <strong>more than one</strong> sales rep be <strong>actively</strong> assigned the same territory (or same address group)? Or is active assignment always exclusive to one rep?  </li>
+<li>May one sales rep hold <strong>multiple</strong> territories as <strong>concurrent active</strong> assignments (not only sequential history)?  </li>
+<li>Can a contractor have <strong>multiple</strong> managers, each with full reassignment rights over <strong>all</strong> of that contractor’s reps?  </li>
+<li>Should manager visibility be <strong>all reps under the contractor</strong>, or a <strong>named manager↔rep</strong> roster subset?  </li>
+<li>For M2, is the assignable unit always <strong>territory and/or address group</strong> as in the Clarifications actor flow, with single-address reassignment deferred?  </li>
+<li>Does “time-bound access” in HLR require an <strong>end date</strong> on M2 reassignment, or is effective <strong>start</strong> + reason enough for first release?</li>
+</ol>
+<hr>
+<h2>7. Schema implication (non-prescriptive)</h2>
+<p>Until gaps close, prefer modeling that <strong>does not invent</strong> exclusivity:</p>
+<ul>
+<li>Membership: <code>contractor_id</code> on manager and on rep (<strong>N:1</strong>).  </li>
+<li>Active assignment: explicit assignment row(s) with effective dating — <strong>do not</strong> assume M:N concurrent or exclusive unique without client answer to Q1–Q2.  </li>
+<li>Reassignment / audit: append-only change events (<code>critical-history</code>), separate from visit history.  </li>
+<li>Manager→rep picker: filter by <strong>same contractor</strong> until Q4 answers a subset link.</li>
+</ul>
+<hr>
+<h2>8. Version</h2>
+<table>
+<thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
+<tbody>
+<tr><td>0.1</td><td>2026-11-30</td><td>Initial evidence extract from client-decisions, org hierarchy, manager-reps R&D, architecture, HLR v19, Clarifications PDF (PDFKit), M2 sprint; gaps + draft client questions</td></tr>
+</tbody></table>
+    </article>
+</section>
+
+<section data-route="critical-history" data-title="R&amp;D — Critical-history delivery" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>R&amp;D — Critical-history delivery</h1>
+      <p>Audit bus options (gated on capacity / retention) · Source: <code>rnd/critical-history-broker.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD R&D — Critical-history audit delivery (broker / bus choice)</h1>
+<p><strong>Status:</strong> RND open — Jim year-1 volumes landed (<strong>D-12</strong> partial); still wait audit <strong>retention</strong> / history <strong>access patterns</strong> before locking bus   <strong>Date:</strong> 2026-11-30   <strong>Audience:</strong> Backend / DevOps / PM (architecture hold; not a client pricing ask)   <strong>Related:</strong> <a href="#/">rules — <code>critical-history</code></a> · <a href="#/decisions">client-decisions — capacity D-12</a> · <a href="#/raid">RAID D-12</a> · <a href="#/architecture">architecture / data ownership</a></p>
+<hr>
+<h2>Executive summary</h2>
+<p>Ops tagged <strong><code>critical-history</code></strong> (reassignment, roster/admin changes, deactivate, territory assignment) need <strong>durable</strong> who / what / when audit delivery — not only a UI success path.</p>
+<p><strong>Jim capacity (2026-11-30):</strong> ~50 active reps; peak concurrent <strong>10–15 (≤20)</strong>; <strong>3–5</strong> managers; <strong>30–40</strong> visits and <strong>2–5</strong> sales per rep/day; multi-hour offline then <strong>concurrent reconnect sync</strong>; design for <strong>significant growth</strong>. Modest year-1 write QPS for audit fan-out, but <strong>sync storms</strong> and growth matter more than steady-state.</p>
+<p><strong>Do not lock</strong> Kafka vs lightweight queue yet — <strong>retention</strong> and audit <strong>access patterns</strong> still open (Leeanne may also supplement volumes).</p>
+<p>Commercial / pricing amounts are intentionally omitted.</p>
+<hr>
+<h2>1. Decision ask (remaining)</h2>
+<table>
+<thead><tr><th>Need</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Peak / typical field + sync shape</td><td><strong>Received (Jim)</strong> — see client-decisions capacity table</td></tr>
+<tr><td>Read / query access patterns for audit history</td><td><strong>Still open</strong> — affects replay / search vs append-only</td></tr>
+<tr><td>Retention (how long immutable history must stay queryable)</td><td><strong>Still open</strong> — affects stream retention vs Postgres-as-SoR + thin bus</td></tr>
+</tbody></table>
+<p>Until retention / access patterns land (or CodesOrbit documents a provisional pick), treat <strong>production event-bus</strong> selection as <strong>architecture hold</strong>. M2 local audit rows remain unblocked.</p>
+<hr>
+<h2>2. Non-negotiable for <code>critical-history</code></h2>
+<p>From <a href="#/">rules</a>: acceptance is incomplete without <strong>durable</strong> audit/history evidence.</p>
+<table>
+<thead><tr><th>Requirement</th><th>Implication</th></tr></thead>
+<tbody>
+<tr><td>Who / what / when (plus reason / effective date when product requires it)</td><td>Persist authoritative record; bus alone is not enough</td></tr>
+<tr><td>Immutable operational history</td><td>Prefer at-least-once + durable log / outbox over best-effort notify</td></tr>
+<tr><td>QA / DoD evidence</td><td>Reconstructible after process restart</td></tr>
+</tbody></table>
+<p><strong>Pure fire-and-forget brokers are not ideal</strong> for this path: dropped or unacked messages break audit completeness. Prefer durable streams, outbox + consumer ack, or transactional write of the audit row as system of record with a reliable notify side-channel.</p>
+<hr>
+<h2>3. Options (open)</h2>
+<table>
+<thead><tr><th>#</th><th>Option</th><th>Fit</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td><strong>NATS JetStream</strong></td><td>Best <strong>lightweight</strong> durable stream for audit fan-out</td><td>Small ops footprint; JetStream retention/ack suits audit consumers without full Kafka stack</td></tr>
+<tr><td><strong>2</strong></td><td><strong>Redpanda</strong></td><td><strong>Future-proof</strong> Kafka-API compatible bus</td><td>Strong if later workloads need Kafka ecosystem tooling; heavier than JetStream for audit-only today</td></tr>
+<tr><td><strong>3</strong></td><td><strong>Postgres outbox + Redis Streams / LISTEN-NOTIFY</strong></td><td><strong>Strong year-1 fit</strong> on Jim’s modest concurrent QPS</td><td>Audit row (+ outbox) in Postgres is SoR; Redis Streams or <code>LISTEN</code>/<code>NOTIFY</code> for wake-up. Prefer if retention stays in DB; must still handle reconnect sync bursts</td></tr>
+</tbody></table>
+<p>No production option is locked until <strong>retention / access patterns</strong> land (or a provisional CodesOrbit pick is recorded). Year-1 volumes lean lightweight (<strong>3</strong> or <strong>1</strong>); Jim’s growth note argues against a dead-end that cannot scale later.</p>
+<hr>
+<h2>4. What this does <em>not</em> decide</h2>
+<ul>
+<li>M2 can still ship <strong>immutable audit rows</strong> in DTD Postgres for reassignment / history stories tagged <code>critical-history</code> — that local write path is not blocked by this R&D.</li>
+<li>This note only holds the <strong>production delivery / bus</strong> choice (how events leave the write path to consumers, search, or cross-service fans).</li>
+<li>Map provider, OTel sink, and notification channels remain separate RAID items.</li>
+</ul>
+<hr>
+<h2>5. Close criteria</h2>
+<ol>
+<li>~~Client returns year-1 volumes / sync shape~~ — <strong>done (Jim 2026-11-30)</strong>; Leeanne may still supplement.  </li>
+<li>Guidance (or CodesOrbit provisional) on audit <strong>access patterns</strong> and <strong>retention</strong>.  </li>
+<li>CodesOrbit picks option <strong>1 / 2 / 3</strong> (or a documented hybrid) and records it in <a href="#/decisions">client-decisions</a>.  </li>
+<li>Update RAID <strong>D-12</strong> and <a href="#/architecture">architecture-data-ownership</a> “Still open” → decided.  </li>
+<li>Mark this R&D <strong>done</strong> with the locked choice (still no pricing amounts in Project docs).</li>
+</ol>
+    </article>
+</section>
+
+<section data-route="clarifications" data-title="Zito clarifications" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Zito clarifications</h1>
+      <p>Accepted product clarifications · Source: <code>zito-clarifications.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — Zito clarifications (from plan) + CodesOrbit replies</h1>
+<p>Markers in the plan begin with <strong><code>ZITO CLARIFICATION</code></strong>. Source PDF: <a href="client-requirements/Zito_DTD_Minimal_Clarifications_Final_review.pdf">Zito_DTD_Minimal_Clarifications_Final_review.pdf</a>.   Chat acceptance: Fahad → James (~3 weeks ago) on the minimal-clarifications thread.</p>
+<hr>
+<h2>1. ZITO CLARIFICATION | EASE OF USE</h2>
+<p><strong>In plan (near M1):</strong> At the planned M1 clickable-journey review, have an actual DTD rep check that a routine visit and standard sale require minimal taps and typing. Use the existing demo/UAT process; no new feature.</p>
+<p><strong>Fahad reply:</strong> Acceptable. For ease of use, include an actual DTD representative in the M1 clickable-journey review. Specifically validate that a routine visit and standard sale require minimal taps, typing, and duplicate data entry.</p>
+<p><strong>Status:</strong> Closed — M1. Walkthrough build reviewed; client found no blocking UX issues; CodesOrbit confirms.</p>
+<hr>
+<h2>2. ZITO CLARIFICATION | MISSING LOCATIONS</h2>
+<p><strong>In plan (near M3):</strong> Retain the simple missing-address exception already contemplated by M3-F06: address, GPS if available, and a brief note. Zito handles validation separately; no new approval module.</p>
+<p><strong>Fahad reply:</strong> Acceptable. Retain the simple missing-address exception in M3. Rep provides address, GPS when available, and a brief note. Creates an exception for Zito’s separate validation process; does <strong>not</strong> create an authoritative location or require a new approval module.</p>
+<p><strong>Status:</strong> Accepted — M3; exception only, no new approval module.</p>
+<hr>
+<h2>3. ZITO CLARIFICATION | CUSTOMER DOCUMENTS</h2>
+<p><strong>In plan (near M5):</strong> Confirm that the consent and confirmation flow accommodates existing legally required agreement and cancellation-notice procedures. Reuse current forms and delivery methods; no new document system.</p>
+<p><strong>Fahad reply:</strong> Acceptable. M5 consent and confirmation flow will accommodate existing required agreement and cancellation-notice procedures. Reuse current approved forms and delivery methods; no separate document-management system. Zito to provide applicable forms and confirm approved delivery process during interface validation.</p>
+<p><strong>Status:</strong> Accepted — M5; depends on Zito providing forms + delivery process confirmation.</p>
+<hr>
+<h2>Overall (Fahad)</h2>
+<p>These clarifications do not add meaningful development effort and are included within the agreed scope. (Commercial totals omitted from this Project log.)</p>
+    </article>
+</section>
+
+<section data-route="definition-of-done" data-title="Definition of done" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>Definition of done</h1>
+      <p>Shared acceptance bar · Source: <code>definition-of-done.md</code></p>
+    </div>
+    <article class="panel">
+<h1>DTD — Global Definition of Done</h1>
+<p>Applies to all user stories, system stories, and subtasks unless a story explicitly narrows scope.</p>
+<h2>Engineering</h2>
+<ul>
+<li>[ ] Meets stated acceptance criteria</li>
+<li>[ ] Works on <strong>mobile-first</strong> Flutter targets (phone layout primary; tablet/web secondary unless story says otherwise)</li>
+<li>[ ] Contractor/rep <strong>scoping</strong> enforced (no cross-contractor data leaks)</li>
+<li>[ ] Loading / empty / error / offline-aware UI states where the user waits on network or cache</li>
+<li>[ ] No secrets in client; staging/prod config via env</li>
+<li>[ ] API changes: versioned contract + Postman/example updated</li>
+<li>[ ] Reviewed by peer or lead; merged to agreed branch</li>
+</ul>
+<h2>Offline / sync (product rule)</h2>
+<ul>
+<li>[ ] <strong>Read path:</strong> Prefer <strong>local cache</strong> when present; show freshness / last-sync; degrade clearly when stale or missing</li>
+<li>[ ] <strong>Write path (when in scope):</strong> Queue locally with stable ids; sync when online; surface failed/pending items</li>
+<li>[ ] Never imply full offline if only snapshot/cache reads are implemented</li>
+<li>[ ] Sync conflicts/errors visible to the user (or logged + QA-known for stubs)</li>
+</ul>
+<h2>Critical history (when story tagged <code>critical-history</code>)</h2>
+<ul>
+<li>[ ] Durable who / what / when (plus reason / effective date when required)</li>
+<li>[ ] Reassignment / roster / deactivate paths preserve <strong>territory-assignment and sales</strong> history (Jim 2026-12-01)</li>
+</ul>
+<h2>QA / release</h2>
+<ul>
+<li>[ ] QA verified on staging with test roles (or signed exception)</li>
+<li>[ ] No open <strong>Critical/High</strong> defect for this story (see <a href="#/">rules</a>)</li>
+<li>[ ] Demo notes: what is live vs mocked vs cached</li>
+</ul>
+    </article>
+</section>
 
     <footer class="footer">
-      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code>.
+      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under zito/docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code> from web-docs.
     </footer>
   </div>
+
+<script>
+function showRoute() {
+  var raw = (location.hash || "").replace(/^#/, "").replace(/^\//, "");
+  var id = raw || "home";
+  var known = false;
+  document.querySelectorAll("[data-route]").forEach(function (el) {
+    var on = el.getAttribute("data-route") === id;
+    if (on) known = true;
+    el.hidden = !on;
+  });
+  if (!known) {
+    document.querySelectorAll("[data-route]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-route") !== "missing";
+    });
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", showRoute);
+showRoute();
+document.querySelectorAll("[data-tabs]").forEach(function (root) {
+  var tabs = root.querySelectorAll('[role="tab"]');
+  var panels = root.querySelectorAll('[role="tabpanel"]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var panelId = tab.getAttribute("aria-controls");
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      panels.forEach(function (p) { p.hidden = p.id !== panelId; });
+    });
+  });
+});
+</script>
 </body>
 </html>
