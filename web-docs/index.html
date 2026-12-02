@@ -35,6 +35,10 @@
     <div class="grid">
       <a class="card" href="#/mapbox"><h2>Mapbox vs Google Maps</h2><p>Decision, 1 Dec demo, licensing cost, native-maps assumption. Client tab first; R&amp;D second.</p></a><a class="card" href="#/admin"><h2>Admin provisioning &amp; territory assignment</h2><p>Client ask — who uses the app, Admin later, manager assignment rules</p></a><a class="card" href="#/decisions"><h2>Client decisions &amp; chat log</h2><p>Requirements and decisions from Mattermost / client chat</p></a><a class="card" href="#/architecture"><h2>Architecture &amp; data ownership</h2><p>Which system owns what (DTD, ZiP, Beck)</p></a><a class="card" href="#/glossary"><h2>Glossary</h2><p>Shared terminology (DTD, ZiP, Beck, …)</p></a><a class="card" href="#/environments"><h2>Environments</h2><p>Staging backend URL / health for the field app</p></a><a class="card" href="#/stakeholders"><h2>Stakeholders</h2><p>Zito and CodesOrbit contacts</p></a><a class="card" href="#/raid"><h2>RAID log</h2><p>Risks, assumptions, issues, dependencies</p></a><a class="card" href="#/raid-overview"><h2>RAID overview</h2><p>How the global RAID log is maintained</p></a><a class="card" href="#/org"><h2>R&amp;D — Org control hierarchy</h2><p>Contractor boundary; manager and rep roles</p></a><a class="card" href="#/manager-reps"><h2>R&amp;D — Manager / reps / territories</h2><p>DTD-owned roster; ZiP auth; reassignment</p></a><a class="card" href="#/cardinality"><h2>R&amp;D — Manager / rep / territory cardinality</h2><p>How many managers, reps, territories relate</p></a><a class="card" href="#/critical-history"><h2>R&amp;D — Critical-history delivery</h2><p>Audit bus options (gated on capacity / retention)</p></a><a class="card" href="#/clarifications"><h2>Zito clarifications</h2><p>Accepted product clarifications</p></a><a class="card" href="#/definition-of-done"><h2>Definition of done</h2><p>Shared acceptance bar</p></a>
     </div>
+    <h2 class="section-label">BigQuery integration</h2>
+    <div class="grid">
+      <a class="card" href="#/bigquery"><h2>BigQuery integration</h2><p>Beck draft 0.1: daily home list in, events read from the DTD server. Not the final contract.</p></a>
+    </div>
     <h2 class="section-label">Sprints</h2>
     <div class="grid">
       <a class="card" href="#/sprints"><h2>Sprints</h2><p>M1 foundation and M2 territories, assignments, and maps</p></a><a class="card" href="#/m1"><h2>M1 — Foundation</h2><p>Sprint pack: summary and test plan</p></a><a class="card" href="#/m1-summary"><h2>M1 — Sprint summary</h2><p>What M1 finished and what is still open</p></a><a class="card" href="#/m1-test"><h2>M1 — Test plan</h2><p>QA strategy for the foundation milestone</p></a><a class="card" href="#/m2"><h2>M2 — Territories, assignments, maps</h2><p>Current sprint pack, 30 Nov–11 Dec 2026</p></a><a class="card" href="#/m2-plan"><h2>M2 — Sprint plan</h2><p>Rep work queue, manager reassignment, and exit criteria</p></a><a class="card" href="#/m2-parallel"><h2>M2 — Two-week plan</h2><p>Day-by-day plan and client dependency chase</p></a><a class="card" href="#/m2-test"><h2>M2 — Test plan</h2><p>QA strategy for territories, map, and reassignment</p></a><a class="card" href="#/map-demo"><h2>M2 — Offline map demo</h2><p>Downloadable Mapbox territory pack. Not an M2 exit item</p></a>
@@ -506,6 +510,41 @@
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
 <hr>
+<h2 id="2026-12-03-final-outcome-codes-leeanne"><span id="2026-12-03--final-outcome-codes-leeanne"></span>2026-12-03 — Final outcome codes (Leeanne)</h2>
+<p><strong>Client (Leeanne):</strong> Final list of outcome codes, as requested earlier this week.</p>
+<ul>
+<li>Active Customer</li>
+<li>Business</li>
+<li>Competitor</li>
+<li>Follow Up / Go Back</li>
+<li>Gated Community</li>
+<li>Gig Sales</li>
+<li>Homes Passed / Workable Home</li>
+<li>In Contract</li>
+<li>Mega Sale</li>
+<li>Not Hime</li>
+<li>Pending</li>
+<li>Price Concern</li>
+<li>Talk to Spouse</li>
+<li>Vacant</li>
+</ul>
+<p><strong>Our reply (CodesOrbit → Leeanne):</strong> Thanks for the list. Before we lock them in, three confirms:</p>
+<ol>
+<li>Mapping: map current codes directly onto these, and archive old codes that are no longer used?</li>
+<li>Follow-up timing: for codes that need a follow-up, is the default tomorrow, or a date and time the rep chooses?</li>
+<li>Follow-up triggers: confirm which of these outcomes should require a follow-up task.</li>
+</ol>
+<p>A color-coding and follow-up setup was offered for her review. The color table and the proposed follow-up subset were not pasted into this log.</p>
+<p><strong>Already on record (do not treat as this list):</strong> 2026-11-26 asked to expand dispositions to the client reference and named only Vacant and Business. 2026-11-27 locked the color treatment: home list card uses a tinted background and colored text; the sale sheet shows names only. The names in the M1 list were not written down.</p>
+<p><strong>Status:</strong> List received. Not locked. Waiting on Leeanne for mapping, follow-up timing, and which codes require a follow-up. "Not Hime" is logged as sent; confirm the spelling before it is stored (likely "Not Home"). Beck's draft still says he will map this list on his side once the code meanings are stable.</p>
+<hr>
+<h2 id="2026-12-02-beck-data-exchange-draft-v01-bigquery"><span id="2026-12-02--beck-data-exchange-draft-v01-bigquery"></span>2026-12-02 — Beck data exchange draft v0.1 (BigQuery)</h2>
+<p><strong>Beck (to @faisal_naseer):</strong></p>
+<blockquote><p>hi @faisal_naseer , attached is the data exchange between the DTD app and BigQuery (version 0.1): the list of homes I will publish for the app, and the events I will read from it.<br><br>Leeanne confirmed that I will read the events from the DTD server, so you don't need to build sending on your side.<br><br>Please review it and share your comments here.</p></blockquote>
+<p><strong>File:</strong> <code>beck/2026-12-02-dtd-data-exchange-draft-v0.1.md</code> (draft for discussion, not the final contract).</p>
+<p><strong>What the draft says:</strong> Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in <code>sequence</code> order, plus a daily count. DTD does not build a sender. Still open: outcome codes, how the list is delivered, the form of the read, and <code>territory_code</code> values.</p>
+<p><strong>Status:</strong> Draft received. Comments not sent yet. RAID <strong>D-01</strong> stays open until the contract is agreed.</p>
+<hr>
 <h2 id="2026-12-01-mapbox-downloadable-map-demo-james"><span id="2026-12-01--mapbox-downloadable-map-demo-james"></span>2026-12-01 — Mapbox downloadable map demo (James)</h2>
 <p><strong>We showed (CodesOrbit → James):</strong> Mapbox downloadable territory map, with assigned-address <strong>markers listed on that map</strong>.</p>
 <p><strong>Client question already on record:</strong> ongoing Mapbox licensing and usage cost (see the 2026-11-30 entry below). No new cost question was logged from the demo itself.</p>
@@ -722,7 +761,7 @@
 <hr>
 <h2 id="2026-11-26-beck-contract-ask-sent"><span id="2026-11-26--beck-contract-ask-sent"></span>2026-11-26 — Beck contract ask sent</h2>
 <p><strong>We (@faisal_naseer):</strong> Asked Leeanne for versioned Beck ↔ DTD schemas (inbound campaign/eligibility/suppression; outbound visit/sale; <code>dtd_request_id</code>; retry/delivery). Sample payloads welcome. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/wgbj6tw4dinqfpw3496yb7a96r">Mattermost</a></p>
-<p><strong>Status:</strong> Awaiting client/Beck reply.</p>
+<p><strong>Status:</strong> Draft v0.1 received 2026-12-02. See the entry above. Not the final contract.</p>
 <hr>
 <h2 id="2026-11-26-dtd-postgres-not-in-use-yet"><span id="2026-11-26--dtd-postgres-not-in-use-yet"></span>2026-11-26 — DTD Postgres not in use yet</h2>
 <p><strong>Internal (developer):</strong> No DTD DB yet. Auth uses Zito APIs only (Nest wraps portal credentials → JWT). M1-B02 schema/migrations still outstanding for later foundation work.</p>
@@ -769,8 +808,8 @@
 <p>| Serviceability, products, pricing | <strong>ZiP</strong> | Authoritative for sale path |</p>
 <p>| Order creation | <strong>ZiP</strong> | Idempotent order path TBD in matrix |</p>
 <p>| Appointment booking / <strong>rescheduling</strong> | <strong>ZiP</strong> (reuse or narrow OSGi) | In MVP; path confirmed in matrix |</p>
-<p>| Campaign / eligibility / suppression | <strong>Beck</strong> → DTD | Contract requested 2026-11-26; awaiting schemas |</p>
-<p>| Outbound visit / sale events | <strong>DTD</strong> → <strong>Beck</strong> | Same; stable correlation id + retry TBD with Beck |</p>
+<p>| Campaign / eligibility / suppression | <strong>Beck</strong> → DTD | Draft v0.1 (2026-12-02): one full home list per day, not a change feed. A home missing from today's list is not visited. No separate suppression field in the draft. Not final |</p>
+<p>| Outbound visit / sale events | <strong>DTD server</strong>, Beck reads | Draft v0.1: Leeanne confirmed Beck reads from the DTD server. DTD does not push. <code>event_id</code> is stable; sales also carry <code>dtd_request_id</code>. Not final |</p>
 <p>| Missing-address exception | <strong>DTD</strong> capture · <strong>Zito</strong> validation | Clarification accepted; no new approval module |</p>
 <p>| Customer legal forms | <strong>Existing Zito forms & delivery</strong> | M5; no new document system |</p>
 <hr>
@@ -821,7 +860,7 @@
 <thead><tr><th>Item</th><th>Owner</th></tr></thead>
 <tbody>
 <tr><td>ZiP integration decision matrix (all TBD rows + reschedule)</td><td>Backend + Zito tech</td></tr>
-<tr><td>Versioned Beck in/out schemas + retry policy</td><td>Awaiting Leeanne/Beck (ask sent)</td></tr>
+<tr><td>Versioned Beck in/out schemas + retry policy</td><td>Draft v0.1 in hand (2026-12-02). Pull, not push. Comments not sent. Not final — <a href="#/bigquery">draft</a></td></tr>
 <tr><td>DTD Postgres schema / migrations (M1-B02)</td><td>Backend</td></tr>
 <tr><td>Contractor boundary proof at API</td><td>Backend + QA (needs DTD data model)</td></tr>
 <tr><td>Map provider (Google Maps vs Mapbox)</td><td>CodesOrbit recommends <strong>Mapbox</strong> → James / Leeanne confirm (<strong>D-02</strong>); see <a href="#/mapbox">maps R&D</a></td></tr>
@@ -871,7 +910,7 @@
 <tr><td><strong>Zito CSR</strong></td><td>Customer Service / admin panel built by CodesOrbit on top of ZiP (separate from DTD Admin)</td></tr>
 <tr><td><strong>ZiP</strong></td><td>Zito Portal — Zito’s extended/modified <strong>iDempiere</strong> ERP. For DTD field users: <strong>login/auth only</strong> (no ZiP ERP functions in the DTD app path)</td></tr>
 <tr><td><strong>iDempiere</strong></td><td>Open-source ERP that ZiP is based on</td></tr>
-<tr><td><strong>Beck</strong></td><td>Analytics / campaign side (eligibility in, visit/sale events out)</td></tr>
+<tr><td><strong>Beck</strong></td><td>Analytics / BigQuery. Publishes the daily home list into DTD. Reads visit and sale events from the DTD server (draft v0.1, 2026-12-02; not final)</td></tr>
 <tr><td><strong>OSGi</strong></td><td>ZiP/iDempiere plugin layer used for some server transactions</td></tr>
 <tr><td><strong>AD_User</strong></td><td>iDempiere/ZiP user identity (login principal)</td></tr>
 <tr><td><strong>backend</strong></td><td>CodesOrbit API layer for DTD (client-facing: say “backend”, not Nest)</td></tr>
@@ -950,7 +989,7 @@
 <table>
 <thead><tr><th>Id</th><th>Type</th><th>Description</th><th>Owner</th><th>Impact</th><th>Sprint / M</th><th>Status</th><th>Mitigation / next step</th></tr></thead>
 <tbody>
-<tr><td>D-01</td><td>Dependency</td><td>Beck inbound/outbound schemas + retry policy</td><td>Leeanne / Beck</td><td>Blocks M2-B05 campaign/suppression fields</td><td>M1→M2</td><td>Open — ask sent 2026-11-26</td><td>Follow up; stub UI flags until contract lands</td></tr>
+<tr><td>D-01</td><td>Dependency</td><td>Beck inbound/outbound schemas + retry policy</td><td>Leeanne / Beck</td><td>Blocks M2-B05 campaign/suppression fields</td><td>M1→M2</td><td>Open — draft v0.1 received 2026-12-02 (BigQuery daily home list; Beck reads events from the DTD server, no sender). Not final</td><td>Review and reply. Do not treat field names as locked. See <a href="#/bigquery">draft</a> · <a href="#/decisions">client-decisions</a></td></tr>
 <tr><td>D-02</td><td>Dependency</td><td>Map provider decision (Google vs Mapbox) + keys / Firebase-GCP access; James asked ongoing Mapbox cost indication 2026-11-30</td><td>James / Leeanne / DevOps</td><td>Blocks M2-F03 / M2-D01; also blocks offline-map <strong>demo</strong> pack download</td><td>M2</td><td>Open — RND done; CodesOrbit recommends Mapbox; cost reply logged; <strong>demo shown to James 2026-12-01</strong> (downloadable map + markers); awaiting client confirm</td><td>See <a href="#/mapbox">maps-google-vs-mapbox</a> · <a href="#/decisions">client-decisions</a>; provision Mapbox (or interim) keys after confirm; demo: <a href="#/map-demo">offline-map-download-demo</a></td></tr>
 <tr><td>D-03</td><td>Dependency</td><td>ZiP integration matrix (non-auth routes)</td><td>Backend + Chad/Leeanne</td><td>Affects later M2+ ZiP calls (non-org); org roster no longer awaits ZiP list</td><td>M1→M2</td><td>Open</td><td>Complete matrix for non-auth routes; manager↔reps↔territories owned in DTD (client 2026-11-27)</td></tr>
 <tr><td>D-04</td><td>Dependency</td><td>DTD Postgres schema + staging DB</td><td>Backend / Ahmad</td><td>Blocks M2-B01–B04 persistence & offline snapshot</td><td>M2</td><td>Open</td><td>Start schema week 1 of sprint; no DB today (auth-only)</td></tr>
@@ -1543,6 +1582,154 @@
 <li>[ ] QA verified on staging with test roles (or signed exception)</li>
 <li>[ ] No open <strong>Critical/High</strong> defect for this story (see <a href="#/">rules</a>)</li>
 <li>[ ] Demo notes: what is live vs mocked vs cached</li>
+</ul>
+    </article>
+</section>
+
+<section data-route="bigquery" data-title="BigQuery integration" hidden>
+    <div class="hero">
+      <div class="badge">BigQuery</div>
+      <h1>BigQuery integration</h1>
+      <p>Beck draft 0.1: daily home list in, events read from the DTD server. Not the final contract. · Source: <code>beck/2026-12-02-dtd-data-exchange-draft-v0.1.md</code></p>
+    </div>
+    <article class="panel">
+<h1 id="dtd-app-and-bigquery-data-exchange-draft-01"><span id="dtd-app-and-bigquery--data-exchange-draft-01"></span>DTD app and BigQuery — data exchange, draft 0.1</h1>
+<p><strong>Status:</strong> Draft for discussion. Not the final contract. Field names are proposals.   <strong>Author:</strong> Beck   <strong>Date:</strong> 2026-12-02  </p>
+<h2 id="directions">Directions</h2>
+<table>
+<thead><tr><th>Direction</th><th>Who writes</th><th>Who reads</th><th>What DTD builds</th></tr></thead>
+<tbody>
+<tr><td>Home list</td><td>Beck publishes one full list per day, before reps start</td><td>DTD app</td><td>Consume that list. It is a full list every day, not a list of changes</td></tr>
+<tr><td>Events</td><td>DTD server stores them</td><td>Beck reads them from the DTD server</td><td>Store the events and offer a read. Do not build a sender or a retry to Beck</td></tr>
+</tbody></table>
+<p>Leeanne confirmed on 2026-12-02 that Beck reads events from the DTD server.</p>
+<h2 id="rules-that-are-in-this-draft">Rules that are in this draft</h2>
+<ul>
+<li>A home that is not on today's list is not visited.</li>
+<li>The list does not include customers, homes with an open order, or homes that refused recently.</li>
+<li><code>location_id</code> is the ZiP Location ID and the key for every exchange.</li>
+<li><code>event_id</code> is created once, where the event is created, and never changes. Beck stores each <code>event_id</code> once. Reading the same event again is safe.</li>
+<li>Events do not change. Nothing is rejected for being old. There is no last-write-wins.</li>
+<li>Beck orders visits by <code>occurred_at</code>.</li>
+<li>A sale that changes status is a new <code>sale</code> event with the same <code>dtd_request_id</code>. The <code>sale</code> event with the highest <code>sequence</code> is the current status.</li>
+<li><code>unknown</code> means ZiP did not answer. The order may or may not exist. ZiP ids are filled once the status is <code>accepted</code>.</li>
+<li>A correction is a new event. The original event stays.</li>
+<li>No real-time need. Beck reads every hour, and compares the daily counts once a day.</li>
+<li>Time format is ISO-8601. <code>occurred_at</code> carries the local offset. <code>received_at</code> is UTC.</li>
+</ul>
+<h2 id="1-into-the-dtd-app-daily-home-list"><span id="1-into-the-dtd-app--daily-home-list"></span>1. Into the DTD app — daily home list</h2>
+<p>For the whole list:</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>list_date</code></td><td>date</td><td>The day the list was built. Visits and sales send it back</td></tr>
+<tr><td><code>valid_until</code></td><td>timestamp, UTC</td><td>After this time the list is expired</td></tr>
+<tr><td><code>schema_version</code></td><td>integer</td><td>Version of this format</td></tr>
+</tbody></table>
+<p>For each home:</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>location_id</code></td><td>integer</td><td>ZiP Location ID. The key for every exchange</td></tr>
+<tr><td><code>address_line</code>, <code>city</code>, <code>state</code>, <code>zip</code></td><td>text</td><td>Address for the list and map</td></tr>
+<tr><td><code>territory_code</code></td><td>text</td><td>Territory of the home. Today it is the ZiP tech region</td></tr>
+<tr><td><code>campaign_id</code></td><td>text, can be empty</td><td>Beck's campaign for this home. Visits and sales send it back</td></tr>
+<tr><td><code>priority_rank</code></td><td>integer</td><td>Visit order inside the territory. 1 is first</td></tr>
+<tr><td><code>customer_status</code></td><td><code>Never</code> or <code>Former</code></td><td>Shown to reps only if Zito approves it</td></tr>
+</tbody></table>
+<p>Sample:</p>
+<pre><code class="language-json">{
+  &quot;schema_version&quot;: 1,
+  &quot;list_date&quot;: &quot;2026-12-04&quot;,
+  &quot;valid_until&quot;: &quot;2026-12-05T18:00:00Z&quot;,
+  &quot;homes&quot;: [
+    {
+      &quot;location_id&quot;: 1234567,
+      &quot;address_line&quot;: &quot;12 Example St&quot;,
+      &quot;city&quot;: &quot;Saint Marys&quot;,
+      &quot;state&quot;: &quot;PA&quot;,
+      &quot;zip&quot;: &quot;15857&quot;,
+      &quot;territory_code&quot;: &quot;PA4-N&quot;,
+      &quot;campaign_id&quot;: &quot;example_campaign&quot;,
+      &quot;priority_rank&quot;: 14,
+      &quot;customer_status&quot;: &quot;Former&quot;
+    }
+  ]
+}</code></pre>
+<h2 id="2-out-of-the-dtd-app-events-beck-reads"><span id="2-out-of-the-dtd-app--events-beck-reads"></span>2. Out of the DTD app — events Beck reads</h2>
+<p>On every event:</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>schema_version</code></td><td>integer</td><td>Version of this format</td></tr>
+<tr><td><code>event_id</code></td><td>UUID</td><td>Made once, where the event is created. It never changes</td></tr>
+<tr><td><code>sequence</code></td><td>integer</td><td>Number given by the DTD server, growing with each stored event</td></tr>
+<tr><td><code>event_type</code></td><td>text</td><td><code>visit</code>, <code>correction</code>, <code>sale</code>, <code>missing_home</code>, <code>location_matched</code>, <code>assignment</code></td></tr>
+<tr><td><code>occurred_at</code></td><td>ISO-8601 with local offset</td><td>When it happened. Phone time for a rep's action</td></tr>
+<tr><td><code>received_at</code></td><td>ISO-8601, UTC</td><td>When the DTD server stored it</td></tr>
+</tbody></table>
+<p>Also on every <code>visit</code>, <code>correction</code>, <code>sale</code>, and <code>missing_home</code>:</p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>rep_id</code>, <code>contractor_id</code></td><td>text</td><td>Stable ids, not names</td></tr>
+<tr><td><code>territory_code</code></td><td>text</td><td>Same values as in the list</td></tr>
+<tr><td><code>location_id</code></td><td>integer</td><td>ZiP Location ID. For a missing home: <code>provisional_location_id</code></td></tr>
+<tr><td><code>list_date</code></td><td>date</td><td>The list the phone had</td></tr>
+<tr><td><code>campaign_id</code></td><td>text</td><td>Copied from the list row</td></tr>
+</tbody></table>
+<p>Extra fields by event type:</p>
+<table>
+<thead><tr><th>Type</th><th>Extra fields</th></tr></thead>
+<tbody>
+<tr><td><code>visit</code></td><td><code>outcome_code</code>, <code>follow_up_at</code></td></tr>
+<tr><td><code>correction</code></td><td><code>corrects_event_id</code> and the corrected fields. The original event stays</td></tr>
+<tr><td><code>sale</code></td><td><code>dtd_request_id</code>, <code>sale_status</code> (<code>pending</code>, <code>accepted</code>, <code>rejected</code>, <code>unknown</code>), <code>zip_customer_id</code>, <code>zip_order_id</code>, <code>zip_work_order_id</code>, <code>install_date</code></td></tr>
+<tr><td><code>missing_home</code></td><td><code>provisional_location_id</code>, <code>address_text</code></td></tr>
+<tr><td><code>location_matched</code></td><td><code>provisional_location_id</code>, <code>location_id</code></td></tr>
+<tr><td><code>assignment</code></td><td><code>territory_code</code>, <code>contractor_id</code>, <code>rep_id</code>, <code>effective_from</code>, <code>effective_to</code></td></tr>
+</tbody></table>
+<p>Beck also needs three small lists: reps (<code>rep_id</code>, name, <code>contractor_id</code>, active), contractors, and outcome codes (<code>outcome_code</code>, label, active).</p>
+<p>Read access he asked for:</p>
+<ul>
+<li>Read-only events in <code>sequence</code> order: all events after number N.</li>
+<li>A count of events per day, for a daily check.</li>
+<li>If a read fails, he reads again from the last number he has.</li>
+</ul>
+<p>Sample:</p>
+<pre><code class="language-json">{
+  &quot;schema_version&quot;: 1,
+  &quot;event_id&quot;: &quot;0b8f6c1e-5d1a-4c57-9a41-2f6f0f4d9c11&quot;,
+  &quot;sequence&quot;: 48211,
+  &quot;event_type&quot;: &quot;visit&quot;,
+  &quot;occurred_at&quot;: &quot;2026-12-04T15:12:09-05:00&quot;,
+  &quot;received_at&quot;: &quot;2026-12-04T21:40:31Z&quot;,
+  &quot;rep_id&quot;: &quot;rep_0042&quot;,
+  &quot;contractor_id&quot;: &quot;contractor_03&quot;,
+  &quot;territory_code&quot;: &quot;PA4-N&quot;,
+  &quot;location_id&quot;: 1234567,
+  &quot;list_date&quot;: &quot;2026-12-04&quot;,
+  &quot;campaign_id&quot;: &quot;example_campaign&quot;,
+  &quot;outcome_code&quot;: &quot;not_home&quot;,
+  &quot;follow_up_at&quot;: null
+}</code></pre>
+<h2 id="3-answers-to-the-2026-11-26-questions">3. Answers to the 2026-11-26 questions</h2>
+<table>
+<thead><tr><th>Question</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>Stable id</td><td><code>event_id</code> on every event. <code>dtd_request_id</code> on every sale event, the same from the draft to the ZiP order</td></tr>
+<tr><td>Duplicates</td><td>Beck stores each <code>event_id</code> once. Reading the same event again is safe</td></tr>
+<tr><td>Order and late events</td><td>Events do not change. Nothing is rejected for being old. There is no last-write-wins. Visits are ordered by <code>occurred_at</code>. The <code>sale</code> event with the highest <code>sequence</code> is the status of its <code>dtd_request_id</code>. A correction is a new event</td></tr>
+<tr><td>Retry and delivery</td><td>Beck reads events from the DTD server (Leeanne, 2026-12-02). DTD does not build sending or retry. Read-only access in <code>sequence</code> order, plus a daily event count. A failed read is repeated from the last number he has</td></tr>
+<tr><td>Time format</td><td>ISO-8601. <code>occurred_at</code> with the local offset. <code>received_at</code> in UTC</td></tr>
+<tr><td>Speed</td><td>No real-time need. Read every hour. Compare daily counts once a day</td></tr>
+</tbody></table>
+<h2 id="4-not-final-yet">4. Not final yet</h2>
+<ul>
+<li>Outcome codes. Beck will map Leeanne's final list on his side. He needs one code per outcome that keeps its meaning. Leeanne sent a 14-name list on 2026-12-03 (<code>chats/client-decisions.md</code>). It is not locked yet.</li>
+<li>How the list is delivered to the app, and the form of the read access for events.</li>
+<li>The values of <code>territory_code</code>.</li>
+<li>Whether reps see <code>customer_status</code>. The draft shows it only if Zito approves.</li>
 </ul>
     </article>
 </section>
