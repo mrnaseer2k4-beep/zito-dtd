@@ -14,10 +14,10 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - RAID (log + overview)  
 - R&D (org hierarchy, manager/reps, cardinality, maps, critical-history)  
 - Zito clarifications · Definition of done  
+- Sprints (overview, M1, M2 plan, two-week plan, test plans, offline map demo)
 
 ## Excluded
 
-- **Sprints** (`docs/DTD/sprints/**`) — delivery-only  
 - Internal-only R&D (e.g. `timezone-sync-cron-planning.md`)  
 - Client-requirements binary uploads (PDF/DOCX stay in `client-requirements/`)
 

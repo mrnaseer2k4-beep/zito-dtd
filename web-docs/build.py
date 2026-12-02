@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Build client-facing HTML under docs/DTD/web-docs from Library markdown sources.
+"""Build the client web pack under web-docs from Library markdown sources.
 
-Excludes sprints/. Re-run after source doc changes (see docs/DTD/rules.md).
+Includes sprints. Re-run after source doc changes (see docs/DTD/rules.md).
 """
 
 from __future__ import annotations
 
 import html
 import os
+import posixpath
 import re
 from pathlib import Path
 
@@ -114,6 +115,60 @@ PAGES: list[tuple[str, str, str, str]] = [
         "Definition of done",
         "Shared acceptance bar",
     ),
+    (
+        "sprint-index",
+        "sprints/README.md",
+        "Sprints",
+        "M1 foundation and M2 territories, assignments, and maps",
+    ),
+    (
+        "sprint-m1",
+        "sprints/m1/README.md",
+        "M1 — Foundation",
+        "Sprint pack: summary and test plan",
+    ),
+    (
+        "sprint-m1-summary",
+        "sprints/m1/sprint-summary.md",
+        "M1 — Sprint summary",
+        "What M1 finished and what is still open",
+    ),
+    (
+        "sprint-m1-test",
+        "sprints/m1/test-strategy-and-plan.md",
+        "M1 — Test plan",
+        "QA strategy for the foundation milestone",
+    ),
+    (
+        "sprint-m2",
+        "sprints/m2/README.md",
+        "M2 — Territories, assignments, maps",
+        "Current sprint pack, 30 Nov–11 Dec 2026",
+    ),
+    (
+        "sprint-m2-plan",
+        "sprints/m2/sprint-2026-11-30-m2-territories.md",
+        "M2 — Sprint plan",
+        "Rep work queue, manager reassignment, and exit criteria",
+    ),
+    (
+        "sprint-m2-parallel",
+        "sprints/m2/parallel-two-week-plan.md",
+        "M2 — Two-week plan",
+        "Day-by-day plan and client dependency chase",
+    ),
+    (
+        "sprint-m2-test",
+        "sprints/m2/test-strategy-and-plan.md",
+        "M2 — Test plan",
+        "QA strategy for territories, map, and reassignment",
+    ),
+    (
+        "sprint-m2-map-demo",
+        "sprints/m2/offline-map-download-demo.md",
+        "M2 — Offline map demo",
+        "Downloadable Mapbox territory pack. Not an M2 exit item",
+    ),
 ]
 
 # Hash route for each page. GitHub Pages only has to serve index.html.
@@ -133,6 +188,15 @@ HASH: dict[str, str] = {
     "rnd-critical-history-broker": "critical-history",
     "zito-clarifications": "clarifications",
     "definition-of-done": "definition-of-done",
+    "sprint-index": "sprints",
+    "sprint-m1": "m1",
+    "sprint-m1-summary": "m1-summary",
+    "sprint-m1-test": "m1-test",
+    "sprint-m2": "m2",
+    "sprint-m2-plan": "m2-plan",
+    "sprint-m2-parallel": "m2-parallel",
+    "sprint-m2-test": "m2-test",
+    "sprint-m2-map-demo": "map-demo",
 }
 
 
@@ -146,8 +210,10 @@ for slug, src, _t, _b in PAGES:
     href = route_href(slug)
     LINK_MAP[src] = href
     LINK_MAP[src.replace(".md", "")] = href
-    LINK_MAP[Path(src).name] = href
-    LINK_MAP[Path(src).stem] = href
+    # README.md and test-strategy-and-plan.md exist in more than one folder.
+    if Path(src).stem != "README":
+        LINK_MAP.setdefault(Path(src).name, href)
+        LINK_MAP.setdefault(Path(src).stem, href)
     LINK_MAP[f"{slug}.html"] = href
 
 # Extra aliases used in docs
@@ -180,11 +246,30 @@ LINK_MAP.update(
         "rules.md": "#/",
         "../rules.md": "#/",
         "index.html": "#/",
-        "offline-map-download-demo.md": route_href("rnd-maps-google-vs-mapbox"),
-        "sprints/m2/offline-map-download-demo.md": route_href("rnd-maps-google-vs-mapbox"),
-        "../sprints/m2/offline-map-download-demo.md": route_href("rnd-maps-google-vs-mapbox"),
+        "m1/": route_href("sprint-m1"),
+        "m2/": route_href("sprint-m2"),
+        "sprints/m1": route_href("sprint-m1"),
+        "sprints/m2": route_href("sprint-m2"),
     }
 )
+
+
+_link_base = [""]
+
+
+def heading_ids(text: str) -> list[str]:
+    """Ids for a markdown heading. Em dashes collapse so existing sprint anchors match."""
+    plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    plain = plain.replace("`", "").lower()
+    doubled = plain.replace(" — ", "--").replace(" – ", "--")
+    ids: list[str] = []
+    for raw in (plain, doubled):
+        slug = re.sub(r"[^\w\s-]", "", raw)
+        slug = re.sub(r"\s+", "-", slug.strip())
+        slug = re.sub(r"-{3,}", "--", slug)
+        if slug and slug not in ids:
+            ids.append(slug)
+    return ids or ["section"]
 
 
 def inline_format(text: str) -> str:
@@ -204,32 +289,56 @@ def inline_format(text: str) -> str:
     return text
 
 
+def _with_anchor(target: str, frag: str) -> str:
+    if not frag:
+        return target
+    anchor = frag[1:] if frag.startswith("#") else frag
+    if target.startswith("#/"):
+        return f"{target}/{anchor}"
+    if target.startswith("#"):
+        return target
+    return target + frag
+
+
 def rewrite_href(url: str) -> str:
     if url.startswith(("http://", "https://", "mailto:", "#")):
         return url
-    # strip cursor store absolute-ish paths
     url = url.replace("/cursor/stores/self/docs/DTD/", "")
-    url = re.sub(r"^(\.\./)+", "", url)
-    # try basename and full relative
-    candidates = [url, Path(url).name, url.split("#")[0], Path(url.split("#")[0]).name]
     frag = ""
+    path = url
     if "#" in url:
-        frag = "#" + url.split("#", 1)[1]
-        candidates = [c.split("#")[0] for c in candidates]
+        path, anchor = url.split("#", 1)
+        frag = "#" + anchor
+    candidates: list[str] = []
+    if _link_base[0] and path:
+        joined = posixpath.normpath(posixpath.join(_link_base[0], path))
+        candidates.append(joined)
+        candidates.append(joined.rstrip("/"))
+    stripped = re.sub(r"^(\.\./)+", "", path)
+    candidates.extend([path, stripped, Path(stripped).name, Path(path).name])
+    seen: set[str] = set()
     for c in candidates:
+        if not c or c in seen:
+            continue
+        seen.add(c)
         if c in LINK_MAP:
-            target = LINK_MAP[c]
-            return target if target.startswith("#") else target + frag
+            return _with_anchor(LINK_MAP[c], frag)
         if c.endswith(".md") and c[:-3] in LINK_MAP:
-            target = LINK_MAP[c[:-3]]
-            return target if target.startswith("#") else target + frag
-    # unknown internal .md -> leave as text anchor to index note
-    if url.endswith(".md") or "/sprints/" in url or url.endswith(".html"):
+            return _with_anchor(LINK_MAP[c[:-3]], frag)
+    if path.endswith(".md") or "/sprints/" in path or path.endswith(".html"):
         return "#/"
     return url
 
 
-def md_to_html(md: str) -> str:
+def md_to_html(md: str, src_dir: str = "") -> str:
+    _link_base[0] = src_dir
+    try:
+        return _md_to_html(md)
+    finally:
+        _link_base[0] = ""
+
+
+def _md_to_html(md: str) -> str:
     lines = md.replace("\r\n", "\n").split("\n")
     out: list[str] = []
     i = 0
@@ -237,6 +346,7 @@ def md_to_html(md: str) -> str:
     code_lang = ""
     code_buf: list[str] = []
     list_type: str | None = None
+    used_ids: set[str] = set()
 
     def close_list() -> None:
         nonlocal list_type
@@ -294,7 +404,18 @@ def md_to_html(md: str) -> str:
             close_list()
             level = len(line) - len(line.lstrip("#"))
             text = line[level:].strip()
-            out.append(f"<h{level}>{inline_format(text)}</h{level}>")
+            ids = heading_ids(text)
+            primary = ids[0]
+            n = 2
+            while primary in used_ids:
+                primary = f"{ids[0]}-{n}"
+                n += 1
+            used_ids.add(primary)
+            extra = "".join(
+                f'<span id="{html.escape(alias)}"></span>' for alias in ids[1:] if alias not in used_ids
+            )
+            used_ids.update(ids[1:])
+            out.append(f'<h{level} id="{html.escape(primary)}">{extra}{inline_format(text)}</h{level}>')
             i += 1
             continue
 
@@ -357,7 +478,7 @@ def page_shell(title: str, body: str, *, is_index: bool = False, tabs: bool = Fa
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} · DTD</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <div class="wrap">
@@ -369,7 +490,7 @@ def page_shell(title: str, body: str, *, is_index: bool = False, tabs: bool = Fa
         + body
         + """
     <footer class="footer">
-      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under zito/docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code> from web-docs.
+      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under zito/docs/DTD. Rebuild with <code>python3 build.py</code> from web-docs.
     </footer>
   </div>
 """
@@ -411,7 +532,7 @@ def render_tabs(slug: str) -> str:
             f'<button type="button" role="tab" id="{panel_id}-tab" aria-selected="{selected}" aria-controls="{panel_id}">{html.escape(label)}</button>'
         )
         blocks.append(
-            f'<div role="tabpanel" id="{panel_id}" aria-labelledby="{panel_id}-tab"{hidden}>\n{md_to_html(md)}\n</div>'
+            f'<div role="tabpanel" id="{panel_id}" aria-labelledby="{panel_id}-tab"{hidden}>\n{md_to_html(md, str(Path(src).parent))}\n</div>'
         )
     return (
         '<div class="tabs" data-tabs>\n'
@@ -455,8 +576,17 @@ function drawCharts(root) {
   });
 }
 function showRoute() {
-  var raw = (location.hash || "").replace(/^#/, "").replace(/^\\//, "");
-  var id = raw || "home";
+  var raw = (location.hash || "").replace(/^#/, "");
+  if (raw && raw.charAt(0) !== "/") {
+    var open = document.querySelector("[data-route]:not([hidden])");
+    var here = open && document.getElementById(raw);
+    if (here) here.scrollIntoView();
+    return;
+  }
+  raw = raw.replace(/^\\//, "");
+  var cut = raw.indexOf("/");
+  var id = (cut === -1 ? raw : raw.slice(0, cut)) || "home";
+  var anchorId = cut === -1 ? "" : decodeURIComponent(raw.slice(cut + 1));
   var known = false;
   var current = null;
   document.querySelectorAll("[data-route]").forEach(function (el) {
@@ -472,7 +602,15 @@ function showRoute() {
     });
   }
   drawCharts(current);
-  window.scrollTo(0, 0);
+  if (anchorId) {
+    requestAnimationFrame(function () {
+      var anchor = document.getElementById(anchorId);
+      if (anchor) anchor.scrollIntoView();
+      else window.scrollTo(0, 0);
+    });
+  } else {
+    window.scrollTo(0, 0);
+  }
 }
 window.addEventListener("hashchange", showRoute);
 showRoute();
@@ -533,7 +671,8 @@ def build() -> None:
     for old in ROOT.glob("*.html"):
         old.unlink()
 
-    cards: list[str] = []
+    topic_cards: list[str] = []
+    sprint_cards: list[str] = []
     sections: list[str] = []
     redirects: dict[str, str] = {"index.html": "#/", "404.html": "#/"}
     for slug, route in HASH.items():
@@ -553,12 +692,13 @@ def build() -> None:
         else:
             md = path.read_text(encoding="utf-8")
             md = strip_internal_sections(md, slug)
-            body_html = md_to_html(md)
+            body_html = md_to_html(md, str(Path(src).parent))
             source_note = f"Source: <code>{html.escape(src)}</code>"
+        badge = "Sprint" if src.startswith("sprints/") else "Client review"
         sections.append(
             f'<section data-route="{html.escape(route)}" data-title="{html.escape(title)}" hidden>\n'
             "    <div class=\"hero\">\n"
-            "      <div class=\"badge\">Client review</div>\n"
+            f"      <div class=\"badge\">{badge}</div>\n"
             f"      <h1>{html.escape(title)}</h1>\n"
             f"      <p>{html.escape(blurb)} · {source_note}</p>\n"
             "    </div>\n"
@@ -566,9 +706,11 @@ def build() -> None:
             + body_html
             + "\n    </article>\n</section>\n"
         )
-        cards.append(
-            f'<a class="card" href="{href}"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p></a>'
-        )
+        card = f'<a class="card" href="{href}"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p></a>'
+        if src.startswith("sprints/"):
+            sprint_cards.append(card)
+        else:
+            topic_cards.append(card)
         print(f"section #{route}")
 
     home = """
@@ -576,7 +718,7 @@ def build() -> None:
     <div class="hero">
       <div class="badge">Zito DTD</div>
       <h1>Client review — web docs</h1>
-      <p>One page for client review. Sprint plans are not included. Open a topic below. The address after # is only for the browser, so GitHub Pages does not have to route it.</p>
+      <p>One page for client review. Open a topic below. The address after # is only for the browser, so GitHub Pages does not have to route it.</p>
     </div>
     <div class="note">Source markdown is <code>zito/docs/DTD</code>. Rebuild with <code>python3 build.py</code> from <code>web-docs</code>.</div>
     <section class="decision">
@@ -590,8 +732,13 @@ def build() -> None:
       </ul>
       <p><a href="#/mapbox">Open Mapbox vs Google Maps</a> — client-facing tab first, R&amp;D tab second.</p>
     </section>
+    <h2 class="section-label">Topics</h2>
     <div class="grid">
-      """ + "".join(cards) + """
+      """ + "".join(topic_cards) + """
+    </div>
+    <h2 class="section-label">Sprints</h2>
+    <div class="grid">
+      """ + "".join(sprint_cards) + """
     </div>
     </section>
     <section data-route="missing" hidden>
