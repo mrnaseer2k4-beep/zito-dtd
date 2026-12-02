@@ -89,6 +89,8 @@ CodesOrbit: Fahad (CEO), Faisal Naseer (PM), Ahmad Imran (CSR / staging), Noman 
 
 Before implementing, ask any open question and include a suggested option. This is in `rules.md` under **Ask before implementing**. Do not build while those questions are unanswered.
 
+**Sprint planning (2026-12-03):** Each story keeps **Edge cases** as its own section beside **Acceptance criteria**. Do not merge edge cases into the acceptance list. This is in `rules.md` under **Sprint planning**.
+
 ## 6. Do not repeat
 
 - Do not re-scan the whole doc set to rediscover the log locations in section 2.
