@@ -2,7 +2,7 @@
 
 **Read this file first** in a new chat or on another account. It records what is already verified so the next session does not repeat the same reading.
 
-**Last verified:** 2026-12-02  
+**Last verified:** 2026-12-03  
 **Repo:** `Github/zito-dtd` · branch **`zito-req`** · https://github.com/mrnaseer2k4-beep/zito-dtd  
 **Active sprint:** **Sprint 2 / M2** (2026-11-30 → 2026-12-11)
 
@@ -17,6 +17,7 @@ The old Documents folder `~/Documents/projects/zito` was **moved** into this rep
 | Role | Path now | Notes |
 |------|----------|--------|
 | Working markdown | `zito/docs/DTD/` | Decisions, architecture, RAID, R&D, sprints, rules |
+| Beck data exchange | `zito/docs/DTD/beck/` | Drafts Beck sends. v0.1 is the LLM feed and the web-docs page `#/bigquery`. Not the final contract |
 | Client HTML | `web-docs/` | Generated. Open `index.html`. Do not hand-edit HTML |
 | This session log | `zito/docs/DTD/history/` | Later sessions and other accounts |
 | CSR (other product) | `zito/docs/CSR/` | Commercial Business security thread. Not DTD |
@@ -27,7 +28,7 @@ The old Documents folder `~/Documents/projects/zito` was **moved** into this rep
 
 **In the client pack:** admin provisioning ask, client decisions, architecture, glossary, environments, stakeholders, RAID, shareable R&D, Zito clarifications, definition of done.
 
-**Out of the pack:** sprint plans, `history/`, `rules.md`, `status-reports/`, `rnd/timezone-sync-cron-planning.md`, PDF/DOCX in `client-requirements/`.
+**Out of the pack:** `history/`, `rules.md`, `status-reports/`, `rnd/timezone-sync-cron-planning.md`, PDF/DOCX in `client-requirements/`. Sprint plans are in the pack. Beck's data-exchange draft is in the pack as `#/bigquery`.
 
 Client-facing copy says **backend**, not Nest. Never use the § symbol; write “section”.
 
@@ -39,7 +40,8 @@ Do not invent a new log. Use the file that matches the change.
 
 | Kind of change | Log it in |
 |----------------|-----------|
-| Mattermost message, decision, or requirement change | `zito/docs/DTD/chats/client-decisions.md` (newest first). Client sees `web-docs/client-decisions.html` |
+| Mattermost message, decision, or requirement change | `zito/docs/DTD/chats/client-decisions.md` (newest first). Client sees the decisions topic in `web-docs` |
+| Beck data-exchange draft | `zito/docs/DTD/beck/` and a log line in `chats/client-decisions.md` |
 | Draft not yet the decision record | `zito/docs/DTD/chats/draft-*.md` |
 | Formal plan clarification already accepted | `zito/docs/DTD/zito-clarifications.md` |
 | Signed requirement file (DOCX/PDF) | `zito/docs/DTD/client-requirements/` |
@@ -57,7 +59,7 @@ CSR messages stay in `zito/docs/CSR/chats/client-decisions.md`.
 
 ## 3. Product context already verified
 
-**M1 (foundation) is largely done.** Sales-rep clickable journey was client-reviewed (static data; offline there is a stub). Staging login is live: `http://zipsand-csr-staging-base.zito.media/dtd-api` (health on `/health`). Auth is ZiP username/password plus DTD Role, then a backend session (login, select context, refresh, me, logout). Disposition colors are on the home list card; the sale sheet is names only. Still open from M1: ZiP route matrix beyond auth, DTD Postgres, Beck contract, contractor-boundary proof at the API, post-login role UX (picker vs checkbox).
+**M1 (foundation) is largely done.** Sales-rep clickable journey was client-reviewed (static data; offline there is a stub). Staging login is live: `http://zipsand-csr-staging-base.zito.media/dtd-api` (health on `/health`). Auth is ZiP username/password plus DTD Role, then a backend session (login, select context, refresh, me, logout). Disposition colors are on the home list card; the sale sheet is names only. Still open from M1: ZiP route matrix beyond auth, DTD Postgres, contractor-boundary proof at the API, post-login role UX (picker vs checkbox). Beck's data-exchange draft v0.1 arrived 2026-12-02 (`beck/2026-12-02-dtd-data-exchange-draft-v0.1.md`). It is not the final contract. He publishes a full home list each day and reads events from the DTD server. DTD does not build a sender. Comments on the draft are not sent yet. Leeanne's final outcome-code list arrived 2026-12-03 (14 names, logged in `chats/client-decisions.md`). It is not locked: mapping, follow-up timing, and which codes require a follow-up are waiting on her. The 2026-11-27 color rule still stands (tint and colored text on the home card; names only on the sale sheet). The earlier log never stored the full code names, only Vacant and Business.
 
 **Locked decisions (do not re-ask):**
 
@@ -94,7 +96,7 @@ Before implementing, ask any open question and include a suggested option. This 
 - Do not treat `web-docs/*.html` as the source of truth.
 - The client pack is one page: `web-docs/index.html` with hash routes (`#/mapbox`, `#/decisions`, …). `web-docs/404.html` sends a known old address into that hash and shows a not-found note otherwise. Do not add per-topic HTML files back. Mapbox still has Client facing and R&D tabs inside `#/mapbox`.
 - GitHub Pages workflow (`.github/workflows/pages.yml`) publishes `web-docs` as a static site (`index.html`, `404.html`, `styles.css`, `.nojekyll`). Automatic deploys run on pushes to the **`docs`** branch. A manual run publishes the branch selected in the workflow UI. The SHA-256 repo still clones by branch name, not `actions/checkout`.
-- Do not put sprint plans or `history/` into the client pack.
+- Do not put `history/` into the client pack. Sprint plans are in the pack (`#/sprints` and the M1/M2 pages) as of 2026-12-02.
 - Do not commit unless the user asks.
 
 ---
@@ -108,3 +110,4 @@ When a session creates a file, append a row before the session ends: date, path,
 | 2026-12-01 | `zito/docs/DTD/history/README.md` | States that `history/` is the shared chat context for later sessions and across accounts, and that it stays out of the client web pack |
 | 2026-12-01 | `zito/docs/DTD/history/cross-account-context.md` | Verified layout, log locations, Sprint 2 context, and this file registry so the next account does not repeat the same reading |
 | 2026-12-02 | `web-docs/404.html` | GitHub Pages missing-page file. Known old doc addresses redirect into the hash app; other addresses show not found |
+| 2026-12-03 | `zito/docs/DTD/beck/2026-12-02-dtd-data-exchange-draft-v0.1.md` | Beck's BigQuery data-exchange draft v0.1. LLM feed, and the web-docs page `#/bigquery`. Not the final contract |

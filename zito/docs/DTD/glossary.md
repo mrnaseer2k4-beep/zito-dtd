@@ -10,7 +10,7 @@
 | **Zito CSR** | Customer Service / admin panel built by CodesOrbit on top of ZiP (separate from DTD Admin) |
 | **ZiP** | Zito Portal — Zito’s extended/modified **iDempiere** ERP. For DTD field users: **login/auth only** (no ZiP ERP functions in the DTD app path) |
 | **iDempiere** | Open-source ERP that ZiP is based on |
-| **Beck** | Analytics / campaign side (eligibility in, visit/sale events out) |
+| **Beck** | Analytics / BigQuery. Publishes the daily home list into DTD. Reads visit and sale events from the DTD server (draft v0.1, 2026-12-02; not final) |
 | **OSGi** | ZiP/iDempiere plugin layer used for some server transactions |
 | **AD_User** | iDempiere/ZiP user identity (login principal) |
 | **backend** | CodesOrbit API layer for DTD (client-facing: say “backend”, not Nest) |
