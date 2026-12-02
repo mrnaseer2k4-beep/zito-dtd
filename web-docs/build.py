@@ -255,8 +255,11 @@ def md_to_html(md: str) -> str:
                 code_buf = []
             else:
                 body = html.escape("\n".join(code_buf))
-                cls = f' class="language-{html.escape(code_lang)}"' if code_lang else ""
-                out.append(f"<pre><code{cls}>{body}</code></pre>")
+                if code_lang == "mermaid":
+                    out.append(f'<div class="chart">{body}</div>')
+                else:
+                    cls = f' class="language-{html.escape(code_lang)}"' if code_lang else ""
+                    out.append(f"<pre><code{cls}>{body}</code></pre>")
                 in_code = False
             i += 1
             continue
@@ -354,7 +357,7 @@ def page_shell(title: str, body: str, *, is_index: bool = False, tabs: bool = Fa
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} · DTD</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div class="wrap">
@@ -435,21 +438,40 @@ def strip_internal_sections(md: str, slug: str) -> str:
 
 def spa_script() -> str:
     return """
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js"></script>
 <script>
+var chartsReady = false;
+function drawCharts(root) {
+  if (!root || root.hidden || !window.mermaid) return;
+  var nodes = Array.prototype.slice.call(root.querySelectorAll(".chart:not([data-processed])"));
+  if (!nodes.length) return;
+  if (!chartsReady) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "neutral" });
+    chartsReady = true;
+  }
+  requestAnimationFrame(function () {
+    if (root.hidden || root.getBoundingClientRect().width === 0) return;
+    mermaid.run({ nodes: nodes });
+  });
+}
 function showRoute() {
   var raw = (location.hash || "").replace(/^#/, "").replace(/^\\//, "");
   var id = raw || "home";
   var known = false;
+  var current = null;
   document.querySelectorAll("[data-route]").forEach(function (el) {
     var on = el.getAttribute("data-route") === id;
-    if (on) known = true;
+    if (on) { known = true; current = el; }
     el.hidden = !on;
   });
   if (!known) {
     document.querySelectorAll("[data-route]").forEach(function (el) {
-      el.hidden = el.getAttribute("data-route") !== "missing";
+      var on = el.getAttribute("data-route") === "missing";
+      el.hidden = !on;
+      if (on) current = el;
     });
   }
+  drawCharts(current);
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", showRoute);
@@ -462,6 +484,8 @@ document.querySelectorAll("[data-tabs]").forEach(function (root) {
       var panelId = tab.getAttribute("aria-controls");
       tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
       panels.forEach(function (p) { p.hidden = p.id !== panelId; });
+      var open = root.querySelector("#" + panelId);
+      drawCharts(open);
     });
   });
 });
