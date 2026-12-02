@@ -40,8 +40,8 @@ Record which system owns which data and integration concerns for the Door-to-Doo
 | Serviceability, products, pricing | **ZiP** | Authoritative for sale path |
 | Order creation | **ZiP** | Idempotent order path TBD in matrix |
 | Appointment booking / **rescheduling** | **ZiP** (reuse or narrow OSGi) | In MVP; path confirmed in matrix |
-| Campaign / eligibility / suppression | **Beck** → DTD | Contract requested 2026-11-26; awaiting schemas |
-| Outbound visit / sale events | **DTD** → **Beck** | Same; stable correlation id + retry TBD with Beck |
+| Campaign / eligibility / suppression | **Beck** → DTD | Draft v0.1 (2026-12-02): one full home list per day, not a change feed. A home missing from today's list is not visited. No separate suppression field in the draft. Not final |
+| Outbound visit / sale events | **DTD server**, Beck reads | Draft v0.1: Leeanne confirmed Beck reads from the DTD server. DTD does not push. `event_id` is stable; sales also carry `dtd_request_id`. Not final |
 | Missing-address exception | **DTD** capture · **Zito** validation | Clarification accepted; no new approval module |
 | Customer legal forms | **Existing Zito forms & delivery** | M5; no new document system |
 
@@ -100,7 +100,7 @@ DTD MVP does **not** own: advanced territory drawing, automatic workload balanci
 | Item | Owner |
 |------|--------|
 | ZiP integration decision matrix (all TBD rows + reschedule) | Backend + Zito tech |
-| Versioned Beck in/out schemas + retry policy | Awaiting Leeanne/Beck (ask sent) |
+| Versioned Beck in/out schemas + retry policy | Draft v0.1 in hand (2026-12-02). Pull, not push. Comments not sent. Not final — [draft](beck/2026-12-02-dtd-data-exchange-draft-v0.1.md) |
 | DTD Postgres schema / migrations (M1-B02) | Backend |
 | Contractor boundary proof at API | Backend + QA (needs DTD data model) |
 | Map provider (Google Maps vs Mapbox) | CodesOrbit recommends **Mapbox** → James / Leeanne confirm (**D-02**); see [maps R&D](rnd/maps-google-vs-mapbox.md) |

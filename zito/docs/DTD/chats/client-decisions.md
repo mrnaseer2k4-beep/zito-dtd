@@ -4,6 +4,57 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-03 — Final outcome codes (Leeanne)
+
+**Client (Leeanne):** Final list of outcome codes, as requested earlier this week.
+
+- Active Customer
+- Business
+- Competitor
+- Follow Up / Go Back
+- Gated Community
+- Gig Sales
+- Homes Passed / Workable Home
+- In Contract
+- Mega Sale
+- Not Hime
+- Pending
+- Price Concern
+- Talk to Spouse
+- Vacant
+
+**Our reply (CodesOrbit → Leeanne):** Thanks for the list. Before we lock them in, three confirms:
+
+1. Mapping: map current codes directly onto these, and archive old codes that are no longer used?
+2. Follow-up timing: for codes that need a follow-up, is the default tomorrow, or a date and time the rep chooses?
+3. Follow-up triggers: confirm which of these outcomes should require a follow-up task.
+
+A color-coding and follow-up setup was offered for her review. The color table and the proposed follow-up subset were not pasted into this log.
+
+**Already on record (do not treat as this list):** 2026-11-26 asked to expand dispositions to the client reference and named only Vacant and Business. 2026-11-27 locked the color treatment: home list card uses a tinted background and colored text; the sale sheet shows names only. The names in the M1 list were not written down.
+
+**Status:** List received. Not locked. Waiting on Leeanne for mapping, follow-up timing, and which codes require a follow-up. "Not Hime" is logged as sent; confirm the spelling before it is stored (likely "Not Home"). Beck's draft still says he will map this list on his side once the code meanings are stable.
+
+---
+
+## 2026-12-02 — Beck data exchange draft v0.1 (BigQuery)
+
+**Beck (to @faisal_naseer):**
+
+> hi @faisal_naseer , attached is the data exchange between the DTD app and BigQuery (version 0.1): the list of homes I will publish for the app, and the events I will read from it.
+>
+> Leeanne confirmed that I will read the events from the DTD server, so you don't need to build sending on your side.
+>
+> Please review it and share your comments here.
+
+**File:** `beck/2026-12-02-dtd-data-exchange-draft-v0.1.md` (draft for discussion, not the final contract).
+
+**What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Still open: outcome codes, how the list is delivered, the form of the read, and `territory_code` values.
+
+**Status:** Draft received. Comments not sent yet. RAID **D-01** stays open until the contract is agreed.
+
+---
+
 ## 2026-12-01 — Mapbox downloadable map demo (James)
 
 **We showed (CodesOrbit → James):** Mapbox downloadable territory map, with assigned-address **markers listed on that map**.
@@ -369,7 +420,7 @@ Plan markers `ZITO CLARIFICATION` (Ease of Use / Missing Locations / Customer Do
 **We (@faisal_naseer):** Asked Leeanne for versioned Beck ↔ DTD schemas (inbound campaign/eligibility/suppression; outbound visit/sale; `dtd_request_id`; retry/delivery). Sample payloads welcome.
 [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/wgbj6tw4dinqfpw3496yb7a96r)
 
-**Status:** Awaiting client/Beck reply.
+**Status:** Draft v0.1 received 2026-12-02. See the entry above. Not the final contract.
 
 ---
 
