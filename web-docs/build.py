@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build client-facing HTML under docs/DTD/web-docs from Library markdown sources.
 
-Excludes sprints/. Re-run after source doc changes (see docs/DTD/rules.md).
+Topic pages still skip sprint markdown. The Sprints readout is a hash route
+that reads web-docs/metadata.json (tasks plus tag colors). Re-run after source
+doc changes (see docs/DTD/rules.md).
 """
 
 from __future__ import annotations
@@ -344,8 +346,27 @@ def md_to_html(md: str) -> str:
     return "\n".join(out)
 
 
+SPRINTS_SECTION = """
+<section data-route="sprints" data-title="Sprints" hidden>
+    <div class="hero">
+      <div class="badge">Delivery</div>
+      <h1>Sprints</h1>
+      <p>One folder tab per sprint. Each item is a card. The check stays on the task name. Details, tags, and acceptance stay in the accordion until you open it. Colors come from <code>metadata.json</code>.</p>
+    </div>
+    <div id="sprints-app" data-metadata="metadata.json">
+      <p class="note">Loading sprint metadata…</p>
+    </div>
+</section>
+"""
+
+
 def page_shell(title: str, body: str, *, is_index: bool = False, tabs: bool = False) -> str:
-    crumb = "Client review pack" if is_index and not tabs else '<a href="#/">All topics</a>'
+    if tabs:
+        crumb = '<nav class="crumb" aria-label="Sections"><a href="#/">All topics</a> · <a href="#/sprints">Sprints</a></nav>'
+    elif is_index:
+        crumb = '<div class="crumb">Client review pack</div>'
+    else:
+        crumb = '<div class="crumb"><a href="#/">All topics</a></div>'
     brand = "#/" if tabs else "index.html#/"
     return (
         f"""<!DOCTYPE html>
@@ -360,17 +381,18 @@ def page_shell(title: str, body: str, *, is_index: bool = False, tabs: bool = Fa
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="{brand}">DTD <span>Web docs</span></a>
-      <div class="crumb">{crumb}</div>
+      {crumb}
     </header>
 """
         + body
         + """
     <footer class="footer">
-      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under zito/docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code> from web-docs.
+      CodesOrbit · Zito DTD — client review pack. Topics rebuild with <code>python3 build.py</code>. Sprint colors and tasks are read from <code>metadata.json</code>.
     </footer>
   </div>
 """
         + tab_script(tabs)
+        + ('<script src="sprints.js"></script>\n' if tabs else "")
         + "</body>\n</html>\n"
     )
 
@@ -515,6 +537,8 @@ def build() -> None:
     for slug, route in HASH.items():
         redirects[f"{slug}.html"] = "#/" + route
         redirects[route] = "#/" + route
+    redirects["sprints.html"] = "#/sprints"
+    redirects["sprints"] = "#/sprints"
 
     for slug, src, title, blurb in PAGES:
         path = DTD / src
@@ -547,14 +571,20 @@ def build() -> None:
         )
         print(f"section #{route}")
 
+    cards.insert(
+        0,
+        '<a class="card" href="#/sprints"><h2>Sprints</h2><p>M1 Foundation and M2 Territories. Task cards, acceptance, and tag colors.</p></a>',
+    )
+    sections.append(SPRINTS_SECTION.strip())
+
     home = """
     <section data-route="home" data-title="Client review pack">
     <div class="hero">
       <div class="badge">Zito DTD</div>
       <h1>Client review — web docs</h1>
-      <p>One page for client review. Sprint plans are not included. Open a topic below. The address after # is only for the browser, so GitHub Pages does not have to route it.</p>
+      <p>One page for client review. Open a topic below, or the Sprints readout. The address after # is only for the browser, so GitHub Pages does not have to route it.</p>
     </div>
-    <div class="note">Source markdown is <code>zito/docs/DTD</code>. Rebuild with <code>python3 build.py</code> from <code>web-docs</code>.</div>
+    <div class="note">Source markdown for topics is <code>zito/docs/DTD</code>. The Sprints page reads <code>metadata.json</code>. Rebuild topics with <code>python3 build.py</code> from <code>web-docs</code>.</div>
     <section class="decision">
       <div class="badge">Mapbox vs Google Maps</div>
       <h2>Map decision</h2>
