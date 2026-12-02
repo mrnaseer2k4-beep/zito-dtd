@@ -15,7 +15,7 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - R&D (org hierarchy, manager/reps, cardinality, maps, critical-history)  
 - Zito clarifications · Definition of done  
 - BigQuery integration (Beck draft 0.1: daily home list and event read)
-- Sprints (overview, M1, M2 plan, two-week plan, test plans, offline map demo)
+- Sprints (`#/sprints`): folder tabs, task cards, and tag colors from `metadata.json`
 
 ## Excluded
 
