@@ -121,60 +121,6 @@ PAGES: list[tuple[str, str, str, str]] = [
         "BigQuery integration",
         "Beck draft 0.1: daily home list in, events read from the DTD server. Not the final contract.",
     ),
-    (
-        "sprint-index",
-        "sprints/README.md",
-        "Sprints",
-        "M1 foundation and M2 territories, assignments, and maps",
-    ),
-    (
-        "sprint-m1",
-        "sprints/m1/README.md",
-        "M1 — Foundation",
-        "Sprint pack: summary and test plan",
-    ),
-    (
-        "sprint-m1-summary",
-        "sprints/m1/sprint-summary.md",
-        "M1 — Sprint summary",
-        "What M1 finished and what is still open",
-    ),
-    (
-        "sprint-m1-test",
-        "sprints/m1/test-strategy-and-plan.md",
-        "M1 — Test plan",
-        "QA strategy for the foundation milestone",
-    ),
-    (
-        "sprint-m2",
-        "sprints/m2/README.md",
-        "M2 — Territories, assignments, maps",
-        "Current sprint pack, 30 Nov–11 Dec 2026",
-    ),
-    (
-        "sprint-m2-plan",
-        "sprints/m2/sprint-2026-11-30-m2-territories.md",
-        "M2 — Sprint plan",
-        "Rep work queue, manager reassignment, and exit criteria",
-    ),
-    (
-        "sprint-m2-parallel",
-        "sprints/m2/parallel-two-week-plan.md",
-        "M2 — Two-week plan",
-        "Day-by-day plan and client dependency chase",
-    ),
-    (
-        "sprint-m2-test",
-        "sprints/m2/test-strategy-and-plan.md",
-        "M2 — Test plan",
-        "QA strategy for territories, map, and reassignment",
-    ),
-    (
-        "sprint-m2-map-demo",
-        "sprints/m2/offline-map-download-demo.md",
-        "M2 — Offline map demo",
-        "Downloadable Mapbox territory pack. Not an M2 exit item",
-    ),
 ]
 
 # Hash route for each page. GitHub Pages only has to serve index.html.
@@ -195,15 +141,6 @@ HASH: dict[str, str] = {
     "zito-clarifications": "clarifications",
     "definition-of-done": "definition-of-done",
     "beck-data-exchange": "bigquery",
-    "sprint-index": "sprints",
-    "sprint-m1": "m1",
-    "sprint-m1-summary": "m1-summary",
-    "sprint-m1-test": "m1-test",
-    "sprint-m2": "m2",
-    "sprint-m2-plan": "m2-plan",
-    "sprint-m2-parallel": "m2-parallel",
-    "sprint-m2-test": "m2-test",
-    "sprint-m2-map-demo": "map-demo",
 }
 
 
@@ -253,10 +190,10 @@ LINK_MAP.update(
         "rules.md": "#/",
         "../rules.md": "#/",
         "index.html": "#/",
-        "m1/": route_href("sprint-m1"),
-        "m2/": route_href("sprint-m2"),
-        "sprints/m1": route_href("sprint-m1"),
-        "sprints/m2": route_href("sprint-m2"),
+        "m1/": "#/sprints",
+        "m2/": "#/sprints",
+        "sprints/m1": "#/sprints",
+        "sprints/m2": "#/sprints",
     }
 )
 
@@ -475,9 +412,29 @@ def _md_to_html(md: str) -> str:
     return "\n".join(out)
 
 
+SPRINTS_SECTION = """
+<section data-route="sprints" data-title="Sprints" hidden>
+    <div class="hero">
+      <div class="badge">Delivery</div>
+      <h1>Sprints</h1>
+      <p>One folder tab per sprint. Each item is a card. The check stays on the task name. Details, tags, and acceptance stay in the accordion until you open it. Colors come from <code>metadata.json</code>.</p>
+    </div>
+    <div id="sprints-app" data-metadata="metadata.json">
+      <p class="note">Loading sprint metadata…</p>
+    </div>
+</section>
+"""
+
+
 def page_shell(title: str, body: str, *, is_index: bool = False, tabs: bool = False) -> str:
-    crumb = "Client review pack" if is_index and not tabs else '<a href="#/">All topics</a>'
+    if tabs:
+        crumb = '<a href="#/">All topics</a> · <a href="#/sprints">Sprints</a>'
+    elif is_index:
+        crumb = "Client review pack"
+    else:
+        crumb = '<a href="index.html#/">All topics</a>'
     brand = "#/" if tabs else "index.html#/"
+    script = tab_script(tabs) + ('<script src="sprints.js"></script>\n' if tabs else "")
     return (
         f"""<!DOCTYPE html>
 <html lang="en">
@@ -485,7 +442,7 @@ def page_shell(title: str, body: str, *, is_index: bool = False, tabs: bool = Fa
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} · DTD</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <div class="wrap">
@@ -497,11 +454,11 @@ def page_shell(title: str, body: str, *, is_index: bool = False, tabs: bool = Fa
         + body
         + """
     <footer class="footer">
-      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under zito/docs/DTD. Rebuild with <code>python3 build.py</code> from web-docs.
+      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under zito/docs/DTD. Sprint tasks and tag colors are read from <code>metadata.json</code>. Rebuild with <code>python3 build.py</code> from web-docs.
     </footer>
   </div>
 """
-        + tab_script(tabs)
+        + script
         + "</body>\n</html>\n"
     )
 
@@ -762,7 +719,7 @@ def build() -> None:
     </div>
     <h2 class="section-label">Sprints</h2>
     <div class="grid">
-      """ + "".join(sprint_cards) + """
+      <a class="card" href="#/sprints"><h2>Sprints</h2><p>Folder tabs for M1 and M2. Task cards, acceptance, and tag colors.</p></a>
     </div>
     </section>
     <section data-route="missing" hidden>
@@ -773,7 +730,16 @@ def build() -> None:
       </div>
     </section>
 """
-    body = home + "\n" + "\n".join(sections)
+    body = home + "\n" + "\n".join(sections) + "\n" + SPRINTS_SECTION
+    for old in (
+        "m1", "m1-summary", "m1-test", "m2", "m2-plan", "m2-parallel", "m2-test", "map-demo",
+        "sprint-index", "sprint-m1", "sprint-m1-summary", "sprint-m1-test",
+        "sprint-m2", "sprint-m2-plan", "sprint-m2-parallel", "sprint-m2-test", "sprint-m2-map-demo",
+    ):
+        redirects[old] = "#/sprints"
+        redirects[f"{old}.html"] = "#/sprints"
+    redirects["sprints"] = "#/sprints"
+    redirects["sprints.html"] = "#/sprints"
     doc = page_shell("Client review pack", body, is_index=True, tabs=True)
     doc = doc.replace(tab_script(True), spa_script())
     (ROOT / "index.html").write_text(doc, encoding="utf-8")

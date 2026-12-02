@@ -1,0 +1,12 @@
+---
+description: Do not record video or take screenshots unless the user asks
+alwaysApply: true
+---
+
+# No video or screenshots unless asked
+
+Do not record video and do not take screenshots until the user explicitly asks for that capture.
+
+- Do not call screenshot or video tools on your own. This includes browser screenshots, desktop screenshots, and generated video.
+- Reading page structure, running tests, and checking behavior without an image or a recording are fine.
+- When a workflow would normally end with a screenshot or a recording, skip that capture and report what you checked in text.
