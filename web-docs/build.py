@@ -116,6 +116,12 @@ PAGES: list[tuple[str, str, str, str]] = [
         "Shared acceptance bar",
     ),
     (
+        "beck-data-exchange",
+        "beck/2026-12-02-dtd-data-exchange-draft-v0.1.md",
+        "BigQuery integration",
+        "Beck draft 0.1: daily home list in, events read from the DTD server. Not the final contract.",
+    ),
+    (
         "sprint-index",
         "sprints/README.md",
         "Sprints",
@@ -188,6 +194,7 @@ HASH: dict[str, str] = {
     "rnd-critical-history-broker": "critical-history",
     "zito-clarifications": "clarifications",
     "definition-of-done": "definition-of-done",
+    "beck-data-exchange": "bigquery",
     "sprint-index": "sprints",
     "sprint-m1": "m1",
     "sprint-m1-summary": "m1-summary",
@@ -554,6 +561,11 @@ def strip_internal_sections(md: str, slug: str) -> str:
     if slug == "environments":
         md = md.replace("NestJS DTD Sales API", "DTD Sales API")
         md = md.replace("branch `backend/`", "backend branch")
+    if slug == "beck-data-exchange":
+        md = md.replace(
+            "**Feed this file** when working on the daily home list or on events Beck reads. Do not treat it as signed.\n\n",
+            "",
+        )
     return md
 
 
@@ -673,6 +685,7 @@ def build() -> None:
 
     topic_cards: list[str] = []
     sprint_cards: list[str] = []
+    bigquery_cards: list[str] = []
     sections: list[str] = []
     redirects: dict[str, str] = {"index.html": "#/", "404.html": "#/"}
     for slug, route in HASH.items():
@@ -694,7 +707,12 @@ def build() -> None:
             md = strip_internal_sections(md, slug)
             body_html = md_to_html(md, str(Path(src).parent))
             source_note = f"Source: <code>{html.escape(src)}</code>"
-        badge = "Sprint" if src.startswith("sprints/") else "Client review"
+        if src.startswith("sprints/"):
+            badge = "Sprint"
+        elif src.startswith("beck/"):
+            badge = "BigQuery"
+        else:
+            badge = "Client review"
         sections.append(
             f'<section data-route="{html.escape(route)}" data-title="{html.escape(title)}" hidden>\n'
             "    <div class=\"hero\">\n"
@@ -709,6 +727,8 @@ def build() -> None:
         card = f'<a class="card" href="{href}"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p></a>'
         if src.startswith("sprints/"):
             sprint_cards.append(card)
+        elif src.startswith("beck/"):
+            bigquery_cards.append(card)
         else:
             topic_cards.append(card)
         print(f"section #{route}")
@@ -735,6 +755,10 @@ def build() -> None:
     <h2 class="section-label">Topics</h2>
     <div class="grid">
       """ + "".join(topic_cards) + """
+    </div>
+    <h2 class="section-label">BigQuery integration</h2>
+    <div class="grid">
+      """ + "".join(bigquery_cards) + """
     </div>
     <h2 class="section-label">Sprints</h2>
     <div class="grid">
