@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · DTD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html#/">DTD <span>Web docs</span></a>
+      <div class="crumb">Client review pack</div>
+    </header>
+
+    <div class="hero">
+      <div class="badge">Not found</div>
+      <h1>That page is not in the doc pack</h1>
+      <p>The address does not match a topic. Known older links are sent back into the app.</p>
+    </div>
+    <article class="panel">
+      <p><a href="index.html#/">Back to the docs</a></p>
+    </article>
+
+    <footer class="footer">
+      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under zito/docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code> from web-docs.
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var routes = {
+"404.html":"#/",
+"admin":"#/admin",
+"admin-provisioning-assignment-flow.html":"#/admin",
+"architecture":"#/architecture",
+"architecture-data-ownership.html":"#/architecture",
+"cardinality":"#/cardinality",
+"clarifications":"#/clarifications",
+"client-decisions.html":"#/decisions",
+"critical-history":"#/critical-history",
+"decisions":"#/decisions",
+"definition-of-done":"#/definition-of-done",
+"definition-of-done.html":"#/definition-of-done",
+"environments":"#/environments",
+"environments.html":"#/environments",
+"glossary":"#/glossary",
+"glossary.html":"#/glossary",
+"index.html":"#/",
+"manager-reps":"#/manager-reps",
+"mapbox":"#/mapbox",
+"org":"#/org",
+"raid":"#/raid",
+"raid-log.html":"#/raid",
+"raid-overview":"#/raid-overview",
+"raid-overview.html":"#/raid-overview",
+"rnd-critical-history-broker.html":"#/critical-history",
+"rnd-manager-rep-territory-cardinality.html":"#/cardinality",
+"rnd-manager-reps-territory-access.html":"#/manager-reps",
+"rnd-maps-google-vs-mapbox.html":"#/mapbox",
+"rnd-org-control-hierarchy.html":"#/org",
+"stakeholders":"#/stakeholders",
+"stakeholders.html":"#/stakeholders",
+"zito-clarifications.html":"#/clarifications"
+  };
+  var parts = location.pathname.split("/").filter(Boolean);
+  var last = decodeURIComponent(parts[parts.length - 1] || "").split("?")[0];
+  var hash = routes[last];
+  if (!hash) return;
+  var base = "/";
+  if (location.hostname.endsWith("github.io") && parts.length > 1) base = "/" + parts[0] + "/";
+  location.replace(location.origin + base + hash);
+})();
+</script>
+</body>
+</html>

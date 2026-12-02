@@ -7,14 +7,29 @@ Excludes sprints/. Re-run after source doc changes (see docs/DTD/rules.md).
 from __future__ import annotations
 
 import html
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DTD = ROOT.parent
+DTD = Path(os.environ.get("DTD_DOCS_ROOT", ROOT.parent / "zito" / "docs" / "DTD"))
 
 # slug -> (source relative to DTD, nav title, short blurb)
+# Maps page: client summary first, R&D second. Homepage links here.
+TABBED: dict[str, tuple[tuple[str, str, str], ...]] = {
+    "rnd-maps-google-vs-mapbox": (
+        ("client", "Client facing", "rnd/maps-mapbox-client-brief.md"),
+        ("rnd", "R&D", "rnd/maps-google-vs-mapbox.md"),
+    ),
+}
+
 PAGES: list[tuple[str, str, str, str]] = [
+    (
+        "rnd-maps-google-vs-mapbox",
+        "rnd/maps-google-vs-mapbox.md",
+        "Mapbox vs Google Maps",
+        "Decision, 1 Dec demo, licensing cost, native-maps assumption. Client tab first; R&D second.",
+    ),
     (
         "admin-provisioning-assignment-flow",
         "chats/draft-ask-admin-provisioning-assignment-flow.md",
@@ -82,12 +97,6 @@ PAGES: list[tuple[str, str, str, str]] = [
         "How many managers, reps, territories relate",
     ),
     (
-        "rnd-maps-google-vs-mapbox",
-        "rnd/maps-google-vs-mapbox.md",
-        "R&D — Maps (Google vs Mapbox)",
-        "CodesOrbit Mapbox recommendation",
-    ),
-    (
         "rnd-critical-history-broker",
         "rnd/critical-history-broker.md",
         "R&D — Critical-history delivery",
@@ -107,47 +116,73 @@ PAGES: list[tuple[str, str, str, str]] = [
     ),
 ]
 
-# Source path fragment -> web slug (for rewriting markdown links)
+# Hash route for each page. GitHub Pages only has to serve index.html.
+HASH: dict[str, str] = {
+    "rnd-maps-google-vs-mapbox": "mapbox",
+    "admin-provisioning-assignment-flow": "admin",
+    "client-decisions": "decisions",
+    "architecture-data-ownership": "architecture",
+    "glossary": "glossary",
+    "environments": "environments",
+    "stakeholders": "stakeholders",
+    "raid-log": "raid",
+    "raid-overview": "raid-overview",
+    "rnd-org-control-hierarchy": "org",
+    "rnd-manager-reps-territory-access": "manager-reps",
+    "rnd-manager-rep-territory-cardinality": "cardinality",
+    "rnd-critical-history-broker": "critical-history",
+    "zito-clarifications": "clarifications",
+    "definition-of-done": "definition-of-done",
+}
+
+
+def route_href(slug: str) -> str:
+    return "#/" + HASH[slug]
+
+
+# Source path fragment -> in-app hash (for rewriting markdown links)
 LINK_MAP: dict[str, str] = {}
 for slug, src, _t, _b in PAGES:
-    LINK_MAP[src] = f"{slug}.html"
-    LINK_MAP[src.replace(".md", "")] = f"{slug}.html"
-    LINK_MAP[Path(src).name] = f"{slug}.html"
-    LINK_MAP[Path(src).stem] = f"{slug}.html"
+    href = route_href(slug)
+    LINK_MAP[src] = href
+    LINK_MAP[src.replace(".md", "")] = href
+    LINK_MAP[Path(src).name] = href
+    LINK_MAP[Path(src).stem] = href
+    LINK_MAP[f"{slug}.html"] = href
 
 # Extra aliases used in docs
 LINK_MAP.update(
     {
-        "client-decisions.md": "client-decisions.html",
-        "../chats/client-decisions.md": "client-decisions.html",
-        "chats/client-decisions.md": "client-decisions.html",
-        "architecture-data-ownership.md": "architecture-data-ownership.html",
-        "../architecture-data-ownership.md": "architecture-data-ownership.html",
-        "glossary.md": "glossary.html",
-        "../glossary.md": "glossary.html",
-        "environments.md": "environments.html",
-        "../environments.md": "environments.html",
-        "stakeholders.md": "stakeholders.html",
-        "../stakeholders.md": "stakeholders.html",
-        "raid-log.md": "raid-log.html",
-        "../raid/raid-log.md": "raid-log.html",
-        "raid/raid-log.md": "raid-log.html",
-        "org-control-hierarchy.md": "rnd-org-control-hierarchy.html",
-        "manager-reps-territory-access.md": "rnd-manager-reps-territory-access.html",
-        "manager-rep-territory-cardinality.md": "rnd-manager-rep-territory-cardinality.html",
-        "maps-google-vs-mapbox.md": "rnd-maps-google-vs-mapbox.html",
-        "critical-history-broker.md": "rnd-critical-history-broker.html",
-        "draft-ask-admin-provisioning-assignment-flow.md": "admin-provisioning-assignment-flow.html",
-        "zito-clarifications.md": "zito-clarifications.html",
-        "definition-of-done.md": "definition-of-done.html",
-        # drop internal / sprint / rules targets from client pack
-        "timezone-sync-cron-planning.md": "index.html",
-        "rules.md": "index.html",
-        "../rules.md": "index.html",
-        # sprint demo note stays out of pack; send readers to maps R&D
-        "offline-map-download-demo.md": "rnd-maps-google-vs-mapbox.html",
-        "sprints/m2/offline-map-download-demo.md": "rnd-maps-google-vs-mapbox.html",
-        "../sprints/m2/offline-map-download-demo.md": "rnd-maps-google-vs-mapbox.html",
+        "client-decisions.md": route_href("client-decisions"),
+        "../chats/client-decisions.md": route_href("client-decisions"),
+        "chats/client-decisions.md": route_href("client-decisions"),
+        "architecture-data-ownership.md": route_href("architecture-data-ownership"),
+        "../architecture-data-ownership.md": route_href("architecture-data-ownership"),
+        "glossary.md": route_href("glossary"),
+        "../glossary.md": route_href("glossary"),
+        "environments.md": route_href("environments"),
+        "../environments.md": route_href("environments"),
+        "stakeholders.md": route_href("stakeholders"),
+        "../stakeholders.md": route_href("stakeholders"),
+        "raid-log.md": route_href("raid-log"),
+        "../raid/raid-log.md": route_href("raid-log"),
+        "raid/raid-log.md": route_href("raid-log"),
+        "org-control-hierarchy.md": route_href("rnd-org-control-hierarchy"),
+        "manager-reps-territory-access.md": route_href("rnd-manager-reps-territory-access"),
+        "manager-rep-territory-cardinality.md": route_href("rnd-manager-rep-territory-cardinality"),
+        "maps-google-vs-mapbox.md": route_href("rnd-maps-google-vs-mapbox"),
+        "maps-mapbox-client-brief.md": route_href("rnd-maps-google-vs-mapbox"),
+        "critical-history-broker.md": route_href("rnd-critical-history-broker"),
+        "draft-ask-admin-provisioning-assignment-flow.md": route_href("admin-provisioning-assignment-flow"),
+        "zito-clarifications.md": route_href("zito-clarifications"),
+        "definition-of-done.md": route_href("definition-of-done"),
+        "timezone-sync-cron-planning.md": "#/",
+        "rules.md": "#/",
+        "../rules.md": "#/",
+        "index.html": "#/",
+        "offline-map-download-demo.md": route_href("rnd-maps-google-vs-mapbox"),
+        "sprints/m2/offline-map-download-demo.md": route_href("rnd-maps-google-vs-mapbox"),
+        "../sprints/m2/offline-map-download-demo.md": route_href("rnd-maps-google-vs-mapbox"),
     }
 )
 
@@ -183,12 +218,14 @@ def rewrite_href(url: str) -> str:
         candidates = [c.split("#")[0] for c in candidates]
     for c in candidates:
         if c in LINK_MAP:
-            return LINK_MAP[c] + frag
+            target = LINK_MAP[c]
+            return target if target.startswith("#") else target + frag
         if c.endswith(".md") and c[:-3] in LINK_MAP:
-            return LINK_MAP[c[:-3]] + frag
+            target = LINK_MAP[c[:-3]]
+            return target if target.startswith("#") else target + frag
     # unknown internal .md -> leave as text anchor to index note
-    if url.endswith(".md") or "/sprints/" in url:
-        return "index.html" + frag
+    if url.endswith(".md") or "/sprints/" in url or url.endswith(".html"):
+        return "#/"
     return url
 
 
@@ -307,9 +344,11 @@ def md_to_html(md: str) -> str:
     return "\n".join(out)
 
 
-def page_shell(title: str, body: str, *, is_index: bool = False) -> str:
-    crumb = "Client review pack" if is_index else '<a href="index.html">Client review pack</a>'
-    return f"""<!DOCTYPE html>
+def page_shell(title: str, body: str, *, is_index: bool = False, tabs: bool = False) -> str:
+    crumb = "Client review pack" if is_index and not tabs else '<a href="#/">All topics</a>'
+    brand = "#/" if tabs else "index.html#/"
+    return (
+        f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -320,17 +359,63 @@ def page_shell(title: str, body: str, *, is_index: bool = False) -> str:
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="index.html">DTD <span>Web docs</span></a>
+      <a class="brand" href="{brand}">DTD <span>Web docs</span></a>
       <div class="crumb">{crumb}</div>
     </header>
-    {body}
+"""
+        + body
+        + """
     <footer class="footer">
-      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code>.
+      CodesOrbit · Zito DTD — generated for client review. Source of truth remains the Library markdown under zito/docs/DTD (excluding sprints). Rebuild with <code>python3 build.py</code> from web-docs.
     </footer>
   </div>
-</body>
-</html>
 """
+        + tab_script(tabs)
+        + "</body>\n</html>\n"
+    )
+
+
+def tab_script(enabled: bool) -> str:
+    if not enabled:
+        return ""
+    return """
+<script>
+document.querySelectorAll("[data-tabs]").forEach(function (root) {
+  var tabs = root.querySelectorAll('[role="tab"]');
+  var panels = root.querySelectorAll('[role="tabpanel"]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var id = tab.getAttribute("aria-controls");
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      panels.forEach(function (p) { p.hidden = p.id !== id; });
+    });
+  });
+});
+</script>
+"""
+
+
+def render_tabs(slug: str) -> str:
+    blocks = []
+    buttons = []
+    for index, (key, label, src) in enumerate(TABBED[slug]):
+        path = DTD / src
+        md = path.read_text(encoding="utf-8")
+        panel_id = f"{slug}-{key}"
+        selected = "true" if index == 0 else "false"
+        hidden = "" if index == 0 else " hidden"
+        buttons.append(
+            f'<button type="button" role="tab" id="{panel_id}-tab" aria-selected="{selected}" aria-controls="{panel_id}">{html.escape(label)}</button>'
+        )
+        blocks.append(
+            f'<div role="tabpanel" id="{panel_id}" aria-labelledby="{panel_id}-tab"{hidden}>\n{md_to_html(md)}\n</div>'
+        )
+    return (
+        '<div class="tabs" data-tabs>\n'
+        f'  <div class="tablist" role="tablist" aria-label="Mapbox vs Google Maps">\n    {"".join(buttons)}\n  </div>\n'
+        + "\n".join(blocks)
+        + "\n</div>"
+    )
 
 
 def strip_internal_sections(md: str, slug: str) -> str:
@@ -348,45 +433,157 @@ def strip_internal_sections(md: str, slug: str) -> str:
     return md
 
 
+def spa_script() -> str:
+    return """
+<script>
+function showRoute() {
+  var raw = (location.hash || "").replace(/^#/, "").replace(/^\\//, "");
+  var id = raw || "home";
+  var known = false;
+  document.querySelectorAll("[data-route]").forEach(function (el) {
+    var on = el.getAttribute("data-route") === id;
+    if (on) known = true;
+    el.hidden = !on;
+  });
+  if (!known) {
+    document.querySelectorAll("[data-route]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-route") !== "missing";
+    });
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", showRoute);
+showRoute();
+document.querySelectorAll("[data-tabs]").forEach(function (root) {
+  var tabs = root.querySelectorAll('[role="tab"]');
+  var panels = root.querySelectorAll('[role="tabpanel"]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var panelId = tab.getAttribute("aria-controls");
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      panels.forEach(function (p) { p.hidden = p.id !== panelId; });
+    });
+  });
+});
+</script>
+"""
+
+
+def write_404(redirects: dict[str, str]) -> None:
+    pairs = ",\n".join(
+        f'"{html.escape(name)}":"{html.escape(target)}"' for name, target in sorted(redirects.items())
+    )
+    body = """
+    <div class="hero">
+      <div class="badge">Not found</div>
+      <h1>That page is not in the doc pack</h1>
+      <p>The address does not match a topic. Known older links are sent back into the app.</p>
+    </div>
+    <article class="panel">
+      <p><a href="index.html#/">Back to the docs</a></p>
+    </article>
+"""
+    script = """
+<script>
+(function () {
+  var routes = {
+""" + pairs + """
+  };
+  var parts = location.pathname.split("/").filter(Boolean);
+  var last = decodeURIComponent(parts[parts.length - 1] || "").split("?")[0];
+  var hash = routes[last];
+  if (!hash) return;
+  var base = "/";
+  if (location.hostname.endsWith("github.io") && parts.length > 1) base = "/" + parts[0] + "/";
+  location.replace(location.origin + base + hash);
+})();
+</script>
+"""
+    doc = page_shell("Page not found", body, is_index=True)
+    doc = doc.replace("</body>", script + "</body>")
+    (ROOT / "404.html").write_text(doc, encoding="utf-8")
+    print("wrote 404.html")
+
+
 def build() -> None:
-    cards = []
+    for old in ROOT.glob("*.html"):
+        old.unlink()
+
+    cards: list[str] = []
+    sections: list[str] = []
+    redirects: dict[str, str] = {"index.html": "#/", "404.html": "#/"}
+    for slug, route in HASH.items():
+        redirects[f"{slug}.html"] = "#/" + route
+        redirects[route] = "#/" + route
+
     for slug, src, title, blurb in PAGES:
         path = DTD / src
         if not path.exists():
             print(f"skip missing: {src}")
             continue
-        md = path.read_text(encoding="utf-8")
-        md = strip_internal_sections(md, slug)
-        body_html = md_to_html(md)
-        body = f"""
-    <div class="hero">
-      <div class="badge">Client review</div>
-      <h1>{html.escape(title)}</h1>
-      <p>{html.escape(blurb)} · Source: <code>{html.escape(src)}</code></p>
-    </div>
-    <article class="panel">
-{body_html}
-    </article>
-"""
-        (ROOT / f"{slug}.html").write_text(page_shell(title, body), encoding="utf-8")
-        cards.append(
-            f'<a class="card" href="{slug}.html"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p></a>'
+        route = HASH[slug]
+        href = "#/" + route
+        if slug in TABBED:
+            body_html = render_tabs(slug)
+            source_note = "Client summary first. R&amp;D comparison on the second tab."
+        else:
+            md = path.read_text(encoding="utf-8")
+            md = strip_internal_sections(md, slug)
+            body_html = md_to_html(md)
+            source_note = f"Source: <code>{html.escape(src)}</code>"
+        sections.append(
+            f'<section data-route="{html.escape(route)}" data-title="{html.escape(title)}" hidden>\n'
+            "    <div class=\"hero\">\n"
+            "      <div class=\"badge\">Client review</div>\n"
+            f"      <h1>{html.escape(title)}</h1>\n"
+            f"      <p>{html.escape(blurb)} · {source_note}</p>\n"
+            "    </div>\n"
+            "    <article class=\"panel\">\n"
+            + body_html
+            + "\n    </article>\n</section>\n"
         )
-        print(f"wrote {slug}.html")
+        cards.append(
+            f'<a class="card" href="{href}"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p></a>'
+        )
+        print(f"section #{route}")
 
-    index_body = f"""
+    home = """
+    <section data-route="home" data-title="Client review pack">
     <div class="hero">
       <div class="badge">Zito DTD</div>
       <h1>Client review — web docs</h1>
-      <p>Shareable HTML pack for client review. Sprint plans are intentionally excluded. Open a topic below, or start with the admin provisioning ask.</p>
+      <p>One page for client review. Sprint plans are not included. Open a topic below. The address after # is only for the browser, so GitHub Pages does not have to route it.</p>
     </div>
-    <div class="note">These pages mirror Library markdown under <code>docs/DTD</code>. When source docs change, re-run <code>python3 docs/DTD/web-docs/build.py</code> (see <code>docs/DTD/rules.md</code>).</div>
+    <div class="note">Source markdown is <code>zito/docs/DTD</code>. Rebuild with <code>python3 build.py</code> from <code>web-docs</code>.</div>
+    <section class="decision">
+      <div class="badge">Mapbox vs Google Maps</div>
+      <h2>Map decision</h2>
+      <p>CodesOrbit recommends <strong>Mapbox</strong> for the in-app map. Google Maps was the other option for that embedded map. It does not offer a supported way to download a custom offline territory pack.</p>
+      <ul>
+        <li><strong>Demo (1 Dec 2026, James):</strong> a Mapbox territory map that can be downloaded, with assigned-address markers listed on it.</li>
+        <li><strong>James’s question — licensing cost:</strong> the Maps SDK is billed by monthly active users. It is free through 25,000 a month. About 50 reps in year 1 sits inside that tier, so the anticipated cost is about $0 / month. Offline basemap downloads are included. The Navigation SDK is not included.</li>
+        <li><strong>Assumption:</strong> turn-by-turn navigation is handled by the phone’s native map apps (Google Maps or Apple Maps). The user leaves DTD.</li>
+      </ul>
+      <p><a href="#/mapbox">Open Mapbox vs Google Maps</a> — client-facing tab first, R&amp;D tab second.</p>
+    </section>
     <div class="grid">
-      {''.join(cards)}
+      """ + "".join(cards) + """
     </div>
+    </section>
+    <section data-route="missing" hidden>
+      <div class="hero">
+        <div class="badge">Not found</div>
+        <h1>That topic is not in the pack</h1>
+        <p><a href="#/">Back to all topics</a></p>
+      </div>
+    </section>
 """
-    (ROOT / "index.html").write_text(page_shell("Client review pack", index_body, is_index=True), encoding="utf-8")
+    body = home + "\n" + "\n".join(sections)
+    doc = page_shell("Client review pack", body, is_index=True, tabs=True)
+    doc = doc.replace(tab_script(True), spa_script())
+    (ROOT / "index.html").write_text(doc, encoding="utf-8")
     print("wrote index.html")
+    write_404(redirects)
 
 
 if __name__ == "__main__":
