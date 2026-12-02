@@ -18,10 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       # This repo uses Git SHA-256. actions/checkout fetch-by-SHA fails on that.
@@ -42,6 +39,16 @@ jobs:
         with:
           path: repo/web-docs
 
+  # deploy-pages lists artifacts as soon as it starts. In the same job as the
+  # upload, that list is often still empty, so it reports no github-pages artifact.
+  # A later job runs only after the upload job has finished.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
