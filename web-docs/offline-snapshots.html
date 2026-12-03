@@ -82,6 +82,73 @@
       <p>The phone keeps a version. Pull to refresh when there is a signal. If the version matches, nothing is downloaded again. If the daily home list or an assignment changed, the phone takes the new snapshot and keeps its outbox. Sync then sends the outbox. A visit recorded against a home that moved to another rep is still accepted, and that home leaves this rep’s working list.</p>
       <p>M2 can ship the read-only assignment snapshot first: polygons, homes, version, last-sync. Disposition status, packages, the outbox, and the manager look-only download are the next cut of this plan. They are not an M2 exit.</p>
 
+      <h2 id="notice">From the manager to the rep</h2>
+      <p>The rep should hear that a newer snapshot exists. Keep one current version for that rep. The phone compares it with the version it already stored. That comparison is the signal. Full copies of older snapshots are not kept for the rep to reopen. The working set is always the latest. Who assigned a territory, and since when, already lives on the assignment. Visits already live on the home.</p>
+      <p>The dialog, Sync all, a progress mark on each download step, and a green check when that step is stored are the right screen. The list in the dialog is the download steps for this version, plus one line on what changed. It is not a list of past snapshots, and it is not one row per home.</p>
+      <p>A notification on the device is the second path. Send the first one as soon as the version changes. If the phone cannot be reached, try again with exponential backoff. The wait is the retry gap, starting in seconds and capping at about an hour. It is not a delay of some hours before the first notice. Each retry is silent if a notice for that version is already on the device. One version, one notice. Push itself is still the later spike. The open-app check works without it.</p>
+
+      <div class="chart">flowchart TD
+  mgr["Manager confirms an assign or a switch"] --> hist["Server stores who, when, and the reason"]
+  hist --> head["Server sets the current version on each affected rep"]
+  head --> gain["Rep who gained the territory"]
+  head --> loss["Rep who lost the territory"]
+  gain --> learn["Phone learns on open, or by one notice"]
+  loss --> learn
+  learn --> dialog["Dialog: what changed, and the download steps"]
+  dialog --> all["Sync all"]
+  all --> data["Assignment data: progress, then a green check"]
+  all --> map["Street pack: progress, then a green check"]
+  data --> swap["Replace the working copy only after assignment data is stored"]
+  map --> swap
+  swap --> outbox["Outbox of unsynced visits stays on the phone"]
+      </div>
+
+      <h3 id="steps">Steps</h3>
+      <ol>
+        <li>The manager confirms the assign. The server writes the history and sets a new <code>snapshot_version</code> on the rep who gained the territory and the rep who lost it. A new daily home list does the same for every rep whose homes changed.</li>
+        <li>The server queues one delivery row per affected rep, with the next try set to now.</li>
+        <li>The push worker sends one notice: a newer download is available. If the send fails, the next try moves out by backoff: about 30 seconds, then 2 minutes, then 10, then 30, then an hour, and it stops there. If the phone has already checked in on that version, the row is skipped and no notice goes out.</li>
+        <li>When the rep opens the app, or pulls to refresh, the phone calls the status check with the version it holds. The same version comes back as “unchanged”. A newer version opens the dialog.</li>
+        <li>The dialog shows the change in one line, for example “North was assigned to you”, then the steps: assignment data, then the street pack. Sync all starts both. Each step shows a circular progress mark, then a green check when that step is stored.</li>
+        <li>The phone keeps the old copy until assignment data is stored, then swaps. A failed street pack leaves that row unchecked and the list and pins still work. The outbox is not cleared.</li>
+      </ol>
+
+      <h3 id="schema">Schema</h3>
+      <p>Two small tables. The snapshot body is built from the territories, homes, dispositions, and packages already stored. It is not copied into a history table.</p>
+      <table>
+        <thead>
+          <tr><th>Table</th><th>Fields</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>rep_snapshot_head</code></td>
+            <td><code>rep_id</code>, <code>snapshot_version</code>, <code>generated_at</code>, <code>reason_code</code>, <code>summary</code>, <code>previous_version</code>, <code>source_manager_id</code>, <code>source_event_id</code></td>
+            <td>One row per rep. The current version. <code>reason_code</code> is <code>daily_list</code>, <code>territory_assigned</code>, <code>territory_removed</code>, <code>homes_changed</code>, or <code>packages_changed</code>.</td>
+          </tr>
+          <tr>
+            <td><code>snapshot_delivery</code></td>
+            <td><code>rep_id</code>, <code>snapshot_version</code>, <code>attempt_count</code>, <code>next_attempt_at</code>, <code>state</code>, <code>last_error</code></td>
+            <td>The push retry. <code>state</code> is <code>pending</code>, <code>sent</code>, or <code>skipped</code>. Skipped means the phone already reached this version through the status check.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>On the phone, the stored version plus a row per download step (<code>waiting</code>, <code>running</code>, <code>done</code>, <code>failed</code>) is enough to draw the progress and the green check.</p>
+      <p>The status call is a light read, so the dialog can open before the heavy download:</p>
+      <pre><code>GET /v1/assignment-snapshot/status
+If-None-Match: snp_12
+
+{
+  "snapshot_version": "snp_13",
+  "generated_at": "2026-12-03T15:10:00Z",
+  "reason_code": "territory_assigned",
+  "summary": "North was assigned to you",
+  "parts": [
+    { "part": "assignment_data", "required": true },
+    { "part": "map_pack", "required": false }
+  ]
+}</code></pre>
+      <p>The same version the phone already has returns unchanged, and the dialog stays closed.</p>
+
       <h2 id="open">Still to confirm</h2>
       <ol>
         <li>Street picture: a separate map pack, downloaded while online, then usable later with no signal. The list and the pins work even when the pack is missing.</li>
@@ -92,8 +159,16 @@
         <li>Homes marked Not interested or Do not contact stay visible and blocked. Say if they should leave the working list entirely.</li>
         <li>Customer status (Never or Former) only if Zito has agreed the rep may see it.</li>
         <li>Does a manager need any offline view in the pilot, or is the manager always on a signal?</li>
+        <li>The notice flow above is the working approach: one current version, a dialog on open, and backoff only when a notice fails to send. Say if the first notice should wait instead.</li>
       </ol>
     </article>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "neutral" });
+requestAnimationFrame(function () {
+  mermaid.run({ nodes: document.querySelectorAll(".chart") });
+});
+</script>
 
     <footer class="footer">
       CodesOrbit · Zito DTD — planning for offline snapshots. This file is kept as its own page. The Swagger contract changes after the open points above are confirmed.
