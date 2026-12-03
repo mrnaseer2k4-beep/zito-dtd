@@ -146,6 +146,11 @@ STATIC_PAGES: list[tuple[str, str, str]] = [
         "Mobile API reference",
         "Swagger UI for the field-app contract. GitHub Pages hosts it as static files.",
     ),
+    (
+        "offline-snapshots.html",
+        "Offline snapshots",
+        "Planning: what a rep or manager download can hold, and what still needs a signal.",
+    ),
 ]
 
 DOD_API_BULLET = (
