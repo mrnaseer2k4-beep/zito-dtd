@@ -31,9 +31,55 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 A color-coding and follow-up setup was offered for her review. The color table and the proposed follow-up subset were not pasted into this log.
 
+**Thread after that reply (2026-12-03, residential-customer-app-review).** The three app questions were not answered. The thread moved to Mautic.
+
+- **James:** Asks Leeanne whether Not Interested and Do Not Contact should be outcome codes, because of Beck's marketing automation. Later: DTD codes must be reconciled with Mautic. The codes do not have to be identical. Three ways: map the detailed DTD codes onto the current Mautic setup, simplify the DTD codes to match Mautic, or change Mautic to hold the detailed DTD codes. He is comfortable with any of the three. Leeanne to get Chris the current Mautic outcomes from Beck.
+- **Leeanne:** Does not disagree with adding those codes. Chris did not want a generic outcome. Asks Chris how to proceed. Then asks Beck for the Mautic outcomes.
+- **Chris:** Will not block it. Put Not Interested back. His point: if a generic option exists, agents default to it and the specific reason is lost. Asks to see the Mautic outcomes. After Beck's list, below.
+- **Beck:** Marketing uses four outcomes. Every DTD code maps to one of them, or to no outcome.
+  - Hard no: mail stops for 60 days, then one final offer by email if the home has an email address. The final-offer postcard has no design, so it is not sent. The 6 months without mail after that postcard has not started for any home.
+  - Not home: mail stops for 30 days.
+  - Some interest: mail stops for 30 days, and a follow-up email if the home has an email address.
+  - Converted: counted as a sale, mail stops for 30 days.
+  - No outcome: nothing changes for the home.
+  - No Do Not Contact outcome exists in the marketing system today.
+  - FieldOS "Not interested" is Hard no. No code on Leeanne's list is Hard no.
+
+**Beck's mapping of Leeanne's list:**
+
+| DTD code | Marketing outcome |
+|---|---|
+| Gig Sales, Mega Sale | Converted |
+| Not Home | Not home |
+| Follow Up / Go Back, Price Concern, Talk to Spouse | Some interest |
+| Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, Pending, Vacant | No outcome |
+| Gated Community | New. No mapping yet |
+
+Beck wrote **Not Home**. Leeanne's list said **Not Hime**. Treat the spelling as Not Home unless the client corrects it.
+
+**Chris, after that list (latest, not confirmed by the others):**
+
+- Gated Community, Competitor, and In Contract move to Hard no. They are specific reasons for not accepting service. Price Concern belongs in that group as well.
+- Vacant maps to Not home.
+- The others in Beck's mapping are correct.
+
+**Mapping if Chris's note is the one to store (not locked):**
+
+| Marketing outcome | DTD codes |
+|---|---|
+| Hard no | Gated Community, Competitor, In Contract, Price Concern |
+| Not home | Not Home, Vacant |
+| Some interest | Follow Up / Go Back, Talk to Spouse |
+| Converted | Gig Sales, Mega Sale |
+| No outcome | Active Customer, Business, Homes Passed / Workable Home, Pending |
+
+Not Interested and Do Not Contact are still off Leeanne's list. Chris had said to put Not Interested back before he saw Beck's list. He has not repeated that after the mapping note. Do Not Contact has no Mautic outcome. Neither point is closed.
+
+**Still open for the app (our three questions):** map current codes onto the list and archive the ones that drop; follow-up timing for the rep (tomorrow, or a date and time the rep picks); which codes create that rep follow-up. Mail timing above is the marketing system, separate from the rep's follow-up task. The color sheet was not reviewed.
+
 **Already on record (do not treat as this list):** 2026-11-26 asked to expand dispositions to the client reference and named only Vacant and Business. 2026-11-27 locked the color treatment: home list card uses a tinted background and colored text; the sale sheet shows names only. The names in the M1 list were not written down.
 
-**Status:** List received. Not locked. Waiting on Leeanne for mapping, follow-up timing, and which codes require a follow-up. "Not Hime" is logged as sent; confirm the spelling before it is stored (likely "Not Home"). Beck's draft still says he will map this list on his side once the code meanings are stable.
+**Status:** Logged 2026-12-03. Not locked. No reply sent to Chris's mapping yet. Come back to the draft reply before storing codes. Beck's draft still says he will map this list on his side once the code meanings are stable.
 
 ---
 
@@ -51,7 +97,14 @@ A color-coding and follow-up setup was offered for her review. The color table a
 
 **What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Still open: outcome codes, how the list is delivered, the form of the read, and `territory_code` values.
 
-**Status:** Draft received. Comments not sent yet. RAID **D-01** stays open until the contract is agreed.
+**Thread after that message (2026-12-03, residential-customer-app-review):**
+
+- **James:** Besides reconciling the DTD database with BigQuery, is Beck planning a regular reconciliation between BigQuery and ZiP so orders, cancellations, and completed installations agree?
+- **Beck:** Yes, that is on his side. Each sale from the app will come with its ZiP order number. The system will compare those sales with ZiP in BigQuery every day: the order, the cancellation, and the completed install. His plan for his side of the work is ready, based on the October discussion. It includes this check and a task list. He can send that plan separately.
+
+This check is Beck's work. DTD still does not build the BigQuery-to-ZiP reconciliation. The app does need to carry the ZiP order number on each sale so his daily compare can run.
+
+**Status:** Draft received. Comments on v0.1 not sent yet. RAID **D-01** stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build.
 
 ---
 
