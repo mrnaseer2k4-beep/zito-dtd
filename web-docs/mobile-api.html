@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seed and mobile API · DTD</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html#/">DTD <span>Web docs</span></a>
+      <div class="crumb"><a href="index.html#/">All topics</a> · <a href="api.html">Swagger</a></div>
+    </header>
+
+    <div class="hero">
+      <div class="badge">Developer notes</div>
+      <h1>Seed and mobile API</h1>
+      <p>How staging is filled while there is no admin panel, and the request and response shape the field app calls. Draft 0.1. The contract is the <a href="api.html">Swagger page</a> and <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a>.</p>
+    </div>
+
+    <article class="panel">
+      <h2 id="pages">GitHub Pages and Swagger</h2>
+      <p>Yes. GitHub Pages serves static files, and Swagger UI is a static page plus the OpenAPI file. This pack publishes both. Open <a href="api.html">api.html</a>. “Try it out” against staging works only when that server allows the Pages origin. Hosting the document does not depend on that.</p>
+
+      <h2 id="split">Two contracts</h2>
+      <p>The phone uses a bearer token. The token carries the role and the contractor. The body does not get to name a different contractor.</p>
+      <ul>
+        <li><strong>This contract</strong> is the field app: rep and manager. Auth is the existing login, select-context, refresh, me, logout, and health. Field routes live under <code>/v1</code>.</li>
+        <li><strong>Provisioning stays separate.</strong> Creating contractors, users, and ZiP links is not in this file and is not called by the phone. That admin panel is still later, before production.</li>
+      </ul>
+
+      <h2 id="seed">Seed, until the admin panel exists</h2>
+      <p>Staging is loaded by an idempotent script in the backend, not by an HTTP route. Re-running the script upserts by stable id. A row that is absent from the file is left in place. The script does not hard-delete. Passwords and ZiP secrets stay out of git. Leeanne sends the manager login privately.</p>
+      <table>
+        <thead>
+          <tr><th>Stable id</th><th>What it gives the phone</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ctr_pilot</code></td><td>One contractor. Both tokens are scoped to it.</td></tr>
+          <tr><td><code>mgr_pilot</code></td><td>One manager, linked to the private ZiP login.</td></tr>
+          <tr><td><code>rep_assigned_a</code></td><td>Holds North. Used to show “already has a rep”.</td></tr>
+          <tr><td><code>rep_assigned_b</code></td><td>Holds a second territory, so one rep can hold several.</td></tr>
+          <tr><td><code>rep_open</code></td><td>No territory. Shows in the unassigned list.</td></tr>
+          <tr><td><code>ter_north</code></td><td>Active, assigned to Alex since 30 Nov 2026, with who assigned it and a short reason in history.</td></tr>
+          <tr><td><code>ter_south</code></td><td>Active and free, so an assign can succeed without the caution.</td></tr>
+          <tr><td><code>home_1001</code>, <code>home_1002</code></td><td>Points inside those polygons. Visit history sits on the home.</td></tr>
+          <tr><td><code>pkg_fiber_300</code>, <code>pkg_fiber_500</code>, <code>pkg_fiber_1g</code></td><td>Fiber 300, Fiber 500, Fiber 1 Gig, active. Sale calls that use them are later, not M2.</td></tr>
+        </tbody>
+      </table>
+      <p>The minimum set matches the M2 staging ask: one contractor, a manager, at least two reps, territories, and homes. The third rep is there so the unassigned list is not empty.</p>
+
+      <h2 id="where">Where this sits</h2>
+      <p>Both pages are already in the web docs pack. The homepage links them next to the other topics. GitHub Pages publishes the whole pack, so after this merges the Swagger page is on the same site. Open <a href="api.html">the reference</a>. The folders there follow the phone, and each route has a short note on the step it belongs to.</p>
+      <ol>
+        <li>Sign in</li>
+        <li>Rep: today’s work</li>
+        <li>Territories and homes</li>
+        <li>Manager: team</li>
+        <li>Manager: assign a territory</li>
+        <li>Later: territories, homes, offer packages, and syncing a visit or a sale</li>
+      </ol>
+
+      <h2 id="roles">Who calls what</h2>
+      <table>
+        <thead>
+          <tr><th>Token role</th><th>M2</th><th>Later, same contract, not an M2 exit</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Rep</td>
+            <td>Work totals. Snapshot version. Paged territories and homes. Visit history on a home. Offline use of that download is read-only.</td>
+            <td>Active offer packages. <code>POST /v1/sync</code> for dispositions and sale drafts once the phone has a signal.</td>
+          </tr>
+          <tr>
+            <td>Manager</td>
+            <td>Paged reps, split assigned and unassigned. Paged territories. Assign or switch a territory online, with effective date and reason.</td>
+            <td>Create and update a territory. Deactivate it. Create and move a home. Create offer packages and set them active or inactive.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>A rep token that calls a manager write gets <code>403</code> and <code>code: wrong_role</code>. Reassignment needs a signal. The phone does not queue it.</p>
+
+      <h2 id="cursor">Cursor pagination</h2>
+      <p>Every list returns <code>data</code> and <code>page</code>. The cursor is opaque. The phone stores it and sends it back. It does not decode it. The server orders by a stable key so a row is not skipped or repeated when the next page is read. Default <code>limit</code> is 50. The maximum is 100. An empty list is <code>200</code> with <code>data: []</code> and <code>has_more: false</code>.</p>
+      <pre><code>GET /v1/homes?limit=50&amp;snapshot=snp_12
+Authorization: Bearer &lt;access_token&gt;
+
+{
+  "data": [ { "home_id": "home_1001" } ],
+  "page": {
+    "limit": 50,
+    "next_cursor": "eyJpZCI6ImhvbWVfMTAwMSJ9",
+    "has_more": true
+  }
+}</code></pre>
+      <p>The next request is the same URL plus <code>cursor</code> set to <code>next_cursor</code>. Stop when <code>has_more</code> is false. <code>next_cursor</code> is then null.</p>
+      <p>The snapshot is a version, not a giant body. <code>GET /v1/assignment-snapshot</code> returns <code>snapshot_version</code>. The phone pages territories and homes with <code>snapshot=snp_12</code> so both lists are one set. Send <code>If-None-Match</code> to skip a download that has not changed. A stale version returns <code>409</code> and <code>code: snapshot_mismatch</code> plus <code>current_snapshot_version</code>. The street basemap is not in this payload.</p>
+
+      <h2 id="writes">Writes</h2>
+      <p>Send <code>Idempotency-Key</code> on every write. A retry uses the same key and the same body and gets the first result again.</p>
+      <p>Assigning a territory that already has a rep, with <code>confirm_switch: false</code>, returns <code>409</code> and <code>code: assignment_needs_confirm</code>, plus the current rep and since when. The phone shows the caution. Confirm sends the same body with <code>confirm_switch: true</code>. The previous rep keeps their other territories. History stores who, when, and the reason.</p>
+      <p>A home whose point is outside the polygon returns <code>422</code>, <code>code: house_out_of_territory</code>, and title “House is out of territory boundary”. An inactive territory is <code>422</code> and <code>code: territory_inactive</code>.</p>
+
+      <h2 id="errors">One error shape</h2>
+      <p>Errors are <code>application/problem+json</code>. The phone branches on <code>code</code>, not on the title sentence.</p>
+      <pre><code>{
+  "type": "about:blank",
+  "title": "This territory already has a rep",
+  "status": 409,
+  "code": "assignment_needs_confirm",
+  "detail": "Confirm the switch to change who holds this territory."
+}</code></pre>
+
+      <h2 id="later">What is deliberately later</h2>
+      <p>The yaml includes the later routes so the phone and the server can share one shape. They are tagged <code>x-milestone: later</code>. M2 exit does not require them to be live. M2 offline is the read-only snapshot. Dispositions, sale drafts, and booking-on-sync are the later <code>POST /v1/sync</code>. Each row has its own <code>client_operation_id</code>. Sending that id again does not create a second visit.</p>
+    </article>
+
+    <footer class="footer">
+      CodesOrbit · Zito DTD — developer notes for the field app. Rebuild of the rest of the pack: <code>python3 build.py</code> from web-docs. This file is kept as its own page.
+    </footer>
+  </div>
+</body>
+</html>

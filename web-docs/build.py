@@ -136,7 +136,36 @@ STATIC_PAGES: list[tuple[str, str, str]] = [
         "User journey",
         "What a manager can do, and what a rep can do. Actions, journey, use cases, and the main path.",
     ),
+    (
+        "mobile-api.html",
+        "Seed and mobile API",
+        "Idempotent staging seed until the admin panel exists. Bearer field API, cursor pages, provisioning kept separate.",
+    ),
+    (
+        "api.html",
+        "Mobile API reference",
+        "Swagger UI for the field-app contract. GitHub Pages hosts it as static files.",
+    ),
 ]
+
+DOD_API_BULLET = (
+    '<li>[ ] API changes: update <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a> '
+    'and the <a href="api.html">Swagger page</a>, with an example request and response. '
+    "New lists use an opaque cursor. Protected routes require a bearer token. "
+    "Provisioning stays a separate contract.</li>"
+)
+
+DOD_API_SECTION = """
+<h2 id="mobile-api-and-seed">Mobile API and seed</h2>
+<ul>
+<li>[ ] Staging rep and manager flows run on the idempotent seed until the admin panel exists. The phone does not create contractors, users, or ZiP links. See <a href="mobile-api.html">Seed and mobile API</a>.</li>
+<li>[ ] A list returns <code>data</code> and <code>page</code> (<code>limit</code>, <code>next_cursor</code>, <code>has_more</code>). The cursor is opaque. The client sends it back unchanged.</li>
+<li>[ ] A write that can be retried sends <code>Idempotency-Key</code>.</li>
+<li>[ ] Errors use one problem shape (<code>type</code>, <code>title</code>, <code>status</code>, <code>code</code>, <code>detail</code>). The client branches on <code>code</code>.</li>
+<li>[ ] The bearer token is the authority for role and contractor. A body field does not widen that scope.</li>
+<li>[ ] <a href="api.html">Swagger UI</a> matches <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a>. Routes tagged later are not an M2 exit.</li>
+</ul>
+"""
 
 OFFER_PACKAGE_GLOSSARY_ROW = (
     "<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package "
@@ -689,6 +718,12 @@ def build() -> None:
             body_html = md_to_html(md, str(Path(src).parent))
             if slug == "glossary" and "Offer package" not in body_html:
                 body_html = body_html.replace("</tbody>", OFFER_PACKAGE_GLOSSARY_ROW + "</tbody>", 1)
+            if slug == "definition-of-done":
+                old_api = "<li>[ ] API changes: versioned contract + Postman/example updated</li>"
+                if old_api in body_html:
+                    body_html = body_html.replace(old_api, DOD_API_BULLET, 1)
+                if 'id="mobile-api-and-seed"' not in body_html:
+                    body_html += DOD_API_SECTION
             source_note = f"Source: <code>{html.escape(src)}</code>"
         if src.startswith("sprints/"):
             badge = "Sprint"
