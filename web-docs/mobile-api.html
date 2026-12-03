@@ -113,7 +113,7 @@ Authorization: Bearer &lt;access_token&gt;
 }</code></pre>
 
       <h2 id="later">What is deliberately later</h2>
-      <p>The yaml includes the later routes so the phone and the server can share one shape. They are tagged <code>x-milestone: later</code>. M2 exit does not require them to be live. M2 offline is the read-only snapshot. Dispositions, sale drafts, and booking-on-sync are the later <code>POST /v1/sync</code>. Each row has its own <code>client_operation_id</code>. Sending that id again does not create a second visit.</p>
+      <p>The yaml includes the later routes so the phone and the server can share one shape. They are tagged <code>x-milestone: later</code>. M2 exit does not require them to be live. M2 offline is the read-only snapshot. Dispositions, sale drafts, and booking-on-sync are the later <code>POST /v1/sync</code>. Each row has its own <code>client_operation_id</code>. Sending that id again does not create a second visit. The fuller download — map pack, last disposition, packages, and the phone outbox — is planned on <a href="offline-snapshots.html">Offline snapshots</a>.</p>
     </article>
 
     <footer class="footer">
