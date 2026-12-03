@@ -104,6 +104,12 @@ PAGES: list[tuple[str, str, str, str]] = [
         "Audit bus options (gated on capacity / retention)",
     ),
     (
+        "rnd-offline-snapshots",
+        "rnd/offline-snapshots.md",
+        "R&D — Offline snapshots",
+        "Partial offline day, and how a rep hears that a newer snapshot is ready.",
+    ),
+    (
         "zito-clarifications",
         "zito-clarifications.md",
         "Zito clarifications",
@@ -123,6 +129,61 @@ PAGES: list[tuple[str, str, str, str]] = [
     ),
 ]
 
+# Hand-written pages. build() keeps these files and links them from the homepage.
+# They are not generated from Library markdown.
+STATIC_PAGES: list[tuple[str, str, str]] = [
+    (
+        "prototype-sale-flow.html",
+        "Client prototype sale flow",
+        "Frozen clickable prototype: start sale, resume sale, and the three sample offer packages. Living changes go in the Flutter app.",
+    ),
+    (
+        "user-journey.html",
+        "User journey",
+        "What a manager can do, and what a rep can do. Actions, journey, use cases, and the main path.",
+    ),
+    (
+        "mobile-api.html",
+        "Seed and mobile API",
+        "Idempotent staging seed until the admin panel exists. Bearer field API, cursor pages, provisioning kept separate.",
+    ),
+    (
+        "api.html",
+        "Mobile API reference",
+        "Swagger UI for the field-app contract. GitHub Pages hosts it as static files.",
+    ),
+    (
+        "offline-snapshots.html",
+        "Offline snapshots",
+        "Planning: what a rep or manager download can hold, and what still needs a signal.",
+    ),
+]
+
+DOD_API_BULLET = (
+    '<li>[ ] API changes: update <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a> '
+    'and the <a href="api.html">Swagger page</a>, with an example request and response. '
+    "New lists use an opaque cursor. Protected routes require a bearer token. "
+    "Provisioning stays a separate contract.</li>"
+)
+
+DOD_API_SECTION = """
+<h2 id="mobile-api-and-seed">Mobile API and seed</h2>
+<ul>
+<li>[ ] Staging rep and manager flows run on the idempotent seed until the admin panel exists. The phone does not create contractors, users, or ZiP links. See <a href="mobile-api.html">Seed and mobile API</a>.</li>
+<li>[ ] A list returns <code>data</code> and <code>page</code> (<code>limit</code>, <code>next_cursor</code>, <code>has_more</code>). The cursor is opaque. The client sends it back unchanged.</li>
+<li>[ ] A write that can be retried sends <code>Idempotency-Key</code>.</li>
+<li>[ ] Errors use one problem shape (<code>type</code>, <code>title</code>, <code>status</code>, <code>code</code>, <code>detail</code>). The client branches on <code>code</code>.</li>
+<li>[ ] The bearer token is the authority for role and contractor. A body field does not widen that scope.</li>
+<li>[ ] <a href="api.html">Swagger UI</a> matches <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a>. Routes tagged later are not an M2 exit.</li>
+</ul>
+"""
+
+OFFER_PACKAGE_GLOSSARY_ROW = (
+    "<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package "
+    "(prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. "
+    "Later, a manager creates offer packages for a contractor and sets them active or inactive.</td></tr>"
+)
+
 # Hash route for each page. GitHub Pages only has to serve index.html.
 HASH: dict[str, str] = {
     "rnd-maps-google-vs-mapbox": "mapbox",
@@ -138,6 +199,7 @@ HASH: dict[str, str] = {
     "rnd-manager-reps-territory-access": "manager-reps",
     "rnd-manager-rep-territory-cardinality": "cardinality",
     "rnd-critical-history-broker": "critical-history",
+    "rnd-offline-snapshots": "snapshot-rnd",
     "zito-clarifications": "clarifications",
     "definition-of-done": "definition-of-done",
     "beck-data-exchange": "bigquery",
@@ -637,7 +699,10 @@ def write_404(redirects: dict[str, str]) -> None:
 
 
 def build() -> None:
+    keep = {name for name, _title, _blurb in STATIC_PAGES}
     for old in ROOT.glob("*.html"):
+        if old.name in keep:
+            continue
         old.unlink()
 
     topic_cards: list[str] = []
@@ -663,6 +728,14 @@ def build() -> None:
             md = path.read_text(encoding="utf-8")
             md = strip_internal_sections(md, slug)
             body_html = md_to_html(md, str(Path(src).parent))
+            if slug == "glossary" and "Offer package" not in body_html:
+                body_html = body_html.replace("</tbody>", OFFER_PACKAGE_GLOSSARY_ROW + "</tbody>", 1)
+            if slug == "definition-of-done":
+                old_api = "<li>[ ] API changes: versioned contract + Postman/example updated</li>"
+                if old_api in body_html:
+                    body_html = body_html.replace(old_api, DOD_API_BULLET, 1)
+                if 'id="mobile-api-and-seed"' not in body_html:
+                    body_html += DOD_API_SECTION
             source_note = f"Source: <code>{html.escape(src)}</code>"
         if src.startswith("sprints/"):
             badge = "Sprint"
@@ -689,6 +762,14 @@ def build() -> None:
         else:
             topic_cards.append(card)
         print(f"section #{route}")
+
+    static_cards = [
+        f'<a class="card" href="{html.escape(filename)}"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p></a>'
+        for filename, title, blurb in STATIC_PAGES
+    ]
+    topic_cards = static_cards + topic_cards
+    for filename, _title, _blurb in STATIC_PAGES:
+        print(f"static {filename}")
 
     home = """
     <section data-route="home" data-title="Client review pack">

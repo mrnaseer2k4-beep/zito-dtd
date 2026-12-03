@@ -33,7 +33,7 @@
     </section>
     <h2 class="section-label">Topics</h2>
     <div class="grid">
-      <a class="card" href="#/mapbox"><h2>Mapbox vs Google Maps</h2><p>Decision, 1 Dec demo, licensing cost, native-maps assumption. Client tab first; R&amp;D second.</p></a><a class="card" href="#/admin"><h2>Admin provisioning &amp; territory assignment</h2><p>Client ask — who uses the app, Admin later, manager assignment rules</p></a><a class="card" href="#/decisions"><h2>Client decisions &amp; chat log</h2><p>Requirements and decisions from Mattermost / client chat</p></a><a class="card" href="#/architecture"><h2>Architecture &amp; data ownership</h2><p>Which system owns what (DTD, ZiP, Beck)</p></a><a class="card" href="#/glossary"><h2>Glossary</h2><p>Shared terminology (DTD, ZiP, Beck, …)</p></a><a class="card" href="#/environments"><h2>Environments</h2><p>Staging backend URL / health for the field app</p></a><a class="card" href="#/stakeholders"><h2>Stakeholders</h2><p>Zito and CodesOrbit contacts</p></a><a class="card" href="#/raid"><h2>RAID log</h2><p>Risks, assumptions, issues, dependencies</p></a><a class="card" href="#/raid-overview"><h2>RAID overview</h2><p>How the global RAID log is maintained</p></a><a class="card" href="#/org"><h2>R&amp;D — Org control hierarchy</h2><p>Contractor boundary; manager and rep roles</p></a><a class="card" href="#/manager-reps"><h2>R&amp;D — Manager / reps / territories</h2><p>DTD-owned roster; ZiP auth; reassignment</p></a><a class="card" href="#/cardinality"><h2>R&amp;D — Manager / rep / territory cardinality</h2><p>How many managers, reps, territories relate</p></a><a class="card" href="#/critical-history"><h2>R&amp;D — Critical-history delivery</h2><p>Audit bus options (gated on capacity / retention)</p></a><a class="card" href="#/clarifications"><h2>Zito clarifications</h2><p>Accepted product clarifications</p></a><a class="card" href="#/definition-of-done"><h2>Definition of done</h2><p>Shared acceptance bar</p></a>
+      <a class="card" href="prototype-sale-flow.html"><h2>Client prototype sale flow</h2><p>Frozen clickable prototype: start sale, resume sale, and the three sample offer packages. Living changes go in the Flutter app.</p></a><a class="card" href="user-journey.html"><h2>User journey</h2><p>What a manager can do, and what a rep can do. Actions, journey, use cases, and the main path.</p></a><a class="card" href="mobile-api.html"><h2>Seed and mobile API</h2><p>Idempotent staging seed until the admin panel exists. Bearer field API, cursor pages, provisioning kept separate.</p></a><a class="card" href="api.html"><h2>Mobile API reference</h2><p>Swagger UI for the field-app contract. GitHub Pages hosts it as static files.</p></a><a class="card" href="offline-snapshots.html"><h2>Offline snapshots</h2><p>Planning: what a rep or manager download can hold, and what still needs a signal.</p></a><a class="card" href="#/mapbox"><h2>Mapbox vs Google Maps</h2><p>Decision, 1 Dec demo, licensing cost, native-maps assumption. Client tab first; R&amp;D second.</p></a><a class="card" href="#/admin"><h2>Admin provisioning &amp; territory assignment</h2><p>Client ask — who uses the app, Admin later, manager assignment rules</p></a><a class="card" href="#/decisions"><h2>Client decisions &amp; chat log</h2><p>Requirements and decisions from Mattermost / client chat</p></a><a class="card" href="#/architecture"><h2>Architecture &amp; data ownership</h2><p>Which system owns what (DTD, ZiP, Beck)</p></a><a class="card" href="#/glossary"><h2>Glossary</h2><p>Shared terminology (DTD, ZiP, Beck, …)</p></a><a class="card" href="#/environments"><h2>Environments</h2><p>Staging backend URL / health for the field app</p></a><a class="card" href="#/stakeholders"><h2>Stakeholders</h2><p>Zito and CodesOrbit contacts</p></a><a class="card" href="#/raid"><h2>RAID log</h2><p>Risks, assumptions, issues, dependencies</p></a><a class="card" href="#/raid-overview"><h2>RAID overview</h2><p>How the global RAID log is maintained</p></a><a class="card" href="#/org"><h2>R&amp;D — Org control hierarchy</h2><p>Contractor boundary; manager and rep roles</p></a><a class="card" href="#/manager-reps"><h2>R&amp;D — Manager / reps / territories</h2><p>DTD-owned roster; ZiP auth; reassignment</p></a><a class="card" href="#/cardinality"><h2>R&amp;D — Manager / rep / territory cardinality</h2><p>How many managers, reps, territories relate</p></a><a class="card" href="#/critical-history"><h2>R&amp;D — Critical-history delivery</h2><p>Audit bus options (gated on capacity / retention)</p></a><a class="card" href="#/snapshot-rnd"><h2>R&amp;D — Offline snapshots</h2><p>Partial offline day, and how a rep hears that a newer snapshot is ready.</p></a><a class="card" href="#/clarifications"><h2>Zito clarifications</h2><p>Accepted product clarifications</p></a><a class="card" href="#/definition-of-done"><h2>Definition of done</h2><p>Shared acceptance bar</p></a>
     </div>
     <h2 class="section-label">BigQuery integration</h2>
     <div class="grid">
@@ -915,6 +915,7 @@
 <tr><td><strong>AD_User</strong></td><td>iDempiere/ZiP user identity (login principal)</td></tr>
 <tr><td><strong>backend</strong></td><td>CodesOrbit API layer for DTD (client-facing: say “backend”, not Nest)</td></tr>
 <tr><td><strong>critical-history</strong></td><td>Immutable who/what/when history for reassignment, roster/admin changes, deactivate, territory assignment (and sales history on reassignment)</td></tr>
+<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package (prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. Later, a manager creates offer packages for a contractor and sets them active or inactive.</td></tr>
 </tbody></table>
     </article>
 </section>
@@ -1516,6 +1517,119 @@
     </article>
 </section>
 
+<section data-route="snapshot-rnd" data-title="R&amp;D — Offline snapshots" hidden>
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>R&amp;D — Offline snapshots</h1>
+      <p>Partial offline day, and how a rep hears that a newer snapshot is ready. · Source: <code>rnd/offline-snapshots.md</code></p>
+    </div>
+    <article class="panel">
+<h1 id="dtd-offline-snapshots"><span id="dtd--offline-snapshots"></span>DTD — Offline snapshots</h1>
+<p><strong>Status:</strong> Planning. Not an M2 exit. <strong>As of:</strong> 2026-12-03 <strong>Audience:</strong> Product, Flutter, backend <strong>Related:</strong> US-M2-04 (read-only assignment browse), the planning page <code>offline-snapshots.html</code>, the field-app contract</p>
+<p>This note records the working approach for a partial offline day, and how a rep learns that a newer snapshot exists after a manager changes coverage.</p>
+<h2 id="what-m2-already-promises">What M2 already promises</h2>
+<p>A rep can browse assigned work from a cached snapshot when the signal is weak. The phone shows freshness and last-sync. Pull to refresh works when online. M2 does not claim a full offline visit or sale. A manager reassignment stays online, because the caution and the history need the server.</p>
+<p>The live contract matches that thin snapshot: a version, the territories the rep holds, and the homes. The street picture is not in that payload.</p>
+<h2 id="three-pieces">Three pieces</h2>
+<p>A partial offline day is three pieces. Mixing them into one file makes the phone look fully offline.</p>
+<table>
+<thead><tr><th>Piece</th><th>What it is</th><th>When it is fetched</th></tr></thead>
+<tbody>
+<tr><td>Assignment snapshot</td><td>Territories, homes, last disposition, active offer packages</td><td>While there is a signal. The phone then reads it with no signal.</td></tr>
+<tr><td>Map pack</td><td>The street picture. Mapbox, not this API.</td><td>A separate download while online. Pins and the polygon still draw from the snapshot if the pack is missing.</td></tr>
+<tr><td>Phone outbox</td><td>Dispositions and sale drafts recorded after the download</td><td>Stays on the phone until sync. Booking the installation waits for that sync.</td></tr>
+</tbody></table>
+<h3 id="rep-download">Rep download</h3>
+<ul>
+<li>Polygon and home pins, so the boundary and the pins draw with no signal. Streets come from the map pack.</li>
+<li>Assigned locations: address, pin, territory, and the ZiP location id when the home came from the daily list.</li>
+<li>Last disposition the server has accepted. Not interested and Do not contact mark the home so a later sale is blocked. A new disposition recorded with no signal goes in the outbox.</li>
+<li>Active packages only: id and name. Sample names are Fiber 300, Fiber 500, and Fiber 1 Gig.</li>
+<li>Outcome labels, the snapshot version, and the last-sync time.</li>
+<li>Worth adding if confirmed: follow-up time, and visit order from the daily list.</li>
+</ul>
+<p>Leave out other reps, inactive packages, street tiles inside the data file, and the install booking.</p>
+<h3 id="manager">Manager</h3>
+<p>Assign, draw, create or move a home, and deactivate stay online. The server checks the caution and the polygon, including “House is out of territory boundary”.</p>
+<p>A later look-only download can hold the team split, territories including inactive, homes with the last disposition, and packages both active and inactive. M2 does not require that download.</p>
+<h2 id="how-a-rep-hears-about-a-new-snapshot">How a rep hears about a new snapshot</h2>
+<p>Keep one current version for that rep. The phone compares it with the version it already stored. That comparison is the signal. Full copies of older snapshots are not kept for the rep to reopen. The working set is always the latest. Who assigned a territory, and since when, already lives on the assignment. Visits already live on the home.</p>
+<p>The screen we accept:</p>
+<ul>
+<li>On open, or on pull to refresh, call a light status check.</li>
+<li>The same version stays quiet.</li>
+<li>A newer version opens a dialog.</li>
+<li>The dialog shows one line on what changed, then the download steps, then <strong>Sync all</strong>.</li>
+<li>Each step shows a circular progress mark, then a green check when that step is stored.</li>
+<li>The list is the download steps, not a list of past snapshots, and not one row per home.</li>
+<li>The old copy stays until assignment data is stored, then the phone swaps. A failed street pack leaves that row unchecked. The list and the pins still work.</li>
+<li>The outbox is not cleared by the download.</li>
+</ul>
+<div class="chart">flowchart TD
+  mgr[&quot;Manager confirms an assign or a switch&quot;] --&gt; hist[&quot;Server stores who, when, and the reason&quot;]
+  hist --&gt; head[&quot;Server sets the current version on each affected rep&quot;]
+  head --&gt; gain[&quot;Rep who gained the territory&quot;]
+  head --&gt; loss[&quot;Rep who lost the territory&quot;]
+  gain --&gt; learn[&quot;Phone learns on open, or by one notice&quot;]
+  loss --&gt; learn
+  learn --&gt; dialog[&quot;Dialog: what changed, and the download steps&quot;]
+  dialog --&gt; all[&quot;Sync all&quot;]
+  all --&gt; data[&quot;Assignment data: progress, then a green check&quot;]
+  all --&gt; map[&quot;Street pack: progress, then a green check&quot;]
+  data --&gt; swap[&quot;Replace the working copy only after assignment data is stored&quot;]
+  map --&gt; swap
+  swap --&gt; outbox[&quot;Outbox of unsynced visits stays on the phone&quot;]</div>
+<h3 id="steps">Steps</h3>
+<ol>
+<li>The manager confirms the assign. The server writes the history and sets a new <code>snapshot_version</code> on the rep who gained the territory and the rep who lost it. A new daily home list does the same for every rep whose homes changed.</li>
+<li>The server queues one delivery row per affected rep, with the next try set to now.</li>
+<li>The push worker sends one notice: a newer download is available. If the send fails, the next try moves out by backoff: about 30 seconds, then 2 minutes, then 10, then 30, then an hour, and it stops there. If the phone has already checked in on that version, the row is skipped.</li>
+<li>When the rep opens the app, the phone calls the status check with the version it holds.</li>
+<li>Sync all downloads assignment data, then the street pack.</li>
+<li>The phone swaps the working copy only after assignment data is stored.</li>
+</ol>
+<h3 id="notice-timing">Notice timing</h3>
+<p>Send the first device notice as soon as the version changes. Exponential backoff is the retry gap when that send fails. It is not a wait of some hours before the first notice. A delay of hours leaves the rep on yesterday’s list.</p>
+<p>Each retry is silent if a notice for that version is already on the device. One version, one notice. Push itself is still the later spike. The open-app check works without it.</p>
+<h2 id="schema">Schema</h2>
+<p>The snapshot body is built from the territories, homes, dispositions, and packages already stored. It is not copied into a history table.</p>
+<table>
+<thead><tr><th>Table</th><th>Fields</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><code>rep_snapshot_head</code></td><td><code>rep_id</code>, <code>snapshot_version</code>, <code>generated_at</code>, <code>reason_code</code>, <code>summary</code>, <code>previous_version</code>, <code>source_manager_id</code>, <code>source_event_id</code></td><td>One row per rep. The current version. <code>reason_code</code> is <code>daily_list</code>, <code>territory_assigned</code>, <code>territory_removed</code>, <code>homes_changed</code>, or <code>packages_changed</code>.</td></tr>
+<tr><td><code>snapshot_delivery</code></td><td><code>rep_id</code>, <code>snapshot_version</code>, <code>attempt_count</code>, <code>next_attempt_at</code>, <code>state</code>, <code>last_error</code></td><td>The push retry. <code>state</code> is <code>pending</code>, <code>sent</code>, or <code>skipped</code>. Skipped means the phone already reached this version through the status check.</td></tr>
+</tbody></table>
+<p>On the phone, the stored version plus a row per download step (<code>waiting</code>, <code>running</code>, <code>done</code>, <code>failed</code>) draws the progress and the green check.</p>
+<p>The status call is a light read:</p>
+<pre><code class="language-json">GET /v1/assignment-snapshot/status
+If-None-Match: snp_12
+
+{
+  &quot;snapshot_version&quot;: &quot;snp_13&quot;,
+  &quot;generated_at&quot;: &quot;2026-12-03T15:10:00Z&quot;,
+  &quot;reason_code&quot;: &quot;territory_assigned&quot;,
+  &quot;summary&quot;: &quot;North was assigned to you&quot;,
+  &quot;parts&quot;: [
+    { &quot;part&quot;: &quot;assignment_data&quot;, &quot;required&quot;: true },
+    { &quot;part&quot;: &quot;map_pack&quot;, &quot;required&quot;: false }
+  ]
+}</code></pre>
+<p>The same version the phone already has returns unchanged, and the dialog stays closed.</p>
+<h2 id="still-open">Still open</h2>
+<ul>
+<li>Street pack downloaded while online, then usable later. List and pins work when the pack is missing.</li>
+<li>Latest disposition in the snapshot. New ones wait in the outbox.</li>
+<li>An offer row is an id and a name, unless the phone needs more.</li>
+<li>Older visits load when online. Say if the download should carry the last few.</li>
+<li>Follow-up time on the home, yes or no.</li>
+<li>Blocked homes stay visible. Say if they should leave the working list.</li>
+<li>Customer status only if Zito has agreed the rep may see it.</li>
+<li>A manager offline view is later. M2 manager work stays online.</li>
+<li>The notice flow above is the working approach. Say if the first notice should wait.</li>
+</ul>
+    </article>
+</section>
+
 <section data-route="clarifications" data-title="Zito clarifications" hidden>
     <div class="hero">
       <div class="badge">Client review</div>
@@ -1562,7 +1676,7 @@
 <li>[ ] Contractor/rep <strong>scoping</strong> enforced (no cross-contractor data leaks)</li>
 <li>[ ] Loading / empty / error / offline-aware UI states where the user waits on network or cache</li>
 <li>[ ] No secrets in client; staging/prod config via env</li>
-<li>[ ] API changes: versioned contract + Postman/example updated</li>
+<li>[ ] API changes: update <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a> and the <a href="api.html">Swagger page</a>, with an example request and response. New lists use an opaque cursor. Protected routes require a bearer token. Provisioning stays a separate contract.</li>
 <li>[ ] Reviewed by peer or lead; merged to agreed branch</li>
 </ul>
 <h2 id="offline-sync-product-rule">Offline / sync (product rule)</h2>
@@ -1582,6 +1696,15 @@
 <li>[ ] QA verified on staging with test roles (or signed exception)</li>
 <li>[ ] No open <strong>Critical/High</strong> defect for this story (see <a href="#/">rules</a>)</li>
 <li>[ ] Demo notes: what is live vs mocked vs cached</li>
+</ul>
+<h2 id="mobile-api-and-seed">Mobile API and seed</h2>
+<ul>
+<li>[ ] Staging rep and manager flows run on the idempotent seed until the admin panel exists. The phone does not create contractors, users, or ZiP links. See <a href="mobile-api.html">Seed and mobile API</a>.</li>
+<li>[ ] A list returns <code>data</code> and <code>page</code> (<code>limit</code>, <code>next_cursor</code>, <code>has_more</code>). The cursor is opaque. The client sends it back unchanged.</li>
+<li>[ ] A write that can be retried sends <code>Idempotency-Key</code>.</li>
+<li>[ ] Errors use one problem shape (<code>type</code>, <code>title</code>, <code>status</code>, <code>code</code>, <code>detail</code>). The client branches on <code>code</code>.</li>
+<li>[ ] The bearer token is the authority for role and contractor. A body field does not widen that scope.</li>
+<li>[ ] <a href="api.html">Swagger UI</a> matches <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a>. Routes tagged later are not an M2 exit.</li>
 </ul>
     </article>
 </section>
