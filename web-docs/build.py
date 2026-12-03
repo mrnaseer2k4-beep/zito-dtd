@@ -123,6 +123,22 @@ PAGES: list[tuple[str, str, str, str]] = [
     ),
 ]
 
+# Hand-written pages. build() keeps these files and links them from the homepage.
+# They are not generated from Library markdown.
+STATIC_PAGES: list[tuple[str, str, str]] = [
+    (
+        "prototype-sale-flow.html",
+        "Client prototype sale flow",
+        "Frozen clickable prototype: start sale, resume sale, and the three sample offer packages. Living changes go in the Flutter app.",
+    ),
+]
+
+OFFER_PACKAGE_GLOSSARY_ROW = (
+    "<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package "
+    "(prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. "
+    "Later, a manager creates offer packages for a contractor and sets them active or inactive.</td></tr>"
+)
+
 # Hash route for each page. GitHub Pages only has to serve index.html.
 HASH: dict[str, str] = {
     "rnd-maps-google-vs-mapbox": "mapbox",
@@ -637,7 +653,10 @@ def write_404(redirects: dict[str, str]) -> None:
 
 
 def build() -> None:
+    keep = {name for name, _title, _blurb in STATIC_PAGES}
     for old in ROOT.glob("*.html"):
+        if old.name in keep:
+            continue
         old.unlink()
 
     topic_cards: list[str] = []
@@ -663,6 +682,8 @@ def build() -> None:
             md = path.read_text(encoding="utf-8")
             md = strip_internal_sections(md, slug)
             body_html = md_to_html(md, str(Path(src).parent))
+            if slug == "glossary" and "Offer package" not in body_html:
+                body_html = body_html.replace("</tbody>", OFFER_PACKAGE_GLOSSARY_ROW + "</tbody>", 1)
             source_note = f"Source: <code>{html.escape(src)}</code>"
         if src.startswith("sprints/"):
             badge = "Sprint"
@@ -689,6 +710,13 @@ def build() -> None:
         else:
             topic_cards.append(card)
         print(f"section #{route}")
+
+    for filename, title, blurb in STATIC_PAGES:
+        topic_cards.insert(
+            0,
+            f'<a class="card" href="{html.escape(filename)}"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p></a>',
+        )
+        print(f"static {filename}")
 
     home = """
     <section data-route="home" data-title="Client review pack">
