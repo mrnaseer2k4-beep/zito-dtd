@@ -16,11 +16,15 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - Zito clarifications · Definition of done  
 - BigQuery integration (Beck draft 0.1: daily home list and event read)
 - Sprints (`#/sprints`): folder tabs, task cards, and tag colors from `metadata.json`
+- Client prototype sale flow ([`prototype-sale-flow.html`](prototype-sale-flow.html)): frozen clickable prototype for start sale, resume sale, and the three sample offer packages. Linked from the homepage. Kept as its own page (not a hash section).
+
+Glossary lives in the pack at `#/glossary` (`glossary.html` redirects there). **Offer package** is a row in that table.
 
 ## Excluded
 
 - Internal-only R&D (e.g. `timezone-sync-cron-planning.md`)  
 - Client-requirements binary uploads (PDF/DOCX stay in `client-requirements/`)
+- The clickable prototype `Zito_DTD_v6_Clickable_Prototype.html` (it is not in this pack, and this pack does not edit it)
 
 ## Rebuild
 
@@ -30,6 +34,6 @@ Source of truth = Library markdown under `docs/DTD`. After editing those sources
 python3 build.py
 ```
 
-Run that from `web-docs`. It rewrites `index.html` and `404.html` and removes the old per-topic HTML files.
+Run that from `web-docs`. It rewrites `index.html` and `404.html` and removes the old per-topic HTML files. It keeps `prototype-sale-flow.html` and links that page from the homepage. When `glossary.md` is present, the rebuild adds the **Offer package** row if the source table does not already have it.
 
 See **Web docs (client review pack)** in [`../rules.md`](../rules.md).
