@@ -131,6 +131,11 @@ STATIC_PAGES: list[tuple[str, str, str]] = [
         "Client prototype sale flow",
         "Frozen clickable prototype: start sale, resume sale, and the three sample offer packages. Living changes go in the Flutter app.",
     ),
+    (
+        "user-journey.html",
+        "User journey",
+        "What a manager can do, and what a rep can do. Actions, journey, use cases, and the main path.",
+    ),
 ]
 
 OFFER_PACKAGE_GLOSSARY_ROW = (
@@ -711,11 +716,12 @@ def build() -> None:
             topic_cards.append(card)
         print(f"section #{route}")
 
-    for filename, title, blurb in STATIC_PAGES:
-        topic_cards.insert(
-            0,
-            f'<a class="card" href="{html.escape(filename)}"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p></a>',
-        )
+    static_cards = [
+        f'<a class="card" href="{html.escape(filename)}"><h2>{html.escape(title)}</h2><p>{html.escape(blurb)}</p></a>'
+        for filename, title, blurb in STATIC_PAGES
+    ]
+    topic_cards = static_cards + topic_cards
+    for filename, _title, _blurb in STATIC_PAGES:
         print(f"static {filename}")
 
     home = """

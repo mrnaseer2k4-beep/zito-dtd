@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User journey · DTD</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html#/">DTD <span>Web docs</span></a>
+      <div class="crumb"><a href="index.html#/">All topics</a></div>
+    </header>
+
+    <div class="hero">
+      <div class="badge">Client review</div>
+      <h1>User journey</h1>
+      <p>What a manager can do, and what a rep can do. Open a folder for the actions, the journey, the use cases, and the main path.</p>
+    </div>
+
+    <article class="panel">
+      <div class="tabs" data-tabs>
+        <div class="tablist" role="tablist" aria-label="User journey">
+          <button type="button" role="tab" id="manager-tab" aria-selected="true" aria-controls="manager">Manager</button>
+          <button type="button" role="tab" id="reps-tab" aria-selected="false" aria-controls="reps">Reps</button>
+        </div>
+
+        <div role="tabpanel" id="manager" aria-labelledby="manager-tab">
+          <h2 id="manager-actions">What a manager can do</h2>
+          <ul>
+            <li>The manager logs in and sees the reps of their contractor. Reps are split into unassigned and assigned. An assigned rep shows the territory, who assigned it, and since when.</li>
+            <li>A rep can hold several territories. One territory has one active rep.</li>
+            <li>Assigning a territory that already has a rep shows a caution. Confirm switches the assignee. The previous rep keeps their other territories. History records who, when, and a short reason.</li>
+            <li>The manager creates a territory with a name and a country, searches on the map, and draws a closed polygon. The closed polygon is sent to the backend. Drawing the polygon suggests a country and a name. The manager can edit both before save.</li>
+            <li>The manager can update the name, the location, and the coordinates. A name-only change notifies the assigned reps. A coordinate change notifies them and asks them to download the updated map, even if the name also changes.</li>
+            <li>The territory list filter is All, Active, or Inactive. Inactive territories are not in the rep assignment dropdown. There is no hard delete. Deactivate shows the attached reps, detaches them immediately, and sets the territory inactive. Unsynced visits still sync later under the rep who made them.</li>
+            <li>The manager creates homes inside one territory. The map shows that polygon. The home point must be inside it, or save is blocked with “House is out of territory boundary”. A home can move to another territory only if the point is inside the new polygon. A home can be inactive while the territory stays active. Visit history stays on the home.</li>
+            <li>The manager creates offer packages for the contractor and sets them active or inactive. Reps only sell active ones. Prototype samples were Fiber 300, Fiber 500, and Fiber 1 Gig. The HTML prototype is frozen.</li>
+          </ul>
+
+          <h2 id="manager-journey">Journey</h2>
+          <p>Each block is something the manager can do. Read them from top to bottom.</p>
+          <div class="chart" role="img" aria-label="Manager journey">%%{init: {"flowchart": {"rankSpacing": 36, "nodeSpacing": 28}}}%%
+flowchart TD
+  subgraph see["After login"]
+    direction TB
+    login["Log in"] --> reps["See the reps of this contractor"]
+    reps --> split["Unassigned and assigned"]
+    split --> row["Assigned shows the territory, who assigned it, and since when"]
+  end
+
+  subgraph assign["Assign a territory"]
+    direction TB
+    hold["A rep can hold several territories. One active rep per territory"]
+    hold --> taken{"Already has a rep?"}
+    taken -->|Yes| caution["Show a caution"]
+    caution --> confirm["Confirm switches the assignee"]
+    confirm --> keep["The previous rep keeps their other territories"]
+    keep --> hist["History records who, when, and a short reason"]
+    taken -->|No| free["This rep holds the territory"]
+  end
+
+  subgraph make["Create a territory"]
+    direction TB
+    nameC["Name and country"] --> search["Search on the map"]
+    search --> draw["Draw a closed polygon"]
+    draw --> suggest["Drawing suggests a country and a name"]
+    suggest --> editB["The manager can edit both before save"]
+    editB --> send["The closed polygon is sent to the backend"]
+  end
+
+  subgraph change["Update a territory"]
+    direction TB
+    can["Name, location, and coordinates can be updated"]
+    can -->|Name only| nameNote["Notify the assigned reps"]
+    can -->|Coordinates| mapNote["Notify the assigned reps and ask them to download the updated map, even if the name also changes"]
+  end
+
+  subgraph listed["Territory list"]
+    direction TB
+    filt["Filter: All, Active, Inactive"]
+    filt --> hide["Inactive territories are not in the rep assignment dropdown"]
+    hide --> noDel["No hard delete"]
+    noDel --> deact["Deactivate shows the attached reps, detaches them immediately, and sets the territory inactive"]
+    deact --> later["Unsynced visits still sync later under the rep who made them"]
+  end
+
+  subgraph homes["Homes"]
+    direction TB
+    addHome["Create homes inside one territory"] --> showPoly["The map shows that polygon"]
+    showPoly --> inside{"Point inside the polygon?"}
+    inside -->|No| blocked["Save is blocked: House is out of territory boundary"]
+    inside -->|Yes| saved["Home is saved"]
+    saved --> move["A home can move only if the point is inside the new polygon"]
+    saved --> homeOff["A home can be inactive while the territory stays active"]
+    homeOff --> stay["Visit history stays on the home"]
+  end
+
+  subgraph offers["Offer packages"]
+    direction TB
+    pkg["Create offer packages for the contractor"] --> toggle["Set them active or inactive"]
+    toggle --> sell["Reps only sell active ones"]
+    sell --> samples["Prototype samples were Fiber 300, Fiber 500, and Fiber 1 Gig"]
+    samples --> frozen["The HTML prototype is frozen"]
+  end
+
+  see ~~~ assign
+  assign ~~~ make
+  make ~~~ change
+  change ~~~ listed
+  listed ~~~ homes
+  homes ~~~ offers</div>
+
+          <h2 id="manager-use-cases">Use cases</h2>
+          <p>The manager, and the actions they can take.</p>
+          <div class="chart" role="img" aria-label="Manager use cases">flowchart LR
+  mgr((Manager))
+  subgraph muc["Use cases"]
+    direction TB
+    m1(["See unassigned and assigned reps"])
+    m2(["Assign a territory"])
+    m3(["Create a territory"])
+    m4(["Update a territory"])
+    m5(["Filter the territory list"])
+    m6(["Deactivate a territory"])
+    m7(["Create a home"])
+    m8(["Move a home"])
+    m9(["Set a home inactive"])
+    m10(["Create offer packages"])
+    m11(["Set a package active or inactive"])
+  end
+  mgr --- m1
+  mgr --- m2
+  mgr --- m3
+  mgr --- m4
+  mgr --- m5
+  mgr --- m6
+  mgr --- m7
+  mgr --- m8
+  mgr --- m9
+  mgr --- m10
+  mgr --- m11</div>
+
+          <h2 id="manager-main-path">Main path</h2>
+          <p>Sign in, create a territory, and assign it to a rep.</p>
+          <div class="chart" role="img" aria-label="Manager main path">sequenceDiagram
+  actor Manager
+  participant App
+  participant Backend
+  Manager->>App: Log in
+  App-->>Manager: Reps of this contractor
+  Note over App: Unassigned and assigned. Assigned shows the territory, who assigned it, and since when
+  Manager->>App: Create a territory with a name and a country
+  Manager->>App: Search on the map and draw a closed polygon
+  App-->>Manager: Suggested country and name
+  Manager->>App: Edit if needed, then save
+  App->>Backend: Closed polygon
+  Note over Manager,App: A rep can hold several territories. One active rep per territory
+  Manager->>App: Assign the territory to a rep
+  alt Territory already has a rep
+    App-->>Manager: Caution
+    Manager->>App: Confirm
+    Note over App: The assignee switches. The previous rep keeps their other territories. History records who, when, and a short reason
+  else Territory has no rep
+    App-->>Manager: This rep holds the territory
+  end</div>
+        </div>
+
+        <div role="tabpanel" id="reps" aria-labelledby="reps-tab" hidden>
+          <h2 id="rep-actions">What a rep can do</h2>
+          <ul>
+            <li>The rep sees the home list and the map for every territory they hold. One downloaded snapshot covers all of those territories: the polygon and the home pins. The street basemap still needs a signal. A Mapbox demo exists. Polygon mapping is not in that demo.</li>
+            <li>The rep records a disposition, or runs Start sale or Resume sale. Dispositions that leave the home open are No answer, Gated home, Interested - no time agreed, and Follow up. Not interested and Do not contact block a later sale.</li>
+            <li>With no signal, dispositions and sale drafts work from the downloaded homes. Booking the installation waits until sync. The server then accepts the visit and the sale under that rep. If the territory was switched while offline, the visit still saves, and those homes leave the working list after sync.</li>
+          </ul>
+
+          <h2 id="rep-journey">Journey</h2>
+          <p>Each block is something the rep can do. Read them from top to bottom.</p>
+          <div class="chart" role="img" aria-label="Rep journey">flowchart TD
+  subgraph view["Homes and map"]
+    direction TB
+    open["See the home list and the map"] --> every["Every territory this rep holds"]
+    every --> snap["One downloaded snapshot covers all of those territories"]
+    snap --> pins["Polygon and home pins"]
+    pins --> street["The street basemap still needs a signal"]
+    street --> demo["A Mapbox demo exists. Polygon mapping is not in that demo"]
+  end
+
+  subgraph act["At the home"]
+    direction TB
+    choice{"What to do"}
+    choice --> disp["Record a disposition"]
+    choice --> start["Start sale"]
+    choice --> resume["Resume sale"]
+    disp --> leaveOpen["Leaves the home open:&lt;br/&gt;No answer, Gated home,&lt;br/&gt;Interested - no time agreed,&lt;br/&gt;Follow up"]
+    disp --> blockSale["Not interested and Do not contact block a later sale"]
+  end
+
+  subgraph offline["With no signal"]
+    direction TB
+    drafts["Dispositions and sale drafts work from the downloaded homes"]
+    drafts --> wait["Booking the installation waits until sync"]
+    wait --> accept["The server accepts the visit and the sale under that rep"]
+    accept --> switched["If the territory was switched while offline, the visit still saves"]
+    switched --> drop["Those homes leave the working list after sync"]
+  end
+
+  view ~~~ act
+  act ~~~ offline</div>
+
+          <h2 id="rep-use-cases">Use cases</h2>
+          <p>The rep, and the actions they can take.</p>
+          <div class="chart" role="img" aria-label="Rep use cases">flowchart LR
+  rep((Rep))
+  subgraph ruc["Use cases"]
+    direction TB
+    r1(["See the home list and the map"])
+    r2(["Download one snapshot"])
+    r3(["Record a disposition"])
+    r4(["Start sale"])
+    r5(["Resume sale"])
+  end
+  rep --- r1
+  rep --- r2
+  rep --- r3
+  rep --- r4
+  rep --- r5</div>
+
+          <h2 id="rep-main-path">Main path</h2>
+          <p>Open the downloaded homes, record the visit, and sync.</p>
+          <div class="chart" role="img" aria-label="Rep main path">sequenceDiagram
+  actor Rep
+  participant App
+  participant Backend
+  Rep->>App: Open the home list and the map
+  App-->>Rep: Every territory this rep holds
+  Rep->>App: Download one snapshot
+  App-->>Rep: Polygon and home pins for all of those territories
+  Note over App: The street basemap still needs a signal. A Mapbox demo exists. Polygon mapping is not in that demo
+  alt No signal
+    Rep->>App: Record a disposition or a sale draft from the downloaded homes
+    Note over App: Booking the installation waits until sync
+    App->>Backend: Sync the visit and the sale
+    Backend-->>App: Accepted under this rep
+    opt Territory was switched while offline
+      Note over App: The visit still saves. Those homes leave the working list after sync
+    end
+  else Has a signal
+    Rep->>App: Record a disposition, or Start sale, or Resume sale
+  end
+  Note over Rep,App: These leave the home open: No answer, Gated home, Interested - no time agreed, and Follow up
+  Note over Rep,App: Not interested and Do not contact block a later sale</div>
+        </div>
+      </div>
+    </article>
+
+    <footer class="footer">
+      CodesOrbit · Zito DTD — client review. Rebuild of the rest of the pack: <code>python3 build.py</code> from web-docs. This file is kept as its own page.
+    </footer>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.min.js"></script>
+<script>
+(function () {
+  var chartsReady = false;
+  function drawCharts(root) {
+    if (!root || root.hidden || !window.mermaid) return;
+    var nodes = Array.prototype.slice.call(root.querySelectorAll(".chart:not([data-processed])"));
+    if (!nodes.length) return;
+    if (!chartsReady) {
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "neutral" });
+      chartsReady = true;
+    }
+    requestAnimationFrame(function () {
+      if (root.hidden || root.getBoundingClientRect().width === 0) return;
+      mermaid.run({ nodes: nodes });
+    });
+  }
+  document.querySelectorAll("[data-tabs]").forEach(function (root) {
+    var tabs = root.querySelectorAll('[role="tab"]');
+    var panels = root.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var id = tab.getAttribute("aria-controls");
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+        panels.forEach(function (p) { p.hidden = p.id !== id; });
+        drawCharts(document.getElementById(id));
+      });
+    });
+    drawCharts(root.querySelector('[role="tabpanel"]:not([hidden])'));
+  });
+})();
+</script>
+</body>
+</html>
