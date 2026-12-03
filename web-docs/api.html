@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile API reference · DTD</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui.css">
+  <style>
+    .api-wrap { max-width: 1180px; }
+    #swagger-ui { background: transparent; }
+    .swagger-ui .info .title { font-family: "Avenir Next", "Segoe UI", sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="wrap api-wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html#/">DTD <span>Web docs</span></a>
+      <div class="crumb"><a href="index.html#/">All topics</a> · <a href="mobile-api.html">Seed and API notes</a></div>
+    </header>
+    <div class="hero">
+      <div class="badge">Swagger</div>
+      <h1>Mobile API reference</h1>
+      <p>OpenAPI draft 0.1 for the field app. GitHub Pages hosts this page and the yaml as static files. Provisioning is not in this document. Notes: <a href="mobile-api.html">seed and payload patterns</a>. Raw file: <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a>.</p>
+    </div>
+    <div id="swagger-ui"></div>
+    <footer class="footer">
+      CodesOrbit · Zito DTD — Swagger UI for the mobile contract. This file is kept as its own page.
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: "openapi/dtd-mobile-v1.yaml",
+      dom_id: "#swagger-ui",
+      deepLinking: true,
+      docExpansion: "list",
+      defaultModelsExpandDepth: 0,
+      presets: [SwaggerUIBundle.presets.apis],
+      layout: "BaseLayout"
+    });
+  </script>
+</body>
+</html>

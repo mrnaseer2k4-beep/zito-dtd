@@ -18,6 +18,7 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - Sprints (`#/sprints`): folder tabs, task cards, and tag colors from `metadata.json`
 - Client prototype sale flow ([`prototype-sale-flow.html`](prototype-sale-flow.html)): frozen clickable prototype for start sale, resume sale, and the three sample offer packages. Linked from the homepage. Kept as its own page (not a hash section).
 - User journey ([`user-journey.html`](user-journey.html)): Manager and Reps folder tabs. Each tab has the actions, a journey flowchart, a use-case diagram, and a sequence diagram of the main path. Linked from the homepage. Kept as its own page.
+- Seed and mobile API ([`mobile-api.html`](mobile-api.html)) and Swagger ([`api.html`](api.html), [`openapi/dtd-mobile-v1.yaml`](openapi/dtd-mobile-v1.yaml)). Field-app contract only. Provisioning stays separate. Kept as their own pages.
 
 Glossary lives in the pack at `#/glossary` (`glossary.html` redirects there). **Offer package** is a row in that table.
 
@@ -35,6 +36,6 @@ Source of truth = Library markdown under `docs/DTD`. After editing those sources
 python3 build.py
 ```
 
-Run that from `web-docs`. It rewrites `index.html` and `404.html` and removes the old per-topic HTML files. It keeps `prototype-sale-flow.html` and `user-journey.html`, and links both from the homepage. When `glossary.md` is present, the rebuild adds the **Offer package** row if the source table does not already have it.
+Run that from `web-docs`. It rewrites `index.html` and `404.html` and removes the old per-topic HTML files. It keeps `prototype-sale-flow.html`, `user-journey.html`, `mobile-api.html`, and `api.html`, and links them from the homepage. The OpenAPI file under `openapi/` is not an HTML page, so the rebuild leaves it in place. When `glossary.md` is present, the rebuild adds the **Offer package** row if the source table does not already have it.
 
 See **Web docs (client review pack)** in [`../rules.md`](../rules.md).

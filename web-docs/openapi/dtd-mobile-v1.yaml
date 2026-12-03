@@ -1,0 +1,1456 @@
+openapi: 3.0.3
+info:
+  title: DTD mobile API
+  version: 0.1.0
+  description: |
+    Draft contract for the field app. Rep and manager routes only.
+
+    Every route under `/v1` requires `Authorization: Bearer`. The token is the
+    authority for role and contractor. The phone does not send a contractor id
+    to widen scope.
+
+    Provisioning (contractors, users, ZiP links) is a separate contract. It is
+    not in this file. Until that admin panel exists, staging data comes from
+    the idempotent seed described in `mobile-api.html`.
+
+    Lists use an opaque cursor. The client sends `cursor` back unchanged and
+    does not parse it. Default `limit` is 50. Maximum is 100.
+
+    A write that the phone may retry sends `Idempotency-Key`. The same key and
+    the same body return the original result.
+
+    Errors use one problem shape: `type`, `title`, `status`, `code`, `detail`.
+
+    `x-milestone: M2` is required for the current field-app exit.
+    `x-milestone: later` is the shape for a later milestone. Do not treat it
+    as an M2 promise. Offline visit and sale sync is later. Drawing territories,
+    creating homes, deactivating territories, and offer packages are later.
+    M2 reads seeded territories, homes, and assignments, and the manager
+    reassigns online.
+  license:
+    name: Internal draft
+servers:
+  - url: http://zipsand-csr-staging-base.zito.media/dtd-api
+    description: Staging
+tags:
+  - name: Auth
+    description: Existing login flow. These routes do not use the field bearer except where noted.
+  - name: Rep
+    description: Routes a rep token may call.
+  - name: Manager
+    description: Routes a manager token may call. Reassignment is online only.
+  - name: Later
+    description: Contract shape for work after M2. Not an M2 exit.
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      tags: [Auth]
+      operationId: getHealth
+      summary: Health
+      security: []
+      x-milestone: M1
+      responses:
+        "200":
+          description: Process is up.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: ok
+  /auth/login:
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: Log in with the ZiP username and password
+      security: []
+      x-milestone: M1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+            example:
+              username: pilot.manager
+              password: "send-privately"
+      responses:
+        "200":
+          description: One context, tokens issued. Or several contexts, and the phone must call select-context.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+              examples:
+                tokens:
+                  summary: Single context
+                  value:
+                    status: authenticated
+                    token_type: Bearer
+                    access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.example
+                    expires_in: 900
+                    refresh_token: rfh_example
+                choose:
+                  summary: Role still to choose
+                  value:
+                    status: context_required
+                    contexts:
+                      - context_id: ctx_manager
+                        role: manager
+                        contractor_id: ctr_pilot
+                        label: Pilot contractor
+                      - context_id: ctx_rep
+                        role: rep
+                        contractor_id: ctr_pilot
+                        label: Pilot contractor
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /auth/select-context:
+    post:
+      tags: [Auth]
+      operationId: selectContext
+      summary: Choose the DTD role after login
+      security: []
+      x-milestone: M1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SelectContextRequest"
+            example:
+              context_id: ctx_manager
+      responses:
+        "200":
+          description: Bearer tokens for that role and contractor.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenPair"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      operationId: refreshToken
+      summary: Exchange a refresh token
+      security: []
+      x-milestone: M1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refresh_token]
+              properties:
+                refresh_token:
+                  type: string
+      responses:
+        "200":
+          description: New token pair.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenPair"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /auth/me:
+    get:
+      tags: [Auth]
+      operationId: getMe
+      summary: Who the bearer token is
+      x-milestone: M1
+      responses:
+        "200":
+          description: Role and contractor from the token.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Principal"
+              example:
+                ad_user_id: "88021"
+                role: manager
+                contractor_id: ctr_pilot
+                manager_id: mgr_pilot
+                rep_id: null
+                display_name: Pat Manager
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logout
+      summary: Revoke the refresh token for this session
+      x-milestone: M1
+      responses:
+        "204":
+          description: Logged out.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/work:
+    get:
+      tags: [Rep]
+      operationId: getWork
+      summary: Rep dashboard totals
+      x-milestone: M2
+      x-roles: [rep]
+      responses:
+        "200":
+          description: Totals for the logged-in rep only.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkSummary"
+              example:
+                snapshot_version: snp_12
+                generated_at: "2026-12-03T08:00:00Z"
+                territory_count: 2
+                home_count: 40
+                open_follow_up_count: 3
+                pending_sync_count: 0
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/assignment-snapshot:
+    get:
+      tags: [Rep]
+      operationId: getAssignmentSnapshot
+      summary: Version of the rep's downloaded assignment set
+      description: |
+        One snapshot covers every territory this rep holds. The phone then
+        pages `/v1/territories` and `/v1/homes` with `snapshot` set to this
+        version so the two lists stay one set.
+
+        The snapshot is assignment data: territory polygons when seeded, and
+        home pins. It does not include the street basemap. The street map
+        still needs a signal. Offline use of this snapshot is read-only in M2.
+      x-milestone: M2
+      x-roles: [rep]
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatch"
+      responses:
+        "200":
+          description: Current snapshot version.
+          headers:
+            ETag:
+              schema:
+                type: string
+              description: Quoted snapshot version.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssignmentSnapshot"
+              example:
+                snapshot_version: snp_12
+                generated_at: "2026-12-03T08:00:00Z"
+                territory_count: 2
+                home_count: 40
+                includes_street_basemap: false
+                offline_access: read_only
+        "304":
+          description: The phone's `If-None-Match` still matches.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/reps:
+    get:
+      tags: [Manager]
+      operationId: listReps
+      summary: Reps of this manager's contractor
+      description: |
+        Split with `assignment_state`. An assigned rep includes each territory,
+        who assigned it, and since when. A rep may appear once and hold several
+        territories. Inactive territories are omitted from `territories`.
+      x-milestone: M2
+      x-roles: [manager]
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - name: assignment_state
+          in: query
+          schema:
+            type: string
+            enum: [all, assigned, unassigned]
+            default: all
+      responses:
+        "200":
+          description: One page of reps.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RepList"
+              example:
+                data:
+                  - rep_id: rep_assigned_a
+                    display_name: Alex Rep
+                    assignment_state: assigned
+                    territories:
+                      - territory_id: ter_north
+                        name: North
+                        assigned_by:
+                          manager_id: mgr_pilot
+                          display_name: Pat Manager
+                        since: "2026-11-30T00:00:00Z"
+                  - rep_id: rep_open
+                    display_name: Casey Rep
+                    assignment_state: unassigned
+                    territories: []
+                page:
+                  limit: 50
+                  next_cursor: null
+                  has_more: false
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/territories:
+    get:
+      tags: [Rep, Manager]
+      operationId: listTerritories
+      summary: Territories visible to this token
+      description: |
+        A rep receives every territory they hold. A manager receives the
+        contractor's territories. `assignable=true` is the manager dropdown:
+        inactive territories are left out. `snapshot` pins the page to one
+        downloaded version. A mismatch returns `snapshot_mismatch`.
+      x-milestone: M2
+      x-roles: [rep, manager]
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Snapshot"
+        - name: status
+          in: query
+          description: Manager list filter. Reps only receive active territories they hold.
+          schema:
+            type: string
+            enum: [all, active, inactive]
+            default: all
+        - name: assignable
+          in: query
+          description: When true, inactive territories are omitted.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: One page of territories.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TerritoryList"
+        "409":
+          $ref: "#/components/responses/SnapshotMismatch"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [Later]
+      operationId: createTerritory
+      summary: Create a territory
+      description: |
+        Later than M2. M2 uses seeded territories. Name, country, and a closed
+        polygon. The server may suggest a country and a name from the polygon.
+        The manager sends the final values on this call.
+      x-milestone: later
+      x-roles: [manager]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TerritoryWrite"
+      responses:
+        "201":
+          description: Territory saved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Territory"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/homes:
+    get:
+      tags: [Rep, Manager]
+      operationId: listHomes
+      summary: Homes for the territories this token can see
+      description: |
+        A rep receives homes for every territory they hold. Pins are in
+        `point`. Polygon checks are the server's job on write. This read is
+        the working list. M2 offline use is read-only from the snapshot.
+      x-milestone: M2
+      x-roles: [rep, manager]
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Snapshot"
+        - name: territory_id
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [all, active, inactive]
+            default: active
+      responses:
+        "200":
+          description: One page of homes.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HomeList"
+              example:
+                data:
+                  - home_id: home_1001
+                    location_id: 1234567
+                    territory_id: ter_north
+                    address_line: 12 Example St
+                    city: Saint Marys
+                    region: PA
+                    postal_code: "15857"
+                    point:
+                      latitude: 41.427
+                      longitude: -78.561
+                    status: active
+                    sale_blocked: false
+                page:
+                  limit: 50
+                  next_cursor: eyJpZCI6ImhvbWVfMTAwMSJ9
+                  has_more: true
+        "409":
+          $ref: "#/components/responses/SnapshotMismatch"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [Later]
+      operationId: createHome
+      summary: Create a home inside one territory
+      description: |
+        Later than M2. The point must sit inside that territory's polygon.
+        Otherwise the save is blocked with "House is out of territory boundary".
+      x-milestone: later
+      x-roles: [manager]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HomeWrite"
+      responses:
+        "201":
+          description: Home saved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Home"
+        "422":
+          description: Point is outside the polygon.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+              example:
+                type: about:blank
+                title: House is out of territory boundary
+                status: 422
+                code: house_out_of_territory
+                detail: House is out of territory boundary
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/homes/{home_id}/visits:
+    get:
+      tags: [Rep, Manager]
+      operationId: listHomeVisits
+      summary: Visit history on one home
+      description: History stays on the home. It does not move when the territory's rep changes.
+      x-milestone: M2
+      x-roles: [rep, manager]
+      parameters:
+        - $ref: "#/components/parameters/HomeId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: One page of visits, newest first. The cursor keeps that order stable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VisitList"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/territory-assignments:
+    post:
+      tags: [Manager]
+      operationId: createTerritoryAssignment
+      summary: Assign or switch the active rep on a territory
+      description: |
+        Online only. One active rep per territory. A rep may keep several
+        other territories. If the territory already has a rep, the first call
+        leaves `confirm_switch` false and the server answers 409 with the
+        current assignee. The phone shows that caution. A second call with
+        `confirm_switch` true switches the assignee. The previous rep keeps
+        their other territories. History stores who, when, and the reason.
+        Inactive territories are rejected.
+      x-milestone: M2
+      x-roles: [manager]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssignmentRequest"
+            example:
+              territory_id: ter_north
+              rep_id: rep_assigned_b
+              effective_from: "2026-12-04"
+              reason: Coverage change
+              confirm_switch: false
+      responses:
+        "201":
+          description: Assignment stored.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assignment"
+              example:
+                assignment_id: asg_91
+                territory_id: ter_north
+                rep_id: rep_assigned_b
+                effective_from: "2026-12-04"
+                reason: Coverage change
+                assigned_by:
+                  manager_id: mgr_pilot
+                  display_name: Pat Manager
+                previous_rep_id: rep_assigned_a
+                recorded_at: "2026-12-03T14:05:00Z"
+        "409":
+          description: Territory already has a rep and `confirm_switch` is false.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/AssignmentCaution"
+              example:
+                type: about:blank
+                title: This territory already has a rep
+                status: 409
+                code: assignment_needs_confirm
+                detail: Confirm the switch to change who holds this territory.
+                current_assignee:
+                  rep_id: rep_assigned_a
+                  display_name: Alex Rep
+                  since: "2026-11-30T00:00:00Z"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /v1/territories/{territory_id}:
+    patch:
+      tags: [Later]
+      operationId: updateTerritory
+      summary: Update name, location, or polygon
+      description: |
+        Later than M2. A name-only change notifies assigned reps. A polygon
+        change notifies them and asks them to download the updated map, even
+        when the name also changes. `notify` in the response says which.
+      x-milestone: later
+      x-roles: [manager]
+      parameters:
+        - $ref: "#/components/parameters/TerritoryId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TerritoryPatch"
+      responses:
+        "200":
+          description: Saved. `notify` tells the phone what the assigned reps were asked to do.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TerritoryUpdateResult"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/territories/{territory_id}/deactivations:
+    post:
+      tags: [Later]
+      operationId: deactivateTerritory
+      summary: Deactivate a territory
+      description: |
+        Later than M2. There is no hard delete. The response lists the reps
+        who were attached. They are detached immediately and the territory
+        becomes inactive. It leaves the assignment dropdown. Visits that have
+        not synced yet still sync later under the rep who made them.
+      x-milestone: later
+      x-roles: [manager]
+      parameters:
+        - $ref: "#/components/parameters/TerritoryId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "200":
+          description: Territory inactive. Attached reps were detached.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Deactivation"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/homes/{home_id}:
+    patch:
+      tags: [Later]
+      operationId: updateHome
+      summary: Move a home or mark it inactive
+      description: |
+        Later than M2. A move is accepted only when the point is inside the
+        new polygon. A home may be inactive while its territory stays active.
+        Visit history stays on the home.
+      x-milestone: later
+      x-roles: [manager]
+      parameters:
+        - $ref: "#/components/parameters/HomeId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HomePatch"
+      responses:
+        "200":
+          description: Home updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Home"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/offer-packages:
+    get:
+      tags: [Later]
+      operationId: listOfferPackages
+      summary: Offer packages for this contractor
+      description: |
+        Later than M2. A rep receives active packages only. A manager receives
+        active and inactive. Prototype sample names are Fiber 300, Fiber 500,
+        and Fiber 1 Gig. The HTML prototype is frozen and is not this API.
+      x-milestone: later
+      x-roles: [rep, manager]
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: One page of packages.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OfferPackageList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [Later]
+      operationId: createOfferPackage
+      summary: Create an offer package
+      x-milestone: later
+      x-roles: [manager]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OfferPackageWrite"
+            example:
+              name: Fiber 300
+              status: active
+      responses:
+        "201":
+          description: Package saved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OfferPackage"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/offer-packages/{offer_package_id}:
+    patch:
+      tags: [Later]
+      operationId: updateOfferPackage
+      summary: Set a package active or inactive
+      description: Reps only sell active packages.
+      x-milestone: later
+      x-roles: [manager]
+      parameters:
+        - name: offer_package_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  $ref: "#/components/schemas/ActiveStatus"
+      responses:
+        "200":
+          description: Status saved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OfferPackage"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/sync:
+    post:
+      tags: [Later]
+      operationId: syncOperations
+      summary: Send dispositions and sale drafts recorded on the phone
+      description: |
+        Later than M2. M2 offline is read-only. With no signal the phone keeps
+        dispositions and sale drafts for downloaded homes. Booking the
+        installation waits until this call. The server accepts the visit and
+        the sale under the rep in the token. If the territory was switched
+        while the phone was offline, the visit still saves and those home ids
+        come back in `removed_from_working_list`.
+
+        `client_operation_id` is the idempotency key of each row. Sending the
+        same id again does not create a second visit.
+      x-milestone: later
+      x-roles: [rep]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SyncRequest"
+            example:
+              device_id: phone_1
+              operations:
+                - client_operation_id: 6f1c0b3a-1d2e-4a5b-8c9d-0e1f2a3b4c5d
+                  occurred_at: "2026-12-04T15:12:09-05:00"
+                  type: disposition
+                  home_id: home_1001
+                  outcome_code: no_answer
+                - client_operation_id: 7a2d1c4b-2e3f-5b6c-9d0e-1f2a3b4c5d6e
+                  occurred_at: "2026-12-04T15:40:00-05:00"
+                  type: sale_draft
+                  home_id: home_1002
+                  offer_package_id: pkg_fiber_300
+      responses:
+        "200":
+          description: Each operation accepted or rejected. The batch itself is stored once per Idempotency-Key.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SyncResult"
+              example:
+                results:
+                  - client_operation_id: 6f1c0b3a-1d2e-4a5b-8c9d-0e1f2a3b4c5d
+                    status: accepted
+                    accepted_as: visit
+                    rep_id: rep_assigned_a
+                  - client_operation_id: 7a2d1c4b-2e3f-5b6c-9d0e-1f2a3b4c5d6e
+                    status: accepted
+                    accepted_as: sale
+                    rep_id: rep_assigned_a
+                removed_from_working_list: []
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: DTD access token from /auth/login or /auth/select-context. Carries role and contractor_id.
+  parameters:
+    Cursor:
+      name: cursor
+      in: query
+      description: Opaque. Send the previous `page.next_cursor` unchanged. Omit on the first page.
+      schema:
+        type: string
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 50
+    Snapshot:
+      name: snapshot
+      in: query
+      description: "snapshot_version from GET /v1/assignment-snapshot. Omit for the live list."
+      schema:
+        type: string
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      schema:
+        type: string
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Unique per logical write. Retries reuse the same key.
+      schema:
+        type: string
+        format: uuid
+    HomeId:
+      name: home_id
+      in: path
+      required: true
+      schema:
+        type: string
+    TerritoryId:
+      name: territory_id
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    Unauthorized:
+      description: Missing or expired bearer, or bad login.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: about:blank
+            title: Sign in again
+            status: 401
+            code: unauthorized
+            detail: The access token is missing or expired.
+    Forbidden:
+      description: Token is valid and the role or contractor does not allow this.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: about:blank
+            title: Not allowed for this role
+            status: 403
+            code: wrong_role
+            detail: This route is for a manager in the same contractor.
+    NotFound:
+      description: Not in this token's contractor.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: about:blank
+            title: Not found
+            status: 404
+            code: not_found
+            detail: No home with that id is visible to this token.
+    Unprocessable:
+      description: The body is understood and rejected. `code` says why.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          example:
+            type: about:blank
+            title: Territory is inactive
+            status: 422
+            code: territory_inactive
+            detail: Inactive territories are not in the assignment list.
+    SnapshotMismatch:
+      description: The phone asked for a snapshot version that is not current.
+      content:
+        application/problem+json:
+          schema:
+            allOf:
+              - $ref: "#/components/schemas/Problem"
+              - type: object
+                properties:
+                  current_snapshot_version:
+                    type: string
+          example:
+            type: about:blank
+            title: Snapshot is out of date
+            status: 409
+            code: snapshot_mismatch
+            detail: Read GET /v1/assignment-snapshot and start again.
+            current_snapshot_version: snp_13
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          example: ok
+    Problem:
+      type: object
+      required: [type, title, status, code]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        code:
+          type: string
+          description: Stable machine code. The phone branches on this, not on title text.
+        detail:
+          type: string
+    Page:
+      type: object
+      required: [limit, has_more]
+      properties:
+        limit:
+          type: integer
+        next_cursor:
+          type: string
+          nullable: true
+          description: Null when this is the last page.
+        has_more:
+          type: boolean
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+          format: password
+    SelectContextRequest:
+      type: object
+      required: [context_id]
+      properties:
+        context_id:
+          type: string
+    ContextChoice:
+      type: object
+      required: [context_id, role, contractor_id, label]
+      properties:
+        context_id:
+          type: string
+        role:
+          type: string
+          enum: [rep, manager]
+        contractor_id:
+          type: string
+        label:
+          type: string
+    TokenPair:
+      type: object
+      required: [token_type, access_token, expires_in, refresh_token]
+      properties:
+        token_type:
+          type: string
+          enum: [Bearer]
+        access_token:
+          type: string
+        expires_in:
+          type: integer
+          description: Seconds until the access token expires.
+        refresh_token:
+          type: string
+    LoginResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [authenticated, context_required]
+        token_type:
+          type: string
+        access_token:
+          type: string
+        expires_in:
+          type: integer
+        refresh_token:
+          type: string
+        contexts:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContextChoice"
+    Principal:
+      type: object
+      required: [ad_user_id, role, contractor_id, display_name]
+      properties:
+        ad_user_id:
+          type: string
+        role:
+          type: string
+          enum: [rep, manager]
+        contractor_id:
+          type: string
+        manager_id:
+          type: string
+          nullable: true
+        rep_id:
+          type: string
+          nullable: true
+        display_name:
+          type: string
+    ActorRef:
+      type: object
+      required: [display_name]
+      properties:
+        manager_id:
+          type: string
+        rep_id:
+          type: string
+        display_name:
+          type: string
+    Point:
+      type: object
+      required: [latitude, longitude]
+      properties:
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+    Polygon:
+      type: object
+      required: [type, coordinates]
+      description: GeoJSON Polygon. The first ring is the closed outline. The first and last positions match.
+      properties:
+        type:
+          type: string
+          enum: [Polygon]
+        coordinates:
+          type: array
+          items:
+            type: array
+            items:
+              type: array
+              minItems: 2
+              maxItems: 2
+              items:
+                type: number
+    ActiveStatus:
+      type: string
+      enum: [active, inactive]
+    TerritoryAssignmentBrief:
+      type: object
+      required: [territory_id, name, since]
+      properties:
+        territory_id:
+          type: string
+        name:
+          type: string
+        assigned_by:
+          $ref: "#/components/schemas/ActorRef"
+        since:
+          type: string
+          format: date-time
+    Rep:
+      type: object
+      required: [rep_id, display_name, assignment_state, territories]
+      properties:
+        rep_id:
+          type: string
+        display_name:
+          type: string
+        assignment_state:
+          type: string
+          enum: [assigned, unassigned]
+        territories:
+          type: array
+          items:
+            $ref: "#/components/schemas/TerritoryAssignmentBrief"
+    RepList:
+      type: object
+      required: [data, page]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Rep"
+        page:
+          $ref: "#/components/schemas/Page"
+    Territory:
+      type: object
+      required: [territory_id, name, status]
+      properties:
+        territory_id:
+          type: string
+        name:
+          type: string
+        country:
+          type: string
+        status:
+          $ref: "#/components/schemas/ActiveStatus"
+        polygon:
+          $ref: "#/components/schemas/Polygon"
+        active_rep_id:
+          type: string
+          nullable: true
+    TerritoryList:
+      type: object
+      required: [data, page]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Territory"
+        page:
+          $ref: "#/components/schemas/Page"
+    TerritoryWrite:
+      type: object
+      required: [name, country, polygon]
+      properties:
+        name:
+          type: string
+        country:
+          type: string
+        polygon:
+          $ref: "#/components/schemas/Polygon"
+    TerritoryPatch:
+      type: object
+      minProperties: 1
+      properties:
+        name:
+          type: string
+        country:
+          type: string
+        polygon:
+          $ref: "#/components/schemas/Polygon"
+    TerritoryUpdateResult:
+      type: object
+      required: [territory, notify]
+      properties:
+        territory:
+          $ref: "#/components/schemas/Territory"
+        notify:
+          type: string
+          enum: [name_only, download_updated_map]
+          description: name_only when the polygon did not change. download_updated_map when the polygon changed, even if the name also changed.
+    Home:
+      type: object
+      required: [home_id, territory_id, address_line, point, status, sale_blocked]
+      properties:
+        home_id:
+          type: string
+        location_id:
+          type: integer
+          nullable: true
+          description: ZiP location id when the home came from the daily list.
+        territory_id:
+          type: string
+        address_line:
+          type: string
+        city:
+          type: string
+        region:
+          type: string
+        postal_code:
+          type: string
+        point:
+          $ref: "#/components/schemas/Point"
+        status:
+          $ref: "#/components/schemas/ActiveStatus"
+        sale_blocked:
+          type: boolean
+          description: True after Not interested or Do not contact.
+    HomeList:
+      type: object
+      required: [data, page]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Home"
+        page:
+          $ref: "#/components/schemas/Page"
+    HomeWrite:
+      type: object
+      required: [territory_id, address_line, point]
+      properties:
+        territory_id:
+          type: string
+        address_line:
+          type: string
+        city:
+          type: string
+        region:
+          type: string
+        postal_code:
+          type: string
+        point:
+          $ref: "#/components/schemas/Point"
+        location_id:
+          type: integer
+    HomePatch:
+      type: object
+      minProperties: 1
+      properties:
+        territory_id:
+          type: string
+        point:
+          $ref: "#/components/schemas/Point"
+        status:
+          $ref: "#/components/schemas/ActiveStatus"
+    Visit:
+      type: object
+      required: [visit_id, home_id, rep_id, occurred_at, outcome_code]
+      properties:
+        visit_id:
+          type: string
+        home_id:
+          type: string
+        rep_id:
+          type: string
+        occurred_at:
+          type: string
+          format: date-time
+        outcome_code:
+          $ref: "#/components/schemas/OutcomeCode"
+    VisitList:
+      type: object
+      required: [data, page]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Visit"
+        page:
+          $ref: "#/components/schemas/Page"
+    OutcomeCode:
+      type: string
+      description: |
+        no_answer, gated_home, interested_no_time, and follow_up leave the home open.
+        not_interested and do_not_contact block a later sale.
+      enum:
+        - no_answer
+        - gated_home
+        - interested_no_time
+        - follow_up
+        - not_interested
+        - do_not_contact
+    AssignmentRequest:
+      type: object
+      required: [territory_id, rep_id, effective_from, reason]
+      properties:
+        territory_id:
+          type: string
+        rep_id:
+          type: string
+        effective_from:
+          type: string
+          format: date
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 280
+        confirm_switch:
+          type: boolean
+          default: false
+    Assignment:
+      type: object
+      required: [assignment_id, territory_id, rep_id, effective_from, reason, recorded_at]
+      properties:
+        assignment_id:
+          type: string
+        territory_id:
+          type: string
+        rep_id:
+          type: string
+        effective_from:
+          type: string
+          format: date
+        reason:
+          type: string
+        assigned_by:
+          $ref: "#/components/schemas/ActorRef"
+        previous_rep_id:
+          type: string
+          nullable: true
+        recorded_at:
+          type: string
+          format: date-time
+    AssignmentCaution:
+      allOf:
+        - $ref: "#/components/schemas/Problem"
+        - type: object
+          required: [current_assignee]
+          properties:
+            current_assignee:
+              type: object
+              required: [rep_id, display_name, since]
+              properties:
+                rep_id:
+                  type: string
+                display_name:
+                  type: string
+                since:
+                  type: string
+                  format: date-time
+    Deactivation:
+      type: object
+      required: [territory_id, status, detached_rep_ids]
+      properties:
+        territory_id:
+          type: string
+        status:
+          type: string
+          enum: [inactive]
+        detached_rep_ids:
+          type: array
+          items:
+            type: string
+    AssignmentSnapshot:
+      type: object
+      required: [snapshot_version, generated_at, territory_count, home_count, includes_street_basemap, offline_access]
+      properties:
+        snapshot_version:
+          type: string
+        generated_at:
+          type: string
+          format: date-time
+        territory_count:
+          type: integer
+        home_count:
+          type: integer
+        includes_street_basemap:
+          type: boolean
+          enum: [false]
+        offline_access:
+          type: string
+          enum: [read_only]
+    WorkSummary:
+      type: object
+      required: [snapshot_version, generated_at, territory_count, home_count, open_follow_up_count, pending_sync_count]
+      properties:
+        snapshot_version:
+          type: string
+        generated_at:
+          type: string
+          format: date-time
+        territory_count:
+          type: integer
+        home_count:
+          type: integer
+        open_follow_up_count:
+          type: integer
+        pending_sync_count:
+          type: integer
+    OfferPackage:
+      type: object
+      required: [offer_package_id, name, status]
+      properties:
+        offer_package_id:
+          type: string
+        name:
+          type: string
+        status:
+          $ref: "#/components/schemas/ActiveStatus"
+    OfferPackageWrite:
+      type: object
+      required: [name, status]
+      properties:
+        name:
+          type: string
+        status:
+          $ref: "#/components/schemas/ActiveStatus"
+    OfferPackageList:
+      type: object
+      required: [data, page]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/OfferPackage"
+        page:
+          $ref: "#/components/schemas/Page"
+    SyncOperation:
+      type: object
+      required: [client_operation_id, occurred_at, type, home_id]
+      properties:
+        client_operation_id:
+          type: string
+          format: uuid
+        occurred_at:
+          type: string
+          format: date-time
+        type:
+          type: string
+          enum: [disposition, sale_draft]
+        home_id:
+          type: string
+        outcome_code:
+          $ref: "#/components/schemas/OutcomeCode"
+        offer_package_id:
+          type: string
+          description: Required when type is sale_draft. Must be an active package.
+    SyncRequest:
+      type: object
+      required: [operations]
+      properties:
+        device_id:
+          type: string
+        operations:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/SyncOperation"
+    SyncResultRow:
+      type: object
+      required: [client_operation_id, status]
+      properties:
+        client_operation_id:
+          type: string
+        status:
+          type: string
+          enum: [accepted, rejected]
+        accepted_as:
+          type: string
+          enum: [visit, sale]
+        rep_id:
+          type: string
+        code:
+          type: string
+          description: Present when status is rejected. sale_blocked when the home is Not interested or Do not contact.
+    SyncResult:
+      type: object
+      required: [results, removed_from_working_list]
+      properties:
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/SyncResultRow"
+        removed_from_working_list:
+          type: array
+          items:
+            type: string
+          description: Home ids that left this rep's working list because the territory was switched while the phone was offline.
