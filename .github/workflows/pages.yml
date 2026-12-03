@@ -2,11 +2,9 @@ name: Deploy docs
 
 on:
   push:
-    branches: [docs]
+    branches: [main]
     paths:
       - 'web-docs/**'
-      - '.github/workflows/pages.yml'
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,8 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # This repo uses Git SHA-256. actions/checkout fetch-by-SHA fails on that.
-      # Clone the branch that triggered the run. A push to docs deploys docs.
-      # A manual run deploys the branch selected in the workflow UI.
+      # Clone the branch that triggered the run. A push to main deploys main,
+      # and only when that push changes web-docs.
       - name: Clone branch
         run: |
           git clone --depth 1 --branch "${{ github.ref_name }}" \
