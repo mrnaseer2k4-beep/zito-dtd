@@ -113,3 +113,4 @@ When a session creates a file, append a row before the session ends: date, path,
 | 2026-12-01 | `zito/docs/DTD/history/cross-account-context.md` | Verified layout, log locations, Sprint 2 context, and this file registry so the next account does not repeat the same reading |
 | 2026-12-02 | `web-docs/404.html` | GitHub Pages missing-page file. Known old doc addresses redirect into the hash app; other addresses show not found |
 | 2026-12-03 | `zito/docs/DTD/beck/2026-12-02-dtd-data-exchange-draft-v0.1.md` | Beck's BigQuery data-exchange draft v0.1. LLM feed, and the web-docs page `#/bigquery`. Not the final contract |
+| 2026-12-03 | `zito/docs/DTD/sprints/m2/deliverable.md` | M2 exit in plain language: rep work queue, online reassignment, and the read-only assignment snapshot. Later journey items stay out of the exit |
