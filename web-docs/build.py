@@ -104,6 +104,12 @@ PAGES: list[tuple[str, str, str, str]] = [
         "Audit bus options (gated on capacity / retention)",
     ),
     (
+        "rnd-offline-snapshots",
+        "rnd/offline-snapshots.md",
+        "R&D — Offline snapshots",
+        "Partial offline day, and how a rep hears that a newer snapshot is ready.",
+    ),
+    (
         "zito-clarifications",
         "zito-clarifications.md",
         "Zito clarifications",
@@ -193,6 +199,7 @@ HASH: dict[str, str] = {
     "rnd-manager-reps-territory-access": "manager-reps",
     "rnd-manager-rep-territory-cardinality": "cardinality",
     "rnd-critical-history-broker": "critical-history",
+    "rnd-offline-snapshots": "snapshot-rnd",
     "zito-clarifications": "clarifications",
     "definition-of-done": "definition-of-done",
     "beck-data-exchange": "bigquery",

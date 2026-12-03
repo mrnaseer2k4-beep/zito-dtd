@@ -20,6 +20,7 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - User journey ([`user-journey.html`](user-journey.html)): Manager and Reps folder tabs. Each tab has the actions, a journey flowchart, a use-case diagram, and a sequence diagram of the main path. Linked from the homepage. Kept as its own page.
 - Seed and mobile API ([`mobile-api.html`](mobile-api.html)) and Swagger ([`api.html`](api.html), [`openapi/dtd-mobile-v1.yaml`](openapi/dtd-mobile-v1.yaml)). Field-app contract only. Provisioning stays separate. Kept as their own pages.
 - Offline snapshots ([`offline-snapshots.html`](offline-snapshots.html)): planning for what a download can hold, and what still needs a signal. Kept as its own page. The Swagger contract stays the thin M2 snapshot until the open points on that page are confirmed.
+- R&D source for that plan: [`../zito/docs/DTD/rnd/offline-snapshots.md`](../zito/docs/DTD/rnd/offline-snapshots.md), published in the pack at `#/snapshot-rnd`.
 
 Glossary lives in the pack at `#/glossary` (`glossary.html` redirects there). **Offer package** is a row in that table.
 
