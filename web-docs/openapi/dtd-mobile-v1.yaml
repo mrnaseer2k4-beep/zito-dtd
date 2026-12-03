@@ -27,29 +27,75 @@ info:
     creating homes, deactivating territories, and offer packages are later.
     M2 reads seeded territories, homes, and assignments, and the manager
     reassigns online.
+
+    Groups follow the phone, in order: sign in, the rep's day, territories
+    and homes, the manager's team, assignment, then the later flows.
   license:
     name: Internal draft
 servers:
   - url: http://zipsand-csr-staging-base.zito.media/dtd-api
     description: Staging
 tags:
-  - name: Auth
-    description: Existing login flow. These routes do not use the field bearer except where noted.
-  - name: Rep
-    description: Routes a rep token may call.
-  - name: Manager
-    description: Routes a manager token may call. Reassignment is online only.
-  - name: Later
-    description: Contract shape for work after M2. Not an M2 exit.
+  - name: "1. Sign in"
+    description: |
+      ZiP username and password, then a DTD role. One role returns a bearer
+      immediately. More than one role stops at select-context. Later calls
+      send that bearer. The contractor is not a person and has no login.
+  - name: "2. Rep: today's work"
+    description: |
+      Rep shell after sign-in. Totals first, then the snapshot version for
+      every territory this rep holds. The street basemap is not in the
+      snapshot. Offline use in M2 is read-only.
+  - name: "3. Territories and homes"
+    description: |
+      The list and the map. A rep sees the territories they hold and the
+      homes inside them. A manager sees the contractor's territories, filtered
+      All, Active, or Inactive. Visit history stays on the home.
+  - name: "4. Manager: team"
+    description: |
+      Manager shell. Reps of this contractor, split into unassigned and
+      assigned. An assigned row shows each territory, who assigned it, and
+      since when. One rep may hold several territories.
+  - name: "5. Manager: assign a territory"
+    description: |
+      Online only. The manager picks an active territory and a rep, with an
+      effective date and a reason. If someone already holds it, the first
+      response is the caution. Confirming switches the assignee. The previous
+      rep keeps their other territories.
+  - name: "6. Later: territories"
+    description: |
+      Not an M2 exit. M2 uses seeded territories. Create with a name, a
+      country, and a closed polygon. A name change notifies reps. A polygon
+      change asks them to download the updated map. Deactivate detaches reps
+      and leaves history. There is no hard delete.
+  - name: "7. Later: homes"
+    description: |
+      Not an M2 exit. M2 reads seeded homes. A new or moved pin must sit
+      inside the territory polygon, or the save returns "House is out of
+      territory boundary". A home can be inactive while its territory stays
+      active.
+  - name: "8. Later: offer packages"
+    description: |
+      Not an M2 exit. A manager creates packages and sets them active or
+      inactive. A rep only receives active packages. Sample names are Fiber
+      300, Fiber 500, and Fiber 1 Gig.
+  - name: "9. Later: sync a visit or sale"
+    description: |
+      Not an M2 exit. With no signal the phone keeps a disposition or a sale
+      draft for a downloaded home. This call runs once there is a signal.
+      Booking waits until then. The visit still saves if the territory was
+      switched while the phone was offline.
 security:
   - bearerAuth: []
 paths:
   /health:
     get:
-      tags: [Auth]
+      tags: ["1. Sign in"]
       operationId: getHealth
-      summary: Health
+      summary: Check that the server is up
+      description: The phone calls this before login. No bearer. A 200 means staging can take the sign-in call.
       security: []
+      x-order: 1
       x-milestone: M1
       responses:
         "200":
@@ -62,10 +108,16 @@ paths:
                 status: ok
   /auth/login:
     post:
-      tags: [Auth]
+      tags: ["1. Sign in"]
       operationId: login
       summary: Log in with the ZiP username and password
+      description: |
+        First step. The person uses their ZiP username and password. One DTD
+        role returns the bearer immediately (`status: authenticated`). More
+        than one role returns `context_required` and a list. The phone then
+        calls select-context. A failed password is 401.
       security: []
+      x-order: 2
       x-milestone: M1
       requestBody:
         required: true
@@ -109,10 +161,15 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /auth/select-context:
     post:
-      tags: [Auth]
+      tags: ["1. Sign in"]
       operationId: selectContext
       summary: Choose the DTD role after login
+      description: |
+        Second step, only when login returned more than one context. The phone
+        sends the chosen `context_id` (rep or manager, and the contractor).
+        The bearer from this response is what every `/v1` call sends.
       security: []
+      x-order: 3
       x-milestone: M1
       requestBody:
         required: true
@@ -133,10 +190,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /auth/refresh:
     post:
-      tags: [Auth]
+      tags: ["1. Sign in"]
       operationId: refreshToken
-      summary: Exchange a refresh token
+      summary: Refresh the access token
+      description: When the access token expires, the phone exchanges the refresh token and keeps the person signed in. It does not ask for the password again.
       security: []
+      x-order: 4
       x-milestone: M1
       requestBody:
         required: true
@@ -159,9 +218,14 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /auth/me:
     get:
-      tags: [Auth]
+      tags: ["1. Sign in"]
       operationId: getMe
-      summary: Who the bearer token is
+      summary: Read the signed-in person
+      description: |
+        The phone calls this after it has a bearer, to choose the shell.
+        `role` is `rep` or `manager`. `contractor_id` is the boundary. The
+        phone does not send a different contractor on later calls.
+      x-order: 5
       x-milestone: M1
       responses:
         "200":
@@ -181,9 +245,11 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /auth/logout:
     post:
-      tags: [Auth]
+      tags: ["1. Sign in"]
       operationId: logout
-      summary: Revoke the refresh token for this session
+      summary: Sign out
+      description: Revokes the refresh token. The phone drops the access token and the refresh token.
+      x-order: 6
       x-milestone: M1
       responses:
         "204":
@@ -192,9 +258,15 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /v1/work:
     get:
-      tags: [Rep]
+      tags: ["2. Rep: today's work"]
       operationId: getWork
       summary: Rep dashboard totals
+      description: |
+        First screen after a rep signs in. Counts are for this rep only:
+        territories they hold, homes in those territories, open follow-ups,
+        and writes still sitting on the phone. `pending_sync_count` stays 0
+        until the later sync route is live.
+      x-order: 1
       x-milestone: M2
       x-roles: [rep]
       responses:
@@ -217,17 +289,19 @@ paths:
           $ref: "#/components/responses/Forbidden"
   /v1/assignment-snapshot:
     get:
-      tags: [Rep]
+      tags: ["2. Rep: today's work"]
       operationId: getAssignmentSnapshot
       summary: Version of the rep's downloaded assignment set
       description: |
-        One snapshot covers every territory this rep holds. The phone then
-        pages `/v1/territories` and `/v1/homes` with `snapshot` set to this
-        version so the two lists stay one set.
+        Download step. One snapshot covers every territory this rep holds.
+        The phone then pages territories and homes with `snapshot` set to
+        `snapshot_version`, so the list and the map stay one set. Send
+        `If-None-Match` to skip a download that has not changed.
 
-        The snapshot is assignment data: territory polygons when seeded, and
-        home pins. It does not include the street basemap. The street map
-        still needs a signal. Offline use of this snapshot is read-only in M2.
+        The body is assignment data: polygons when seeded, and home pins.
+        It does not include the street basemap. The street map still needs a
+        signal. Offline use of this snapshot is read-only in M2.
+      x-order: 2
       x-milestone: M2
       x-roles: [rep]
       parameters:
@@ -257,13 +331,16 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /v1/reps:
     get:
-      tags: [Manager]
+      tags: ["4. Manager: team"]
       operationId: listReps
       summary: Reps of this manager's contractor
       description: |
-        Split with `assignment_state`. An assigned rep includes each territory,
-        who assigned it, and since when. A rep may appear once and hold several
-        territories. Inactive territories are omitted from `territories`.
+        Manager home screen. Two lists, chosen with `assignment_state`:
+        unassigned and assigned. An assigned rep is one row and may hold
+        several territories. Each territory includes who assigned it and since
+        when. Inactive territories are left off the row. Page with the cursor
+        until `has_more` is false.
+      x-order: 1
       x-milestone: M2
       x-roles: [manager]
       parameters:
@@ -308,14 +385,20 @@ paths:
           $ref: "#/components/responses/Forbidden"
   /v1/territories:
     get:
-      tags: [Rep, Manager]
+      tags: ["3. Territories and homes"]
       operationId: listTerritories
-      summary: Territories visible to this token
+      summary: List territories for the list and the map
       description: |
-        A rep receives every territory they hold. A manager receives the
-        contractor's territories. `assignable=true` is the manager dropdown:
-        inactive territories are left out. `snapshot` pins the page to one
-        downloaded version. A mismatch returns `snapshot_mismatch`.
+        Shared read. A rep receives every territory they hold, including the
+        polygon when it was seeded, so the map can draw the boundary. A
+        manager receives the contractor's territories and filters with
+        `status`: all, active, or inactive. The assign screen calls this with
+        `assignable=true`, which drops inactive territories.
+
+        A rep who downloaded a snapshot passes `snapshot`. If that version is
+        stale the response is 409 `snapshot_mismatch`, and the phone reads the
+        snapshot route again. Page with the cursor.
+      x-order: 1
       x-milestone: M2
       x-roles: [rep, manager]
       parameters:
@@ -347,13 +430,16 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
-      tags: [Later]
+      tags: ["6. Later: territories"]
       operationId: createTerritory
       summary: Create a territory
       description: |
-        Later than M2. M2 uses seeded territories. Name, country, and a closed
-        polygon. The server may suggest a country and a name from the polygon.
-        The manager sends the final values on this call.
+        Later than M2. M2 uses seeded territories. The manager draws a closed
+        polygon, searches the map, and saves a name and a country. The server
+        may suggest the country and the name from the polygon. This call sends
+        the values the manager kept. The new territory is active and has no
+        rep until the assign flow runs.
+      x-order: 1
       x-milestone: later
       x-roles: [manager]
       parameters:
@@ -377,13 +463,16 @@ paths:
           $ref: "#/components/responses/Forbidden"
   /v1/homes:
     get:
-      tags: [Rep, Manager]
+      tags: ["3. Territories and homes"]
       operationId: listHomes
-      summary: Homes for the territories this token can see
+      summary: List homes for the list and the map pins
       description: |
-        A rep receives homes for every territory they hold. Pins are in
-        `point`. Polygon checks are the server's job on write. This read is
-        the working list. M2 offline use is read-only from the snapshot.
+        The working list. A rep receives homes for every territory they hold.
+        `point` is the pin. Pass `territory_id` to show one territory. Pass
+        the same `snapshot` used for the territory list so pins match the
+        boundaries. M2 can browse this download with no signal. Recording a
+        disposition is the later sync flow, not this read.
+      x-order: 2
       x-milestone: M2
       x-roles: [rep, manager]
       parameters:
@@ -430,12 +519,15 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
-      tags: [Later]
+      tags: ["7. Later: homes"]
       operationId: createHome
       summary: Create a home inside one territory
       description: |
-        Later than M2. The point must sit inside that territory's polygon.
-        Otherwise the save is blocked with "House is out of territory boundary".
+        Later than M2. The manager picks one territory and a point. The point
+        must sit inside that polygon. If it does not, the save is blocked and
+        the title is "House is out of territory boundary" (`house_out_of_territory`).
+        The home is active. It shows up for whichever rep holds that territory.
+      x-order: 1
       x-milestone: later
       x-roles: [manager]
       parameters:
@@ -469,10 +561,14 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /v1/homes/{home_id}/visits:
     get:
-      tags: [Rep, Manager]
+      tags: ["3. Territories and homes"]
       operationId: listHomeVisits
       summary: Visit history on one home
-      description: History stays on the home. It does not move when the territory's rep changes.
+      description: |
+        Open a home, then its history. Rows stay on the home when a manager
+        switches who holds the territory. Newest first. The cursor keeps that
+        order stable across pages.
+      x-order: 3
       x-milestone: M2
       x-roles: [rep, manager]
       parameters:
@@ -492,17 +588,24 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /v1/territory-assignments:
     post:
-      tags: [Manager]
+      tags: ["5. Manager: assign a territory"]
       operationId: createTerritoryAssignment
       summary: Assign or switch the active rep on a territory
       description: |
-        Online only. One active rep per territory. A rep may keep several
-        other territories. If the territory already has a rep, the first call
-        leaves `confirm_switch` false and the server answers 409 with the
-        current assignee. The phone shows that caution. A second call with
-        `confirm_switch` true switches the assignee. The previous rep keeps
+        Online only. The phone does not queue this. The manager sends the
+        territory, the rep, the effective date, and a reason.
+
+        One active rep per territory. A rep may already hold other territories,
+        and those stay. If this territory is free, the first call stores the
+        assignment. If it already has a rep, send `confirm_switch: false`
+        first. The response is 409 `assignment_needs_confirm` with the current
+        rep and since when. The phone shows that caution. The same body with
+        `confirm_switch: true` switches the assignee. The previous rep keeps
         their other territories. History stores who, when, and the reason.
-        Inactive territories are rejected.
+
+        An inactive territory is 422 `territory_inactive`. It is not in the
+        dropdown (`assignable=true` on the territory list).
+      x-order: 1
       x-milestone: M2
       x-roles: [manager]
       parameters:
@@ -561,13 +664,16 @@ paths:
           $ref: "#/components/responses/Forbidden"
   /v1/territories/{territory_id}:
     patch:
-      tags: [Later]
+      tags: ["6. Later: territories"]
       operationId: updateTerritory
       summary: Update name, location, or polygon
       description: |
-        Later than M2. A name-only change notifies assigned reps. A polygon
-        change notifies them and asks them to download the updated map, even
-        when the name also changes. `notify` in the response says which.
+        Later than M2. The manager edits one territory. A name-only change
+        notifies the assigned reps. A polygon change notifies them and asks
+        them to download the updated map, even when the name also changes.
+        `notify` in the response says which: `name_only` or
+        `download_updated_map`.
+      x-order: 2
       x-milestone: later
       x-roles: [manager]
       parameters:
@@ -590,14 +696,16 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /v1/territories/{territory_id}/deactivations:
     post:
-      tags: [Later]
+      tags: ["6. Later: territories"]
       operationId: deactivateTerritory
       summary: Deactivate a territory
       description: |
-        Later than M2. There is no hard delete. The response lists the reps
-        who were attached. They are detached immediately and the territory
-        becomes inactive. It leaves the assignment dropdown. Visits that have
-        not synced yet still sync later under the rep who made them.
+        Later than M2. The manager deactivates. There is no hard delete. The
+        response lists `detached_rep_ids`. Those reps are detached immediately
+        and the territory leaves the assignment dropdown. It still appears
+        when the manager filters Inactive. Visits that have not synced yet
+        still sync later under the rep who made them.
+      x-order: 3
       x-milestone: later
       x-roles: [manager]
       parameters:
@@ -614,13 +722,15 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /v1/homes/{home_id}:
     patch:
-      tags: [Later]
+      tags: ["7. Later: homes"]
       operationId: updateHome
       summary: Move a home or mark it inactive
       description: |
         Later than M2. A move is accepted only when the point is inside the
-        new polygon. A home may be inactive while its territory stays active.
-        Visit history stays on the home.
+        polygon of the territory it is moving to. Otherwise the title is
+        "House is out of territory boundary". A home may be set inactive
+        while its territory stays active. Visit history stays on the home.
+      x-order: 2
       x-milestone: later
       x-roles: [manager]
       parameters:
@@ -645,13 +755,15 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /v1/offer-packages:
     get:
-      tags: [Later]
+      tags: ["8. Later: offer packages"]
       operationId: listOfferPackages
-      summary: Offer packages for this contractor
+      summary: List offer packages
       description: |
-        Later than M2. A rep receives active packages only. A manager receives
-        active and inactive. Prototype sample names are Fiber 300, Fiber 500,
-        and Fiber 1 Gig. The HTML prototype is frozen and is not this API.
+        Later than M2. The rep's Choose a package screen calls this and
+        receives active packages only. The manager's list receives active and
+        inactive. Sample names are Fiber 300, Fiber 500, and Fiber 1 Gig.
+        The frozen HTML prototype is not this API.
+      x-order: 1
       x-milestone: later
       x-roles: [rep, manager]
       parameters:
@@ -667,9 +779,13 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
-      tags: [Later]
+      tags: ["8. Later: offer packages"]
       operationId: createOfferPackage
       summary: Create an offer package
+      description: |
+        Later than M2. The manager names the package and sets it active or
+        inactive. Reps only see it on the next list when it is active.
+      x-order: 2
       x-milestone: later
       x-roles: [manager]
       parameters:
@@ -694,10 +810,13 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /v1/offer-packages/{offer_package_id}:
     patch:
-      tags: [Later]
+      tags: ["8. Later: offer packages"]
       operationId: updateOfferPackage
       summary: Set a package active or inactive
-      description: Reps only sell active packages.
+      description: |
+        Later than M2. The manager flips status. An inactive package drops
+        off the rep's Choose a package list. It stays on the manager's list.
+      x-order: 3
       x-milestone: later
       x-roles: [manager]
       parameters:
@@ -728,19 +847,27 @@ paths:
           $ref: "#/components/responses/Unauthorized"
   /v1/sync:
     post:
-      tags: [Later]
+      tags: ["9. Later: sync a visit or sale"]
       operationId: syncOperations
       summary: Send dispositions and sale drafts recorded on the phone
       description: |
-        Later than M2. M2 offline is read-only. With no signal the phone keeps
-        dispositions and sale drafts for downloaded homes. Booking the
-        installation waits until this call. The server accepts the visit and
-        the sale under the rep in the token. If the territory was switched
-        while the phone was offline, the visit still saves and those home ids
-        come back in `removed_from_working_list`.
+        Later than M2. M2 offline is read-only, so this route is not part of
+        the M2 exit. With no signal the phone keeps a disposition or a sale
+        draft for a downloaded home. Start sale and Resume sale use that
+        local draft. Booking the installation waits until this call.
 
-        `client_operation_id` is the idempotency key of each row. Sending the
-        same id again does not create a second visit.
+        The phone sends the batch when it has a signal. Each row is a
+        `disposition` (with an outcome) or a `sale_draft` (with an active
+        package). The server accepts the visit and the sale under the rep in
+        the token. `not_interested` and `do_not_contact` block a later sale
+        (`sale_blocked`). The other outcomes leave the home open.
+
+        If the territory was switched while the phone was offline, the visit
+        still saves, and those home ids come back in
+        `removed_from_working_list` so the phone drops them from the working
+        list. `client_operation_id` is the idempotency key of each row.
+        Sending the same id again does not create a second visit.
+      x-order: 1
       x-milestone: later
       x-roles: [rep]
       parameters:

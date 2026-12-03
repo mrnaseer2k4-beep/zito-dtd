@@ -21,7 +21,7 @@
     <div class="hero">
       <div class="badge">Swagger</div>
       <h1>Mobile API reference</h1>
-      <p>OpenAPI draft 0.1 for the field app. GitHub Pages hosts this page and the yaml as static files. Provisioning is not in this document. Notes: <a href="mobile-api.html">seed and payload patterns</a>. Raw file: <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a>.</p>
+      <p>This page is part of the web docs pack, linked from the homepage. The folders follow the phone: sign in, the rep’s day, territories and homes, the manager’s team, assignment, then the later flows. Each route says when the phone calls it. Notes: <a href="mobile-api.html">seed and payload patterns</a>. Raw file: <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a>.</p>
     </div>
     <div id="swagger-ui"></div>
     <footer class="footer">
@@ -30,12 +30,31 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
   <script>
+    var tagOrder = [
+      "1. Sign in",
+      "2. Rep: today's work",
+      "3. Territories and homes",
+      "4. Manager: team",
+      "5. Manager: assign a territory",
+      "6. Later: territories",
+      "7. Later: homes",
+      "8. Later: offer packages",
+      "9. Later: sync a visit or sale"
+    ];
     window.ui = SwaggerUIBundle({
       url: "openapi/dtd-mobile-v1.yaml",
       dom_id: "#swagger-ui",
       deepLinking: true,
       docExpansion: "list",
       defaultModelsExpandDepth: 0,
+      tagsSorter: function (a, b) {
+        return tagOrder.indexOf(a) - tagOrder.indexOf(b);
+      },
+      operationsSorter: function (a, b) {
+        var ao = a.get("operation").get("x-order") || 0;
+        var bo = b.get("operation").get("x-order") || 0;
+        return ao - bo;
+      },
       presets: [SwaggerUIBundle.presets.apis],
       layout: "BaseLayout"
     });
