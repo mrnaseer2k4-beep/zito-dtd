@@ -4,6 +4,41 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-08 — Draft ask to Leeanne: manager accounts in ZiP (not sent)
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 8 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Text:**
+
+> Hi Leeanne, ZiP currently has sales reps only, and no manager accounts. Chris confirmed that managers sign in the same way as reps, through ZiP, and DTD only links that account. Could you register managers in ZiP under a manager role, and create several so we can test across contractors? About 6 to 7 managers, preferably on different contractors, and about 9 to 10 reps. We need that spread to test a rep on more than one territory, more than one rep on the same area, and two managers assigning inside one contractor.
+
+The spread in that draft is the test set for the shared-territory screen below: a rep on more than one territory, more than one rep on the same area, and two managers assigning inside one contractor. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md).
+
+---
+
+## 2026-12-08 — Shared territory assignment screen
+
+**Decided in our chat** on 8 Dec 2026 (Asia/Karachi). Chris said one territory can be held by multiple reps. The old screen transferred a territory from one assigned rep to another. That no longer fits.
+
+**New screen:**
+
+- The From section lists every rep already assigned to that territory, with an Update button beside it.
+- Update opens the full sales-rep list.
+- The manager selects and unselects reps, then saves.
+
+There is no home-by-home assignment flow. Splitting doors is outside the app.
+
+**Working assumption, still open for confirm:** every rep who holds the territory sees every home in it.
+
+**Also open:** when a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.
+
+**Decision / impact:** The assignment screen is a shared list, not a transfer from one rep to another. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md) and the user journey. Home visibility and the removal rule are not locked.
+
+---
+
 ## 2026-12-08 — Chris: admin provisioning and territory assignment
 
 **Client (Chris Ruding)** — Mattermost, about **00:30 PKT** on 8 Dec 2026 (about 11 hours before 11:30 PKT that morning). Reply on the admin provisioning / territory assignment thread:
@@ -20,7 +55,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 Chris did **not** restate Leeanne’s three points from the PDF reply (who the admins are, create the ZiP user first, no ZiP ERP use). He also did **not** choose who creates the rep.
 
-**Decision / impact:** These points replace the 30 Nov working defaults where they differ. The old default of **one exclusive primary** rep per territory is **retired.** Peer-manager notify is **push and email** (both). A reassignment **sticks without an approval step.** Two managers under one contractor can both assign. First assignment of a new territory is admin or manager. Reps and managers share one login. The contractor record is the company and has no login. Agents stay on the proper contractor for invoicing and area assignment. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md) · RAID **D-10** / **D-13**.
+**Decision / impact:** These points replace the 30 Nov working defaults where they differ. The old default of **one exclusive primary** rep per territory is **retired.** Peer-manager notify is **push and email** (both). A reassignment **sticks without an approval step.** Two managers under one contractor can both assign. First assignment of a new territory is admin or manager. Reps and managers share one login. The contractor record is the company and has no login. Agents stay on the proper contractor for invoicing and area assignment. The screen for a shared territory is the 2026-12-08 assignment-screen entry above. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md) · RAID **D-10** / **D-13**.
 
 **Still open — who creates the rep.** Leeanne said the manager adds and deletes reps. Faisal recommended the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list. Chris did not choose. This log does not pick a side.
 

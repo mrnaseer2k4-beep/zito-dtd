@@ -31,7 +31,8 @@
           <ul>
             <li>The manager logs in and sees the reps of their contractor. Reps are split into unassigned and assigned. An assigned rep shows each territory, who assigned it, and since when.</li>
             <li>A rep can hold several territories. A territory can have several active reps. The same area has had 3 to 5 reps at once. That is rare, and it happens.</li>
-            <li>Assigning a territory adds that rep. Reps already on it stay. History records who, when, and a short reason.</li>
+            <li>The old screen transferred a territory from one assigned rep to another. That no longer fits. The From section lists every rep already assigned to that territory, with an Update button beside it. Update opens the full sales-rep list. The manager selects and unselects reps, then saves. History records who, when, and a short reason.</li>
+            <li>Working assumption, still open for confirm: every rep who holds the territory sees every home in it. Splitting doors is outside the app. There is no home-by-home assignment flow. Also open: when a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.</li>
             <li>The manager creates a territory with a name and a country, searches on the map, and draws a closed polygon. The closed polygon is sent to the backend. Drawing the polygon suggests a country and a name. The manager can edit both before save.</li>
             <li>The manager can update the name, the location, and the coordinates. A name-only change notifies the assigned reps. A coordinate change notifies them and asks them to download the updated map, even if the name also changes.</li>
             <li>The territory list filter is All, Active, or Inactive. Inactive territories are not in the rep assignment dropdown. There is no hard delete. Deactivate shows the attached reps, detaches them immediately, and sets the territory inactive. Unsynced visits still sync later under the rep who made them.</li>
@@ -50,11 +51,18 @@ flowchart TD
     split --> row["Assigned shows each territory, who assigned it, and since when"]
   end
 
-  subgraph assign["Assign a territory"]
+  subgraph assign["Update who holds a territory"]
     direction TB
     hold["A rep can hold several territories. A territory can have several reps"]
-    hold --> add["Assigning adds this rep. The others stay"]
-    add --> hist["History records who, when, and a short reason"]
+    hold --> fromList["From lists every rep already assigned to that territory"]
+    fromList --> update["Update sits beside that list"]
+    update --> full["Update opens the full sales-rep list"]
+    full --> save["The manager selects and unselects reps, then saves"]
+    save --> hist["History records who, when, and a short reason"]
+    hist --> homesOpen["Open to confirm: every rep on the territory sees every home in it"]
+    homesOpen --> noSplit["Splitting doors is outside the app"]
+    noSplit --> removed["Open: a removed rep loses those homes immediately"]
+    removed --> visits["Unsynced visits stay under the rep who made them"]
   end
 
   subgraph make["Create a territory"]
@@ -115,7 +123,7 @@ flowchart TD
   subgraph muc["Use cases"]
     direction TB
     m1(["See unassigned and assigned reps"])
-    m2(["Assign a territory"])
+    m2(["Update who holds a territory"])
     m3(["Create a territory"])
     m4(["Update a territory"])
     m5(["Filter the territory list"])
@@ -139,7 +147,7 @@ flowchart TD
   mgr --- m11</div>
 
           <h2 id="manager-main-path">Main path</h2>
-          <p>Sign in, create a territory, and assign it to a rep.</p>
+          <p>Sign in, create a territory, and update who holds it.</p>
           <div class="chart" role="img" aria-label="Manager main path">sequenceDiagram
   actor Manager
   participant App
@@ -153,16 +161,20 @@ flowchart TD
   Manager->>App: Edit if needed, then save
   App->>Backend: Closed polygon
   Note over Manager,App: A rep can hold several territories. A territory can have several active reps
-  Manager->>App: Assign the territory to a rep
-  Note over App: This rep is added. Reps already on it stay. History records who, when, and a short reason</div>
+  Manager->>App: Open Update beside the reps already on this territory
+  App-->>Manager: Full sales-rep list
+  Manager->>App: Select and unselect reps, then save
+  Note over App: History records who, when, and a short reason
+  Note over App: Open to confirm. Every rep who holds the territory sees every home in it. Splitting doors is outside the app
+  Note over App: Open. A removed rep loses those homes immediately. Unsynced visits stay under the rep who made them</div>
         </div>
 
         <div role="tabpanel" id="reps" aria-labelledby="reps-tab" hidden>
           <h2 id="rep-actions">What a rep can do</h2>
           <ul>
-            <li>The rep sees the home list and the map for every territory they hold. One downloaded snapshot covers all of those territories: the polygon and the home pins. The street basemap still needs a signal. A Mapbox demo exists. Polygon mapping is not in that demo.</li>
+            <li>The rep sees the home list and the map for every territory they hold. Working assumption, still open for confirm: every rep who holds a territory sees every home in it. Splitting doors is outside the app. One downloaded snapshot covers all of those territories: the polygon and the home pins. The street basemap still needs a signal. A Mapbox demo exists. Polygon mapping is not in that demo.</li>
             <li>The rep records a disposition, or runs Start sale or Resume sale. Dispositions that leave the home open are No answer, Gated home, Interested - no time agreed, and Follow up. Not interested and Do not contact block a later sale.</li>
-            <li>With no signal, dispositions and sale drafts work from the downloaded homes. Booking the installation waits until sync. The server then accepts the visit and the sale under that rep. If the territory was switched while offline, the visit still saves, and those homes leave the working list after sync.</li>
+            <li>With no signal, dispositions and sale drafts work from the downloaded homes. Booking the installation waits until sync. The server then accepts the visit and the sale under that rep. Still open: when a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.</li>
           </ul>
 
           <h2 id="rep-journey">Journey</h2>
@@ -171,7 +183,9 @@ flowchart TD
   subgraph view["Homes and map"]
     direction TB
     open["See the home list and the map"] --> every["Every territory this rep holds"]
-    every --> snap["One downloaded snapshot covers all of those territories"]
+    every --> allHomes["Open to confirm: every home in that territory"]
+    allHomes --> outside["Splitting doors is outside the app"]
+    outside --> snap["One downloaded snapshot covers all of those territories"]
     snap --> pins["Polygon and home pins"]
     pins --> street["The street basemap still needs a signal"]
     street --> demo["A Mapbox demo exists. Polygon mapping is not in that demo"]
@@ -192,8 +206,8 @@ flowchart TD
     drafts["Dispositions and sale drafts work from the downloaded homes"]
     drafts --> wait["Booking the installation waits until sync"]
     wait --> accept["The server accepts the visit and the sale under that rep"]
-    accept --> switched["If the territory was switched while offline, the visit still saves"]
-    switched --> drop["Those homes leave the working list after sync"]
+    accept --> removedRep["Still open: a removed rep loses those homes immediately"]
+    removedRep --> keepVisit["Unsynced visits stay under the rep who made them"]
   end
 
   view ~~~ act
@@ -233,8 +247,8 @@ flowchart TD
     Note over App: Booking the installation waits until sync
     App->>Backend: Sync the visit and the sale
     Backend-->>App: Accepted under this rep
-    opt Territory was switched while offline
-      Note over App: The visit still saves. Those homes leave the working list after sync
+    opt Rep was removed from the territory
+      Note over App: Still open. They lose those homes immediately. Unsynced visits stay under the rep who made them
     end
   else Has a signal
     Rep->>App: Record a disposition, or Start sale, or Resume sale
