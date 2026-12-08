@@ -79,7 +79,23 @@ Not Interested and Do Not Contact are still off Leeanne's list. Chris had said t
 
 **Already on record (do not treat as this list):** 2026-11-26 asked to expand dispositions to the client reference and named only Vacant and Business. 2026-11-27 locked the color treatment: home list card uses a tinted background and colored text; the sale sheet shows names only. The names in the M1 list were not written down.
 
-**Status:** Logged 2026-12-03. Not locked. No reply sent to Chris's mapping yet. Come back to the draft reply before storing codes. Beck's draft still says he will map this list on his side once the code meanings are stable.
+**Reply to the mapping note (2026-12-04, residential-customer-app-review):**
+
+- **Beck:** The mapping is correct. The mapping logic stays on his side in BigQuery. The app only stores the outcome codes and sends the code with each visit. If Not Interested is on the list, he will map it to Hard no.
+- **Chris:** Focus on the new app. Not Interested should be considered a hard no. Follow-ups should be scheduled rather than defaulted. The category Some interest should get the follow-up schedule.
+- **Beck, to be clear:** Store the rep knock-status outcomes on the DTD side, not the marketing outcome. The four marketing outcomes (Hard no, Not home, Some interest, Converted) are used only on his side.
+
+**Locked for the app:**
+
+- Store Leeanne's knock statuses, spelled **Not Home**, plus **Not Interested**. Do not store Hard no, Not home, Some interest, or Converted.
+- Each visit carries the knock-status code. Beck reads it and maps it in BigQuery. DTD still does not build a sender.
+- Not Interested is a knock status. Beck maps it to Hard no.
+- A follow-up is a date and time the rep schedules. There is no default of tomorrow.
+- The follow-up schedule applies to the Some interest knock statuses: Follow Up / Go Back, Talk to Spouse.
+
+**Still open:** Do Not Contact was not answered. It stays off the list. The color sheet was not reviewed. The archive question was not answered in words. The instruction is to store this knock-status list for the new app.
+
+**Status:** Knock statuses and follow-up scheduling are locked as of 2026-12-04. Marketing labels stay on Beck's side.
 
 ---
 
@@ -158,6 +174,25 @@ James — short indication on Mapbox ongoing cost for DTD (public list prices; r
 **Status:** **Principles accepted** (Jim) — pending **Leeanne + Nick** on the detailed numbered questions in the ask. Admin-before-production **tightens D-10** timing (not “any later milestone”).
 
 **Decision / impact:** Treat Jim’s six principles as the working org/admin bar. M2 can still **seed** for app flows (**D-07**), but **production** requires the light DTD admin surface that ops need (**D-10**). Faisal drives detailed Qs with Leeanne/Nick. See [draft ask](draft-ask-admin-provisioning-assignment-flow.md) · RAID **D-10**.
+
+**Later replies on this thread (2026-12-02 to 2026-12-04).** Jim’s message above is unchanged.
+
+- **Leeanne (2026-12-02):** Asks Nick Wilson and Chris Ruding to review the high-level admin guidelines and say if any feature is missing. Points them at Jim’s message.
+- **Chris (2026-12-04):** The contractor’s organization has to stay structured, so agents are assigned to the proper contractor. He wants that for invoicing and for assignment to the various areas. He says that is the only piece he can see missing.
+- **Leeanne (2026-12-04):** Attaches the Admin Provisioning and Territory Assignment overview for Chris and Nick. Saved copy: `zito/docs/DTD/Admin provisioning & territory assignment · DTD.pdf`. Her description of the flow: Admin creates the contractor organization and the manager under it. The manager then adds and removes that contractor’s representatives and territories. She says some questions still need their input, and she has answered a few.
+
+**Leeanne’s answers, in her words on the numbered questions:**
+
+| Question | Her reply |
+|---|---|
+| Confirm: contractor is org-only (no contractor person login on the DTD app)? | Confirmed. The line starts with "Confirm:" |
+| Who is Admin? | Admins will be Nick Wilson and Chris Ruding |
+| When Admin adds a rep, link an existing ZiP user or create someone not in ZiP yet? | Create the ZiP user account first, so Admin links that account and does not do two steps |
+| Confirm ZiP auth-only for DTD, or is any ZiP ERP use still expected for reps? | No ZiP use is expected |
+
+She did not answer whether managers log in through ZiP or with a DTD-only account. The territory questions are still the ask’s defaults (one rep can hold several territories, two managers can assign the same rep, one primary assignee). The message cuts off on the notify and approval questions, so those have no reply here.
+
+**Status update (2026-12-04):** Jim’s six principles stay. Chris adds contractor-org structure for invoicing and area assignment. Leeanne’s three answers above are her replies, not yet confirmed by Nick or Chris. The remaining numbered questions are still open.
 
 ---
 
