@@ -420,7 +420,33 @@
     </div>
     <article class="panel">
 <h1 id="admin-provisioning-territory-assignment-flow">Admin provisioning & territory assignment flow</h1>
-<p><strong>To:</strong> Leeanne / Jim (James) / Nick   <strong>From:</strong> CodesOrbit (Faisal / team)   <strong>Status:</strong> Sent — Jim principles accepted 2026-12-01; detailed Qs with <strong>Leeanne + Nick</strong>   <strong>Date:</strong> 2026-11-30 (reply logged 2026-12-01)   <strong>Note:</strong> Conversational use-case check. <strong>Seed</strong> for current milestone app flows; <strong>admin required before production</strong> (Jim principle / <strong>D-10</strong>). App users from <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Jim capacity</a> (<strong>D-12</strong>). Principles: <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Jim reply</a>.</p>
+<p><strong>To:</strong> Leeanne / Jim (James) / Nick   <strong>From:</strong> CodesOrbit (Faisal / team)   <strong>Status:</strong> Answers logged 2026-12-08. One question still open: who creates the rep.   <strong>Date:</strong> Ask 2026-11-30 (Jim principles 2026-12-01). Leeanne’s “please review” note about 2026-12-02. Leeanne’s PDF reply and Faisal’s recommendation about 2026-12-04. Chris’s answers about 00:30 PKT on 2026-12-08.   <strong>Note:</strong> Conversational use-case check. <strong>Seed</strong> for current milestone app flows; <strong>admin required before production</strong> (Jim principle / <strong>D-10</strong>). App users from <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Jim capacity</a> (<strong>D-12</strong>). Principles: <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Jim reply</a>. Posts: <a href="#/decisions">client-decisions</a>.</p>
+<hr>
+<h2 id="answers">Answers</h2>
+<p>The 30 Nov ask assumed <strong>one exclusive primary</strong> rep per territory. <strong>Chris replaced that</strong> on 2026-12-08. Territory ownership is <strong>not</strong> exclusive.</p>
+<table>
+<thead><tr><th>Point</th><th>Answer</th><th>Who</th></tr></thead>
+<tbody>
+<tr><td>Contractor</td><td>The <strong>company</strong>, not a person. <strong>No contractor login.</strong></td><td>Chris</td></tr>
+<tr><td>Manager login</td><td>Managers use the <strong>same login as reps.</strong></td><td>Chris</td></tr>
+<tr><td>Admins</td><td><strong>Nick Wilson</strong> and <strong>Chris Ruding.</strong></td><td>Leeanne, on the PDF reply. Chris did not restate this.</td></tr>
+<tr><td>ZiP link</td><td><strong>Create the ZiP user first</strong>, then the admin <strong>links</strong> that account.</td><td>Leeanne, on the PDF reply. Chris did not restate this.</td></tr>
+<tr><td>ZiP ERP</td><td><strong>No ZiP ERP use</strong> in this app.</td><td>Leeanne, on the PDF reply. Chris did not restate this.</td></tr>
+<tr><td>Rep and territories</td><td>One rep can hold <strong>multiple territories.</strong></td><td>Chris</td></tr>
+<tr><td>Two managers</td><td>A contractor can have <strong>two managers</strong>, and <strong>both can assign.</strong></td><td>Chris</td></tr>
+<tr><td>Territory ownership</td><td><strong>Not exclusive.</strong> Areas have had <strong>3 to 5 reps</strong> working the same area at once. That is <strong>rare</strong>, but it happens.</td><td>Chris</td></tr>
+<tr><td>First assignment of a new territory</td><td><strong>Admin or manager</strong> (both).</td><td>Chris</td></tr>
+<tr><td>Peer notify after reassignment</td><td><strong>Push and email.</strong> Chris asked “can we do a push and email?” The client wants <strong>both.</strong></td><td>Chris</td></tr>
+<tr><td>Approval before a reassignment sticks</td><td><strong>No.</strong></td><td>Chris</td></tr>
+<tr><td>Contractor boundary</td><td>Agents must <strong>stay assigned to the proper contractor</strong> for invoicing and area assignment.</td><td>Chris</td></tr>
+<tr><td>Who stands the org up</td><td>The admin creates the <strong>contractor</strong> and the <strong>manager</strong>. The manager adds and deletes <strong>territories</strong>.</td><td>Leeanne</td></tr>
+</tbody></table>
+<p><strong>Still open — who creates the rep.</strong> Do not treat either side as the rule.</p>
+<ul>
+<li><strong>Leeanne:</strong> the manager adds and deletes reps.</li>
+<li><strong>Faisal:</strong> the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list.</li>
+<li><strong>Chris did not choose.</strong></li>
+</ul>
 <hr>
 <h2 id="message-paste">Message (paste)</h2>
 <p>Hi Leeanne / Jim —</p>
@@ -434,58 +460,63 @@
 <thead><tr><th>Who</th><th>In the app?</th><th>How we read it</th></tr></thead>
 <tbody>
 <tr><td><strong>Reps</strong></td><td><strong>Yes</strong></td><td>Work through contractors (not Zito employees); primary field users</td></tr>
-<tr><td><strong>Contractor managers</strong></td><td><strong>Yes</strong></td><td>See / reassign that contractor’s reps and territories</td></tr>
-<tr><td><strong>Contractor</strong></td><td><strong>No login</strong></td><td>Org / company boundary only — Admin maintains the record later</td></tr>
-<tr><td><strong>Admin</strong></td><td><strong>Dashboard only</strong> (later)</td><td>Provisions people and links; not a field-app role</td></tr>
+<tr><td><strong>Contractor managers</strong></td><td><strong>Yes</strong></td><td>See / reassign that contractor’s reps and territories. <strong>Same login as reps</strong> (Chris, 2026-12-08).</td></tr>
+<tr><td><strong>Contractor</strong></td><td><strong>No login</strong></td><td>The <strong>company</strong>, not a person (Chris, 2026-12-08). Admin maintains the record.</td></tr>
+<tr><td><strong>Admin</strong></td><td><strong>Dashboard only</strong> (later)</td><td><strong>Nick Wilson</strong> and <strong>Chris Ruding</strong> (Leeanne). Not a field-app role.</td></tr>
 </tbody></table>
-<p>Cross-contractor isolation is assumed throughout (managers only see resources under their own contractor) — we won’t re-ask that.</p>
+<p>Cross-contractor isolation stands. Chris: agents must stay assigned to the proper contractor for invoicing and area assignment.</p>
 <hr>
 <h3 id="1-admin-later-provisioning"><span id="1-admin-later--provisioning"></span>1) Admin (later) — provisioning</h3>
 <p><strong>Use case — stand up a contractor team</strong></p>
 <ol>
-<li>Admin creates a <strong>Contractor</strong> org record (boundary only — not a login).</li>
-<li>Admin adds <strong>Managers</strong> under that contractor (they log into the DTD app).</li>
-<li>Admin adds <strong>Reps</strong> under that contractor and <strong>links</strong> each to a <strong>ZiP login</strong> so they can sign into DTD.</li>
-<li>Admin and/or managers set initial territories / address assignments.</li>
-<li>On leave, Admin <strong>deactivates</strong> in DTD; visit/sales history is kept.</li>
+<li>Admin creates a <strong>Contractor</strong> company record (no login). Leeanne: the admin creates the contractor. Chris confirmed the contractor is the company, not a person.</li>
+<li>Admin adds <strong>Managers</strong> under that contractor. They use the <strong>same login as reps.</strong> Leeanne: the admin creates the manager.</li>
+<li><strong>Who creates the rep is still open.</strong> Leeanne: the manager adds and deletes reps. Faisal: the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list. Chris did not choose.</li>
+<li>Leeanne: <strong>create the ZiP user first</strong>, then the admin <strong>links</strong> that account. <strong>No ZiP ERP use</strong> in this app. Chris did not restate these.</li>
+<li><strong>First assignment</strong> of a new territory can be done by <strong>admin or manager.</strong> Leeanne: the manager adds and deletes territories.</li>
+<li>On leave, deactivate in DTD; visit/sales history is kept. The person stays tied to the proper contractor.</li>
 </ol>
 <p><strong>What we’re assuming</strong></p>
 <ul>
-<li><strong>ZiP = login / auth only for DTD.</strong> Reps (and managers, if they also use ZiP) authenticate with ZiP username/password so DTD can issue its own session. The DTD app does <strong>not</strong> use ZiP for ERP functions for these users — no ZiP ERP screens or ERP APIs as part of DTD field work.</li>
-<li><strong>DTD</strong> owns contractor ↔ manager ↔ rep ↔ territory/assignment.</li>
-<li>Day-to-day joiners/leavers later run through light <strong>DTD admin</strong>, not ongoing CodesOrbit seed.</li>
+<li><strong>ZiP = login / auth only for DTD.</strong> Reps and managers use that same login so DTD can issue its own session. The DTD app does <strong>not</strong> use ZiP for ERP functions — no ZiP ERP screens or ERP APIs as part of DTD field work. Leeanne confirmed no ZiP ERP use. Chris did not restate it.</li>
+<li><strong>DTD</strong> owns contractor, manager, rep, and territory assignment.</li>
+<li>Day-to-day joiners/leavers later run through light <strong>DTD admin</strong>, not ongoing CodesOrbit seed. Which role creates the rep is the open point above.</li>
 </ul>
-<p><strong>Questions</strong></p>
+<p><strong>Questions — answered, except who creates the rep</strong></p>
 <ol>
-<li>Confirm: <strong>Contractor</strong> is org-only (no contractor person login on the DTD app)?</li>
-<li>Do <strong>managers</strong> also log in via <strong>ZiP auth</strong> (same pattern as reps), or DTD-only accounts (invite email + password)?</li>
-<li>Who is <strong>Admin</strong> — DTD-only operator, or reuse an existing ZiP/iDempiere admin for the dashboard?</li>
-<li>When Admin adds a <strong>rep</strong>, is it always “link an existing ZiP user,” or can Admin create someone who is not in ZiP yet?</li>
-<li>Please confirm <strong>ZiP auth-only for DTD</strong> (no ZiP ERP functions for DTD reps through this app) — or tell us if any ZiP ERP use is still expected for reps.</li>
+<li><strong>Contractor</strong> is the company, not a person. No contractor login. <strong>Answered (Chris).</strong></li>
+<li><strong>Managers</strong> use the same login as reps. <strong>Answered (Chris).</strong></li>
+<li><strong>Admins</strong> are Nick Wilson and Chris Ruding. <strong>Answered (Leeanne).</strong> Chris did not restate this.</li>
+<li>Create the ZiP user first, then the admin links that account. <strong>Answered (Leeanne).</strong> Chris did not restate this. This does not decide who creates the DTD rep.</li>
+<li>No ZiP ERP use in this app. <strong>Answered (Leeanne).</strong> Chris did not restate this.</li>
 </ol>
 <hr>
 <h3 id="2-managers-assigning-territories">2) Managers assigning territories</h3>
 <p><strong>Use case — manager runs turf</strong></p>
 <ol>
 <li>Manager (online) sees reps under their contractor.</li>
-<li>Manager assigns / <strong>reassigns</strong> a territory or address group to a rep (effective date + reason + who/what/when audit).</li>
-<li>New assignee gets permitted history; prior assignee loses that turf after the change.</li>
+<li>Manager assigns a territory or address group to a rep (effective date + reason + who/what/when audit). A contractor can have two managers, and both can assign.</li>
+<li>Assigning a rep <strong>does not remove</strong> the other reps already on that territory. The new rep gets the history they are permitted to see. The others stay.</li>
 <li>Manager reassignment stays <strong>online-only</strong>; offline reps keep last snapshot until sync; offline visit/sales are preserved (as Jim confirmed).</li>
+<li>After the reassignment completes, notify the other manager(s). Chris wants that notice by <strong>push and email.</strong> No approval before it sticks.</li>
 </ol>
-<p><strong>What we’re assuming for assignment rules</strong></p>
+<p><strong>Assignment rules (Chris, 2026-12-08, unless noted)</strong></p>
 <ul>
-<li>A <strong>rep can hold more than one territory</strong> at once (same contractor), unless you say otherwise.</li>
-<li><strong>One primary assignee</strong> per territory / address group at a time; reassignment moves it (unless you want shared turf).</li>
-<li><strong>Two managers under the same contractor</strong> can both reassign that contractor’s reps (with audit). Per Jim: show a <strong>warning</strong> when another manager already changed the assignment, if easy. <strong>After the reassignment completes</strong>, we will <strong>notify the other manager(s)</strong> that an already-assigned rep / territory was reassigned by <strong>Manager XYZ</strong> (e.g. in-app and/or push once that channel exists).</li>
+<li>A <strong>rep can hold more than one territory</strong> at once (same contractor).</li>
+<li>Territory ownership is <strong>not exclusive.</strong> The 30 Nov ask had assumed one primary assignee. Chris replaced that. Areas have had <strong>3 to 5 reps</strong> working the same area at once. That is rare, but it happens.</li>
+<li><strong>Two managers</strong> under the same contractor can both assign (with audit). Per Jim: show a <strong>warning</strong> when another manager already changed the assignment, if easy.</li>
+<li><strong>First assignment</strong> of a new territory: <strong>admin or manager.</strong></li>
+<li>Peer notify: <strong>push and email.</strong></li>
+<li><strong>No approval</strong> before a reassignment sticks.</li>
 </ul>
 <p><strong>Questions</strong></p>
 <ol>
-<li>Can one <strong>rep</strong> hold <strong>multiple territories</strong> at once? (Default: <strong>yes</strong>.)</li>
-<li>Can <strong>two managers</strong> (same contractor) both assign territories to the <strong>same</strong> rep? (Default: <strong>yes</strong>, with audit + warning + peer notify as above.)</li>
-<li>Is territory ownership <strong>exclusive</strong> (one primary assignee), or can two reps share overlapping turf? (Default: <strong>exclusive</strong> / one primary.)</li>
-<li>Who does the <strong>first</strong> assignment of a new territory — <strong>Admin</strong>, <strong>Manager</strong>, or both?</li>
-<li>For the peer-manager notify after reassignment — is <strong>in-app + push</strong> (when push lands) enough, or do you also want <strong>email</strong>?</li>
-<li>Should any reassignment require <strong>approval</strong> (e.g. second manager or Admin) before it sticks, or is notify-after-the-fact enough?</li>
+<li>Can one <strong>rep</strong> hold <strong>multiple territories</strong> at once? <strong>Yes (Chris).</strong></li>
+<li>Can <strong>two managers</strong> (same contractor) both assign? <strong>Yes. Both can assign (Chris).</strong></li>
+<li>Is territory ownership <strong>exclusive</strong>? <strong>No (Chris).</strong> Not one primary assignee. 3 to 5 reps on the same area has happened. Rare, and it happens.</li>
+<li>Who does the <strong>first</strong> assignment of a new territory? <strong>Admin or manager (Chris).</strong></li>
+<li>Peer-manager notify: Chris asked “can we do a push and email?” <strong>Push and email (Chris).</strong></li>
+<li>Approval before a reassignment sticks? <strong>No (Chris).</strong></li>
 </ol>
 <hr>
 <h3 id="3-current-milestone-vs-before-production">3) Current milestone vs before production</h3>
@@ -493,9 +524,9 @@
 <thead><tr><th>Now (field-app milestone)</th><th>Before production (<strong>D-10</strong>)</th></tr></thead>
 <tbody>
 <tr><td>Seed: ≥1 contractor org, manager(s), ≥2 reps, territories, sample assignments</td><td>Functional <strong>admin</strong> CRUD, ZiP <strong>auth</strong> link, deactivate-with-history</td></tr>
-<tr><td>Field app: <strong>reps</strong> + <strong>managers</strong>; ZiP used for <strong>login only</strong></td><td>Managers self-serve own reps/assignments; Zito cross-contractor visibility + admin; stop relying on CodesOrbit seed for routine roster changes</td></tr>
+<tr><td>Field app: <strong>reps</strong> + <strong>managers</strong>; same login; ZiP is not used for ERP in this app</td><td>Managers assign for their contractor; Zito admins are Nick Wilson and Chris Ruding; stop relying on CodesOrbit seed for routine roster changes</td></tr>
 </tbody></table>
-<p>We’ll seed what the app needs to demo and test. Detailed answers on <strong>1, 2, 5, 6–8, 10, 11</strong> (and any challenge to Jim’s principles) from <strong>Leeanne / Nick</strong> unblock architecture.</p>
+<p>We’ll seed what the app needs to demo and test. The numbered questions above are answered except <strong>who creates the rep.</strong></p>
 <p>Thanks,   CodesOrbit</p>
     </article>
 </section>
@@ -509,6 +540,35 @@
     <article class="panel">
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
+<hr>
+<h2 id="2026-12-08-chris-admin-provisioning-and-territory-assignment"><span id="2026-12-08--chris-admin-provisioning-and-territory-assignment"></span>2026-12-08 — Chris: admin provisioning and territory assignment</h2>
+<p><strong>Client (Chris Ruding)</strong> — Mattermost, about <strong>00:30 PKT</strong> on 8 Dec 2026 (about 11 hours before 11:30 PKT that morning). Reply on the admin provisioning / territory assignment thread:</p>
+<ul>
+<li>Contractor is the <strong>company</strong>, not a person. <strong>No contractor login.</strong></li>
+<li>Managers use the <strong>same login as reps.</strong></li>
+<li>One rep can hold <strong>multiple territories.</strong></li>
+<li>A contractor can have <strong>two managers</strong>, and <strong>both can assign.</strong></li>
+<li>Territory ownership is <strong>not exclusive.</strong> Areas have had <strong>3 to 5 reps</strong> working the same area at once. That is <strong>rare</strong>, but it happens.</li>
+<li><strong>First assignment</strong> of a new territory can be done by <strong>admin or manager</strong> (both).</li>
+<li>Peer notify: “can we do a push and email?”</li>
+<li><strong>No approval</strong> before a reassignment sticks.</li>
+<li>Agents must <strong>stay assigned to the proper contractor</strong> for invoicing and area assignment.</li>
+</ul>
+<p>Chris did <strong>not</strong> restate Leeanne’s three points from the PDF reply (who the admins are, create the ZiP user first, no ZiP ERP use). He also did <strong>not</strong> choose who creates the rep.</p>
+<p><strong>Decision / impact:</strong> These points replace the 30 Nov working defaults where they differ. The old default of <strong>one exclusive primary</strong> rep per territory is <strong>retired.</strong> Peer-manager notify is <strong>push and email</strong> (both). A reassignment <strong>sticks without an approval step.</strong> Two managers under one contractor can both assign. First assignment of a new territory is admin or manager. Reps and managers share one login. The contractor record is the company and has no login. Agents stay on the proper contractor for invoicing and area assignment. See the <a href="#/admin">admin page</a> · RAID <strong>D-10</strong> / <strong>D-13</strong>.</p>
+<p><strong>Still open — who creates the rep.</strong> Leeanne said the manager adds and deletes reps. Faisal recommended the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list. Chris did not choose. This log does not pick a side.</p>
+<hr>
+<h2 id="2026-12-04-leeanne-on-the-admin-pdf-and-who-creates-the-rep"><span id="2026-12-04--leeanne-on-the-admin-pdf-and-who-creates-the-rep"></span>2026-12-04 — Leeanne on the admin PDF, and who creates the rep</h2>
+<p>About four days before Chris’s 8 Dec reply.</p>
+<p><strong>Leeanne</strong> (on the PDF reply):</p>
+<ul>
+<li>Admins are <strong>Nick Wilson</strong> and <strong>Chris Ruding.</strong></li>
+<li><strong>Create the ZiP user first</strong>, then the admin <strong>links</strong> that account.</li>
+<li><strong>No ZiP ERP use</strong> in this app.</li>
+<li>The admin creates the <strong>contractor</strong> and the <strong>manager.</strong> The manager adds and deletes <strong>reps and territories.</strong></li>
+</ul>
+<p><strong>CodesOrbit (Faisal):</strong> Recommended the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list.</p>
+<p><strong>Status:</strong> Logged. Chris answered the other questions on 2026-12-08 and did not restate Leeanne’s three admin/ZiP points. <strong>Who creates the rep stays open.</strong></p>
 <hr>
 <h2 id="2026-12-03-final-outcome-codes-leeanne"><span id="2026-12-03--final-outcome-codes-leeanne"></span>2026-12-03 — Final outcome codes (Leeanne)</h2>
 <p><strong>Client (Leeanne):</strong> Final list of outcome codes, as requested earlier this week.</p>
@@ -535,15 +595,69 @@
 <li>Follow-up triggers: confirm which of these outcomes should require a follow-up task.</li>
 </ol>
 <p>A color-coding and follow-up setup was offered for her review. The color table and the proposed follow-up subset were not pasted into this log.</p>
+<p><strong>Thread after that reply (2026-12-03, residential-customer-app-review).</strong> The three app questions were not answered. The thread moved to Mautic.</p>
+<ul>
+<li><strong>James:</strong> Asks Leeanne whether Not Interested and Do Not Contact should be outcome codes, because of Beck's marketing automation. Later: DTD codes must be reconciled with Mautic. The codes do not have to be identical. Three ways: map the detailed DTD codes onto the current Mautic setup, simplify the DTD codes to match Mautic, or change Mautic to hold the detailed DTD codes. He is comfortable with any of the three. Leeanne to get Chris the current Mautic outcomes from Beck.</li>
+<li><strong>Leeanne:</strong> Does not disagree with adding those codes. Chris did not want a generic outcome. Asks Chris how to proceed. Then asks Beck for the Mautic outcomes.</li>
+<li><strong>Chris:</strong> Will not block it. Put Not Interested back. His point: if a generic option exists, agents default to it and the specific reason is lost. Asks to see the Mautic outcomes. After Beck's list, below.</li>
+<li><strong>Beck:</strong> Marketing uses four outcomes. Every DTD code maps to one of them, or to no outcome.</li>
+<li>Hard no: mail stops for 60 days, then one final offer by email if the home has an email address. The final-offer postcard has no design, so it is not sent. The 6 months without mail after that postcard has not started for any home.</li>
+<li>Not home: mail stops for 30 days.</li>
+<li>Some interest: mail stops for 30 days, and a follow-up email if the home has an email address.</li>
+<li>Converted: counted as a sale, mail stops for 30 days.</li>
+<li>No outcome: nothing changes for the home.</li>
+<li>No Do Not Contact outcome exists in the marketing system today.</li>
+<li>FieldOS "Not interested" is Hard no. No code on Leeanne's list is Hard no.</li>
+</ul>
+<p><strong>Beck's mapping of Leeanne's list:</strong></p>
+<table>
+<thead><tr><th>DTD code</th><th>Marketing outcome</th></tr></thead>
+<tbody>
+<tr><td>Gig Sales, Mega Sale</td><td>Converted</td></tr>
+<tr><td>Not Home</td><td>Not home</td></tr>
+<tr><td>Follow Up / Go Back, Price Concern, Talk to Spouse</td><td>Some interest</td></tr>
+<tr><td>Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, Pending, Vacant</td><td>No outcome</td></tr>
+<tr><td>Gated Community</td><td>New. No mapping yet</td></tr>
+</tbody></table>
+<p>Beck wrote <strong>Not Home</strong>. Leeanne's list said <strong>Not Hime</strong>. Treat the spelling as Not Home unless the client corrects it.</p>
+<p><strong>Chris, after that list (latest, not confirmed by the others):</strong></p>
+<ul>
+<li>Gated Community, Competitor, and In Contract move to Hard no. They are specific reasons for not accepting service. Price Concern belongs in that group as well.</li>
+<li>Vacant maps to Not home.</li>
+<li>The others in Beck's mapping are correct.</li>
+</ul>
+<p><strong>Mapping if Chris's note is the one to store (not locked):</strong></p>
+<table>
+<thead><tr><th>Marketing outcome</th><th>DTD codes</th></tr></thead>
+<tbody>
+<tr><td>Hard no</td><td>Gated Community, Competitor, In Contract, Price Concern</td></tr>
+<tr><td>Not home</td><td>Not Home, Vacant</td></tr>
+<tr><td>Some interest</td><td>Follow Up / Go Back, Talk to Spouse</td></tr>
+<tr><td>Converted</td><td>Gig Sales, Mega Sale</td></tr>
+<tr><td>No outcome</td><td>Active Customer, Business, Homes Passed / Workable Home, Pending</td></tr>
+</tbody></table>
+<p>Not Interested and Do Not Contact are still off Leeanne's list. Chris had said to put Not Interested back before he saw Beck's list. He has not repeated that after the mapping note. Do Not Contact has no Mautic outcome. Neither point is closed.</p>
+<p><strong>Still open for the app (our three questions):</strong> map current codes onto the list and archive the ones that drop; follow-up timing for the rep (tomorrow, or a date and time the rep picks); which codes create that rep follow-up. Mail timing above is the marketing system, separate from the rep's follow-up task. The color sheet was not reviewed.</p>
 <p><strong>Already on record (do not treat as this list):</strong> 2026-11-26 asked to expand dispositions to the client reference and named only Vacant and Business. 2026-11-27 locked the color treatment: home list card uses a tinted background and colored text; the sale sheet shows names only. The names in the M1 list were not written down.</p>
-<p><strong>Status:</strong> List received. Not locked. Waiting on Leeanne for mapping, follow-up timing, and which codes require a follow-up. "Not Hime" is logged as sent; confirm the spelling before it is stored (likely "Not Home"). Beck's draft still says he will map this list on his side once the code meanings are stable.</p>
+<p><strong>Status:</strong> Logged 2026-12-03. Not locked. No reply sent to Chris's mapping yet. Come back to the draft reply before storing codes. Beck's draft still says he will map this list on his side once the code meanings are stable.</p>
+<hr>
+<h2 id="2026-12-02-leeanne-please-review"><span id="2026-12-02--leeanne-please-review"></span>2026-12-02 — Leeanne: please review</h2>
+<p>About six days before Chris’s 8 Dec reply.</p>
+<p><strong>Leeanne:</strong> Please review the admin provisioning and territory assignment note.</p>
+<p><strong>Status:</strong> Review note only. Jim’s 30 Nov principles were already logged. The answers came later (Leeanne about 2026-12-04, Chris on 2026-12-08).</p>
 <hr>
 <h2 id="2026-12-02-beck-data-exchange-draft-v01-bigquery"><span id="2026-12-02--beck-data-exchange-draft-v01-bigquery"></span>2026-12-02 — Beck data exchange draft v0.1 (BigQuery)</h2>
 <p><strong>Beck (to @faisal_naseer):</strong></p>
 <blockquote><p>hi @faisal_naseer , attached is the data exchange between the DTD app and BigQuery (version 0.1): the list of homes I will publish for the app, and the events I will read from it.<br><br>Leeanne confirmed that I will read the events from the DTD server, so you don't need to build sending on your side.<br><br>Please review it and share your comments here.</p></blockquote>
 <p><strong>File:</strong> <code>beck/2026-12-02-dtd-data-exchange-draft-v0.1.md</code> (draft for discussion, not the final contract).</p>
 <p><strong>What the draft says:</strong> Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in <code>sequence</code> order, plus a daily count. DTD does not build a sender. Still open: outcome codes, how the list is delivered, the form of the read, and <code>territory_code</code> values.</p>
-<p><strong>Status:</strong> Draft received. Comments not sent yet. RAID <strong>D-01</strong> stays open until the contract is agreed.</p>
+<p><strong>Thread after that message (2026-12-03, residential-customer-app-review):</strong></p>
+<ul>
+<li><strong>James:</strong> Besides reconciling the DTD database with BigQuery, is Beck planning a regular reconciliation between BigQuery and ZiP so orders, cancellations, and completed installations agree?</li>
+<li><strong>Beck:</strong> Yes, that is on his side. Each sale from the app will come with its ZiP order number. The system will compare those sales with ZiP in BigQuery every day: the order, the cancellation, and the completed install. His plan for his side of the work is ready, based on the October discussion. It includes this check and a task list. He can send that plan separately.</li>
+</ul>
+<p>This check is Beck's work. DTD still does not build the BigQuery-to-ZiP reconciliation. The app does need to carry the ZiP order number on each sale so his daily compare can run.</p>
+<p><strong>Status:</strong> Draft received. Comments on v0.1 not sent yet. RAID <strong>D-01</strong> stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build.</p>
 <hr>
 <h2 id="2026-12-01-mapbox-downloadable-map-demo-james"><span id="2026-12-01--mapbox-downloadable-map-demo-james"></span>2026-12-01 — Mapbox downloadable map demo (James)</h2>
 <p><strong>We showed (CodesOrbit → James):</strong> Mapbox downloadable territory map, with assigned-address <strong>markers listed on that map</strong>.</p>
@@ -577,13 +691,13 @@
 <ul>
 <li>Wants these answered <strong>quickly</strong> so architecture / development are not blocked.</li>
 </ul>
-<p><strong>Status:</strong> <strong>Principles accepted</strong> (Jim) — pending <strong>Leeanne + Nick</strong> on the detailed numbered questions in the ask. Admin-before-production <strong>tightens D-10</strong> timing (not “any later milestone”).</p>
+<p><strong>Status:</strong> <strong>Principles accepted</strong> (Jim). Detailed answers are logged on 2026-12-04 and 2026-12-08. <strong>Who creates the rep</strong> is still open. Admin-before-production <strong>tightens D-10</strong> timing (not “any later milestone”).</p>
 <p><strong>Decision / impact:</strong> Treat Jim’s six principles as the working org/admin bar. M2 can still <strong>seed</strong> for app flows (<strong>D-07</strong>), but <strong>production</strong> requires the light DTD admin surface that ops need (<strong>D-10</strong>). Faisal drives detailed Qs with Leeanne/Nick. See <a href="#/admin">draft ask</a> · RAID <strong>D-10</strong>.</p>
 <hr>
 <h2 id="2026-11-30-draft-ask-admin-provisioning-territory-assignment-rules"><span id="2026-11-30--draft-ask-admin-provisioning-territory-assignment-rules"></span>2026-11-30 — Draft ask: admin provisioning + territory assignment rules</h2>
 <p><strong>We prepared (CodesOrbit → Leeanne / Jim):</strong> Conversational use-case message — how Admin (later) provisions contractors / managers / reps; how managers assign territories (multi-territory, multi-manager, contractor boundary); clarify <strong>seed for current milestone</strong>, <strong>functional admin panel = later milestone</strong>.</p>
 <p><strong>Updated:</strong> App users = <strong>reps</strong> + <strong>contractor managers</strong>; <strong>contractor</strong> = org only. <strong>ZiP = auth/login only for DTD</strong> (no ZiP ERP functions for DTD reps in-app). Cross-contractor isolation treated as understood (not re-asked). Concurrent managers: soft warning + <strong>notify other manager(s)</strong> that XYZ reassigned; asks for email vs in-app/push and optional <strong>approval</strong>. See <a href="#/admin">draft-ask-admin-provisioning-assignment-flow</a>.</p>
-<p><strong>Status:</strong> Ask sent / Jim replied 2026-12-01 — principles OK; <strong>detailed Qs → Leeanne + Nick</strong> (see section above).</p>
+<p><strong>Status:</strong> Ask sent / Jim replied 2026-12-01 — principles OK. Detailed answers are in the 2026-12-08 entry. <strong>Who creates the rep</strong> is still open.</p>
 <p><strong>Decision / impact:</strong> M2 seed (<strong>D-07</strong>) continues; ZiP-auth-only for DTD; peer-manager notify (<strong>D-13</strong>). Admin timing now <strong>before production</strong> per Jim principles (<strong>D-10</strong> tightened). Related: RAID <strong>D-09</strong> / <strong>D-10</strong> / <strong>D-12</strong> / <strong>D-13</strong> · org-control-hierarchy · manager-reps R&D.</p>
 <hr>
 <h2 id="2026-11-30-jim-dtd-roster-ownership-basic-push-d-09"><span id="2026-11-30--jim-dtd-roster-ownership-basic-push-d-09"></span>2026-11-30 — Jim: DTD roster ownership + basic push (D-09)</h2>
@@ -597,7 +711,7 @@
 <p><strong>CodesOrbit suggestion:</strong> Treat <strong>manager critical ops</strong> (territory / address <strong>reassignment</strong>) as <strong>online-only</strong>. Reps keep their <strong>offline assignment snapshot</strong> until the next successful sync pulls the updated assignment — no offline reassignment writes.</p>
 <p><strong>Client replied (James / Jim):</strong> Agrees — <strong>manager reassignment is online-only</strong>. Prefers a <strong>warning</strong> when another manager already changed the assignment, <strong>if easy</strong> to implement. On reconnect, <strong>notify reps</strong> if their territory changed while they were offline. <strong>Preserve offline visit / sales</strong> (do not drop local visit/sale work when the assignment snapshot updates).</p>
 <p><strong>Status:</strong> Decided.</p>
-<p><strong>Decision / impact:</strong> Manager critical reassignment stays <strong>online-only</strong>. Soft preference: concurrent-manager <strong>stale-write warning</strong> when cheap. <strong>After a reassignment completes</strong>, notify the <strong>other manager(s)</strong> under the same contractor that Manager <strong>XYZ</strong> reassigned an already-assigned rep/territory (in-app and/or push when available; email/approval optional — see <a href="#/admin">draft ask</a>). Reps keep offline assignment snapshot until sync; on reconnect, notify if territory changed; <strong>preserve offline visit/sales</strong> across that sync. See RAID <strong>D-13</strong>. Related: <a href="#/manager-reps">manager-reps-territory-access</a>.</p>
+<p><strong>Decision / impact:</strong> Manager critical reassignment stays <strong>online-only</strong>. Soft preference: concurrent-manager <strong>stale-write warning</strong> when cheap. <strong>After a reassignment completes</strong>, notify the <strong>other manager(s)</strong> under the same contractor that Manager <strong>XYZ</strong> reassigned an already-assigned rep/territory. <strong>Updated 2026-12-08 (Chris):</strong> that notice is <strong>push and email</strong>, and there is <strong>no approval</strong> before the reassignment sticks. Territory ownership is <strong>not</strong> exclusive (see the 2026-12-08 entry). See <a href="#/admin">draft ask</a>. Reps keep offline assignment snapshot until sync; on reconnect, notify if territory changed; <strong>preserve offline visit/sales</strong> across that sync. See RAID <strong>D-13</strong>. Related: <a href="#/manager-reps">manager-reps-territory-access</a>.</p>
 <hr>
 <h2 id="2026-11-30-opentelemetry-on-dtd-backend-production-planning"><span id="2026-11-30--opentelemetry-on-dtd-backend-production-planning"></span>2026-11-30 — OpenTelemetry on DTD backend (production planning)</h2>
 <p><strong>We (CodesOrbit → client R&D):</strong> FYI for <strong>production</strong> planning — CodesOrbit intends <strong>OpenTelemetry</strong> instrumentation on the DTD backend (traces/metrics for ops visibility in production). <strong>Production-intent / decision-table only — not staging now.</strong> <strong>PII excluded</strong> from OTel telemetry (no personal data in spans/metrics/attributes). Logged here for production planning. Not a product feature ask. Client may R&D and reply on sink / retention / egress, or skip; no blocker for staging work.</p>
@@ -915,8 +1029,7 @@
 <tr><td><strong>AD_User</strong></td><td>iDempiere/ZiP user identity (login principal)</td></tr>
 <tr><td><strong>backend</strong></td><td>CodesOrbit API layer for DTD (client-facing: say “backend”, not Nest)</td></tr>
 <tr><td><strong>critical-history</strong></td><td>Immutable who/what/when history for reassignment, roster/admin changes, deactivate, territory assignment (and sales history on reassignment)</td></tr>
-<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package (prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. Later, a manager creates offer packages for a contractor and sets them active or inactive.</td></tr>
-</tbody></table>
+<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package (prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. Later, a manager creates offer packages for a contractor and sets them active or inactive.</td></tr></tbody></table>
     </article>
 </section>
 
@@ -960,7 +1073,8 @@
 <tbody>
 <tr><td>James Rigas</td><td>Owner</td><td>Approves plan/scope; clarifications on development plan</td></tr>
 <tr><td>Leeanne Bertrand</td><td>Director</td><td>Day-to-day contact for resources, configuration, walkthrough feedback; detailed admin/org Qs with Faisal</td></tr>
-<tr><td>Nick</td><td>(new to residential-customer-app-review channel, 2026-12-01)</td><td>Jim asked Nick + Leeanne to work detailed admin/provisioning questions with Faisal</td></tr>
+<tr><td>Nick Wilson</td><td>Admin</td><td>Leeanne (about 4 Dec 2026): admins are Nick Wilson and Chris Ruding. Jim had asked Nick + Leeanne to work the detailed provisioning questions with Faisal.</td></tr>
+<tr><td>Chris Ruding</td><td>Admin</td><td>Same admin pair as Nick Wilson (Leeanne). Answered the provisioning questions about 00:30 PKT on 8 Dec 2026. Did not choose who creates the rep.</td></tr>
 <tr><td>Beck</td><td>Analytics</td><td>Beck integration / visit-sale events / reporting side</td></tr>
 <tr><td>Chad</td><td>Tech (unconfirmed)</td><td>Appears technical; exact ownership TBD</td></tr>
 </tbody></table>
@@ -999,10 +1113,10 @@
 <tr><td>D-07</td><td>Dependency</td><td>Sample territories / addresses / reps for staging</td><td>Leeanne / Zito</td><td>Needed to demo M2</td><td>M2</td><td>Open</td><td>Seed into <strong>DTD</strong> store (DTD-owned roster); not a ZiP org extract</td></tr>
 <tr><td>D-08</td><td>Dependency</td><td>M2 Manager staging user/role + credentials (reassignment testing)</td><td>Leeanne</td><td>Blocks manager reassignment QA/demo</td><td>M2</td><td>Open — ask logged 2026-11-27</td><td>Follow up; creds private (not in docs); see client-decisions 27 Nov</td></tr>
 <tr><td>D-09</td><td>Dependency</td><td>Device / push notifications — Jim: basic push useful (new assignments, reassignments, scheduled customer follow-up reminders); M2 vs later TBD</td><td>Jim / CodesOrbit</td><td>Milestone fit undecided until spike; full build not committed to M2 yet</td><td>M2 spike → TBD</td><td>Client replied — <strong>spike</strong> (~2d FE+BE + 1d testing) to assess M2 fit; milestone decision after spike</td><td>Run tagged <strong>spike</strong> in M2 sprint docs; decide M2 vs later from spike outcome; see client-decisions push section · <a href="#/">sprint spike</a></td></tr>
-<tr><td>D-10</td><td>Dependency</td><td>Light DTD admin (Option A) — contractors/users CRUD + deactivate (keep visit/sales history), membership, ZiP auth link, territory assignments; managers self-serve own reps; Zito full visibility/admin across contractors</td><td>Leeanne + Nick + Faisal (detailed Qs / permissions); Jim principles</td><td><strong>Must be available before production</strong> (Jim 2026-12-01); M2 may still seed (<strong>D-07</strong>) for field-app flows</td><td>Pre-production (milestone TBD with Leeanne/Nick)</td><td>Option A + <strong>Jim principles accepted</strong>; detailed Qs pending Leeanne/Nick</td><td>Drive numbered Qs with Leeanne/Nick quickly; schedule admin before prod; keep org simple; history on reassignment; minimize duplicate entry — see client-decisions 2026-12-01 · draft ask · org-control-hierarchy</td></tr>
+<tr><td>D-10</td><td>Dependency</td><td>Light DTD admin (Option A) — contractors/users CRUD + deactivate (keep visit/sales history), membership, ZiP auth link, territory assignments; managers self-serve own reps; Zito full visibility/admin across contractors</td><td>Leeanne + Nick Wilson + Chris Ruding + Faisal; Jim principles</td><td><strong>Must be available before production</strong> (Jim 2026-12-01); M2 may still seed (<strong>D-07</strong>) for field-app flows</td><td>Pre-production</td><td>Option A + <strong>Jim principles accepted</strong>; provisioning answers logged 2026-12-08; <strong>open: who creates the rep</strong></td><td>Admins are Nick Wilson and Chris Ruding (Leeanne). Contractor is the company, no login; managers use the same login as reps; no ZiP ERP in this app (Leeanne, not restated by Chris). First assignment: admin or manager. Territory is not exclusive. Schedule admin before prod — see client-decisions 2026-12-08 · draft ask</td></tr>
 <tr><td>D-11</td><td>Dependency</td><td>OpenTelemetry on DTD backend — <strong>production-intent / decision-table only</strong> (not staging now); <strong>PII excluded</strong> from telemetry</td><td>Client R&D / CodesOrbit</td><td>OTel logged for prod planning only — not a staging prerequisite; PII excluded; client may reply on sink/retention/egress or skip</td><td>Prod planning</td><td>Open — logged 2026-11-30; staging OTel not required; PII excluded</td><td>Optional client R&D (sink/retention/egress) or skip; PII must stay out of spans/metrics; see client-decisions 30 Nov (OTel)</td></tr>
 <tr><td>D-12</td><td>Dependency</td><td>Capacity planning — year-1 volumes / sync shape / geography</td><td>Jim (volumes); Leeanne may supplement; CodesOrbit</td><td>Informs sync design, field-hour & map planning, ops baselines; event-bus still needs retention/access guidance</td><td>Prod planning / M2+</td><td><strong>Partial</strong> — Jim replied 2026-11-30 (~50 reps, peak 10–15≤20 concurrent, 3–5 managers, 30–40 visits & 2–5 sales/rep/day, 4 US TZs, peak 3–8pm local, multi-hour offline + concurrent reconnect sync, design for growth; all reps via contractors)</td><td>Apply Jim baseline; wait Leeanne if any modify; size for sync storms; retention/access still open for bus lock — see <a href="#/critical-history">critical-history-broker</a> · client-decisions 30 Nov (capacity) · <a href="#/">timezone-sync-cron</a></td></tr>
-<tr><td>D-13</td><td>Dependency</td><td>Concurrent manager reassignment vs offline rep snapshot — Jim: online-only; soft warning if easy; notify reps on reconnect; preserve offline visit/sales; <strong>CodesOrbit:</strong> after reassignment, <strong>notify other manager(s)</strong> that XYZ reassigned (in-app/push; email/approval TBD in draft ask)</td><td>Jim / CodesOrbit</td><td>Locks conflict rules, sync UX, manager UX</td><td>M2</td><td>Decided (Jim) + peer-manager notify assumption</td><td>Soft warning; peer-manager notify after change; reconnect notify; preserve visit/sales; confirm email/approval in <a href="#/admin">draft ask</a> · client-decisions · manager-reps R&D</td></tr>
+<tr><td>D-13</td><td>Dependency</td><td>Concurrent manager reassignment vs offline rep snapshot — Jim: online-only; soft warning if easy; notify reps on reconnect; preserve offline visit/sales. <strong>Chris 2026-12-08:</strong> peer notify is <strong>push and email</strong>; <strong>no approval</strong> before the reassignment sticks. Two managers can both assign. Territory is <strong>not</strong> exclusive.</td><td>Jim / Chris</td><td>Locks conflict rules, sync UX, manager UX</td><td>M2</td><td>Decided</td><td>Soft warning if easy; peer notify by push and email; no approval gate; reconnect notify; preserve visit/sales. See <a href="#/admin">draft ask</a> · client-decisions 2026-12-08</td></tr>
 <tr><td>D-14</td><td>Dependency</td><td>Offline map download <strong>demo</strong> — territory Mapbox pack bounds + homes-for-territory API into local DB (Faisal → Uzair)</td><td>Uzair (Flutter) / Backend (homes API) / Faisal (open Qs)</td><td>Demo path only; not M2 exit. Needs pack geography, homes contract, card-dismiss rule; <strong>size guidance set</strong> (~25–80 MB ideal)</td><td>M2 demo</td><td>Open — size guidance 2026-12-01; bounds/homes/dismiss still open</td><td>See <a href="#/">offline-map-download-demo</a> section 7 · <a href="#/mapbox">maps R&D</a>; keep separate from M2 assignment-snapshot exit</td></tr>
 <tr><td>R-01</td><td>Risk</td><td>Map offline / rural accuracy expectations</td><td>James raised Mapbox offline</td><td>Scope creep into M2 map</td><td>M2</td><td>Open — demo active</td><td>Keep <strong>M2 exit</strong> to online markers + list + assignment snapshot; offline Mapbox pack is <strong>demo only</strong> (<a href="#/">offline-map-download-demo</a> · <strong>D-14</strong>); do not expand exit criteria without product confirm</td></tr>
 <tr><td>R-02</td><td>Risk</td><td>Building M2 APIs before Beck contract</td><td>Backend</td><td>Rework on campaign fields</td><td>M2</td><td>Open</td><td>Feature-flag Beck fields; ship core assignment without Beck if delayed</td></tr>
@@ -1013,7 +1127,7 @@
 <tr><td>A-02</td><td>Assumption</td><td>Staging auth + Flutter login complete as of 26 Nov plan</td><td>PM</td><td>Sprint start</td><td>M2</td><td>Assumed</td><td>Verify at Monday kickoff</td></tr>
 <tr><td>A-03</td><td>Assumption</td><td>M2 weeks 3–4 ≈ one 2-week sprint starting Mon 2026-11-30</td><td>PM</td><td>Planning</td><td>M2</td><td>Assumed</td><td>Adjust if client calendar differs</td></tr>
 <tr><td>A-04</td><td>Assumption</td><td>Year-1 capacity baseline (Jim 2026-11-30): ~50 reps via contractors; peak 10–15≤20 concurrent; 3–5 managers; 30–40 visits & 2–5 sales/rep/day; 4 US TZs; peak 3–8pm local; multi-hour offline + concurrent sync; design for growth</td><td>Jim / Architecture</td><td>Sync, maps, load, event-bus sizing</td><td>Prod / M2+</td><td>Assumed — Leeanne may supplement</td><td>See <strong>D-12</strong> · client-decisions capacity · timezone-sync-cron</td></tr>
-<tr><td>A-05</td><td>Assumption</td><td>Jim org/admin principles (2026-12-01): simple admin; managers self-serve; Zito full visibility/admin; assignment+sales history; minimize duplicate entry; <strong>admin before production</strong></td><td>Jim; Leeanne/Nick may challenge</td><td>Org model, <strong>D-10</strong> timing, schema/audit</td><td>Pre-prod</td><td>Accepted pending detailed Qs</td><td>See client-decisions 2026-12-01 · draft ask · org-control-hierarchy</td></tr>
+<tr><td>A-05</td><td>Assumption</td><td>Jim org/admin principles (2026-12-01): simple admin; managers self-serve; Zito full visibility/admin; assignment+sales history; minimize duplicate entry; <strong>admin before production</strong>. Chris 2026-12-08 replaced the one-primary territory default: ownership is <strong>not</strong> exclusive.</td><td>Jim; Chris 2026-12-08</td><td>Org model, <strong>D-10</strong> timing, schema/audit</td><td>Pre-prod</td><td>Principles accepted; provisioning answers logged; <strong>open: who creates the rep</strong></td><td>See client-decisions 2026-12-08 · draft ask · org-control-hierarchy</td></tr>
 <tr><td>A-06</td><td>Assumption</td><td>Turn-by-turn navigation is <strong>out of app</strong> — deep-link to <strong>Google Maps / Apple Maps</strong> (or geo URI); <strong>Mapbox Navigation SDK</strong> (in-app / offline TBT) <strong>not in scope</strong></td><td>Product / Flutter</td><td>Keeps M2-F03 / US-M2-03 as launch-to-external; avoids Navigation SKU + routing-tile packs</td><td>M2+</td><td>Accepted 2026-12-01 (design)</td><td>See <a href="#/mapbox">maps-google-vs-mapbox</a> navigation section · clarifications M2-F03 “launch-to-navigation”</td></tr>
 <tr><td>R-06</td><td>Risk</td><td>Concurrent reconnect sync storms after rural multi-hour offline</td><td>Backend / Flutter</td><td>Spike latency / failed sync at end of field day</td><td>M2+</td><td>Open — Jim flagged</td><td>Size snapshot/incremental APIs for burst; backoff/queue; metrics on sync failures (DO-2)</td></tr>
 <tr><td>R-07</td><td>Risk</td><td>Expectation that Mapbox offline basemap packs also mean <strong>in-app offline turn-by-turn</strong></td><td>Product / client</td><td>Scope / cost / pack-size creep; Navigation SDK + routing tiles</td><td>M2+</td><td>Mitigated — design locked</td><td>Offline Mapbox packs = <strong>basemap only</strong>. TBT stays on native maps apps. Mapbox offline TBT is possible but <strong>not feasible</strong> for current plan (extra effort, larger tiles, separate metering) — <a href="#/mapbox">maps R&D</a></td></tr>
@@ -1324,17 +1438,17 @@
     </div>
     <article class="panel">
 <h1 id="dtd-rd-manager-sales-rep-territory-db-cardinality"><span id="dtd-rd--manager-sales-rep-territory-db-cardinality"></span>DTD R&D — Manager / Sales Rep / Territory DB cardinality</h1>
-<p><strong>Status:</strong> Evidence extract (not a client lock on every edge)   <strong>As of:</strong> 2026-11-30 (Asia/Karachi)   <strong>Audience:</strong> PM, backend schema, Flutter authz   <strong>Related:</strong> <a href="#/org">org-control-hierarchy</a> · <a href="#/manager-reps">manager-reps-territory-access</a> · <a href="#/decisions">client-decisions</a> · <a href="#/architecture">architecture-data-ownership</a> · <a href="#/">M2 sprint</a> · HLR v19 · Minimal Clarifications PDF (task plan + actor flows)</p>
+<p><strong>Status:</strong> Evidence extract, with the 2026-12-08 client answers on assignment cardinality   <strong>As of:</strong> 2026-12-08 (Asia/Karachi)   <strong>Audience:</strong> PM, backend schema, Flutter authz   <strong>Related:</strong> <a href="#/org">org-control-hierarchy</a> · <a href="#/manager-reps">manager-reps-territory-access</a> · <a href="#/decisions">client-decisions</a> · <a href="#/architecture">architecture-data-ownership</a> · <a href="#/">M2 sprint</a> · HLR v19 · Minimal Clarifications PDF (task plan + actor flows)</p>
 <p><strong>Extraction rules applied:</strong> Cite evidence; separate <strong>active assignment</strong> from <strong>change-request / reassignment history</strong>; do <strong>not</strong> invent cardinality where sources only describe visibility or ownership; mark <strong>GAP</strong> when silent.</p>
 <hr>
 <h2 id="1-verdict-pm">1. Verdict (PM)</h2>
 <table>
 <thead><tr><th>Relationship</th><th>Active / membership cardinality (what sources support)</th><th>Confidence</th></tr></thead>
 <tbody>
-<tr><td><strong>Contractor → Manager</strong></td><td><strong>1:N</strong> (manager under one contractor; contractor may have managers plural)</td><td>High membership; exact “many managers” not numbered</td></tr>
+<tr><td><strong>Contractor → Manager</strong></td><td><strong>1:N.</strong> A contractor can have <strong>two managers</strong>, and <strong>both can assign</strong> (Chris, 2026-12-08). Not recorded as a cap of two.</td><td>High</td></tr>
 <tr><td><strong>Contractor → Rep</strong></td><td><strong>1:N</strong> (rep under one contractor)</td><td>High</td></tr>
 <tr><td><strong>Manager → Rep</strong></td><td><strong>Control via contractor, not a separate org edge</strong> — manager sees / reassigns <strong>that contractor’s</strong> reps. No documented exclusive 1:1 manager–rep reporting line.</td><td>High for control scope; <strong>GAP</strong> on subset reporting</td></tr>
-<tr><td><strong>Rep → Territory / address group (active)</strong></td><td><strong>1:N</strong> plausible (rep owns plural territories/addresses; “assignments” plural). Concurrent <strong>shared</strong> territory across two reps <strong>not</strong> stated. Reassignment UX always picks <strong>one</strong> target rep.</td><td>Medium — exclusive active assignee inferred from reassignment wording, <strong>not</strong> labeled 1:1/M:N in docs</td></tr>
+<tr><td><strong>Rep → Territory / address group (active)</strong></td><td><strong>M:N.</strong> One rep can hold <strong>multiple territories</strong> (Chris, 2026-12-08). One territory can have <strong>several active reps.</strong> Chris: areas have had <strong>3 to 5 reps</strong> working the same area at once. That is <strong>rare</strong>, but it happens. This <strong>replaces</strong> the old default of one exclusive primary assignee. A write still names the rep being added or removed.</td><td>High — client answer</td></tr>
 <tr><td><strong>Manager → Territory</strong></td><td><strong>No ownership edge</strong> — managers reassign; they do not “own” territories as SoR</td><td>High</td></tr>
 <tr><td><strong>Territory ↔ Rep over time</strong></td><td><strong>Effective-dated assignment events</strong> (history) independent of address visit history</td><td>High</td></tr>
 </tbody></table>
@@ -1357,7 +1471,7 @@
 <tbody>
 <tr><td>Manager belongs <strong>under</strong> a contractor (not above contractors)</td><td>Manager <strong>N:1</strong> Contractor</td><td><strong>Supported</strong></td><td>org-control-hierarchy: “Managers and reps belong <strong>under</strong> a contractor”; “Manager \</td><td>Under one contractor…”</td></tr>
 <tr><td>Contractor boundary contains managers</td><td>Contractor <strong>1:N</strong> Manager (at least allowed)</td><td><strong>Supported (plural)</strong></td><td>org-control-hierarchy: “all managers, reps, and assignments for that unit”; Can: “A <strong>manager</strong> belongs to a <strong>contractor</strong>”</td></tr>
-<tr><td>Exactly one manager per contractor</td><td>1:1</td><td><strong>GAP</strong></td><td>Pilot seed example is “one contractor, manager, ≥2 reps” (singular manager for seed) — does <strong>not</strong> forbid multiple managers</td></tr>
+<tr><td>Exactly one manager per contractor</td><td>1:1</td><td><strong>Closed — not required</strong></td><td>Chris, 2026-12-08: a contractor can have <strong>two managers</strong>, and <strong>both can assign.</strong> Seed may still use one manager. Not a cap of two.</td></tr>
 </tbody></table>
 <h3 id="32-contractor-sales-rep">3.2 Contractor ↔ Sales Rep</h3>
 <table>
@@ -1380,8 +1494,8 @@
 <tbody>
 <tr><td>A rep may have multiple assigned territories/addresses at once</td><td>Active Rep <strong>1:N</strong> Territory/address (group)</td><td><strong>Supported (wording)</strong></td><td>org-control-hierarchy: “owns assigned <strong>territories/addresses</strong>”; Clarifications Rep flow: “territory <strong>assignments</strong>” (plural); HLR “assigned addresses”</td></tr>
 <tr><td>Reassignment targets a single rep</td><td>Write picks <strong>one</strong> target rep for a territory / address group</td><td><strong>Supported</strong></td><td>Clarifications: “choose an authorized <strong>target representative</strong>”; M2-F05 / M2-B02 “target contractor/rep”; US-M2-05</td></tr>
-<tr><td>Two reps may hold the <strong>same</strong> territory as concurrent <strong>active</strong> assignees</td><td>Active M:N</td><td><strong>GAP — not stated</strong></td><td>No sentence asserts concurrent multi-rep active ownership of one territory. Do <strong>not</strong> implement shared active turf without client answer</td></tr>
-<tr><td>Territory exclusive to one active rep after reassignment</td><td>Active Territory <strong>N:1</strong> Rep</td><td><strong>Inferred only from reassignment UX</strong> — <strong>not</strong> labeled</td><td>Treat as <strong>open</strong> for DB unique constraint until client confirms</td></tr>
+<tr><td>Two reps may hold the <strong>same</strong> territory as concurrent <strong>active</strong> assignees</td><td>Active <strong>M:N</strong></td><td><strong>Client answer (Chris, 2026-12-08)</strong></td><td>Not exclusive. Areas have had <strong>3 to 5 reps</strong> on the same area at once. Rare, and it happens. Do <strong>not</strong> enforce one active rep per territory.</td></tr>
+<tr><td>Territory exclusive to one active rep after reassignment</td><td>Active Territory <strong>N:1</strong> Rep</td><td><strong>Retired</strong></td><td>The 30 Nov ask used this as the default. Chris replaced it. No unique “one active rep” constraint.</td></tr>
 <tr><td>Assignment history over time</td><td>Temporal events (effective-dated), not overwrite-only</td><td><strong>Supported</strong></td><td>HLR: “effective-dated assignment events”; “historical assignment events”; Clarifications M2-B03 immutable assignment audit; address visit history <strong>independent</strong> of current assignment</td></tr>
 </tbody></table>
 <h3 id="35-manager-territory">3.5 Manager ↔ Territory</h3>
@@ -1402,7 +1516,7 @@
 <table>
 <thead><tr><th>Source</th><th>Readable?</th><th>Cardinality-relevant yield</th></tr></thead>
 <tbody>
-<tr><td><a href="#/decisions">client-decisions</a></td><td>Yes</td><td><strong>Ownership</strong> lock (DTD roster); admin territory assignments (D-10); <strong>not</strong> numeric 1:1/M:N labels</td></tr>
+<tr><td><a href="#/decisions">client-decisions</a></td><td>Yes</td><td><strong>Ownership</strong> lock (DTD roster). <strong>2026-12-08 (Chris):</strong> rep M:N territory, not exclusive (3 to 5 reps on one area, rare); two managers, both can assign</td></tr>
 <tr><td><a href="#/org">org-control-hierarchy</a></td><td>Yes</td><td>Strongest membership wording (under one contractor; plural territories on rep; control within contractor)</td></tr>
 <tr><td><a href="#/manager-reps">manager-reps-territory-access</a></td><td>Yes</td><td>Roster SoR + reassignment to one target rep; schema sketch names without FK cardinalities</td></tr>
 <tr><td><a href="#/architecture">architecture-data-ownership</a></td><td>Yes</td><td>DTD Postgres owns roster + assignment events; no pairwise cardinality</td></tr>
@@ -1415,9 +1529,9 @@
 <hr>
 <h2 id="5-gaps-do-not-guess-in-schema">5. Gaps (do not guess in schema)</h2>
 <ol>
-<li><strong>Concurrent active assignees:</strong> Can two reps have the <strong>same</strong> territory (or address group) <strong>active</strong> at the same effective date?  </li>
-<li><strong>Rep multi-territory:</strong> Confirmed plural wording — confirm whether <strong>all</strong> of a rep’s territories are active simultaneously or only one “current” for UI.  </li>
-<li><strong>Manager count per contractor:</strong> One vs many managers with equal reassignment rights.  </li>
+<li><strong>Concurrent active assignees:</strong> <strong>Closed (Chris, 2026-12-08).</strong> More than one rep can be active on the same territory. He cited <strong>3 to 5</strong> reps on one area. Rare, and it happens.  </li>
+<li><strong>Rep multi-territory:</strong> <strong>Closed (Chris, 2026-12-08).</strong> One rep can hold multiple territories at once.  </li>
+<li><strong>Manager count per contractor:</strong> <strong>Closed for the asked case (Chris, 2026-12-08).</strong> A contractor can have two managers, and both can assign. Not recorded as a maximum of two.  </li>
 <li><strong>Manager–rep subset:</strong> Does a manager see <strong>all</strong> contractor reps, or only a reporting subset?  </li>
 <li><strong>Assignment grain:</strong> Territory-only vs address-group vs single address as first-class assignable units (Clarifications/M2 allow territory <strong>or</strong> address group).  </li>
 <li><strong>Time-bound access:</strong> HLR mentions it; M2 stories require effective date + reason — confirm end-date / temporary grant rules for MVP.  </li>
@@ -1426,9 +1540,9 @@
 <hr>
 <h2 id="6-draft-client-questions">6. Draft client questions</h2>
 <ol>
-<li>At any given effective date, may <strong>more than one</strong> sales rep be <strong>actively</strong> assigned the same territory (or same address group)? Or is active assignment always exclusive to one rep?  </li>
-<li>May one sales rep hold <strong>multiple</strong> territories as <strong>concurrent active</strong> assignments (not only sequential history)?  </li>
-<li>Can a contractor have <strong>multiple</strong> managers, each with full reassignment rights over <strong>all</strong> of that contractor’s reps?  </li>
+<li>At any given effective date, may <strong>more than one</strong> sales rep be <strong>actively</strong> assigned the same territory (or same address group)? <strong>Answered 2026-12-08 (Chris): yes.</strong> Not exclusive. 3 to 5 reps on one area has happened. Rare, and it happens.  </li>
+<li>May one sales rep hold <strong>multiple</strong> territories as <strong>concurrent active</strong> assignments (not only sequential history)? <strong>Answered 2026-12-08 (Chris): yes.</strong>  </li>
+<li>Can a contractor have <strong>multiple</strong> managers, each with full reassignment rights over <strong>all</strong> of that contractor’s reps? <strong>Answered 2026-12-08 (Chris): a contractor can have two managers, and both can assign.</strong> Not a cap of two. Whether every manager sees every rep (versus a subset) is still question 4.  </li>
 <li>Should manager visibility be <strong>all reps under the contractor</strong>, or a <strong>named manager↔rep</strong> roster subset?  </li>
 <li>For M2, is the assignable unit always <strong>territory and/or address group</strong> as in the Clarifications actor flow, with single-address reassignment deferred?  </li>
 <li>Does “time-bound access” in HLR require an <strong>end date</strong> on M2 reassignment, or is effective <strong>start</strong> + reason enough for first release?</li>
@@ -1438,7 +1552,7 @@
 <p>Until gaps close, prefer modeling that <strong>does not invent</strong> exclusivity:</p>
 <ul>
 <li>Membership: <code>contractor_id</code> on manager and on rep (<strong>N:1</strong>).  </li>
-<li>Active assignment: explicit assignment row(s) with effective dating — <strong>do not</strong> assume M:N concurrent or exclusive unique without client answer to Q1–Q2.  </li>
+<li>Active assignment: explicit assignment row(s) with effective dating. <strong>M:N</strong> (Chris, 2026-12-08): several reps may be active on one territory, and one rep may hold several territories. Do <strong>not</strong> add a unique constraint of one active rep per territory. Agents stay on the proper contractor for invoicing and area assignment.  </li>
 <li>Reassignment / audit: append-only change events (<code>critical-history</code>), separate from visit history.  </li>
 <li>Manager→rep picker: filter by <strong>same contractor</strong> until Q4 answers a subset link.</li>
 </ul>
@@ -1448,6 +1562,7 @@
 <thead><tr><th>Version</th><th>Date</th><th>Change</th></tr></thead>
 <tbody>
 <tr><td>0.1</td><td>2026-11-30</td><td>Initial evidence extract from client-decisions, org hierarchy, manager-reps R&D, architecture, HLR v19, Clarifications PDF (PDFKit), M2 sprint; gaps + draft client questions</td></tr>
+<tr><td>0.2</td><td>2026-12-08</td><td>Chris: not exclusive (3 to 5 reps on one area, rare); one rep, multiple territories; two managers, both can assign. Retires the one-primary default.</td></tr>
 </tbody></table>
     </article>
 </section>
@@ -1706,6 +1821,7 @@ If-None-Match: snp_12
 <li>[ ] The bearer token is the authority for role and contractor. A body field does not widen that scope.</li>
 <li>[ ] <a href="api.html">Swagger UI</a> matches <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a>. Routes tagged later are not an M2 exit.</li>
 </ul>
+
     </article>
 </section>
 

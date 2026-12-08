@@ -29,9 +29,9 @@
         <div role="tabpanel" id="manager" aria-labelledby="manager-tab">
           <h2 id="manager-actions">What a manager can do</h2>
           <ul>
-            <li>The manager logs in and sees the reps of their contractor. Reps are split into unassigned and assigned. An assigned rep shows the territory, who assigned it, and since when.</li>
-            <li>A rep can hold several territories. One territory has one active rep.</li>
-            <li>Assigning a territory that already has a rep shows a caution. Confirm switches the assignee. The previous rep keeps their other territories. History records who, when, and a short reason.</li>
+            <li>The manager logs in and sees the reps of their contractor. Reps are split into unassigned and assigned. An assigned rep shows each territory, who assigned it, and since when.</li>
+            <li>A rep can hold several territories. A territory can have several active reps. The same area has had 3 to 5 reps at once. That is rare, and it happens.</li>
+            <li>Assigning a territory adds that rep. Reps already on it stay. History records who, when, and a short reason.</li>
             <li>The manager creates a territory with a name and a country, searches on the map, and draws a closed polygon. The closed polygon is sent to the backend. Drawing the polygon suggests a country and a name. The manager can edit both before save.</li>
             <li>The manager can update the name, the location, and the coordinates. A name-only change notifies the assigned reps. A coordinate change notifies them and asks them to download the updated map, even if the name also changes.</li>
             <li>The territory list filter is All, Active, or Inactive. Inactive territories are not in the rep assignment dropdown. There is no hard delete. Deactivate shows the attached reps, detaches them immediately, and sets the territory inactive. Unsynced visits still sync later under the rep who made them.</li>
@@ -47,18 +47,14 @@ flowchart TD
     direction TB
     login["Log in"] --> reps["See the reps of this contractor"]
     reps --> split["Unassigned and assigned"]
-    split --> row["Assigned shows the territory, who assigned it, and since when"]
+    split --> row["Assigned shows each territory, who assigned it, and since when"]
   end
 
   subgraph assign["Assign a territory"]
     direction TB
-    hold["A rep can hold several territories. One active rep per territory"]
-    hold --> taken{"Already has a rep?"}
-    taken -->|Yes| caution["Show a caution"]
-    caution --> confirm["Confirm switches the assignee"]
-    confirm --> keep["The previous rep keeps their other territories"]
-    keep --> hist["History records who, when, and a short reason"]
-    taken -->|No| free["This rep holds the territory"]
+    hold["A rep can hold several territories. A territory can have several reps"]
+    hold --> add["Assigning adds this rep. The others stay"]
+    add --> hist["History records who, when, and a short reason"]
   end
 
   subgraph make["Create a territory"]
@@ -150,21 +146,15 @@ flowchart TD
   participant Backend
   Manager->>App: Log in
   App-->>Manager: Reps of this contractor
-  Note over App: Unassigned and assigned. Assigned shows the territory, who assigned it, and since when
+  Note over App: Unassigned and assigned. Assigned shows each territory, who assigned it, and since when
   Manager->>App: Create a territory with a name and a country
   Manager->>App: Search on the map and draw a closed polygon
   App-->>Manager: Suggested country and name
   Manager->>App: Edit if needed, then save
   App->>Backend: Closed polygon
-  Note over Manager,App: A rep can hold several territories. One active rep per territory
+  Note over Manager,App: A rep can hold several territories. A territory can have several active reps
   Manager->>App: Assign the territory to a rep
-  alt Territory already has a rep
-    App-->>Manager: Caution
-    Manager->>App: Confirm
-    Note over App: The assignee switches. The previous rep keeps their other territories. History records who, when, and a short reason
-  else Territory has no rep
-    App-->>Manager: This rep holds the territory
-  end</div>
+  Note over App: This rep is added. Reps already on it stay. History records who, when, and a short reason</div>
         </div>
 
         <div role="tabpanel" id="reps" aria-labelledby="reps-tab" hidden>
