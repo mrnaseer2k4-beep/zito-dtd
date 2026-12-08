@@ -61,6 +61,52 @@ Chris did **not** restate Leeanne’s three points from the PDF reply (who the a
 
 ---
 
+## 2026-12-07 — Jim: proceed with the admin dashboard
+
+**Thread:** [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/c38abz4e8pryufmn6dmjx6e8qa) — residential-customer-app-review, **7 Dec 2026 (Asia/Karachi)**. About 23 hours before 1:07 PM PKT on 8 Dec 2026.
+
+**Fahad (faahd5388)** sent two independent change requests: an **admin panel**, and **in-app plus email notifications**. New notification types would be covered once the email and push system exists. He asked Jim and Leeanne which items to proceed with.
+
+**Jim:**
+
+- Basic territory reassignment was already kept when the original proposal was scaled back. He asked whether the admin panel overlaps that.
+- He asked whether the notification approach can be reused by other Zito apps.
+- He is comfortable reordering **M2** and **M3** if that is more efficient.
+
+**Fahad:**
+
+- The reassignment overlap is real. The admin panel is still needed to **create and update territories** and to **define managers and app users**.
+- Notification code can be reused, but each app needs its own notification setup, because the service is tied to the app package name.
+- He accepted the sequencing point.
+
+**Jim:** Proceed with the **administrative dashboard**. He asked Leeanne how technician notifications work in the residential tech app, and whether they are push, before DTD notifications are finalized.
+
+**Fahad:** He will start the next morning on **M3 plus the admin panel**, and he told Faisal.
+
+**Leeanne:** The residential tech app uses **in-app notification**, not text messages. Summary attached: In App Notification.docx. Logged approach:
+
+- ERP stores a notification per user and related work order, created automatically on an important action.
+- The app shows a bell. The list is latest first, with read and unread.
+- The app polls on an interval for new messages and read state.
+- Opening a notification marks it read. The app shows the unread count.
+- ERP keeps recent notifications, for example the last 30 days, configurable.
+- Two ERP APIs: GET the list with `is_read`, POST mark as read.
+- App-developer parts: screen, polling, mark-read, and unread count. ERP parts: storage, retention, and the two APIs.
+
+**Jim:** Given the M2/M3 sequencing change, invoice M2 when appropriate.
+
+**Fahad:** Invoice M2 now, because it is done except fetching territories from the admin panel. Keep M2 open. He asked Faisal to correct him if that is wrong. No correction from Faisal is in this thread.
+
+**Jim:** Would matching the residential tech app simplify DTD notifications and drop any meaningful DTD function?
+
+**Fahad:** He will analyse that with Faisal. **Notifications are not approved.**
+
+**Decision / impact:** The administrative dashboard is **approved to proceed**. DTD notifications are **not approved**. M2 is invoiced and kept open aside from territories coming from the admin panel. The next build is **M3 plus the admin panel**. See RAID **D-10**.
+
+**Status:** Admin dashboard approved to proceed. DTD notifications not approved. M2 invoiced and kept open aside from territories coming from the admin panel. M3 plus admin panel is the next build.
+
+---
+
 ## 2026-12-04 — Leeanne on the admin PDF, and who creates the rep
 
 About four days before Chris’s 8 Dec reply.
