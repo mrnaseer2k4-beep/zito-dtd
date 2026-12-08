@@ -4,7 +4,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
-## 2026-12-08 — Draft ask to Leeanne and Jim: three built items may need to change (not sent)
+## 2026-12-08 — Draft ask to Leeanne and Jim: four built items may need to change (not sent)
 
 **To:** Leeanne and Jim  
 **From:** Faisal / CodesOrbit  
@@ -15,7 +15,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 > Hi Leeanne and Jim,
 >
-> Three things we already built may need to change. Please confirm so we are on the same page.
+> Four things we already built may need to change. Please confirm so we are on the same page.
 >
 > 1. Territory sharing. We built and seeded one rep holding many territories, and only one rep on a territory. Chris has since said several reps can work the same territory. The assignment screen is a transfer from one rep to another. If shared turf is the rule, we change that screen so the manager selects and unselects every rep on the territory. Please confirm.
 >
@@ -23,10 +23,12 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 >
 > 3. Who creates a territory. The manager screens let a manager create territories and homes and assign reps. Fahad’s 7 Dec note says the admin panel creates and updates territories, and defines managers and users. A manager would only assign reps to a territory that already exists. Please confirm that a manager does not create or edit a territory or a home.
 >
+> 4. Rep home screen. The screen is one list of homes, built when a rep was expected to work a single territory view. A rep can now hold several territories. Suggestion: keep the home list, and add a territory filter at the top. It defaults to All, and choosing one territory loads only that territory’s homes. A separate screen that lists territories first is the alternative, and we are not recommending it, because it adds a tap before every home. Please confirm the filter.
+>
 > Thanks,
 > Faisal
 
-Not sent. These three confirms stay open until Leeanne and Jim reply. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.
+Not sent. These four confirms stay open until Leeanne and Jim reply. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.
 
 ---
 
