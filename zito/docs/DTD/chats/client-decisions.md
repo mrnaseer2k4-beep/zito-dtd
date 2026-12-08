@@ -19,6 +19,38 @@ The spread in that draft is the test set for the shared-territory screen below: 
 
 ---
 
+## 2026-12-08 — Draft ask to Leeanne: homes on a shared territory (not sent)
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 8 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+On the shared-territory assignment thread below. Chris confirmed one territory can be held by more than one rep. This draft asks how the homes work in that case. It has not been sent.
+
+**Text:**
+
+> Hi Leeanne,
+>
+> Chris confirmed that one territory can be held by more than one rep. We need to confirm how the homes work in that case.
+>
+> When several reps share a territory, does each of them see every home, and they agree among themselves who knocks which door? There is no screen that assigns individual homes to a rep.
+>
+> Our suggestion: yes. Every rep on the territory sees every home. Splitting the doors stays outside the app. If a rep is removed, those homes leave their list immediately. Visits they already recorded, including ones not synced yet, stay under that rep.
+>
+> The manager screen today treats assignment as a transfer. It shows one rep in From, and the manager picks one other rep to move the whole territory to. That matched the old rule of one rep per territory.
+>
+> We will change that screen. From will list every rep already on the territory. Update opens the full rep list, and the manager selects or unselects who holds it, then saves. The territory stays shared. Homes are not reassigned one by one.
+>
+> Please confirm if that is right, or if you want homes assigned to a specific rep even when the territory is shared.
+>
+> Thanks,
+> Faisal
+
+See the [admin page](draft-ask-admin-provisioning-assignment-flow.md).
+
+---
+
 ## 2026-12-08 — Shared territory assignment screen
 
 **Decided in our chat** on 8 Dec 2026 (Asia/Karachi). Chris said one territory can be held by multiple reps. The old screen transferred a territory from one assigned rep to another. That no longer fits.
@@ -34,6 +66,8 @@ There is no home-by-home assignment flow. Splitting doors is outside the app.
 **Working assumption, still open for confirm:** every rep who holds the territory sees every home in it.
 
 **Also open:** when a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.
+
+**Confirm ask:** the draft to Leeanne above (8 Dec 2026, not sent) asks her to confirm that home rule and the removal rule.
 
 **Decision / impact:** The assignment screen is a shared list, not a transfer from one rep to another. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md) and the user journey. Home visibility and the removal rule are not locked.
 
