@@ -4,6 +4,44 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-08 — Jim: shared notification service across apps
+
+**Thread:** residential-customer-app-review, **8 Dec 2026 (Asia/Karachi)**.
+
+**Jim (james.rigas)** to Fahad and Leeanne: After further thought, he wants a **common notification service** used across all applications, rather than notification functionality only for the DTD app. That may be close to the original proposal. He wants something relatively simple that supports **in-app, push, and email**, consistent with the overall application architecture, and that reuses existing code or open-source components where it can. He asked how we would architect it, and whether the incremental development effort would be much compared with what was already proposed.
+
+**Faisal (sent):** One approach is to see whether Zito already has a notifications solution used across its apps. That is not known yet and needs a look. Otherwise we can plan it. Because it would serve all apps, it may need a separate server with a fan-out architecture so delivery stays asynchronous and does not put load on the current servers.
+
+**Draft follow-up to Jim (not sent):**
+
+**To:** Jim  
+**From:** Faisal / CodesOrbit  
+**Date:** 8 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Text:**
+
+> Hi Jim,
+>
+> One approach is to see whether Zito already has a notification solution used across its apps. I do not know that yet, so that is the first look.
+>
+> If nothing already covers this, we can plan a shared notification service for all of the apps, rather than something built only for DTD. That would be its own server, with a fan-out design, so delivery stays asynchronous and does not add load on the current app servers. It would support in-app, push, and email, and we would reuse existing code or open-source pieces where they fit.
+>
+> If the right path is to build that shared service from scratch for all apps, we will do that.
+>
+> We will come back with the approach once we have looked at what is already in place.
+>
+> Thanks,
+> Faisal
+
+Not sent. The reply above is what was already sent. This follow-up stays a draft.
+
+**Decision / impact:** This follows the 7 Dec thread, where DTD notifications were not approved. Jim now wants a shared notification service across all applications (in-app, push, and email), rather than notification functionality only for DTD. The approach is **not locked**. See RAID **D-09**.
+
+**Status:** Sent reply logged. Draft follow-up not sent. Approach not locked.
+
+---
+
 ## 2026-12-08 — Draft ask to Leeanne and Jim: four built items may need to change (not sent)
 
 **To:** Leeanne and Jim  
