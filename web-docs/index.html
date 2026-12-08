@@ -420,7 +420,7 @@
     </div>
     <article class="panel">
 <h1 id="admin-provisioning-territory-assignment-flow">Admin provisioning & territory assignment flow</h1>
-<p><strong>To:</strong> Leeanne / Jim (James) / Nick   <strong>From:</strong> CodesOrbit (Faisal / team)   <strong>Status:</strong> Answers logged 2026-12-08. One question still open: who creates the rep.   <strong>Date:</strong> Ask 2026-11-30 (Jim principles 2026-12-01). Leeanne’s “please review” note about 2026-12-02. Leeanne’s PDF reply and Faisal’s recommendation about 2026-12-04. Chris’s answers about 00:30 PKT on 2026-12-08.   <strong>Note:</strong> Conversational use-case check. <strong>Seed</strong> for current milestone app flows; <strong>admin required before production</strong> (Jim principle / <strong>D-10</strong>). App users from <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Jim capacity</a> (<strong>D-12</strong>). Principles: <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Jim reply</a>. Posts: <a href="#/decisions">client-decisions</a>.</p>
+<p><strong>To:</strong> Leeanne / Jim (James) / Nick   <strong>From:</strong> CodesOrbit (Faisal / team)   <strong>Status:</strong> Answers logged 2026-12-08. Still open: who creates the rep; whether every rep on a territory sees every home; what a removed rep keeps. A draft ask to Leeanne for manager ZiP accounts is logged the same day, not sent.   <strong>Date:</strong> Ask 2026-11-30 (Jim principles 2026-12-01). Leeanne’s “please review” note about 2026-12-02. Leeanne’s PDF reply and Faisal’s recommendation about 2026-12-04. Chris’s answers about 00:30 PKT on 2026-12-08. Assignment screen decided in our chat on 8 Dec 2026 (Asia/Karachi). Draft ask to Leeanne the same day, not sent.   <strong>Note:</strong> Conversational use-case check. <strong>Seed</strong> for current milestone app flows; <strong>admin required before production</strong> (Jim principle / <strong>D-10</strong>). App users from <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Jim capacity</a> (<strong>D-12</strong>). Principles: <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Jim reply</a>. Posts: <a href="#/decisions">client-decisions</a>.</p>
 <hr>
 <h2 id="answers">Answers</h2>
 <p>The 30 Nov ask assumed <strong>one exclusive primary</strong> rep per territory. <strong>Chris replaced that</strong> on 2026-12-08. Territory ownership is <strong>not</strong> exclusive.</p>
@@ -440,6 +440,9 @@
 <tr><td>Approval before a reassignment sticks</td><td><strong>No.</strong></td><td>Chris</td></tr>
 <tr><td>Contractor boundary</td><td>Agents must <strong>stay assigned to the proper contractor</strong> for invoicing and area assignment.</td><td>Chris</td></tr>
 <tr><td>Who stands the org up</td><td>The admin creates the <strong>contractor</strong> and the <strong>manager</strong>. The manager adds and deletes <strong>territories</strong>.</td><td>Leeanne</td></tr>
+<tr><td>Assignment screen</td><td>The From section lists every rep already assigned to that territory, with an Update button beside it. Update opens the full sales-rep list. The manager selects and unselects reps, then saves. The old screen transferred a territory from one assigned rep to another. That no longer fits.</td><td>Decided in our chat, 8 Dec 2026</td></tr>
+<tr><td>Homes on a shared territory</td><td><strong>Open.</strong> Working assumption: every rep who holds the territory sees every home in it. Splitting doors is outside the app. No home-by-home assignment flow.</td><td>Not confirmed</td></tr>
+<tr><td>Rep removed</td><td><strong>Open.</strong> They lose those homes immediately. Unsynced visits stay under the rep who made them.</td><td>Not confirmed</td></tr>
 </tbody></table>
 <p><strong>Still open — who creates the rep.</strong> Do not treat either side as the rule.</p>
 <ul>
@@ -447,6 +450,14 @@
 <li><strong>Faisal:</strong> the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list.</li>
 <li><strong>Chris did not choose.</strong></li>
 </ul>
+<p><strong>Still open — shared territory screen (8 Dec 2026).</strong> Two points are working assumptions, not locked:</p>
+<ul>
+<li>Every rep who holds the territory sees every home in it. Splitting doors is outside the app. There is no home-by-home assignment flow.</li>
+<li>When a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.</li>
+</ul>
+<h2 id="draft-ask-to-leeanne-manager-accounts-in-zip"><span id="draft-ask-to-leeanne--manager-accounts-in-zip"></span>Draft ask to Leeanne — manager accounts in ZiP</h2>
+<p><strong>To:</strong> Leeanne   <strong>From:</strong> Faisal / CodesOrbit   <strong>Date:</strong> 8 Dec 2026 (Asia/Karachi)   <strong>Status:</strong> Draft. Not sent.</p>
+<blockquote><p>Hi Leeanne, ZiP currently has sales reps only, and no manager accounts. Chris confirmed that managers sign in the same way as reps, through ZiP, and DTD only links that account. Could you register managers in ZiP under a manager role, and create several so we can test across contractors? About 6 to 7 managers, preferably on different contractors, and about 9 to 10 reps. We need that spread to test a rep on more than one territory, more than one rep on the same area, and two managers assigning inside one contractor.</p></blockquote>
 <hr>
 <h2 id="message-paste">Message (paste)</h2>
 <p>Hi Leeanne / Jim —</p>
@@ -495,15 +506,22 @@
 <p><strong>Use case — manager runs turf</strong></p>
 <ol>
 <li>Manager (online) sees reps under their contractor.</li>
-<li>Manager assigns a territory or address group to a rep (effective date + reason + who/what/when audit). A contractor can have two managers, and both can assign.</li>
-<li>Assigning a rep <strong>does not remove</strong> the other reps already on that territory. The new rep gets the history they are permitted to see. The others stay.</li>
-<li>Manager reassignment stays <strong>online-only</strong>; offline reps keep last snapshot until sync; offline visit/sales are preserved (as Jim confirmed).</li>
-<li>After the reassignment completes, notify the other manager(s). Chris wants that notice by <strong>push and email.</strong> No approval before it sticks.</li>
+<li>The old screen transferred a territory from one assigned rep to another. That no longer fits. Chris said one territory can be held by multiple reps.</li>
+<li><strong>New screen (decided in our chat, 8 Dec 2026):</strong> The From section lists every rep already assigned to that territory, with an Update button beside it. Update opens the full sales-rep list. The manager selects and unselects reps, then saves. A contractor can have two managers, and both can assign. History records who, when, and a short reason.</li>
+<li>There is no home-by-home assignment flow. Splitting doors is outside the app.</li>
+<li>Manager assignment stays <strong>online-only</strong>; offline reps keep last snapshot until sync; offline visit/sales are preserved (as Jim confirmed).</li>
+<li>After the change completes, notify the other manager(s). Chris wants that notice by <strong>push and email.</strong> No approval before it sticks.</li>
 </ol>
+<p><strong>Still open for confirm</strong></p>
+<ul>
+<li>Every rep who holds the territory sees every home in it.</li>
+<li>When a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.</li>
+</ul>
 <p><strong>Assignment rules (Chris, 2026-12-08, unless noted)</strong></p>
 <ul>
 <li>A <strong>rep can hold more than one territory</strong> at once (same contractor).</li>
 <li>Territory ownership is <strong>not exclusive.</strong> The 30 Nov ask had assumed one primary assignee. Chris replaced that. Areas have had <strong>3 to 5 reps</strong> working the same area at once. That is rare, but it happens.</li>
+<li><strong>Assignment screen (our chat, 8 Dec 2026):</strong> From lists every rep already on that territory. Update opens the full sales-rep list. The manager selects and unselects, then saves. This replaces the transfer screen.</li>
 <li><strong>Two managers</strong> under the same contractor can both assign (with audit). Per Jim: show a <strong>warning</strong> when another manager already changed the assignment, if easy.</li>
 <li><strong>First assignment</strong> of a new territory: <strong>admin or manager.</strong></li>
 <li>Peer notify: <strong>push and email.</strong></li>
@@ -517,6 +535,8 @@
 <li>Who does the <strong>first</strong> assignment of a new territory? <strong>Admin or manager (Chris).</strong></li>
 <li>Peer-manager notify: Chris asked “can we do a push and email?” <strong>Push and email (Chris).</strong></li>
 <li>Approval before a reassignment sticks? <strong>No (Chris).</strong></li>
+<li>Does every rep who holds the territory see every home in it? <strong>Open.</strong> Working assumption: yes. Splitting doors is outside the app. No home-by-home assignment flow.</li>
+<li>When a rep is removed, do they lose those homes immediately, with unsynced visits staying under the rep who made them? <strong>Open.</strong></li>
 </ol>
 <hr>
 <h3 id="3-current-milestone-vs-before-production">3) Current milestone vs before production</h3>
@@ -526,7 +546,7 @@
 <tr><td>Seed: ≥1 contractor org, manager(s), ≥2 reps, territories, sample assignments</td><td>Functional <strong>admin</strong> CRUD, ZiP <strong>auth</strong> link, deactivate-with-history</td></tr>
 <tr><td>Field app: <strong>reps</strong> + <strong>managers</strong>; same login; ZiP is not used for ERP in this app</td><td>Managers assign for their contractor; Zito admins are Nick Wilson and Chris Ruding; stop relying on CodesOrbit seed for routine roster changes</td></tr>
 </tbody></table>
-<p>We’ll seed what the app needs to demo and test. The numbered questions above are answered except <strong>who creates the rep.</strong></p>
+<p>We’ll seed what the app needs to demo and test. The numbered questions above are answered except <strong>who creates the rep</strong>, whether every rep on a territory sees every home, and what a removed rep keeps. A draft ask to Leeanne (8 Dec 2026, not sent) asks her to register about 6 to 7 managers and about 9 to 10 reps in ZiP so that spread can be tested.</p>
 <p>Thanks,   CodesOrbit</p>
     </article>
 </section>
@@ -540,6 +560,25 @@
     <article class="panel">
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
+<hr>
+<h2 id="2026-12-08-draft-ask-to-leeanne-manager-accounts-in-zip-not-sent"><span id="2026-12-08--draft-ask-to-leeanne-manager-accounts-in-zip-not-sent"></span>2026-12-08 — Draft ask to Leeanne: manager accounts in ZiP (not sent)</h2>
+<p><strong>To:</strong> Leeanne   <strong>From:</strong> Faisal / CodesOrbit   <strong>Date:</strong> 8 Dec 2026 (Asia/Karachi)   <strong>Status:</strong> Draft. Not sent.</p>
+<p><strong>Text:</strong></p>
+<blockquote><p>Hi Leeanne, ZiP currently has sales reps only, and no manager accounts. Chris confirmed that managers sign in the same way as reps, through ZiP, and DTD only links that account. Could you register managers in ZiP under a manager role, and create several so we can test across contractors? About 6 to 7 managers, preferably on different contractors, and about 9 to 10 reps. We need that spread to test a rep on more than one territory, more than one rep on the same area, and two managers assigning inside one contractor.</p></blockquote>
+<p>The spread in that draft is the test set for the shared-territory screen below: a rep on more than one territory, more than one rep on the same area, and two managers assigning inside one contractor. See the <a href="#/admin">admin page</a>.</p>
+<hr>
+<h2 id="2026-12-08-shared-territory-assignment-screen"><span id="2026-12-08--shared-territory-assignment-screen"></span>2026-12-08 — Shared territory assignment screen</h2>
+<p><strong>Decided in our chat</strong> on 8 Dec 2026 (Asia/Karachi). Chris said one territory can be held by multiple reps. The old screen transferred a territory from one assigned rep to another. That no longer fits.</p>
+<p><strong>New screen:</strong></p>
+<ul>
+<li>The From section lists every rep already assigned to that territory, with an Update button beside it.</li>
+<li>Update opens the full sales-rep list.</li>
+<li>The manager selects and unselects reps, then saves.</li>
+</ul>
+<p>There is no home-by-home assignment flow. Splitting doors is outside the app.</p>
+<p><strong>Working assumption, still open for confirm:</strong> every rep who holds the territory sees every home in it.</p>
+<p><strong>Also open:</strong> when a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.</p>
+<p><strong>Decision / impact:</strong> The assignment screen is a shared list, not a transfer from one rep to another. See the <a href="#/admin">admin page</a> and the user journey. Home visibility and the removal rule are not locked.</p>
 <hr>
 <h2 id="2026-12-08-chris-admin-provisioning-and-territory-assignment"><span id="2026-12-08--chris-admin-provisioning-and-territory-assignment"></span>2026-12-08 — Chris: admin provisioning and territory assignment</h2>
 <p><strong>Client (Chris Ruding)</strong> — Mattermost, about <strong>00:30 PKT</strong> on 8 Dec 2026 (about 11 hours before 11:30 PKT that morning). Reply on the admin provisioning / territory assignment thread:</p>
@@ -555,7 +594,7 @@
 <li>Agents must <strong>stay assigned to the proper contractor</strong> for invoicing and area assignment.</li>
 </ul>
 <p>Chris did <strong>not</strong> restate Leeanne’s three points from the PDF reply (who the admins are, create the ZiP user first, no ZiP ERP use). He also did <strong>not</strong> choose who creates the rep.</p>
-<p><strong>Decision / impact:</strong> These points replace the 30 Nov working defaults where they differ. The old default of <strong>one exclusive primary</strong> rep per territory is <strong>retired.</strong> Peer-manager notify is <strong>push and email</strong> (both). A reassignment <strong>sticks without an approval step.</strong> Two managers under one contractor can both assign. First assignment of a new territory is admin or manager. Reps and managers share one login. The contractor record is the company and has no login. Agents stay on the proper contractor for invoicing and area assignment. See the <a href="#/admin">admin page</a> · RAID <strong>D-10</strong> / <strong>D-13</strong>.</p>
+<p><strong>Decision / impact:</strong> These points replace the 30 Nov working defaults where they differ. The old default of <strong>one exclusive primary</strong> rep per territory is <strong>retired.</strong> Peer-manager notify is <strong>push and email</strong> (both). A reassignment <strong>sticks without an approval step.</strong> Two managers under one contractor can both assign. First assignment of a new territory is admin or manager. Reps and managers share one login. The contractor record is the company and has no login. Agents stay on the proper contractor for invoicing and area assignment. The screen for a shared territory is the 2026-12-08 assignment-screen entry above. See the <a href="#/admin">admin page</a> · RAID <strong>D-10</strong> / <strong>D-13</strong>.</p>
 <p><strong>Still open — who creates the rep.</strong> Leeanne said the manager adds and deletes reps. Faisal recommended the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list. Chris did not choose. This log does not pick a side.</p>
 <hr>
 <h2 id="2026-12-04-leeanne-on-the-admin-pdf-and-who-creates-the-rep"><span id="2026-12-04--leeanne-on-the-admin-pdf-and-who-creates-the-rep"></span>2026-12-04 — Leeanne on the admin PDF, and who creates the rep</h2>
