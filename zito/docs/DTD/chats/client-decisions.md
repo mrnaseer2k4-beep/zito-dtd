@@ -4,6 +4,32 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-08 — Draft ask to Leeanne and Jim: three built items may need to change (not sent)
+
+**To:** Leeanne and Jim  
+**From:** Faisal / CodesOrbit  
+**Date:** 8 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Text:**
+
+> Hi Leeanne and Jim,
+>
+> Three things we already built may need to change. Please confirm so we are on the same page.
+>
+> 1. Territory sharing. We built and seeded one rep holding many territories, and only one rep on a territory. Chris has since said several reps can work the same territory. The assignment screen is a transfer from one rep to another. If shared turf is the rule, we change that screen so the manager selects and unselects every rep on the territory. Please confirm.
+>
+> 2. Manager login. On 27 Nov and 30 Nov the roster was to be managed inside DTD, with ZiP used only for login. ZiP had reps only, so we created DTD manager logins, APIs, and flows. Chris has since said managers sign in the same way as reps, through ZiP. Please confirm that a manager must have a ZiP account, and that DTD only links it.
+>
+> 3. Who creates a territory. The manager screens let a manager create territories and homes and assign reps. Fahad’s 7 Dec note says the admin panel creates and updates territories, and defines managers and users. A manager would only assign reps to a territory that already exists. Please confirm that a manager does not create or edit a territory or a home.
+>
+> Thanks,
+> Faisal
+
+Not sent. These three confirms stay open until Leeanne and Jim reply. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.
+
+---
+
 ## 2026-12-08 — Draft ask to Leeanne: manager accounts in ZiP (not sent)
 
 **To:** Leeanne  
