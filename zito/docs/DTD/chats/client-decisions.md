@@ -12,6 +12,8 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **Disposition matrix**
 
+Each action, its use case, and the forward action are on the [Dispositions](../dispositions.md) page.
+
 | Group | Point |
 |---|---|
 | Confirmed | DTD stores the rep knock status. Beck does not want those four marketing outcomes stored as the visit outcome. |
