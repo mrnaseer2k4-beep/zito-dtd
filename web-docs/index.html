@@ -420,7 +420,7 @@
     </div>
     <article class="panel">
 <h1 id="admin-provisioning-territory-assignment-flow">Admin provisioning & territory assignment flow</h1>
-<p><strong>To:</strong> Leeanne / Jim (James) / Nick   <strong>From:</strong> CodesOrbit (Faisal / team)   <strong>Status:</strong> Answers logged 2026-12-08. Still open: who creates the rep; whether every rep on a territory sees every home; what a removed rep keeps. A draft ask to Leeanne for manager ZiP accounts is logged the same day, not sent.   <strong>Date:</strong> Ask 2026-11-30 (Jim principles 2026-12-01). Leeanne’s “please review” note about 2026-12-02. Leeanne’s PDF reply and Faisal’s recommendation about 2026-12-04. Chris’s answers about 00:30 PKT on 2026-12-08. Assignment screen decided in our chat on 8 Dec 2026 (Asia/Karachi). Draft ask to Leeanne the same day, not sent.   <strong>Note:</strong> Conversational use-case check. <strong>Seed</strong> for current milestone app flows; <strong>admin required before production</strong> (Jim principle / <strong>D-10</strong>). App users from <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Jim capacity</a> (<strong>D-12</strong>). Principles: <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Jim reply</a>. Posts: <a href="#/decisions">client-decisions</a>.</p>
+<p><strong>To:</strong> Leeanne / Jim (James) / Nick   <strong>From:</strong> CodesOrbit (Faisal / team)   <strong>Status:</strong> Answers logged 2026-12-08. Home visibility on a shared territory is confirmed (Chris, 2026-12-09). Still open: who creates the rep; what a removed rep keeps. A draft ask to Leeanne for manager ZiP accounts is logged the same day, not sent.   <strong>Date:</strong> Ask 2026-11-30 (Jim principles 2026-12-01). Leeanne’s “please review” note about 2026-12-02. Leeanne’s PDF reply and Faisal’s recommendation about 2026-12-04. Chris’s answers about 00:30 PKT on 2026-12-08. Assignment screen decided in our chat on 8 Dec 2026 (Asia/Karachi). Draft ask to Leeanne the same day, not sent. Chris confirmed shared-territory home visibility on 9 Dec 2026 (Asia/Karachi).   <strong>Note:</strong> Conversational use-case check. <strong>Seed</strong> for current milestone app flows; <strong>admin required before production</strong> (Jim principle / <strong>D-10</strong>). App users from <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Jim capacity</a> (<strong>D-12</strong>). Principles: <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Jim reply</a>. Posts: <a href="#/decisions">client-decisions</a>.</p>
 <hr>
 <h2 id="answers">Answers</h2>
 <p>The 30 Nov ask assumed <strong>one exclusive primary</strong> rep per territory. <strong>Chris replaced that</strong> on 2026-12-08. Territory ownership is <strong>not</strong> exclusive.</p>
@@ -441,7 +441,7 @@
 <tr><td>Contractor boundary</td><td>Agents must <strong>stay assigned to the proper contractor</strong> for invoicing and area assignment.</td><td>Chris</td></tr>
 <tr><td>Who stands the org up</td><td>The admin creates the <strong>contractor</strong> and the <strong>manager</strong>. The manager adds and deletes <strong>territories</strong>.</td><td>Leeanne</td></tr>
 <tr><td>Assignment screen</td><td>The From section lists every rep already assigned to that territory, with an Update button beside it. Update opens the full sales-rep list. The manager selects and unselects reps, then saves. The old screen transferred a territory from one assigned rep to another. That no longer fits.</td><td>Decided in our chat, 8 Dec 2026</td></tr>
-<tr><td>Homes on a shared territory</td><td><strong>Open.</strong> Working assumption: every rep who holds the territory sees every home in it. Splitting doors is outside the app. No home-by-home assignment flow.</td><td>Not confirmed</td></tr>
+<tr><td>Homes on a shared territory</td><td><strong>Confirmed (Chris, 2026-12-09).</strong> Every agent assigned to the territory sees every home in it, including homes another agent has already statused. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. No home-by-home assignment flow.</td><td>Chris</td></tr>
 <tr><td>Rep removed</td><td><strong>Open.</strong> They lose those homes immediately. Unsynced visits stay under the rep who made them.</td><td>Not confirmed</td></tr>
 </tbody></table>
 <p><strong>Still open — who creates the rep.</strong> Do not treat either side as the rule.</p>
@@ -450,9 +450,9 @@
 <li><strong>Faisal:</strong> the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list.</li>
 <li><strong>Chris did not choose.</strong></li>
 </ul>
-<p><strong>Still open — shared territory screen (8 Dec 2026).</strong> Two points are working assumptions, not locked:</p>
+<p><strong>Confirmed — homes on a shared territory (Chris, 2026-12-09).</strong> Every agent assigned to the territory sees every home in it, including homes another agent has already statused. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. There is no home-by-home assignment flow.</p>
+<p><strong>Still open — shared territory screen (8 Dec 2026).</strong> One point is still a working assumption, not locked:</p>
 <ul>
-<li>Every rep who holds the territory sees every home in it. Splitting doors is outside the app. There is no home-by-home assignment flow.</li>
 <li>When a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.</li>
 </ul>
 <h2 id="draft-ask-to-leeanne-manager-accounts-in-zip"><span id="draft-ask-to-leeanne--manager-accounts-in-zip"></span>Draft ask to Leeanne — manager accounts in ZiP</h2>
@@ -508,13 +508,16 @@
 <li>Manager (online) sees reps under their contractor.</li>
 <li>The old screen transferred a territory from one assigned rep to another. That no longer fits. Chris said one territory can be held by multiple reps.</li>
 <li><strong>New screen (decided in our chat, 8 Dec 2026):</strong> The From section lists every rep already assigned to that territory, with an Update button beside it. Update opens the full sales-rep list. The manager selects and unselects reps, then saves. A contractor can have two managers, and both can assign. History records who, when, and a short reason.</li>
-<li>There is no home-by-home assignment flow. Splitting doors is outside the app.</li>
+<li>There is no home-by-home assignment flow. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app (Chris, 2026-12-09).</li>
 <li>Manager assignment stays <strong>online-only</strong>; offline reps keep last snapshot until sync; offline visit/sales are preserved (as Jim confirmed).</li>
 <li>After the change completes, notify the other manager(s). Chris wants that notice by <strong>push and email.</strong> No approval before it sticks.</li>
 </ol>
+<p><strong>Confirmed (Chris, 2026-12-09)</strong></p>
+<ul>
+<li>Every agent assigned to the territory sees every home in it, including homes another agent has already statused. Managers and admins direct that activity outside the app.</li>
+</ul>
 <p><strong>Still open for confirm</strong></p>
 <ul>
-<li>Every rep who holds the territory sees every home in it.</li>
 <li>When a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.</li>
 </ul>
 <p><strong>Assignment rules (Chris, 2026-12-08, unless noted)</strong></p>
@@ -535,7 +538,7 @@
 <li>Who does the <strong>first</strong> assignment of a new territory? <strong>Admin or manager (Chris).</strong></li>
 <li>Peer-manager notify: Chris asked “can we do a push and email?” <strong>Push and email (Chris).</strong></li>
 <li>Approval before a reassignment sticks? <strong>No (Chris).</strong></li>
-<li>Does every rep who holds the territory see every home in it? <strong>Open.</strong> Working assumption: yes. Splitting doors is outside the app. No home-by-home assignment flow.</li>
+<li>Does every rep who holds the territory see every home in it? <strong>Yes (Chris, 2026-12-09).</strong> Including homes another rep has already statused. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. No home-by-home assignment flow.</li>
 <li>When a rep is removed, do they lose those homes immediately, with unsynced visits staying under the rep who made them? <strong>Open.</strong></li>
 </ol>
 <hr>
@@ -546,7 +549,7 @@
 <tr><td>Seed: ≥1 contractor org, manager(s), ≥2 reps, territories, sample assignments</td><td>Functional <strong>admin</strong> CRUD, ZiP <strong>auth</strong> link, deactivate-with-history</td></tr>
 <tr><td>Field app: <strong>reps</strong> + <strong>managers</strong>; same login; ZiP is not used for ERP in this app</td><td>Managers assign for their contractor; Zito admins are Nick Wilson and Chris Ruding; stop relying on CodesOrbit seed for routine roster changes</td></tr>
 </tbody></table>
-<p>We’ll seed what the app needs to demo and test. The numbered questions above are answered except <strong>who creates the rep</strong>, whether every rep on a territory sees every home, and what a removed rep keeps. A draft ask to Leeanne (8 Dec 2026, not sent) asks her to register about 6 to 7 managers and about 9 to 10 reps in ZiP so that spread can be tested.</p>
+<p>We’ll seed what the app needs to demo and test. The numbered questions above are answered except <strong>who creates the rep</strong>, and what a removed rep keeps. A draft ask to Leeanne (8 Dec 2026, not sent) asks her to register about 6 to 7 managers and about 9 to 10 reps in ZiP so that spread can be tested.</p>
 <p>Thanks,   CodesOrbit</p>
     </article>
 </section>
@@ -560,6 +563,14 @@
     <article class="panel">
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
+<hr>
+<h2 id="2026-12-09-chris-every-assigned-agent-sees-every-home"><span id="2026-12-09--chris-every-assigned-agent-sees-every-home"></span>2026-12-09 — Chris: every assigned agent sees every home</h2>
+<p><strong>Thread:</strong> residential-customer-app-review, <strong>9 Dec 2026 (Asia/Karachi)</strong>. On the shared-territory homes thread below. Chris wrote the evening of 8 Dec 2026 (Asia/Karachi). Read on the morning of 9 Dec, the chat placed that message the evening before.</p>
+<p><strong>Chris Ruding</strong> to Faisal, Noman, Uzair, Jim, and Leeanne:</p>
+<p>All agents assigned to a territory should see all homes available in that territory, including homes that have already been statused (touched by a different agent and dispositioned). Managers and Admins will direct the activity outside of the app.</p>
+<p><strong>Faisal (sent, 9 Dec 2026)</strong> to Leeanne and Chris: Asked them, when they have a moment, to look at the remaining questions above. Those questions are a key dependency for the current milestone, and clearing them soon helps stay on track for the deadline. This reply does not decide anything.</p>
+<p><strong>Decision / impact:</strong> This confirms the open home rule on the 2026-12-08 shared-territory screen. Every assigned rep sees every home in the territory, including homes another rep already dispositioned. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. The unsent homes draft to Leeanne stays unsent. The removal rule in that draft is still open. The four built-item confirms stay open.</p>
+<p><strong>Status:</strong> Sent reply logged. Home visibility locked. Removal rule not locked.</p>
 <hr>
 <h2 id="2026-12-08-jim-shared-notification-service-across-apps"><span id="2026-12-08--jim-shared-notification-service-across-apps"></span>2026-12-08 — Jim: shared notification service across apps</h2>
 <p><strong>Thread:</strong> residential-customer-app-review, <strong>8 Dec 2026 (Asia/Karachi)</strong>.</p>
@@ -601,10 +612,10 @@
 <li>The manager selects and unselects reps, then saves.</li>
 </ul>
 <p>There is no home-by-home assignment flow. Splitting doors is outside the app.</p>
-<p><strong>Working assumption, still open for confirm:</strong> every rep who holds the territory sees every home in it.</p>
+<p><strong>Home rule, confirmed 2026-12-09 (Chris):</strong> every agent assigned to the territory sees every home in it, including homes another agent has already statused. Managers and admins direct that activity outside the app. See the 2026-12-09 entry above.</p>
 <p><strong>Also open:</strong> when a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.</p>
-<p><strong>Confirm ask:</strong> the draft to Leeanne above (8 Dec 2026, not sent) asks her to confirm that home rule and the removal rule.</p>
-<p><strong>Decision / impact:</strong> The assignment screen is a shared list, not a transfer from one rep to another. See the <a href="#/admin">admin page</a> and the user journey. Home visibility and the removal rule are not locked.</p>
+<p><strong>Confirm ask:</strong> the draft to Leeanne above (8 Dec 2026, not sent) still asks the removal rule. Chris closed the home rule on 2026-12-09. That draft text is unchanged and was not sent.</p>
+<p><strong>Decision / impact:</strong> The assignment screen is a shared list, not a transfer from one rep to another. See the <a href="#/admin">admin page</a> and the user journey. Home visibility is locked (2026-12-09). The removal rule is not locked.</p>
 <hr>
 <h2 id="2026-12-08-chris-admin-provisioning-and-territory-assignment"><span id="2026-12-08--chris-admin-provisioning-and-territory-assignment"></span>2026-12-08 — Chris: admin provisioning and territory assignment</h2>
 <p><strong>Client (Chris Ruding)</strong> — Mattermost, about <strong>00:30 PKT</strong> on 8 Dec 2026 (about 11 hours before 11:30 PKT that morning). Reply on the admin provisioning / territory assignment thread:</p>
@@ -1537,7 +1548,7 @@
     </div>
     <article class="panel">
 <h1 id="dtd-rd-manager-sales-rep-territory-db-cardinality"><span id="dtd-rd--manager-sales-rep-territory-db-cardinality"></span>DTD R&D — Manager / Sales Rep / Territory DB cardinality</h1>
-<p><strong>Status:</strong> Evidence extract, with the 2026-12-08 client answers on assignment cardinality   <strong>As of:</strong> 2026-12-08 (Asia/Karachi)   <strong>Audience:</strong> PM, backend schema, Flutter authz   <strong>Related:</strong> <a href="#/org">org-control-hierarchy</a> · <a href="#/manager-reps">manager-reps-territory-access</a> · <a href="#/decisions">client-decisions</a> · <a href="#/architecture">architecture-data-ownership</a> · <a href="#/">M2 sprint</a> · HLR v19 · Minimal Clarifications PDF (task plan + actor flows)</p>
+<p><strong>Status:</strong> Evidence extract, with the 2026-12-08 client answers on assignment cardinality and the 2026-12-09 home-visibility confirm   <strong>As of:</strong> 2026-12-09 (Asia/Karachi)   <strong>Audience:</strong> PM, backend schema, Flutter authz   <strong>Related:</strong> <a href="#/org">org-control-hierarchy</a> · <a href="#/manager-reps">manager-reps-territory-access</a> · <a href="#/decisions">client-decisions</a> · <a href="#/architecture">architecture-data-ownership</a> · <a href="#/">M2 sprint</a> · HLR v19 · Minimal Clarifications PDF (task plan + actor flows)</p>
 <p><strong>Extraction rules applied:</strong> Cite evidence; separate <strong>active assignment</strong> from <strong>change-request / reassignment history</strong>; do <strong>not</strong> invent cardinality where sources only describe visibility or ownership; mark <strong>GAP</strong> when silent.</p>
 <hr>
 <h2 id="1-verdict-pm">1. Verdict (PM)</h2>
@@ -1596,6 +1607,7 @@
 <tr><td>Two reps may hold the <strong>same</strong> territory as concurrent <strong>active</strong> assignees</td><td>Active <strong>M:N</strong></td><td><strong>Client answer (Chris, 2026-12-08)</strong></td><td>Not exclusive. Areas have had <strong>3 to 5 reps</strong> on the same area at once. Rare, and it happens. Do <strong>not</strong> enforce one active rep per territory.</td></tr>
 <tr><td>Territory exclusive to one active rep after reassignment</td><td>Active Territory <strong>N:1</strong> Rep</td><td><strong>Retired</strong></td><td>The 30 Nov ask used this as the default. Chris replaced it. No unique “one active rep” constraint.</td></tr>
 <tr><td>Assignment history over time</td><td>Temporal events (effective-dated), not overwrite-only</td><td><strong>Supported</strong></td><td>HLR: “effective-dated assignment events”; “historical assignment events”; Clarifications M2-B03 immutable assignment audit; address visit history <strong>independent</strong> of current assignment</td></tr>
+<tr><td>Every assigned rep sees every home on a shared territory, including homes another rep already dispositioned</td><td>Visibility, not a new assignment edge</td><td><strong>Client answer (Chris, 2026-12-09)</strong></td><td>Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. Do <strong>not</strong> add a home-by-home assignment row for that split.</td></tr>
 </tbody></table>
 <h3 id="35-manager-territory">3.5 Manager ↔ Territory</h3>
 <table>
@@ -1615,7 +1627,7 @@
 <table>
 <thead><tr><th>Source</th><th>Readable?</th><th>Cardinality-relevant yield</th></tr></thead>
 <tbody>
-<tr><td><a href="#/decisions">client-decisions</a></td><td>Yes</td><td><strong>Ownership</strong> lock (DTD roster). <strong>2026-12-08 (Chris):</strong> rep M:N territory, not exclusive (3 to 5 reps on one area, rare); two managers, both can assign</td></tr>
+<tr><td><a href="#/decisions">client-decisions</a></td><td>Yes</td><td><strong>Ownership</strong> lock (DTD roster). <strong>2026-12-08 (Chris):</strong> rep M:N territory, not exclusive (3 to 5 reps on one area, rare); two managers, both can assign. <strong>2026-12-09 (Chris):</strong> every assigned rep sees every home, including homes another rep already dispositioned. Door splitting stays outside the app.</td></tr>
 <tr><td><a href="#/org">org-control-hierarchy</a></td><td>Yes</td><td>Strongest membership wording (under one contractor; plural territories on rep; control within contractor)</td></tr>
 <tr><td><a href="#/manager-reps">manager-reps-territory-access</a></td><td>Yes</td><td>Roster SoR + reassignment to one target rep; schema sketch names without FK cardinalities</td></tr>
 <tr><td><a href="#/architecture">architecture-data-ownership</a></td><td>Yes</td><td>DTD Postgres owns roster + assignment events; no pairwise cardinality</td></tr>
@@ -1632,7 +1644,7 @@
 <li><strong>Rep multi-territory:</strong> <strong>Closed (Chris, 2026-12-08).</strong> One rep can hold multiple territories at once.  </li>
 <li><strong>Manager count per contractor:</strong> <strong>Closed for the asked case (Chris, 2026-12-08).</strong> A contractor can have two managers, and both can assign. Not recorded as a maximum of two.  </li>
 <li><strong>Manager–rep subset:</strong> Does a manager see <strong>all</strong> contractor reps, or only a reporting subset?  </li>
-<li><strong>Assignment grain:</strong> Territory-only vs address-group vs single address as first-class assignable units (Clarifications/M2 allow territory <strong>or</strong> address group).  </li>
+<li><strong>Assignment grain:</strong> Territory-only vs address-group as the assignable unit (Clarifications/M2 allow territory <strong>or</strong> address group). <strong>Closed for door splitting (Chris, 2026-12-09):</strong> the app does not assign homes one by one. Every agent assigned to a territory sees every home, including homes another agent has already statused. Managers and admins direct that activity outside the app. Territory versus address-group stays open.  </li>
 <li><strong>Time-bound access:</strong> HLR mentions it; M2 stories require effective date + reason — confirm end-date / temporary grant rules for MVP.  </li>
 <li><strong>Physical DB constraints:</strong> No applied DTD schema yet to verify unique indexes or junction tables.</li>
 </ol>
@@ -1643,7 +1655,7 @@
 <li>May one sales rep hold <strong>multiple</strong> territories as <strong>concurrent active</strong> assignments (not only sequential history)? <strong>Answered 2026-12-08 (Chris): yes.</strong>  </li>
 <li>Can a contractor have <strong>multiple</strong> managers, each with full reassignment rights over <strong>all</strong> of that contractor’s reps? <strong>Answered 2026-12-08 (Chris): a contractor can have two managers, and both can assign.</strong> Not a cap of two. Whether every manager sees every rep (versus a subset) is still question 4.  </li>
 <li>Should manager visibility be <strong>all reps under the contractor</strong>, or a <strong>named manager↔rep</strong> roster subset?  </li>
-<li>For M2, is the assignable unit always <strong>territory and/or address group</strong> as in the Clarifications actor flow, with single-address reassignment deferred?  </li>
+<li>For M2, is the assignable unit always <strong>territory and/or address group</strong> as in the Clarifications actor flow? <strong>Door-by-door splitting is outside the app (Chris, 2026-12-09).</strong> Territory versus address-group is still open.  </li>
 <li>Does “time-bound access” in HLR require an <strong>end date</strong> on M2 reassignment, or is effective <strong>start</strong> + reason enough for first release?</li>
 </ol>
 <hr>
@@ -1652,6 +1664,7 @@
 <ul>
 <li>Membership: <code>contractor_id</code> on manager and on rep (<strong>N:1</strong>).  </li>
 <li>Active assignment: explicit assignment row(s) with effective dating. <strong>M:N</strong> (Chris, 2026-12-08): several reps may be active on one territory, and one rep may hold several territories. Do <strong>not</strong> add a unique constraint of one active rep per territory. Agents stay on the proper contractor for invoicing and area assignment.  </li>
+<li>Home list for an assigned rep: every home on that territory, including homes another rep has already dispositioned (Chris, 2026-12-09). No home-level assignment row for door splits. Managers and admins direct that activity outside the app.</li>
 <li>Reassignment / audit: append-only change events (<code>critical-history</code>), separate from visit history.  </li>
 <li>Manager→rep picker: filter by <strong>same contractor</strong> until Q4 answers a subset link.</li>
 </ul>
@@ -1662,6 +1675,7 @@
 <tbody>
 <tr><td>0.1</td><td>2026-11-30</td><td>Initial evidence extract from client-decisions, org hierarchy, manager-reps R&D, architecture, HLR v19, Clarifications PDF (PDFKit), M2 sprint; gaps + draft client questions</td></tr>
 <tr><td>0.2</td><td>2026-12-08</td><td>Chris: not exclusive (3 to 5 reps on one area, rare); one rep, multiple territories; two managers, both can assign. Retires the one-primary default.</td></tr>
+<tr><td>0.3</td><td>2026-12-09</td><td>Chris: every assigned rep sees every home, including homes another rep already dispositioned. Door splitting stays outside the app.</td></tr>
 </tbody></table>
     </article>
 </section>
