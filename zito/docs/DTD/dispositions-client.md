@@ -21,7 +21,13 @@ Beck's marketing name "Not home" is not the knock name "Not Hime".
 
 ## 1. Your 14 names
 
-These names were received. They are not locked. For each one, say whether the rep records it at the door (knock status), whether it is a sale label, or whether it is a list label.
+These names were received. They are not locked. A name is used in one of three ways:
+
+- **Knock status.** The rep records it for that visit. DTD stores it as the visit outcome.
+- **Sale label.** A name on the sale. It is not the visit outcome.
+- **List label.** A name on the home in the list. It is not a visit outcome and not a sale.
+
+For each name, say which of those three it is.
 
 | Name | Please decide |
 |---|---|
@@ -56,6 +62,8 @@ The app journey still uses these. Not interested and Do not contact are not on t
 ## 3. Follow-up
 
 This is the rep's follow-up in the app. Mail timing stays on Beck's side.
+
+Today, a callback on an open visit moves No answer, or Interested - no time agreed, onto Follow-up. Follow up itself is the name that marks the home Follow-up. Which names must create that task, and when it is due, are not locked.
 
 | Question | Please decide |
 |---|---|
