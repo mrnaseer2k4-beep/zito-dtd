@@ -1,4 +1,4 @@
-name: Deploy docs
+name: Deploy Main Docs
 
 on:
   push:
@@ -17,14 +17,24 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       # This repo uses Git SHA-256. actions/checkout fetch-by-SHA fails on that.
-      # Clone the branch by name instead.
-      - name: Clone docs branch
+      # Every run checks out main. A push deploys only when that push changes web-docs.
+      - name: Clone main
         run: |
-          git clone --depth 1 --branch docs \
+          git clone --depth 1 --branch main \
             https://github.com/${{ github.repository }}.git repo
+
+      - name: Prepare static site
+        run: |
+          mkdir -p site
+          cp -a repo/web-docs/. site/
+          rm -f site/build.py site/README.md
+          touch site/.nojekyll
+          test -f site/index.html
+          test -f site/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -35,13 +45,14 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: repo/web-docs
+          path: site
 
   # deploy-pages lists artifacts as soon as it starts. In the same job as the
   # upload, that list is often still empty, so it reports no github-pages artifact.
   # A later job runs only after the upload job has finished.
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
