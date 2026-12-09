@@ -44,6 +44,12 @@ PAGES: list[tuple[str, str, str, str]] = [
         "Requirements and decisions from Mattermost / client chat",
     ),
     (
+        "dispositions",
+        "dispositions.md",
+        "Dispositions",
+        "Knock status, marketing outcomes, and the sale event. What is confirmed, deprecated, mapped, or still pending.",
+    ),
+    (
         "architecture-data-ownership",
         "architecture-data-ownership.md",
         "Architecture & data ownership",
@@ -189,6 +195,7 @@ HASH: dict[str, str] = {
     "rnd-maps-google-vs-mapbox": "mapbox",
     "admin-provisioning-assignment-flow": "admin",
     "client-decisions": "decisions",
+    "dispositions": "dispositions",
     "architecture-data-ownership": "architecture",
     "glossary": "glossary",
     "environments": "environments",

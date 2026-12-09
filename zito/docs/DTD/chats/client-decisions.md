@@ -4,6 +4,271 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-09 — Beck: store the knock status on the DTD side
+
+**Thread:** residential-customer-app-review, **9 Dec 2026**. On the outcome-codes thread below (2026-12-03). [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/r9wsnxktwi8xtboswgt1ycqwqr). The paste shows 12:16 AM.
+
+**Beck** to Faisal: Store the rep knock status outcomes on the DTD side, not the marketing outcome. The four marketing outcomes (Hard no, Not home, Some interest, Converted) are used only on his side.
+
+**Disposition matrix**
+
+Each action, its use case, and the forward action are on the [Dispositions](../dispositions.md) page.
+
+| Group | Point |
+|---|---|
+| Confirmed | DTD stores the rep knock status. Beck does not want those four marketing outcomes stored as the visit outcome. |
+| Confirmed | Marketing outcomes used only on Beck's side: Hard no, Not home, Some interest, Converted. |
+| Confirmed | A sale stays a separate event in his draft. It is not a marketing outcome and not a knock status. |
+| Confirmed | 2026-11-27 color treatment stays as already logged: home list card tint and colored text; sale sheet names only. |
+| Dropped from what the app records | Hard no, Not home, Some interest, and Converted, as marketing outcomes. Beck's marketing "Not home" is not the same item as Leeanne's knock name "Not Hime", which is still open. |
+| Still open (waiting on Leeanne) | Her 14 names are received, not locked: Active Customer, Business, Competitor, Follow Up / Go Back, Gated Community, Gig Sales, Homes Passed / Workable Home, In Contract, Mega Sale, Not Hime, Pending, Price Concern, Talk to Spouse, Vacant. |
+| Still open (waiting on Leeanne) | Mapping from older codes, follow-up timing, and which codes require a follow-up. |
+| Still open (waiting on Leeanne) | Spelling of "Not Hime" before it is stored. |
+| Still open (waiting on Leeanne) | The app journey still names No answer, Gated home, Interested - no time agreed, Follow up, Not interested, and Do not contact. Not interested and Do not contact are not on her 14. Do not drop them until she says so. |
+| Still open (waiting on Leeanne) | Which of her 14 are knock statuses versus sale or list labels. |
+
+**Decision / impact:** Ownership is split. The visit outcome stored in DTD is the rep knock status. Beck maps Hard no, Not home, Some interest, and Converted on his side, and those four are not stored as the visit outcome. A sale stays its own event. Leeanne's 14 names stay received, not locked. The 2026-11-27 color treatment is unchanged.
+
+**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne's list is not locked. Waiting on Leeanne for the open rows.
+
+---
+
+## 2026-12-09 — Chris: every assigned agent sees every home
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the shared-territory homes thread below. Chris wrote the evening of 8 Dec 2026 (Asia/Karachi). Read on the morning of 9 Dec, the chat placed that message the evening before.
+
+**Chris Ruding** to Faisal, Noman, Uzair, Jim, and Leeanne:
+
+All agents assigned to a territory should see all homes available in that territory, including homes that have already been statused (touched by a different agent and dispositioned). Managers and Admins will direct the activity outside of the app.
+
+**Faisal (sent, 9 Dec 2026)** to Leeanne and Chris: Asked them, when they have a moment, to look at the remaining questions above. Those questions are a key dependency for the current milestone, and clearing them soon helps stay on track for the deadline. This reply does not decide anything.
+
+**Decision / impact:** This confirms the open home rule on the 2026-12-08 shared-territory screen. Every assigned rep sees every home in the territory, including homes another rep already dispositioned. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. The unsent homes draft to Leeanne stays unsent. The removal rule in that draft is still open. The four built-item confirms stay open.
+
+**Status:** Sent reply logged. Home visibility locked. Removal rule not locked.
+
+---
+
+## 2026-12-08 — Jim: shared notification service across apps
+
+**Thread:** residential-customer-app-review, **8 Dec 2026 (Asia/Karachi)**.
+
+**Jim (james.rigas)** to Fahad and Leeanne: After further thought, he wants a **common notification service** used across all applications, rather than notification functionality only for the DTD app. That may be close to the original proposal. He wants something relatively simple that supports **in-app, push, and email**, consistent with the overall application architecture, and that reuses existing code or open-source components where it can. He asked how we would architect it, and whether the incremental development effort would be much compared with what was already proposed.
+
+**Faisal (sent):** One approach is to see whether Zito already has a notifications solution used across its apps. That is not known yet and needs a look. Otherwise we can plan it. Because it would serve all apps, it may need a separate server with a fan-out architecture so delivery stays asynchronous and does not put load on the current servers.
+
+**Draft follow-up to Jim (not sent):**
+
+**To:** Jim  
+**From:** Faisal / CodesOrbit  
+**Date:** 8 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Text:**
+
+> Hi Jim,
+>
+> One approach is to see whether Zito already has a notification solution used across its apps. I do not know that yet, so that is the first look.
+>
+> If nothing already covers this, we can plan a shared notification service for all of the apps, rather than something built only for DTD. That would be its own server, with a fan-out design, so delivery stays asynchronous and does not add load on the current app servers. It would support in-app, push, and email, and we would reuse existing code or open-source pieces where they fit.
+>
+> If the right path is to build that shared service from scratch for all apps, we will do that.
+>
+> We will come back with the approach once we have looked at what is already in place.
+>
+> Thanks,
+> Faisal
+
+Not sent. The reply above is what was already sent. This follow-up stays a draft.
+
+**Decision / impact:** This follows the 7 Dec thread, where DTD notifications were not approved. Jim now wants a shared notification service across all applications (in-app, push, and email), rather than notification functionality only for DTD. The approach is **not locked**. See RAID **D-09**.
+
+**Status:** Sent reply logged. Draft follow-up not sent. Approach not locked.
+
+---
+
+## 2026-12-08 — Draft ask to Leeanne and Jim: four built items may need to change (not sent)
+
+**To:** Leeanne and Jim  
+**From:** Faisal / CodesOrbit  
+**Date:** 8 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Text:**
+
+> Hi Leeanne and Jim,
+>
+> Four things we already built may need to change. Please confirm so we are on the same page.
+>
+> 1. Territory sharing. We built and seeded one rep holding many territories, and only one rep on a territory. Chris has since said several reps can work the same territory. The assignment screen transfers the territory from one rep to another. If shared turf is the rule, From will list every rep already on the territory, and Update will let the manager select or unselect reps. Please confirm.
+>
+> 2. Manager login. On 27 Nov and 30 Nov the roster was to be managed inside DTD, with ZiP used only for login. ZiP had reps only, so we created DTD manager logins, APIs, and flows. Chris has since said managers sign in the same way as reps, through ZiP. Please confirm that a manager must have a ZiP account, and that DTD only links it.
+>
+> 3. Who creates a territory. The manager screens let a manager create territories and homes and assign reps. The 7 Dec note says the admin panel creates and updates territories, and defines managers and users. A manager would only assign reps to a territory that already exists. Please confirm that a manager does not create or edit a territory or a home.
+>
+> 4. Rep home screen. The screen is one list of homes. A rep can now hold several territories. Our suggestion is to keep that list and add a territory filter at the top. It defaults to All. Choosing one territory shows only that territory’s homes. Please confirm the filter.
+>
+> Thanks,
+> Faisal
+
+Not sent. These four confirms stay open until Leeanne and Jim reply. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.
+
+---
+
+## 2026-12-08 — Draft ask to Leeanne: manager accounts in ZiP (not sent)
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 8 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Text:**
+
+> Hi Leeanne, ZiP currently has sales reps only, and no manager accounts. Chris confirmed that managers sign in the same way as reps, through ZiP, and DTD only links that account. Could you register managers in ZiP under a manager role, and create several so we can test across contractors? About 6 to 7 managers, preferably on different contractors, and about 9 to 10 reps. We need that spread to test a rep on more than one territory, more than one rep on the same area, and two managers assigning inside one contractor.
+
+The spread in that draft is the test set for the shared-territory screen below: a rep on more than one territory, more than one rep on the same area, and two managers assigning inside one contractor. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md).
+
+---
+
+## 2026-12-08 — Draft ask to Leeanne: homes on a shared territory (not sent)
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 8 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+On the shared-territory assignment thread below. Chris confirmed one territory can be held by more than one rep. This draft asks how the homes work in that case. It has not been sent.
+
+**Text:**
+
+> Hi Leeanne,
+>
+> Chris confirmed that one territory can be held by more than one rep. We need to confirm how the homes work in that case.
+>
+> When several reps share a territory, does each of them see every home, and they agree among themselves who knocks which door? There is no screen that assigns individual homes to a rep.
+>
+> Our suggestion: yes. Every rep on the territory sees every home. Splitting the doors stays outside the app. If a rep is removed, those homes leave their list immediately. Visits they already recorded, including ones not synced yet, stay under that rep.
+>
+> The manager screen today treats assignment as a transfer. It shows one rep in From, and the manager picks one other rep to move the whole territory to. That matched the old rule of one rep per territory.
+>
+> We will change that screen. From will list every rep already on the territory. Update opens the full rep list, and the manager selects or unselects who holds it, then saves. The territory stays shared. Homes are not reassigned one by one.
+>
+> Please confirm if that is right, or if you want homes assigned to a specific rep even when the territory is shared.
+>
+> Thanks,
+> Faisal
+
+See the [admin page](draft-ask-admin-provisioning-assignment-flow.md).
+
+---
+
+## 2026-12-08 — Shared territory assignment screen
+
+**Decided in our chat** on 8 Dec 2026 (Asia/Karachi). Chris said one territory can be held by multiple reps. The old screen transferred a territory from one assigned rep to another. That no longer fits.
+
+**New screen:**
+
+- The From section lists every rep already assigned to that territory, with an Update button beside it.
+- Update opens the full sales-rep list.
+- The manager selects and unselects reps, then saves.
+
+There is no home-by-home assignment flow. Splitting doors is outside the app.
+
+**Home rule, confirmed 2026-12-09 (Chris):** every agent assigned to the territory sees every home in it, including homes another agent has already statused. Managers and admins direct that activity outside the app. See the 2026-12-09 entry above.
+
+**Also open:** when a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.
+
+**Confirm ask:** the draft to Leeanne above (8 Dec 2026, not sent) still asks the removal rule. Chris closed the home rule on 2026-12-09. That draft text is unchanged and was not sent.
+
+**Decision / impact:** The assignment screen is a shared list, not a transfer from one rep to another. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md) and the user journey. Home visibility is locked (2026-12-09). The removal rule is not locked.
+
+---
+
+## 2026-12-08 — Chris: admin provisioning and territory assignment
+
+**Client (Chris Ruding)** — Mattermost, about **00:30 PKT** on 8 Dec 2026 (about 11 hours before 11:30 PKT that morning). Reply on the admin provisioning / territory assignment thread:
+
+- Contractor is the **company**, not a person. **No contractor login.**
+- Managers use the **same login as reps.**
+- One rep can hold **multiple territories.**
+- A contractor can have **two managers**, and **both can assign.**
+- Territory ownership is **not exclusive.** Areas have had **3 to 5 reps** working the same area at once. That is **rare**, but it happens.
+- **First assignment** of a new territory can be done by **admin or manager** (both).
+- Peer notify: “can we do a push and email?”
+- **No approval** before a reassignment sticks.
+- Agents must **stay assigned to the proper contractor** for invoicing and area assignment.
+
+Chris did **not** restate Leeanne’s three points from the PDF reply (who the admins are, create the ZiP user first, no ZiP ERP use). He also did **not** choose who creates the rep.
+
+**Decision / impact:** These points replace the 30 Nov working defaults where they differ. The old default of **one exclusive primary** rep per territory is **retired.** Peer-manager notify is **push and email** (both). A reassignment **sticks without an approval step.** Two managers under one contractor can both assign. First assignment of a new territory is admin or manager. Reps and managers share one login. The contractor record is the company and has no login. Agents stay on the proper contractor for invoicing and area assignment. The screen for a shared territory is the 2026-12-08 assignment-screen entry above. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md) · RAID **D-10** / **D-13**.
+
+**Still open — who creates the rep.** Leeanne said the manager adds and deletes reps. Faisal recommended the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list. Chris did not choose. This log does not pick a side.
+
+---
+
+## 2026-12-07 — Jim: proceed with the admin dashboard
+
+**Thread:** [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/c38abz4e8pryufmn6dmjx6e8qa) — residential-customer-app-review, **7 Dec 2026 (Asia/Karachi)**. About 23 hours before 1:07 PM PKT on 8 Dec 2026.
+
+**Fahad (faahd5388)** sent two independent change requests: an **admin panel**, and **in-app plus email notifications**. New notification types would be covered once the email and push system exists. He asked Jim and Leeanne which items to proceed with.
+
+**Jim:**
+
+- Basic territory reassignment was already kept when the original proposal was scaled back. He asked whether the admin panel overlaps that.
+- He asked whether the notification approach can be reused by other Zito apps.
+- He is comfortable reordering **M2** and **M3** if that is more efficient.
+
+**Fahad:**
+
+- The reassignment overlap is real. The admin panel is still needed to **create and update territories** and to **define managers and app users**.
+- Notification code can be reused, but each app needs its own notification setup, because the service is tied to the app package name.
+- He accepted the sequencing point.
+
+**Jim:** Proceed with the **administrative dashboard**. He asked Leeanne how technician notifications work in the residential tech app, and whether they are push, before DTD notifications are finalized.
+
+**Fahad:** He will start the next morning on **M3 plus the admin panel**, and he told Faisal.
+
+**Leeanne:** The residential tech app uses **in-app notification**, not text messages. Summary attached: In App Notification.docx. Logged approach:
+
+- ERP stores a notification per user and related work order, created automatically on an important action.
+- The app shows a bell. The list is latest first, with read and unread.
+- The app polls on an interval for new messages and read state.
+- Opening a notification marks it read. The app shows the unread count.
+- ERP keeps recent notifications, for example the last 30 days, configurable.
+- Two ERP APIs: GET the list with `is_read`, POST mark as read.
+- App-developer parts: screen, polling, mark-read, and unread count. ERP parts: storage, retention, and the two APIs.
+
+**Jim:** Given the M2/M3 sequencing change, invoice M2 when appropriate.
+
+**Fahad:** Invoice M2 now, because it is done except fetching territories from the admin panel. Keep M2 open. He asked Faisal to correct him if that is wrong. No correction from Faisal is in this thread.
+
+**Jim:** Would matching the residential tech app simplify DTD notifications and drop any meaningful DTD function?
+
+**Fahad:** He will analyse that with Faisal. **Notifications are not approved.**
+
+**Decision / impact:** The administrative dashboard is **approved to proceed**. DTD notifications are **not approved**. M2 is invoiced and kept open aside from territories coming from the admin panel. The next build is **M3 plus the admin panel**. See RAID **D-10**.
+
+**Status:** Admin dashboard approved to proceed. DTD notifications not approved. M2 invoiced and kept open aside from territories coming from the admin panel. M3 plus admin panel is the next build.
+
+---
+
+## 2026-12-04 — Leeanne on the admin PDF, and who creates the rep
+
+About four days before Chris’s 8 Dec reply.
+
+**Leeanne** (on the PDF reply):
+
+- Admins are **Nick Wilson** and **Chris Ruding.**
+- **Create the ZiP user first**, then the admin **links** that account.
+- **No ZiP ERP use** in this app.
+- The admin creates the **contractor** and the **manager.** The manager adds and deletes **reps and territories.**
+
+**CodesOrbit (Faisal):** Recommended the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list.
+
+**Status:** Logged. Chris answered the other questions on 2026-12-08 and did not restate Leeanne’s three admin/ZiP points. **Who creates the rep stays open.**
+
+---
+
 ## 2026-12-03 — Final outcome codes (Leeanne)
 
 **Client (Leeanne):** Final list of outcome codes, as requested earlier this week.
@@ -37,13 +302,13 @@ A color-coding and follow-up setup was offered for her review. The color table a
 - **Leeanne:** Does not disagree with adding those codes. Chris did not want a generic outcome. Asks Chris how to proceed. Then asks Beck for the Mautic outcomes.
 - **Chris:** Will not block it. Put Not Interested back. His point: if a generic option exists, agents default to it and the specific reason is lost. Asks to see the Mautic outcomes. After Beck's list, below.
 - **Beck:** Marketing uses four outcomes. Every DTD code maps to one of them, or to no outcome.
-  - Hard no: mail stops for 60 days, then one final offer by email if the home has an email address. The final-offer postcard has no design, so it is not sent. The 6 months without mail after that postcard has not started for any home.
-  - Not home: mail stops for 30 days.
-  - Some interest: mail stops for 30 days, and a follow-up email if the home has an email address.
-  - Converted: counted as a sale, mail stops for 30 days.
-  - No outcome: nothing changes for the home.
-  - No Do Not Contact outcome exists in the marketing system today.
-  - FieldOS "Not interested" is Hard no. No code on Leeanne's list is Hard no.
+- Hard no: mail stops for 60 days, then one final offer by email if the home has an email address. The final-offer postcard has no design, so it is not sent. The 6 months without mail after that postcard has not started for any home.
+- Not home: mail stops for 30 days.
+- Some interest: mail stops for 30 days, and a follow-up email if the home has an email address.
+- Converted: counted as a sale, mail stops for 30 days.
+- No outcome: nothing changes for the home.
+- No Do Not Contact outcome exists in the marketing system today.
+- FieldOS "Not interested" is Hard no. No code on Leeanne's list is Hard no.
 
 **Beck's mapping of Leeanne's list:**
 
@@ -55,7 +320,7 @@ A color-coding and follow-up setup was offered for her review. The color table a
 | Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, Pending, Vacant | No outcome |
 | Gated Community | New. No mapping yet |
 
-Beck wrote **Not Home**. Leeanne's list said **Not Hime**. Treat the spelling as Not Home unless the client corrects it.
+Beck wrote **Not Home**. Leeanne's list said **Not Hime**. Updated 2026-12-09: those are not the same item. Beck's marketing "Not home" is used only on his side. Leeanne's knock name "Not Hime" is still open, including the spelling, before it is stored.
 
 **Chris, after that list (latest, not confirmed by the others):**
 
@@ -79,23 +344,27 @@ Not Interested and Do Not Contact are still off Leeanne's list. Chris had said t
 
 **Already on record (do not treat as this list):** 2026-11-26 asked to expand dispositions to the client reference and named only Vacant and Business. 2026-11-27 locked the color treatment: home list card uses a tinted background and colored text; the sale sheet shows names only. The names in the M1 list were not written down.
 
-**Reply to the mapping note (2026-12-04, residential-customer-app-review):**
+**Reply on this thread (2026-12-04, residential-customer-app-review), kept from the main copy of the log:**
 
 - **Beck:** The mapping is correct. The mapping logic stays on his side in BigQuery. The app only stores the outcome codes and sends the code with each visit. If Not Interested is on the list, he will map it to Hard no.
 - **Chris:** Focus on the new app. Not Interested should be considered a hard no. Follow-ups should be scheduled rather than defaulted. The category Some interest should get the follow-up schedule.
 - **Beck, to be clear:** Store the rep knock-status outcomes on the DTD side, not the marketing outcome. The four marketing outcomes (Hard no, Not home, Some interest, Converted) are used only on his side.
 
-**Locked for the app:**
+Those replies are logged. They do not lock Leeanne's 14 names, the spelling of "Not Hime", or the follow-up rule. The [Dispositions](../dispositions.md) table is the working record.
 
-- Store Leeanne's knock statuses, spelled **Not Home**, plus **Not Interested**. Do not store Hard no, Not home, Some interest, or Converted.
-- Each visit carries the knock-status code. Beck reads it and maps it in BigQuery. DTD still does not build a sender.
-- Not Interested is a knock status. Beck maps it to Hard no.
-- A follow-up is a date and time the rep schedules. There is no default of tomorrow.
-- The follow-up schedule applies to the Some interest knock statuses: Follow Up / Go Back, Talk to Spouse.
+The tables above are the marketing-side mapping discussed on 2026-12-03. The app does not store those marketing outcomes as the visit outcome.
 
-**Still open:** Do Not Contact was not answered. It stays off the list. The color sheet was not reviewed. The archive question was not answered in words. The instruction is to store this knock-status list for the new app.
+**Status:** Logged 2026-12-03. Not locked. Leeanne's 14 names are received, not locked. No reply sent to Chris's mapping yet. Updated 2026-12-09: Beck split ownership. DTD stores the rep knock status. He maps Hard no, Not home, Some interest, and Converted on his side. Those four are not the visit outcome. See the 2026-12-09 entry.
 
-**Status:** Knock statuses and follow-up scheduling are locked as of 2026-12-04. Marketing labels stay on Beck's side.
+---
+
+## 2026-12-02 — Leeanne: please review
+
+About six days before Chris’s 8 Dec reply.
+
+**Leeanne:** Please review the admin provisioning and territory assignment note.
+
+**Status:** Review note only. Jim’s 30 Nov principles were already logged. The answers came later (Leeanne about 2026-12-04, Chris on 2026-12-08).
 
 ---
 
@@ -111,7 +380,7 @@ Not Interested and Do Not Contact are still off Leeanne's list. Chris had said t
 
 **File:** `beck/2026-12-02-dtd-data-exchange-draft-v0.1.md` (draft for discussion, not the final contract).
 
-**What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Still open: outcome codes, how the list is delivered, the form of the read, and `territory_code` values.
+**What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Updated 2026-12-09: DTD stores the rep knock status, and Beck maps the marketing outcomes on his side. Leeanne's 14 names are received, not locked. Still open: how the list is delivered, the form of the read, and `territory_code` values. See the 2026-12-09 knock-status entry.
 
 **Thread after that message (2026-12-03, residential-customer-app-review):**
 
@@ -120,7 +389,7 @@ Not Interested and Do Not Contact are still off Leeanne's list. Chris had said t
 
 This check is Beck's work. DTD still does not build the BigQuery-to-ZiP reconciliation. The app does need to carry the ZiP order number on each sale so his daily compare can run.
 
-**Status:** Draft received. Comments on v0.1 not sent yet. RAID **D-01** stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build.
+**Status:** Draft received. Comments on v0.1 not sent yet. RAID **D-01** stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build. Updated 2026-12-09: visit outcome ownership is split (DTD knock status, Beck marketing outcomes). Leeanne's 14 names are not locked.
 
 ---
 
@@ -171,28 +440,9 @@ James — short indication on Mapbox ongoing cost for DTD (public list prices; r
   6. **Admin functionality needed to operate DTD must be available before production.**
 - Wants these answered **quickly** so architecture / development are not blocked.
 
-**Status:** **Principles accepted** (Jim) — pending **Leeanne + Nick** on the detailed numbered questions in the ask. Admin-before-production **tightens D-10** timing (not “any later milestone”).
+**Status:** **Principles accepted** (Jim). Detailed answers are logged on 2026-12-04 and 2026-12-08. **Who creates the rep** is still open. Admin-before-production **tightens D-10** timing (not “any later milestone”).
 
 **Decision / impact:** Treat Jim’s six principles as the working org/admin bar. M2 can still **seed** for app flows (**D-07**), but **production** requires the light DTD admin surface that ops need (**D-10**). Faisal drives detailed Qs with Leeanne/Nick. See [draft ask](draft-ask-admin-provisioning-assignment-flow.md) · RAID **D-10**.
-
-**Later replies on this thread (2026-12-02 to 2026-12-04).** Jim’s message above is unchanged.
-
-- **Leeanne (2026-12-02):** Asks Nick Wilson and Chris Ruding to review the high-level admin guidelines and say if any feature is missing. Points them at Jim’s message.
-- **Chris (2026-12-04):** The contractor’s organization has to stay structured, so agents are assigned to the proper contractor. He wants that for invoicing and for assignment to the various areas. He says that is the only piece he can see missing.
-- **Leeanne (2026-12-04):** Attaches the Admin Provisioning and Territory Assignment overview for Chris and Nick. Saved copy: `zito/docs/DTD/Admin provisioning & territory assignment · DTD.pdf`. Her description of the flow: Admin creates the contractor organization and the manager under it. The manager then adds and removes that contractor’s representatives and territories. She says some questions still need their input, and she has answered a few.
-
-**Leeanne’s answers, in her words on the numbered questions:**
-
-| Question | Her reply |
-|---|---|
-| Confirm: contractor is org-only (no contractor person login on the DTD app)? | Confirmed. The line starts with "Confirm:" |
-| Who is Admin? | Admins will be Nick Wilson and Chris Ruding |
-| When Admin adds a rep, link an existing ZiP user or create someone not in ZiP yet? | Create the ZiP user account first, so Admin links that account and does not do two steps |
-| Confirm ZiP auth-only for DTD, or is any ZiP ERP use still expected for reps? | No ZiP use is expected |
-
-She did not answer whether managers log in through ZiP or with a DTD-only account. The territory questions are still the ask’s defaults (one rep can hold several territories, two managers can assign the same rep, one primary assignee). The message cuts off on the notify and approval questions, so those have no reply here.
-
-**Status update (2026-12-04):** Jim’s six principles stay. Chris adds contractor-org structure for invoicing and area assignment. Leeanne’s three answers above are her replies, not yet confirmed by Nick or Chris. The remaining numbered questions are still open.
 
 ---
 
@@ -202,7 +452,7 @@ She did not answer whether managers log in through ZiP or with a DTD-only accoun
 
 **Updated:** App users = **reps** + **contractor managers**; **contractor** = org only. **ZiP = auth/login only for DTD** (no ZiP ERP functions for DTD reps in-app). Cross-contractor isolation treated as understood (not re-asked). Concurrent managers: soft warning + **notify other manager(s)** that XYZ reassigned; asks for email vs in-app/push and optional **approval**. See [draft-ask-admin-provisioning-assignment-flow](draft-ask-admin-provisioning-assignment-flow.md).
 
-**Status:** Ask sent / Jim replied 2026-12-01 — principles OK; **detailed Qs → Leeanne + Nick** (see section above).
+**Status:** Ask sent / Jim replied 2026-12-01 — principles OK. Detailed answers are in the 2026-12-08 entry. **Who creates the rep** is still open.
 
 **Decision / impact:** M2 seed (**D-07**) continues; ZiP-auth-only for DTD; peer-manager notify (**D-13**). Admin timing now **before production** per Jim principles (**D-10** tightened). Related: RAID **D-09** / **D-10** / **D-12** / **D-13** · org-control-hierarchy · manager-reps R&D.
 
@@ -230,7 +480,7 @@ She did not answer whether managers log in through ZiP or with a DTD-only accoun
 
 **Status:** Decided.
 
-**Decision / impact:** Manager critical reassignment stays **online-only**. Soft preference: concurrent-manager **stale-write warning** when cheap. **After a reassignment completes**, notify the **other manager(s)** under the same contractor that Manager **XYZ** reassigned an already-assigned rep/territory (in-app and/or push when available; email/approval optional — see [draft ask](draft-ask-admin-provisioning-assignment-flow.md)). Reps keep offline assignment snapshot until sync; on reconnect, notify if territory changed; **preserve offline visit/sales** across that sync. See RAID **D-13**. Related: [manager-reps-territory-access](/cursor/stores/self/docs/DTD/rnd/manager-reps-territory-access.md).
+**Decision / impact:** Manager critical reassignment stays **online-only**. Soft preference: concurrent-manager **stale-write warning** when cheap. **After a reassignment completes**, notify the **other manager(s)** under the same contractor that Manager **XYZ** reassigned an already-assigned rep/territory. **Updated 2026-12-08 (Chris):** that notice is **push and email**, and there is **no approval** before the reassignment sticks. Territory ownership is **not** exclusive (see the 2026-12-08 entry). See [draft ask](draft-ask-admin-provisioning-assignment-flow.md). Reps keep offline assignment snapshot until sync; on reconnect, notify if territory changed; **preserve offline visit/sales** across that sync. See RAID **D-13**. Related: [manager-reps-territory-access](/cursor/stores/self/docs/DTD/rnd/manager-reps-territory-access.md).
 
 ---
 

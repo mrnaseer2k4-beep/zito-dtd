@@ -148,7 +148,7 @@ Sample:
 
 ## 4. Not final yet
 
-- Outcome codes. Beck will map Leeanne's final list on his side. He needs one code per outcome that keeps its meaning. Leeanne sent a 14-name list on 2026-12-03 (`chats/client-decisions.md`). It is not locked yet.
+- Outcome codes. Updated 2026-12-09: ownership is split. DTD stores the rep knock status on the visit. Beck does not want the four marketing outcomes (Hard no, Not home, Some interest, Converted) stored as the visit outcome. He maps those on his side. A sale stays a separate event in this draft. Leeanne's 14 names are received, not locked. Beck's marketing "Not home" is not Leeanne's knock name "Not Hime". See the 2026-12-09 entry in `chats/client-decisions.md`.
 - How the list is delivered to the app, and the form of the read access for events.
 - The values of `territory_code`.
 - Whether reps see `customer_status`. The draft shows it only if Zito approves.
