@@ -2,11 +2,9 @@ name: Deploy docs
 
 on:
   push:
-    branches: [docs]
+    branches: [main]
     paths:
       - 'web-docs/**'
-      - '.github/workflows/pages.yml'
-  workflow_dispatch:
 
 permissions:
   contents: read
