@@ -4,6 +4,33 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-09 — Beck: store the knock status on the DTD side
+
+**Thread:** residential-customer-app-review, **9 Dec 2026**. On the outcome-codes thread below (2026-12-03). [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/r9wsnxktwi8xtboswgt1ycqwqr). The paste shows 12:16 AM.
+
+**Beck** to Faisal: Store the rep knock status outcomes on the DTD side, not the marketing outcome. The four marketing outcomes (Hard no, Not home, Some interest, Converted) are used only on his side.
+
+**Disposition matrix**
+
+| Group | Point |
+|---|---|
+| Confirmed | DTD stores the rep knock status. Beck does not want those four marketing outcomes stored as the visit outcome. |
+| Confirmed | Marketing outcomes used only on Beck's side: Hard no, Not home, Some interest, Converted. |
+| Confirmed | A sale stays a separate event in his draft. It is not a marketing outcome and not a knock status. |
+| Confirmed | 2026-11-27 color treatment stays as already logged: home list card tint and colored text; sale sheet names only. |
+| Dropped from what the app records | Hard no, Not home, Some interest, and Converted, as marketing outcomes. Beck's marketing "Not home" is not the same item as Leeanne's knock name "Not Hime", which is still open. |
+| Still open (waiting on Leeanne) | Her 14 names are received, not locked: Active Customer, Business, Competitor, Follow Up / Go Back, Gated Community, Gig Sales, Homes Passed / Workable Home, In Contract, Mega Sale, Not Hime, Pending, Price Concern, Talk to Spouse, Vacant. |
+| Still open (waiting on Leeanne) | Mapping from older codes, follow-up timing, and which codes require a follow-up. |
+| Still open (waiting on Leeanne) | Spelling of "Not Hime" before it is stored. |
+| Still open (waiting on Leeanne) | The app journey still names No answer, Gated home, Interested - no time agreed, Follow up, Not interested, and Do not contact. Not interested and Do not contact are not on her 14. Do not drop them until she says so. |
+| Still open (waiting on Leeanne) | Which of her 14 are knock statuses versus sale or list labels. |
+
+**Decision / impact:** Ownership is split. The visit outcome stored in DTD is the rep knock status. Beck maps Hard no, Not home, Some interest, and Converted on his side, and those four are not stored as the visit outcome. A sale stays its own event. Leeanne's 14 names stay received, not locked. The 2026-11-27 color treatment is unchanged.
+
+**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne's list is not locked. Waiting on Leeanne for the open rows.
+
+---
+
 ## 2026-12-09 — Chris: every assigned agent sees every home
 
 **Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the shared-territory homes thread below. Chris wrote the evening of 8 Dec 2026 (Asia/Karachi). Read on the morning of 9 Dec, the chat placed that message the evening before.
@@ -291,7 +318,7 @@ A color-coding and follow-up setup was offered for her review. The color table a
 | Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, Pending, Vacant | No outcome |
 | Gated Community | New. No mapping yet |
 
-Beck wrote **Not Home**. Leeanne's list said **Not Hime**. Treat the spelling as Not Home unless the client corrects it.
+Beck wrote **Not Home**. Leeanne's list said **Not Hime**. Updated 2026-12-09: those are not the same item. Beck's marketing "Not home" is used only on his side. Leeanne's knock name "Not Hime" is still open, including the spelling, before it is stored.
 
 **Chris, after that list (latest, not confirmed by the others):**
 
@@ -315,7 +342,9 @@ Not Interested and Do Not Contact are still off Leeanne's list. Chris had said t
 
 **Already on record (do not treat as this list):** 2026-11-26 asked to expand dispositions to the client reference and named only Vacant and Business. 2026-11-27 locked the color treatment: home list card uses a tinted background and colored text; the sale sheet shows names only. The names in the M1 list were not written down.
 
-**Status:** Logged 2026-12-03. Not locked. No reply sent to Chris's mapping yet. Come back to the draft reply before storing codes. Beck's draft still says he will map this list on his side once the code meanings are stable.
+The tables above are the marketing-side mapping discussed on 2026-12-03. The app does not store those marketing outcomes as the visit outcome.
+
+**Status:** Logged 2026-12-03. Not locked. Leeanne's 14 names are received, not locked. No reply sent to Chris's mapping yet. Updated 2026-12-09: Beck split ownership. DTD stores the rep knock status. He maps Hard no, Not home, Some interest, and Converted on his side. Those four are not the visit outcome. See the 2026-12-09 entry.
 
 ---
 
@@ -341,7 +370,7 @@ About six days before Chris’s 8 Dec reply.
 
 **File:** `beck/2026-12-02-dtd-data-exchange-draft-v0.1.md` (draft for discussion, not the final contract).
 
-**What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Still open: outcome codes, how the list is delivered, the form of the read, and `territory_code` values.
+**What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Updated 2026-12-09: DTD stores the rep knock status, and Beck maps the marketing outcomes on his side. Leeanne's 14 names are received, not locked. Still open: how the list is delivered, the form of the read, and `territory_code` values. See the 2026-12-09 knock-status entry.
 
 **Thread after that message (2026-12-03, residential-customer-app-review):**
 
@@ -350,7 +379,7 @@ About six days before Chris’s 8 Dec reply.
 
 This check is Beck's work. DTD still does not build the BigQuery-to-ZiP reconciliation. The app does need to carry the ZiP order number on each sale so his daily compare can run.
 
-**Status:** Draft received. Comments on v0.1 not sent yet. RAID **D-01** stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build.
+**Status:** Draft received. Comments on v0.1 not sent yet. RAID **D-01** stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build. Updated 2026-12-09: visit outcome ownership is split (DTD knock status, Beck marketing outcomes). Leeanne's 14 names are not locked.
 
 ---
 
