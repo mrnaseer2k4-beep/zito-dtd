@@ -9,7 +9,7 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - Mapbox vs Google Maps (homepage decision + page with Client facing / R&D tabs)
 - Admin provisioning & territory assignment ask  
 - Client decisions / chat log
-- Dispositions (`#/dispositions`): knock status, marketing outcomes, and the sale event. The action table marks what is confirmed, deprecated, mapped, or still pending, and the forward action. Source: [`../zito/docs/DTD/dispositions.md`](../zito/docs/DTD/dispositions.md). The short ownership matrix stays in the 2026-12-09 decisions entry.  
+- Dispositions (`#/dispositions`): two folder tabs. Client facing is the sheet for Leeanne to mark. R&D and decisions is the working record (standing, marketing notes, and the forward action). Sources: [`../zito/docs/DTD/dispositions-client.md`](../zito/docs/DTD/dispositions-client.md) and [`../zito/docs/DTD/dispositions.md`](../zito/docs/DTD/dispositions.md). The short ownership matrix stays in the 2026-12-09 decisions entry.  
 - Architecture & data ownership  
 - Glossary · Environments · Stakeholders  
 - RAID (log + overview)  

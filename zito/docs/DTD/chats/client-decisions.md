@@ -12,7 +12,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **Disposition matrix**
 
-Each action, its use case, and the forward action are on the [Dispositions](../dispositions.md) page.
+The open questions for Leeanne are on the [Dispositions](../dispositions.md) page, Client facing tab. The working record is the R&D and decisions tab on that same page.
 
 | Group | Point |
 |---|---|
@@ -350,7 +350,7 @@ Not Interested and Do Not Contact are still off Leeanne's list. Chris had said t
 - **Chris:** Focus on the new app. Not Interested should be considered a hard no. Follow-ups should be scheduled rather than defaulted. The category Some interest should get the follow-up schedule.
 - **Beck, to be clear:** Store the rep knock-status outcomes on the DTD side, not the marketing outcome. The four marketing outcomes (Hard no, Not home, Some interest, Converted) are used only on his side.
 
-Those replies are logged. They do not lock Leeanne's 14 names, the spelling of "Not Hime", or the follow-up rule. The [Dispositions](../dispositions.md) table is the working record.
+Those replies are logged. They do not lock Leeanne's 14 names, the spelling of "Not Hime", or the follow-up rule. The open questions are on the [Dispositions](../dispositions.md) page, Client facing tab. The R&D and decisions tab is the working record.
 
 The tables above are the marketing-side mapping discussed on 2026-12-03. The app does not store those marketing outcomes as the visit outcome.
 
