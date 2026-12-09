@@ -487,6 +487,7 @@
 <li>For the peer-manager notify after reassignment — is <strong>in-app + push</strong> (when push lands) enough, or do you also want <strong>email</strong>?</li>
 <li>Should any reassignment require <strong>approval</strong> (e.g. second manager or Admin) before it sticks, or is notify-after-the-fact enough?</li>
 </ol>
+<p><strong>Update 2026-12-09 (Jim), item 3:</strong> Creating and editing a territory, including adding or removing homes, is for Chris and Nick on the administrative dashboard. A contractor manager assigns and reassigns that contractor’s reps to territories already allocated to the contractor, and does not modify the territory. He asked whether this resolves item 3. See <a href="#/decisions/2026-12-09-jim-who-creates-a-territory-item-3">client decisions</a>.</p>
 <hr>
 <h3 id="3-current-milestone-vs-before-production">3) Current milestone vs before production</h3>
 <table>
@@ -509,6 +510,15 @@
     <article class="panel">
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
+<hr>
+<h2 id="2026-12-09-jim-who-creates-a-territory-item-3"><span id="2026-12-09--jim-who-creates-a-territory-item-3"></span>2026-12-09 — Jim: who creates a territory (item 3)</h2>
+<p><strong>Thread:</strong> residential-customer-app-review, <strong>9 Dec 2026 (Asia/Karachi)</strong>. On the four built items below (2026-12-08), item 3. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/iextsxd537fb38ohaqhj6grnpy">Mattermost</a>. The paste is about 2:22 PM.</p>
+<p><strong>Jim (james.rigas)</strong> to Faisal, Leeanne, Chris, and Nick:</p>
+<p>With respect to item 3, creating and editing territories, including adding or removing homes in those territories, should be restricted to Chris and Nick through the administrative dashboard. Zito wants to keep control of the areas where contractors are authorized to operate.</p>
+<p>A contractor manager should be able to assign and reassign that contractor’s reps to territories allocated to the contractor. The manager should not be able to modify the territories themselves.</p>
+<p>He asked whether this adequately resolves item 3.</p>
+<p><strong>Decision / impact:</strong> This answers item 3 of the 8 Dec draft. Create and edit of a territory, and adding or removing homes in it, sit with Chris and Nick on the admin dashboard. A contractor manager assigns and reassigns that contractor’s reps onto territories already allocated to the contractor, and does not change the territory. Items 1, 2, and 4 of that draft stay open. No reply from Leeanne, Chris, or Nick is in this paste. See the <a href="#/admin">admin page</a>.</p>
+<p><strong>Status:</strong> Logged 2026-12-09. Jim’s rule on item 3 is in. He asked if it resolves the item. The other three built-item confirms stay open.</p>
 <hr>
 <h2 id="2026-12-09-beck-store-the-knock-status-on-the-dtd-side"><span id="2026-12-09--beck-store-the-knock-status-on-the-dtd-side"></span>2026-12-09 — Beck: store the knock status on the DTD side</h2>
 <p><strong>Thread:</strong> residential-customer-app-review, <strong>9 Dec 2026</strong>. On the outcome-codes thread below (2026-12-03). <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/r9wsnxktwi8xtboswgt1ycqwqr">Mattermost</a>. The paste shows 12:16 AM.</p>
@@ -537,7 +547,7 @@
 <p><strong>Chris Ruding</strong> to Faisal, Noman, Uzair, Jim, and Leeanne:</p>
 <p>All agents assigned to a territory should see all homes available in that territory, including homes that have already been statused (touched by a different agent and dispositioned). Managers and Admins will direct the activity outside of the app.</p>
 <p><strong>Faisal (sent, 9 Dec 2026)</strong> to Leeanne and Chris: Asked them, when they have a moment, to look at the remaining questions above. Those questions are a key dependency for the current milestone, and clearing them soon helps stay on track for the deadline. This reply does not decide anything.</p>
-<p><strong>Decision / impact:</strong> This confirms the open home rule on the 2026-12-08 shared-territory screen. Every assigned rep sees every home in the territory, including homes another rep already dispositioned. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. The unsent homes draft to Leeanne stays unsent. The removal rule in that draft is still open. The four built-item confirms stay open.</p>
+<p><strong>Decision / impact:</strong> This confirms the open home rule on the 2026-12-08 shared-territory screen. Every assigned rep sees every home in the territory, including homes another rep already dispositioned. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. The unsent homes draft to Leeanne stays unsent. The removal rule in that draft is still open. Items 1, 2, and 4 of the built-item draft stay open. Item 3 was answered later the same day by Jim. See the entry above.</p>
 <p><strong>Status:</strong> Sent reply logged. Home visibility locked. Removal rule not locked.</p>
 <hr>
 <h2 id="2026-12-08-jim-shared-notification-service-across-apps"><span id="2026-12-08--jim-shared-notification-service-across-apps"></span>2026-12-08 — Jim: shared notification service across apps</h2>
@@ -556,7 +566,7 @@
 <p><strong>To:</strong> Leeanne and Jim   <strong>From:</strong> Faisal / CodesOrbit   <strong>Date:</strong> 8 Dec 2026 (Asia/Karachi)   <strong>Status:</strong> Draft. Not sent.</p>
 <p><strong>Text:</strong></p>
 <blockquote><p>Hi Leeanne and Jim,<br><br>Four things we already built may need to change. Please confirm so we are on the same page.<br><br>1. Territory sharing. We built and seeded one rep holding many territories, and only one rep on a territory. Chris has since said several reps can work the same territory. The assignment screen transfers the territory from one rep to another. If shared turf is the rule, From will list every rep already on the territory, and Update will let the manager select or unselect reps. Please confirm.<br><br>2. Manager login. On 27 Nov and 30 Nov the roster was to be managed inside DTD, with ZiP used only for login. ZiP had reps only, so we created DTD manager logins, APIs, and flows. Chris has since said managers sign in the same way as reps, through ZiP. Please confirm that a manager must have a ZiP account, and that DTD only links it.<br><br>3. Who creates a territory. The manager screens let a manager create territories and homes and assign reps. The 7 Dec note says the admin panel creates and updates territories, and defines managers and users. A manager would only assign reps to a territory that already exists. Please confirm that a manager does not create or edit a territory or a home.<br><br>4. Rep home screen. The screen is one list of homes. A rep can now hold several territories. Our suggestion is to keep that list and add a territory filter at the top. It defaults to All. Choosing one territory shows only that territory’s homes. Please confirm the filter.<br><br>Thanks,<br>Faisal</p></blockquote>
-<p>Not sent. These four confirms stay open until Leeanne and Jim reply. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.</p>
+<p>Not sent. Jim replied on item 3 on 9 Dec 2026. See the entry above. Items 1, 2, and 4 stay open. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.</p>
 <hr>
 <h2 id="2026-12-08-draft-ask-to-leeanne-manager-accounts-in-zip-not-sent"><span id="2026-12-08--draft-ask-to-leeanne-manager-accounts-in-zip-not-sent"></span>2026-12-08 — Draft ask to Leeanne: manager accounts in ZiP (not sent)</h2>
 <p><strong>To:</strong> Leeanne   <strong>From:</strong> Faisal / CodesOrbit   <strong>Date:</strong> 8 Dec 2026 (Asia/Karachi)   <strong>Status:</strong> Draft. Not sent.</p>

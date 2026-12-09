@@ -85,6 +85,8 @@ Cross-contractor isolation is assumed throughout (managers only see resources un
 10. For the peer-manager notify after reassignment — is **in-app + push** (when push lands) enough, or do you also want **email**?
 11. Should any reassignment require **approval** (e.g. second manager or Admin) before it sticks, or is notify-after-the-fact enough?
 
+**Update 2026-12-09 (Jim), item 3:** Creating and editing a territory, including adding or removing homes, is for Chris and Nick on the administrative dashboard. A contractor manager assigns and reassigns that contractor’s reps to territories already allocated to the contractor, and does not modify the territory. He asked whether this resolves item 3. See [client decisions](client-decisions.md#2026-12-09-jim-who-creates-a-territory-item-3).
+
 ---
 
 ### 3) Current milestone vs before production
