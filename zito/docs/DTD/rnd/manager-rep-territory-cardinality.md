@@ -1,7 +1,7 @@
 # DTD R&D — Manager / Sales Rep / Territory DB cardinality
 
-**Status:** Evidence extract, with the 2026-12-08 client answers on assignment cardinality  
-**As of:** 2026-12-08 (Asia/Karachi)  
+**Status:** Evidence extract, with the 2026-12-08 client answers on assignment cardinality and the 2026-12-09 home-visibility confirm  
+**As of:** 2026-12-09 (Asia/Karachi)  
 **Audience:** PM, backend schema, Flutter authz  
 **Related:** [org-control-hierarchy](org-control-hierarchy.md) · [manager-reps-territory-access](manager-reps-territory-access.md) · [client-decisions](../chats/client-decisions.md) · [architecture-data-ownership](../architecture-data-ownership.md) · [M2 sprint](../sprints/m2/sprint-2026-11-30-m2-territories.md) · HLR v19 · Minimal Clarifications PDF (task plan + actor flows)
 
@@ -70,6 +70,7 @@ Keep these in separate tables / concepts in the schema. Do not collapse them int
 | Two reps may hold the **same** territory as concurrent **active** assignees | Active **M:N** | **Client answer (Chris, 2026-12-08)** | Not exclusive. Areas have had **3 to 5 reps** on the same area at once. Rare, and it happens. Do **not** enforce one active rep per territory. |
 | Territory exclusive to one active rep after reassignment | Active Territory **N:1** Rep | **Retired** | The 30 Nov ask used this as the default. Chris replaced it. No unique “one active rep” constraint. |
 | Assignment history over time | Temporal events (effective-dated), not overwrite-only | **Supported** | HLR: “effective-dated assignment events”; “historical assignment events”; Clarifications M2-B03 immutable assignment audit; address visit history **independent** of current assignment |
+| Every assigned rep sees every home on a shared territory, including homes another rep already dispositioned | Visibility, not a new assignment edge | **Client answer (Chris, 2026-12-09)** | Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. Do **not** add a home-by-home assignment row for that split. |
 
 ### 3.5 Manager ↔ Territory
 
@@ -90,7 +91,7 @@ Keep these in separate tables / concepts in the schema. Do not collapse them int
 
 | Source | Readable? | Cardinality-relevant yield |
 |--------|-----------|----------------------------|
-| [client-decisions](../chats/client-decisions.md) | Yes | **Ownership** lock (DTD roster). **2026-12-08 (Chris):** rep M:N territory, not exclusive (3 to 5 reps on one area, rare); two managers, both can assign |
+| [client-decisions](../chats/client-decisions.md) | Yes | **Ownership** lock (DTD roster). **2026-12-08 (Chris):** rep M:N territory, not exclusive (3 to 5 reps on one area, rare); two managers, both can assign. **2026-12-09 (Chris):** every assigned rep sees every home, including homes another rep already dispositioned. Door splitting stays outside the app. |
 | [org-control-hierarchy](org-control-hierarchy.md) | Yes | Strongest membership wording (under one contractor; plural territories on rep; control within contractor) |
 | [manager-reps-territory-access](manager-reps-territory-access.md) | Yes | Roster SoR + reassignment to one target rep; schema sketch names without FK cardinalities |
 | [architecture-data-ownership](../architecture-data-ownership.md) | Yes | DTD Postgres owns roster + assignment events; no pairwise cardinality |
@@ -108,7 +109,7 @@ Keep these in separate tables / concepts in the schema. Do not collapse them int
 2. **Rep multi-territory:** **Closed (Chris, 2026-12-08).** One rep can hold multiple territories at once.  
 3. **Manager count per contractor:** **Closed for the asked case (Chris, 2026-12-08).** A contractor can have two managers, and both can assign. Not recorded as a maximum of two.  
 4. **Manager–rep subset:** Does a manager see **all** contractor reps, or only a reporting subset?  
-5. **Assignment grain:** Territory-only vs address-group vs single address as first-class assignable units (Clarifications/M2 allow territory **or** address group).  
+5. **Assignment grain:** Territory-only vs address-group as the assignable unit (Clarifications/M2 allow territory **or** address group). **Closed for door splitting (Chris, 2026-12-09):** the app does not assign homes one by one. Every agent assigned to a territory sees every home, including homes another agent has already statused. Managers and admins direct that activity outside the app. Territory versus address-group stays open.  
 6. **Time-bound access:** HLR mentions it; M2 stories require effective date + reason — confirm end-date / temporary grant rules for MVP.  
 7. **Physical DB constraints:** No applied DTD schema yet to verify unique indexes or junction tables.
 
@@ -120,7 +121,7 @@ Keep these in separate tables / concepts in the schema. Do not collapse them int
 2. May one sales rep hold **multiple** territories as **concurrent active** assignments (not only sequential history)? **Answered 2026-12-08 (Chris): yes.**  
 3. Can a contractor have **multiple** managers, each with full reassignment rights over **all** of that contractor’s reps? **Answered 2026-12-08 (Chris): a contractor can have two managers, and both can assign.** Not a cap of two. Whether every manager sees every rep (versus a subset) is still question 4.  
 4. Should manager visibility be **all reps under the contractor**, or a **named manager↔rep** roster subset?  
-5. For M2, is the assignable unit always **territory and/or address group** as in the Clarifications actor flow, with single-address reassignment deferred?  
+5. For M2, is the assignable unit always **territory and/or address group** as in the Clarifications actor flow? **Door-by-door splitting is outside the app (Chris, 2026-12-09).** Territory versus address-group is still open.  
 6. Does “time-bound access” in HLR require an **end date** on M2 reassignment, or is effective **start** + reason enough for first release?
 
 ---
@@ -131,6 +132,7 @@ Until gaps close, prefer modeling that **does not invent** exclusivity:
 
 - Membership: `contractor_id` on manager and on rep (**N:1**).  
 - Active assignment: explicit assignment row(s) with effective dating. **M:N** (Chris, 2026-12-08): several reps may be active on one territory, and one rep may hold several territories. Do **not** add a unique constraint of one active rep per territory. Agents stay on the proper contractor for invoicing and area assignment.  
+- Home list for an assigned rep: every home on that territory, including homes another rep has already dispositioned (Chris, 2026-12-09). No home-level assignment row for door splits. Managers and admins direct that activity outside the app.  
 - Reassignment / audit: append-only change events (`critical-history`), separate from visit history.  
 - Manager→rep picker: filter by **same contractor** until Q4 answers a subset link.
 
@@ -142,3 +144,4 @@ Until gaps close, prefer modeling that **does not invent** exclusivity:
 |---------|------|--------|
 | 0.1 | 2026-11-30 | Initial evidence extract from client-decisions, org hierarchy, manager-reps R&D, architecture, HLR v19, Clarifications PDF (PDFKit), M2 sprint; gaps + draft client questions |
 | 0.2 | 2026-12-08 | Chris: not exclusive (3 to 5 reps on one area, rare); one rep, multiple territories; two managers, both can assign. Retires the one-primary default. |
+| 0.3 | 2026-12-09 | Chris: every assigned rep sees every home, including homes another rep already dispositioned. Door splitting stays outside the app. |

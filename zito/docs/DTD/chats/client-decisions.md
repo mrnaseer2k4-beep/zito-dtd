@@ -4,6 +4,22 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-09 — Chris: every assigned agent sees every home
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the shared-territory homes thread below. Chris wrote the evening of 8 Dec 2026 (Asia/Karachi). Read on the morning of 9 Dec, the chat placed that message the evening before.
+
+**Chris Ruding** to Faisal, Noman, Uzair, Jim, and Leeanne:
+
+All agents assigned to a territory should see all homes available in that territory, including homes that have already been statused (touched by a different agent and dispositioned). Managers and Admins will direct the activity outside of the app.
+
+**Faisal (sent, 9 Dec 2026)** to Leeanne and Chris: Asked them, when they have a moment, to look at the remaining questions above. Those questions are a key dependency for the current milestone, and clearing them soon helps stay on track for the deadline. This reply does not decide anything.
+
+**Decision / impact:** This confirms the open home rule on the 2026-12-08 shared-territory screen. Every assigned rep sees every home in the territory, including homes another rep already dispositioned. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. The unsent homes draft to Leeanne stays unsent. The removal rule in that draft is still open. The four built-item confirms stay open.
+
+**Status:** Sent reply logged. Home visibility locked. Removal rule not locked.
+
+---
+
 ## 2026-12-08 — Jim: shared notification service across apps
 
 **Thread:** residential-customer-app-review, **8 Dec 2026 (Asia/Karachi)**.
@@ -129,13 +145,13 @@ See the [admin page](draft-ask-admin-provisioning-assignment-flow.md).
 
 There is no home-by-home assignment flow. Splitting doors is outside the app.
 
-**Working assumption, still open for confirm:** every rep who holds the territory sees every home in it.
+**Home rule, confirmed 2026-12-09 (Chris):** every agent assigned to the territory sees every home in it, including homes another agent has already statused. Managers and admins direct that activity outside the app. See the 2026-12-09 entry above.
 
 **Also open:** when a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.
 
-**Confirm ask:** the draft to Leeanne above (8 Dec 2026, not sent) asks her to confirm that home rule and the removal rule.
+**Confirm ask:** the draft to Leeanne above (8 Dec 2026, not sent) still asks the removal rule. Chris closed the home rule on 2026-12-09. That draft text is unchanged and was not sent.
 
-**Decision / impact:** The assignment screen is a shared list, not a transfer from one rep to another. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md) and the user journey. Home visibility and the removal rule are not locked.
+**Decision / impact:** The assignment screen is a shared list, not a transfer from one rep to another. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md) and the user journey. Home visibility is locked (2026-12-09). The removal rule is not locked.
 
 ---
 

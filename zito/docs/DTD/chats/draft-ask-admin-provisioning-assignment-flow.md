@@ -2,8 +2,8 @@
 
 **To:** Leeanne / Jim (James) / Nick  
 **From:** CodesOrbit (Faisal / team)  
-**Status:** Answers logged 2026-12-08. Still open: who creates the rep; whether every rep on a territory sees every home; what a removed rep keeps. A draft ask to Leeanne for manager ZiP accounts is logged the same day, not sent.  
-**Date:** Ask 2026-11-30 (Jim principles 2026-12-01). Leeanne’s “please review” note about 2026-12-02. Leeanne’s PDF reply and Faisal’s recommendation about 2026-12-04. Chris’s answers about 00:30 PKT on 2026-12-08. Assignment screen decided in our chat on 8 Dec 2026 (Asia/Karachi). Draft ask to Leeanne the same day, not sent.  
+**Status:** Answers logged 2026-12-08. Home visibility on a shared territory is confirmed (Chris, 2026-12-09). Still open: who creates the rep; what a removed rep keeps. A draft ask to Leeanne for manager ZiP accounts is logged the same day, not sent.  
+**Date:** Ask 2026-11-30 (Jim principles 2026-12-01). Leeanne’s “please review” note about 2026-12-02. Leeanne’s PDF reply and Faisal’s recommendation about 2026-12-04. Chris’s answers about 00:30 PKT on 2026-12-08. Assignment screen decided in our chat on 8 Dec 2026 (Asia/Karachi). Draft ask to Leeanne the same day, not sent. Chris confirmed shared-territory home visibility on 9 Dec 2026 (Asia/Karachi).  
 **Note:** Conversational use-case check. **Seed** for current milestone app flows; **admin required before production** (Jim principle / **D-10**). App users from [Jim capacity](https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose) (**D-12**). Principles: [Jim reply](https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco). Posts: [client-decisions](client-decisions.md).
 
 ---
@@ -28,7 +28,7 @@ The 30 Nov ask assumed **one exclusive primary** rep per territory. **Chris repl
 | Contractor boundary | Agents must **stay assigned to the proper contractor** for invoicing and area assignment. | Chris |
 | Who stands the org up | The admin creates the **contractor** and the **manager**. The manager adds and deletes **territories**. | Leeanne |
 | Assignment screen | The From section lists every rep already assigned to that territory, with an Update button beside it. Update opens the full sales-rep list. The manager selects and unselects reps, then saves. The old screen transferred a territory from one assigned rep to another. That no longer fits. | Decided in our chat, 8 Dec 2026 |
-| Homes on a shared territory | **Open.** Working assumption: every rep who holds the territory sees every home in it. Splitting doors is outside the app. No home-by-home assignment flow. | Not confirmed |
+| Homes on a shared territory | **Confirmed (Chris, 2026-12-09).** Every agent assigned to the territory sees every home in it, including homes another agent has already statused. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. No home-by-home assignment flow. | Chris |
 | Rep removed | **Open.** They lose those homes immediately. Unsynced visits stay under the rep who made them. | Not confirmed |
 
 **Still open — who creates the rep.** Do not treat either side as the rule.
@@ -37,9 +37,10 @@ The 30 Nov ask assumed **one exclusive primary** rep per territory. **Chris repl
 - **Faisal:** the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list.
 - **Chris did not choose.**
 
-**Still open — shared territory screen (8 Dec 2026).** Two points are working assumptions, not locked:
+**Confirmed — homes on a shared territory (Chris, 2026-12-09).** Every agent assigned to the territory sees every home in it, including homes another agent has already statused. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. There is no home-by-home assignment flow.
 
-- Every rep who holds the territory sees every home in it. Splitting doors is outside the app. There is no home-by-home assignment flow.
+**Still open — shared territory screen (8 Dec 2026).** One point is still a working assumption, not locked:
+
 - When a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.
 
 ## Draft ask to Leeanne — manager accounts in ZiP
@@ -114,13 +115,16 @@ Cross-contractor isolation stands. Chris: agents must stay assigned to the prope
 1. Manager (online) sees reps under their contractor.
 2. The old screen transferred a territory from one assigned rep to another. That no longer fits. Chris said one territory can be held by multiple reps.
 3. **New screen (decided in our chat, 8 Dec 2026):** The From section lists every rep already assigned to that territory, with an Update button beside it. Update opens the full sales-rep list. The manager selects and unselects reps, then saves. A contractor can have two managers, and both can assign. History records who, when, and a short reason.
-4. There is no home-by-home assignment flow. Splitting doors is outside the app.
+4. There is no home-by-home assignment flow. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app (Chris, 2026-12-09).
 5. Manager assignment stays **online-only**; offline reps keep last snapshot until sync; offline visit/sales are preserved (as Jim confirmed).
 6. After the change completes, notify the other manager(s). Chris wants that notice by **push and email.** No approval before it sticks.
 
+**Confirmed (Chris, 2026-12-09)**
+
+- Every agent assigned to the territory sees every home in it, including homes another agent has already statused. Managers and admins direct that activity outside the app.
+
 **Still open for confirm**
 
-- Every rep who holds the territory sees every home in it.
 - When a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.
 
 **Assignment rules (Chris, 2026-12-08, unless noted)**
@@ -141,7 +145,7 @@ Cross-contractor isolation stands. Chris: agents must stay assigned to the prope
 9. Who does the **first** assignment of a new territory? **Admin or manager (Chris).**
 10. Peer-manager notify: Chris asked “can we do a push and email?” **Push and email (Chris).**
 11. Approval before a reassignment sticks? **No (Chris).**
-12. Does every rep who holds the territory see every home in it? **Open.** Working assumption: yes. Splitting doors is outside the app. No home-by-home assignment flow.
+12. Does every rep who holds the territory see every home in it? **Yes (Chris, 2026-12-09).** Including homes another rep has already statused. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. No home-by-home assignment flow.
 13. When a rep is removed, do they lose those homes immediately, with unsynced visits staying under the rep who made them? **Open.**
 
 ---
@@ -153,7 +157,7 @@ Cross-contractor isolation stands. Chris: agents must stay assigned to the prope
 | Seed: ≥1 contractor org, manager(s), ≥2 reps, territories, sample assignments | Functional **admin** CRUD, ZiP **auth** link, deactivate-with-history |
 | Field app: **reps** + **managers**; same login; ZiP is not used for ERP in this app | Managers assign for their contractor; Zito admins are Nick Wilson and Chris Ruding; stop relying on CodesOrbit seed for routine roster changes |
 
-We’ll seed what the app needs to demo and test. The numbered questions above are answered except **who creates the rep**, whether every rep on a territory sees every home, and what a removed rep keeps. A draft ask to Leeanne (8 Dec 2026, not sent) asks her to register about 6 to 7 managers and about 9 to 10 reps in ZiP so that spread can be tested.
+We’ll seed what the app needs to demo and test. The numbered questions above are answered except **who creates the rep** and what a removed rep keeps. A draft ask to Leeanne (8 Dec 2026, not sent) asks her to register about 6 to 7 managers and about 9 to 10 reps in ZiP so that spread can be tested.
 
 Thanks,  
 CodesOrbit
@@ -170,7 +174,7 @@ CodesOrbit
 | Cross-contractor | Agents stay on the proper contractor for invoicing and area assignment (Chris) |
 | Territory cardinality | Rep holds multiple territories. Territory is **not** exclusive: 3 to 5 reps on one area has happened; rare (Chris). Replaces one primary assignee. |
 | Assignment screen | From lists every rep already on the territory. Update opens the full sales-rep list. Select and unselect, then save. Replaces the transfer screen (our chat, 8 Dec 2026). |
-| Homes on a shared territory | **Open.** Working assumption: every rep who holds the territory sees every home in it. Splitting doors is outside the app. |
+| Homes on a shared territory | **Confirmed (Chris, 2026-12-09).** Every assigned rep sees every home, including homes another rep already dispositioned. Managers and admins direct door splitting outside the app. |
 | Rep removed | **Open.** They lose those homes immediately. Unsynced visits stay under the rep who made them. |
 | Leeanne draft, 8 Dec 2026 | **Not sent.** Asks her to register about 6 to 7 managers (preferably on different contractors) and about 9 to 10 reps in ZiP, under a manager role for the managers. |
 | Managers | A contractor can have two managers; both can assign (Chris) |
