@@ -4,6 +4,30 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-09 — How Chris and Nick sign in to the admin dashboard
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. Follow-up on Jim’s item 3 below, that Chris and Nick use the administrative dashboard. Composed the same afternoon. Not sent.
+
+**Question (CodesOrbit → Jim, Leeanne, Chris, and Nick):**
+
+> Jim’s note puts creating and editing territories, including homes, with Chris and Nick on the administrative dashboard.
+>
+> Please confirm how those two sign in.
+>
+> If Chris and Nick each have a ZiP account with an admin role, they would sign in with that account. We would expect that role to be able to list reps and managers.
+>
+> If they do not have a ZiP account for this, the dashboard would use its own sign-in, with no ZiP authentication for them. The rep and manager lists would then be read the way CSR already does: the server holds the credentials of a super-admin account and uses those to load the lists.
+>
+> Which of the two should we use?
+
+Leeanne’s 4 Dec note said the admins are Nick and Chris, that a ZiP user is created first and then linked, and that this app does not use ZiP ERP. That note does not say whether Chris and Nick themselves sign in to the dashboard as ZiP users.
+
+**Decision / impact:** Not decided. Jim’s rule on who edits a territory stays as logged. This only asks how Chris and Nick sign in, and how the dashboard loads the rep and manager lists.
+
+**Status:** Composed 2026-12-09. Not sent.
+
+---
+
 ## 2026-12-09 — Jim: who creates a territory (item 3)
 
 **Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the four built items below (2026-12-08), item 3. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/iextsxd537fb38ohaqhj6grnpy). The paste is about 2:22 PM.
@@ -18,7 +42,7 @@ He asked whether this adequately resolves item 3.
 
 **Decision / impact:** This answers item 3 of the 8 Dec draft. Create and edit of a territory, and adding or removing homes in it, sit with Chris and Nick on the admin dashboard. A contractor manager assigns and reassigns that contractor’s reps onto territories already allocated to the contractor, and does not change the territory. Items 1, 2, and 4 of that draft stay open. No reply from Leeanne, Chris, or Nick is in this paste. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md).
 
-**Status:** Logged 2026-12-09. Jim’s rule on item 3 is in. He asked if it resolves the item. The other three built-item confirms stay open.
+**Status:** Logged 2026-12-09. Jim’s rule on item 3 is in. He asked if it resolves the item. The other three built-item confirms stay open. How Chris and Nick sign in to that dashboard is the question above. Not sent.
 
 ---
 

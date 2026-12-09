@@ -87,6 +87,8 @@ Cross-contractor isolation is assumed throughout (managers only see resources un
 
 **Update 2026-12-09 (Jim), item 3:** Creating and editing a territory, including adding or removing homes, is for Chris and Nick on the administrative dashboard. A contractor manager assigns and reassigns that contractor’s reps to territories already allocated to the contractor, and does not modify the territory. He asked whether this resolves item 3. See [client decisions](client-decisions.md#2026-12-09-jim-who-creates-a-territory-item-3).
 
+**Open, same day:** How Chris and Nick sign in to that dashboard, and how it loads the rep and manager lists. Either each has a ZiP admin-role account that can list reps and managers, or the dashboard uses its own sign-in and reads those lists the way CSR does, with a super-admin account held on the server. Not sent. See [client decisions](client-decisions.md#2026-12-09-how-chris-and-nick-sign-in-to-the-admin-dashboard).
+
 ---
 
 ### 3) Current milestone vs before production

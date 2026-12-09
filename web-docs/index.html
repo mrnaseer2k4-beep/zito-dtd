@@ -488,6 +488,7 @@
 <li>Should any reassignment require <strong>approval</strong> (e.g. second manager or Admin) before it sticks, or is notify-after-the-fact enough?</li>
 </ol>
 <p><strong>Update 2026-12-09 (Jim), item 3:</strong> Creating and editing a territory, including adding or removing homes, is for Chris and Nick on the administrative dashboard. A contractor manager assigns and reassigns that contractor’s reps to territories already allocated to the contractor, and does not modify the territory. He asked whether this resolves item 3. See <a href="#/decisions/2026-12-09-jim-who-creates-a-territory-item-3">client decisions</a>.</p>
+<p><strong>Open, same day:</strong> How Chris and Nick sign in to that dashboard, and how it loads the rep and manager lists. Either each has a ZiP admin-role account that can list reps and managers, or the dashboard uses its own sign-in and reads those lists the way CSR does, with a super-admin account held on the server. Not sent. See <a href="#/decisions/2026-12-09-how-chris-and-nick-sign-in-to-the-admin-dashboard">client decisions</a>.</p>
 <hr>
 <h3 id="3-current-milestone-vs-before-production">3) Current milestone vs before production</h3>
 <table>
@@ -511,6 +512,14 @@
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
 <hr>
+<h2 id="2026-12-09-how-chris-and-nick-sign-in-to-the-admin-dashboard"><span id="2026-12-09--how-chris-and-nick-sign-in-to-the-admin-dashboard"></span>2026-12-09 — How Chris and Nick sign in to the admin dashboard</h2>
+<p><strong>Thread:</strong> residential-customer-app-review, <strong>9 Dec 2026 (Asia/Karachi)</strong>. Follow-up on Jim’s item 3 below, that Chris and Nick use the administrative dashboard. Composed the same afternoon. Not sent.</p>
+<p><strong>Question (CodesOrbit → Jim, Leeanne, Chris, and Nick):</strong></p>
+<blockquote><p>Jim’s note puts creating and editing territories, including homes, with Chris and Nick on the administrative dashboard.<br><br>Please confirm how those two sign in.<br><br>If Chris and Nick each have a ZiP account with an admin role, they would sign in with that account. We would expect that role to be able to list reps and managers.<br><br>If they do not have a ZiP account for this, the dashboard would use its own sign-in, with no ZiP authentication for them. The rep and manager lists would then be read the way CSR already does: the server holds the credentials of a super-admin account and uses those to load the lists.<br><br>Which of the two should we use?</p></blockquote>
+<p>Leeanne’s 4 Dec note said the admins are Nick and Chris, that a ZiP user is created first and then linked, and that this app does not use ZiP ERP. That note does not say whether Chris and Nick themselves sign in to the dashboard as ZiP users.</p>
+<p><strong>Decision / impact:</strong> Not decided. Jim’s rule on who edits a territory stays as logged. This only asks how Chris and Nick sign in, and how the dashboard loads the rep and manager lists.</p>
+<p><strong>Status:</strong> Composed 2026-12-09. Not sent.</p>
+<hr>
 <h2 id="2026-12-09-jim-who-creates-a-territory-item-3"><span id="2026-12-09--jim-who-creates-a-territory-item-3"></span>2026-12-09 — Jim: who creates a territory (item 3)</h2>
 <p><strong>Thread:</strong> residential-customer-app-review, <strong>9 Dec 2026 (Asia/Karachi)</strong>. On the four built items below (2026-12-08), item 3. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/iextsxd537fb38ohaqhj6grnpy">Mattermost</a>. The paste is about 2:22 PM.</p>
 <p><strong>Jim (james.rigas)</strong> to Faisal, Leeanne, Chris, and Nick:</p>
@@ -518,7 +527,7 @@
 <p>A contractor manager should be able to assign and reassign that contractor’s reps to territories allocated to the contractor. The manager should not be able to modify the territories themselves.</p>
 <p>He asked whether this adequately resolves item 3.</p>
 <p><strong>Decision / impact:</strong> This answers item 3 of the 8 Dec draft. Create and edit of a territory, and adding or removing homes in it, sit with Chris and Nick on the admin dashboard. A contractor manager assigns and reassigns that contractor’s reps onto territories already allocated to the contractor, and does not change the territory. Items 1, 2, and 4 of that draft stay open. No reply from Leeanne, Chris, or Nick is in this paste. See the <a href="#/admin">admin page</a>.</p>
-<p><strong>Status:</strong> Logged 2026-12-09. Jim’s rule on item 3 is in. He asked if it resolves the item. The other three built-item confirms stay open.</p>
+<p><strong>Status:</strong> Logged 2026-12-09. Jim’s rule on item 3 is in. He asked if it resolves the item. The other three built-item confirms stay open. How Chris and Nick sign in to that dashboard is the question above. Not sent.</p>
 <hr>
 <h2 id="2026-12-09-beck-store-the-knock-status-on-the-dtd-side"><span id="2026-12-09--beck-store-the-knock-status-on-the-dtd-side"></span>2026-12-09 — Beck: store the knock status on the DTD side</h2>
 <p><strong>Thread:</strong> residential-customer-app-review, <strong>9 Dec 2026</strong>. On the outcome-codes thread below (2026-12-03). <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/r9wsnxktwi8xtboswgt1ycqwqr">Mattermost</a>. The paste shows 12:16 AM.</p>
