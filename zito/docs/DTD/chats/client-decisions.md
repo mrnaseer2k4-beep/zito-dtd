@@ -4,6 +4,24 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-09 — Jim: who creates a territory (item 3)
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the four built items below (2026-12-08), item 3. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/iextsxd537fb38ohaqhj6grnpy). The paste is about 2:22 PM.
+
+**Jim (james.rigas)** to Faisal, Leeanne, Chris, and Nick:
+
+With respect to item 3, creating and editing territories, including adding or removing homes in those territories, should be restricted to Chris and Nick through the administrative dashboard. Zito wants to keep control of the areas where contractors are authorized to operate.
+
+A contractor manager should be able to assign and reassign that contractor’s reps to territories allocated to the contractor. The manager should not be able to modify the territories themselves.
+
+He asked whether this adequately resolves item 3.
+
+**Decision / impact:** This answers item 3 of the 8 Dec draft. Create and edit of a territory, and adding or removing homes in it, sit with Chris and Nick on the admin dashboard. A contractor manager assigns and reassigns that contractor’s reps onto territories already allocated to the contractor, and does not change the territory. Items 1, 2, and 4 of that draft stay open. No reply from Leeanne, Chris, or Nick is in this paste. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md).
+
+**Status:** Logged 2026-12-09. Jim’s rule on item 3 is in. He asked if it resolves the item. The other three built-item confirms stay open.
+
+---
+
 ## 2026-12-09 — Beck: store the knock status on the DTD side
 
 **Thread:** residential-customer-app-review, **9 Dec 2026**. On the outcome-codes thread below (2026-12-03). [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/r9wsnxktwi8xtboswgt1ycqwqr). The paste shows 12:16 AM.
@@ -43,7 +61,7 @@ All agents assigned to a territory should see all homes available in that territ
 
 **Faisal (sent, 9 Dec 2026)** to Leeanne and Chris: Asked them, when they have a moment, to look at the remaining questions above. Those questions are a key dependency for the current milestone, and clearing them soon helps stay on track for the deadline. This reply does not decide anything.
 
-**Decision / impact:** This confirms the open home rule on the 2026-12-08 shared-territory screen. Every assigned rep sees every home in the territory, including homes another rep already dispositioned. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. The unsent homes draft to Leeanne stays unsent. The removal rule in that draft is still open. The four built-item confirms stay open.
+**Decision / impact:** This confirms the open home rule on the 2026-12-08 shared-territory screen. Every assigned rep sees every home in the territory, including homes another rep already dispositioned. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. The unsent homes draft to Leeanne stays unsent. The removal rule in that draft is still open. Items 1, 2, and 4 of the built-item draft stay open. Item 3 was answered later the same day by Jim. See the entry above.
 
 **Status:** Sent reply logged. Home visibility locked. Removal rule not locked.
 
@@ -111,7 +129,7 @@ Not sent. The reply above is what was already sent. This follow-up stays a draft
 > Thanks,
 > Faisal
 
-Not sent. These four confirms stay open until Leeanne and Jim reply. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.
+Not sent. Jim replied on item 3 on 9 Dec 2026. See the entry above. Items 1, 2, and 4 stay open. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.
 
 ---
 
