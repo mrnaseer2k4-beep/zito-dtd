@@ -1,5 +1,7 @@
 # Dispositions
 
+R&D and decisions. The sheet for Leeanne to mark is [Dispositions — please decide](dispositions-client.md).
+
 What the rep records at the door, and what stays on Beck's side.
 
 The short ownership matrix is in [Client decisions](chats/client-decisions.md#2026-12-09-beck-store-the-knock-status-on-the-dtd-side), dated 2026-12-09. Beck to Faisal, paste time 12:16 AM. This page is the working table for that note: each action, the use case, and the forward action.

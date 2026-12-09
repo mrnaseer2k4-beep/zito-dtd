@@ -22,6 +22,20 @@ TABBED: dict[str, tuple[tuple[str, str, str], ...]] = {
         ("client", "Client facing", "rnd/maps-mapbox-client-brief.md"),
         ("rnd", "R&D", "rnd/maps-google-vs-mapbox.md"),
     ),
+    "dispositions": (
+        ("client", "Client facing", "dispositions-client.md"),
+        ("rnd", "R&D and decisions", "dispositions.md"),
+    ),
+}
+
+TAB_LABELS = {
+    "rnd-maps-google-vs-mapbox": "Mapbox vs Google Maps",
+    "dispositions": "Dispositions",
+}
+
+TAB_NOTES = {
+    "rnd-maps-google-vs-mapbox": "Client summary first. R&amp;D comparison on the second tab.",
+    "dispositions": "Client facing tab first, for the open decisions. R&amp;D and decisions on the second tab.",
 }
 
 PAGES: list[tuple[str, str, str, str]] = [
@@ -47,7 +61,7 @@ PAGES: list[tuple[str, str, str, str]] = [
         "dispositions",
         "dispositions.md",
         "Dispositions",
-        "Knock status, marketing outcomes, and the sale event. What is confirmed, deprecated, mapped, or still pending.",
+        "Open decisions for Leeanne on the client tab. The working record is on R&D and decisions.",
     ),
     (
         "architecture-data-ownership",
@@ -251,6 +265,8 @@ LINK_MAP.update(
         "manager-rep-territory-cardinality.md": route_href("rnd-manager-rep-territory-cardinality"),
         "maps-google-vs-mapbox.md": route_href("rnd-maps-google-vs-mapbox"),
         "maps-mapbox-client-brief.md": route_href("rnd-maps-google-vs-mapbox"),
+        "dispositions-client.md": route_href("dispositions"),
+        "../dispositions-client.md": route_href("dispositions"),
         "critical-history-broker.md": route_href("rnd-critical-history-broker"),
         "draft-ask-admin-provisioning-assignment-flow.md": route_href("admin-provisioning-assignment-flow"),
         "zito-clarifications.md": route_href("zito-clarifications"),
@@ -569,7 +585,7 @@ def render_tabs(slug: str) -> str:
         )
     return (
         '<div class="tabs" data-tabs>\n'
-        f'  <div class="tablist" role="tablist" aria-label="Mapbox vs Google Maps">\n    {"".join(buttons)}\n  </div>\n'
+        f'  <div class="tablist" role="tablist" aria-label="{html.escape(TAB_LABELS[slug])}">\n    {"".join(buttons)}\n  </div>\n'
         + "\n".join(blocks)
         + "\n</div>"
     )
@@ -730,7 +746,7 @@ def build() -> None:
         href = "#/" + route
         if slug in TABBED:
             body_html = render_tabs(slug)
-            source_note = "Client summary first. R&amp;D comparison on the second tab."
+            source_note = TAB_NOTES[slug]
         else:
             md = path.read_text(encoding="utf-8")
             md = strip_internal_sections(md, slug)
