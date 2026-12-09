@@ -4,6 +4,44 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-09 — Ask Leeanne to lock the open dispositions
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the outcome-codes thread below (2026-12-03) and Beck’s knock-status note the same day. Composed about 3:10 PM. Not sent.
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 9 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Message:**
+
+> Hi Leeanne,
+>
+> The dispositions that are still open are on one page. The Client facing tab is the one to mark:
+>
+> [https://mrnaseer2k4-beep.github.io/zito-dtd/#/dispositions](https://mrnaseer2k4-beep.github.io/zito-dtd/#/dispositions)
+>
+> Beck’s rows on that page are already settled. The app stores the knock status the rep records at the door. Hard no, Not home, Some interest, and Converted stay on his side. A sale stays its own event. Those rows do not need a new decision.
+>
+> Please mark the open rows so we can lock them.
+>
+> For each of the 14 names, say whether the rep records it at the door (knock status), whether it is a sale label, or whether it is a list label. Please also confirm the spelling of "Not Hime" before we store it. That name is not Beck’s marketing "Not home".
+>
+> The journey still uses No answer, Gated home, Interested - no time agreed, Follow up, Not interested, and Do not contact. Please say keep or drop for each. Not interested and Do not contact are not on the 14, so they stay until you say to drop them.
+>
+> Please also say which names require a follow-up, and whether that follow-up defaults to the next day or to a date and time the rep picks. If a journey name is replaced by one of the 14, say whether the older name is kept as an archive or removed. Please confirm that resume sale stays the same sale, continued, and is not a knock status.
+>
+> A reply on this thread is enough.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** Not decided. Beck’s knock-status split stays as logged. This asks Leeanne to lock the open rows on the client page: the 14 names, the six journey names, follow-up, older-name archive, and resume sale.
+
+**Status:** Composed 2026-12-09. Not sent.
+
+---
+
 ## 2026-12-09 — How Chris and Nick sign in to the admin dashboard
 
 **Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. Follow-up on Jim’s item 3 below, that Chris and Nick use the administrative dashboard. Composed the same afternoon. Not sent.
@@ -71,7 +109,7 @@ The open questions for Leeanne are on the [Dispositions](../dispositions.md) pag
 
 **Decision / impact:** Ownership is split. The visit outcome stored in DTD is the rep knock status. Beck maps Hard no, Not home, Some interest, and Converted on his side, and those four are not stored as the visit outcome. A sale stays its own event. Leeanne's 14 names stay received, not locked. The 2026-11-27 color treatment is unchanged.
 
-**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne's list is not locked. Waiting on Leeanne for the open rows.
+**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne's list is not locked. The ask to lock the open rows, with the client page link, is the entry above. Not sent.
 
 ---
 
@@ -392,11 +430,11 @@ Not Interested and Do Not Contact are still off Leeanne's list. Chris had said t
 - **Chris:** Focus on the new app. Not Interested should be considered a hard no. Follow-ups should be scheduled rather than defaulted. The category Some interest should get the follow-up schedule.
 - **Beck, to be clear:** Store the rep knock-status outcomes on the DTD side, not the marketing outcome. The four marketing outcomes (Hard no, Not home, Some interest, Converted) are used only on his side.
 
-Those replies are logged. They do not lock Leeanne's 14 names, the spelling of "Not Hime", or the follow-up rule. The open questions are on the [Dispositions](../dispositions.md) page, Client facing tab. The R&D and decisions tab is the working record.
+Those replies are logged. They do not lock Leeanne's 14 names, the spelling of "Not Hime", or the follow-up rule. The open questions are on the [Dispositions](../dispositions.md) page, Client facing tab. The R&D and decisions tab is the working record. The ask to Leeanne, with the public link, is the [2026-12-09 entry](client-decisions.md#2026-12-09-ask-leeanne-to-lock-the-open-dispositions). Not sent.
 
 The tables above are the marketing-side mapping discussed on 2026-12-03. The app does not store those marketing outcomes as the visit outcome.
 
-**Status:** Logged 2026-12-03. Not locked. Leeanne's 14 names are received, not locked. No reply sent to Chris's mapping yet. Updated 2026-12-09: Beck split ownership. DTD stores the rep knock status. He maps Hard no, Not home, Some interest, and Converted on his side. Those four are not the visit outcome. See the 2026-12-09 entry.
+**Status:** Logged 2026-12-03. Not locked. Leeanne's 14 names are received, not locked. No reply sent to Chris's mapping yet. Updated 2026-12-09: Beck split ownership. DTD stores the rep knock status. He maps Hard no, Not home, Some interest, and Converted on his side. Those four are not the visit outcome. The ask to lock the open rows is the 2026-12-09 entry above. Not sent.
 
 ---
 
