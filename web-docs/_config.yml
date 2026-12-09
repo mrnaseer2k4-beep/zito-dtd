@@ -1,0 +1,9 @@
+# GitHub Pages publishes the main branch folder /docs.
+# /docs is a symlink to this folder. theme: null keeps the prebuilt HTML
+# from being passed through the primer theme.
+title: DTD web docs
+theme: null
+exclude:
+  - build.py
+  - README.md
+  - __pycache__
