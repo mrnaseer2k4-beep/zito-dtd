@@ -148,7 +148,7 @@ Sample:
 
 ## 4. Not final yet
 
-- Outcome codes. Updated 2026-12-09: ownership is split. DTD stores the rep knock status on the visit. Beck does not want the four marketing outcomes (Hard no, Not home, Some interest, Converted) stored as the visit outcome. He maps those on his side. A sale stays a separate event in this draft. Leeanne's 14 names are received, not locked. Beck's marketing "Not home" is not Leeanne's knock name "Not Hime". See the 2026-12-09 entry in `chats/client-decisions.md`.
+- Outcome codes. Updated 2026-12-09: ownership is split. DTD stores the rep knock status on the visit. Beck does not want the four marketing outcomes (Hard no, Not home, Some interest, Converted) stored as the visit outcome. He maps those on his side. A sale stays a separate event in this draft. Leeanne answered the names on 9 Dec at 10:22 PM: 15 names kept, Gig Sale and Mega Sale are the only sales labels, and Not Hime is Not Home. Gaps remain. See the 2026-12-09 night entry in `chats/client-decisions.md`.
 - How the list is delivered to the app, and the form of the read access for events.
 - The values of `territory_code`.
 - Whether reps see `customer_status`. The draft shows it only if Zito approves.
