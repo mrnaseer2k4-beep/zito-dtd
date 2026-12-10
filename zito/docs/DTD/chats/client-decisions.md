@@ -6,7 +6,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ## 2026-12-10 — Open questions on the assignment date, the home list, packages, and dispositions
 
-**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Revised about 4:21 PM. Not sent.
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Revised about 4:26 PM. Not sent.
 
 **To:** Leeanne  
 **From:** Faisal / CodesOrbit  
@@ -41,7 +41,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 >
 > 4. What these names mean at the door
 >
-> The app action is already composed. These names are visit outcomes, except Gig Sale and Mega Sale, which start a sale. Please say what the rep has found at the door for each name. This answer is optional. We need it to understand the business context and to be sure we are building the right thing.
+> The app action is already composed for every name below. Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, and Pending are visit outcomes. Gig Sale and Mega Sale are composed too: each one starts the sale. Please say what the rep has found at the door for each name. This answer is optional. We need it to understand the business context and to be sure we are building the right thing.
 >
 > Active Customer
 >
@@ -70,7 +70,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, that Beck's daily list includes today's follow-up homes with the other homes to visit, who creates offer packages, the optional field meaning of eight disposition names, and whether Pending is a choice the rep makes or the status a home already has. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
 
-**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Revised about 4:21 PM the same day. Five points. The name meanings are optional. Pending is a choice of two meanings. The email question is removed. Not sent.
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Revised about 4:26 PM the same day. Five points. Gig Sale and Mega Sale are included in the composed actions. The name meanings are optional. Pending is a choice of two meanings. The email question is removed. Not sent.
 
 ---
 
