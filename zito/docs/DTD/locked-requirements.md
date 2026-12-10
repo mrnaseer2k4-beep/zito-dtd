@@ -46,7 +46,7 @@ flowchart TD
 
 The rep sees the home list and the map for every territory they hold. Every assigned rep sees every home in that territory, including homes another rep has already dispositioned. One downloaded snapshot covers those territories: the polygon and the home pins.
 
-At a home the rep records one of the 15 dispositions, starts a sale, or resumes a sale. The disposition list and the three actions are on [Dispositions](dispositions-client.md).
+At a home the rep records one of the 15 dispositions, starts a sale, or resumes a sale. The disposition list and the three actions are on [Dispositions](dispositions-client.md). The [sale label](../../../web-docs/prototype-sale-flow.html#start-sale) steps are on the client prototype sale flow.
 
 With no signal, the visit or the sale draft stays on the phone. Booking the installation waits until sync. The server then accepts the visit and the sale under that rep.
 

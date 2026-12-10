@@ -18,7 +18,7 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - Zito clarifications · Definition of done  
 - BigQuery integration (Beck draft 0.1: daily home list and event read)
 - Sprints (`#/sprints`): folder tabs, task cards, and tag colors from `metadata.json`
-- Client prototype sale flow ([`prototype-sale-flow.html`](prototype-sale-flow.html)): frozen clickable prototype for start sale, resume sale, and the three sample offer packages. Linked from the homepage. Kept as its own page (not a hash section).
+- Client prototype sale flow ([`prototype-sale-flow.html`](prototype-sale-flow.html)): start sale and resume sale for the sale label, with the locked disposition names. Linked from the homepage and from the disposition sheet. Kept as its own page (not a hash section). The clickable prototype file is left as it was.
 - User journey ([`user-journey.html`](user-journey.html)): points at `#/requirements`, where the provisioning, rep, and manager flows now sit.
 - Seed and mobile API ([`mobile-api.html`](mobile-api.html)) and Swagger ([`api.html`](api.html), [`openapi/dtd-mobile-v1.yaml`](openapi/dtd-mobile-v1.yaml)). Field-app contract only. Provisioning stays separate. Kept as their own pages.
 - Offline snapshots ([`offline-snapshots.html`](offline-snapshots.html)): planning for what a download can hold, and what still needs a signal. Kept as its own page. The Swagger contract stays the thin M2 snapshot until the open points on that page are confirmed.

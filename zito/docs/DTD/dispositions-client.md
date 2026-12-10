@@ -6,7 +6,7 @@
 
 The 15 names below are the disposition list. The action is the category. Every name in a category does that same thing.
 
-The log of her 9 Dec note is [Client decisions](chats/client-decisions.md#2026-12-09-leeanne-the-15-names-the-two-sale-labels-and-follow-up). The lock for the build is [Client decisions](chats/client-decisions.md#2026-12-10-disposition-list-and-three-actions).
+The log of her 9 Dec note is [Client decisions](chats/client-decisions.md#2026-12-09-leeanne-the-15-names-the-two-sale-labels-and-follow-up). The lock for the build is [Client decisions](chats/client-decisions.md#2026-12-10-disposition-list-and-three-actions). The sale steps are on the [client prototype sale flow](../../../web-docs/prototype-sale-flow.html#start-sale).
 
 ## Flow
 
@@ -14,7 +14,7 @@ The rep opens a home and picks one of the 15 names.
 
 1. **Visit disposition.** The app saves that name as the visit outcome. It does not ask for a date, and it does not start a sale.
 2. **Follow-up.** The app saves Follow Up / Go Back as the visit outcome. The rep picks a date and time. That date and time is the follow-up.
-3. **Sale label.** The app starts the sale and saves Gig Sale or Mega Sale on the sale. Resume sale continues a sale that was already saved.
+3. **[Sale label](../../../web-docs/prototype-sale-flow.html#start-sale).** The app starts the sale and saves Gig Sale or Mega Sale on the sale. Resume sale continues a sale that was already saved. The steps are on that sale flow page.
 
 With no signal, the visit or the sale draft stays on the phone. When the phone syncs, the server accepts it under that rep. Booking the installation waits until that sync.
 
@@ -37,7 +37,7 @@ Mail timing stays on Beck's side. It does not change which of the three paths th
 | Talk to Spouse | Visit disposition | Visit outcome |
 | Vacant | Visit disposition | Visit outcome |
 | Not Interested | Visit disposition | Visit outcome |
-| Gig Sale | Sale label | Sale label |
-| Mega Sale | Sale label | Sale label |
+| Gig Sale | [Sale label](../../../web-docs/prototype-sale-flow.html#start-sale) | Sale label |
+| Mega Sale | [Sale label](../../../web-docs/prototype-sale-flow.html#start-sale) | Sale label |
 
 These names are no longer used: No answer, Gated home, Interested - no time agreed, Follow up, and Do not contact.
