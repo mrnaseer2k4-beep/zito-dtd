@@ -6,7 +6,7 @@ What the rep records at the door, and what stays on Beck's side.
 
 The short ownership matrix is in [Client decisions](chats/client-decisions.md#2026-12-09-beck-store-the-knock-status-on-the-dtd-side), dated 2026-12-09. Beck to Faisal, paste time 12:16 AM. This page is the working table for that note: each action, the use case, and the forward action.
 
-The ask to Leeanne, with the public link to the client tab, is in [Client decisions](chats/client-decisions.md#2026-12-09-ask-leeanne-to-lock-the-open-dispositions). Composed 2026-12-09, about 3:10 PM (Asia/Karachi). Revised about 3:19 PM the same day to add the use cases, including the follow-up rule. Not sent.
+Leeanne answered sections 1 to 3 on 9 Dec 2026, 10:22 PM. The log is [Client decisions](chats/client-decisions.md#2026-12-09-leeanne-the-15-names-the-two-sale-labels-and-follow-up). The ask composed that afternoon, and revised to add the use cases, stays unsent.
 
 ## How the words split
 
@@ -16,48 +16,50 @@ Three different things have been using similar words.
 - **Marketing outcome.** Hard no, Not home, Some interest, Converted. Beck uses these only on his side. Deprecated as visit outcomes: dropped from what the app records.
 - **Sale.** A separate event in his draft. It is not a marketing outcome and not a knock status.
 
-Leeanne's 14 names are received, not locked. The app journey still names No answer, Gated home, Interested - no time agreed, Follow up, Not interested, and Do not contact. Not interested and Do not contact are not on her 14. Do not drop them until she says so.
+Leeanne, 9 Dec 2026, 10:22 PM: the list is the 14 names plus Not Interested. Gig Sale and Mega Sale are the only sales labels. Not Hime is Not Home. Drop No answer, Gated home, Interested - no time agreed, Follow up, and Do not contact. The outcome Follow-up requires a date and time the rep picks.
 
-Beck's marketing "Not home" and Leeanne's knock name "Not Hime" are different items. The spelling of "Not Hime" is still open.
+The other 13 names are on the list and are not sales labels. Knock status or list label is still open for them. Gig Sale or Gig Sales is still open. Which stored name is the outcome Follow-up is still open. Resume sale is still open. The rest of the gaps are on the client sheet.
+
+The knock name is Not Home. Beck's marketing outcome is also called Not home. The app stores the knock name. It does not store his marketing outcome as the visit outcome.
 
 The 2026-11-27 color treatment stays as already logged: home list card tint and colored text; sale sheet names only. This page does not reopen it.
 
 Marketing maps below are the 2026-12-03 discussion. Chris's note is the later one. The others have not confirmed it. Beck's earlier map is named where it differs. Neither map is what the app stores.
 
-A 2026-12-04 reply on the same thread is in the decisions log. Beck said the mapping stays on his side. Chris said Not Interested should be a hard no, and that follow-ups should be scheduled rather than defaulted. That reply does not lock Leeanne's 14 names, the spelling of "Not Hime", or which codes require a follow-up. The table below is the working record.
+A 2026-12-04 reply on the same thread is in the decisions log. Beck said the mapping stays on his side. Chris said Not Interested should be a hard no, and that follow-ups should be scheduled rather than defaulted. Leeanne's 9 Dec note points at that thread and does not restate his marketing map. The table below is the working record.
 
 ## Action table
 
 | Action | Use case | Standing | Marketing map | Forward action |
 |---|---|---|---|---|
-| Knock status | The rep records what happened at the door. DTD stores that status as the visit outcome. | Confirmed | Beck maps a marketing outcome on his side. The app does not store his four names as the visit outcome. | Keep storing the knock status. Wait for Leeanne before locking the names. |
+| Knock status | The rep records what happened at the door. DTD stores that status as the visit outcome. | Confirmed | Beck maps a marketing outcome on his side. The app does not store his four names as the visit outcome. | Keep storing the knock status. Which of the 13 non-sale names are knock statuses is still open. |
 | Sale | The rep starts a sale. His draft keeps the sale as its own event. | Confirmed | Not a marketing outcome. Converted is his label for a sale on his side. | Keep the sale event separate from the knock status and from Converted. |
-| Resume sale | The rep continues a saved sale draft. The journey already has this action. | Pending | None. Not on Leeanne's 14. | Keep it as the same sale event, continued. Do not turn it into a knock status. |
+| Resume sale | The rep continues a saved sale draft. The journey already has this action. | Pending | None. Not on the 15. | Still open. Leeanne's 9 Dec note does not cover it. |
 | Hard no | Marketing: mail stops for 60 days, then one final offer by email if the home has an email address. The final-offer postcard has no design, so it is not sent. | Deprecated | Beck's side only. FieldOS "Not interested" is Hard no. No name on Leeanne's list was Hard no in Beck's first map. | Do not store Hard no as the visit outcome. |
-| Not home | Marketing: mail stops for 30 days. | Deprecated | Beck's side only. This is not Leeanne's "Not Hime". | Do not store marketing Not home as the visit outcome. Do not rename "Not Hime" to this. |
+| Not home | Marketing: mail stops for 30 days. | Deprecated | Beck's side only. The knock name is now also Not Home. | Do not store marketing Not home as the visit outcome. Store the knock name Not Home. |
 | Some interest | Marketing: mail stops for 30 days, and a follow-up email if the home has an email address. | Deprecated | Beck's side only. | Do not store Some interest as the visit outcome. Mail timing is separate from the rep's follow-up task. |
 | Converted | Marketing: counted as a sale, mail stops for 30 days. | Deprecated | Beck's side only. | Do not store Converted as the visit outcome. The DTD sale stays its own event. |
-| No answer | The journey leaves the home open. Ready, or Follow-up if a callback exists. | Pending | None. Not on Leeanne's 14. | Keep it in the journey until Leeanne says to drop it. |
-| Gated home | The journey leaves the home open, with an access note. | Pending | None. Not the same name as Gated Community. | Keep it in the journey until Leeanne says to drop it. |
-| Interested - no time agreed | The journey marks the home Interested, or Follow-up if a callback exists. | Pending | None. Not on Leeanne's 14. | Keep it in the journey until Leeanne says to drop it. |
-| Follow up | The journey marks the home Follow-up. | Pending | None. Not the same name as Follow Up / Go Back. | Keep it in the journey until Leeanne says to drop it. |
-| Not interested | The journey blocks a later sale. | Pending | None on her 14. Chris said to put Not Interested back, then did not repeat that after Beck's list. FieldOS "Not interested" is Hard no. | Keep it in the journey until Leeanne says to drop it. |
-| Do not contact | The journey blocks later visits and sales. | Pending | No Do Not Contact outcome exists in marketing today. Not on her 14. | Keep it in the journey until Leeanne says to drop it. |
-| Active Customer | Name received from Leeanne. Knock status, sale label, or list label is not locked. | Pending | Discussed, not locked. Chris and Beck: No outcome. | Wait for Leeanne before storing this name. |
-| Business | Name received from Leeanne. Knock status, sale label, or list label is not locked. | Pending | Discussed, not locked. Chris and Beck: No outcome. | Wait for Leeanne before storing this name. |
-| Competitor | Name received from Leeanne. Chris called it a specific reason for not accepting service. The others have not confirmed that. | Pending | Discussed, not locked. Chris: Hard no. Beck earlier: No outcome. | Wait for Leeanne before storing this name. |
-| Follow Up / Go Back | Name received from Leeanne. Knock status, sale label, or list label is not locked. | Pending | Discussed, not locked. Chris and Beck: Some interest. | Wait for Leeanne before storing this name. |
-| Gated Community | Name received from Leeanne. Chris called it a specific reason for not accepting service. The others have not confirmed that. | Pending | Discussed, not locked. Chris: Hard no. Beck earlier: no mapping yet. | Wait for Leeanne before storing this name. Do not treat it as the journey name Gated home. |
-| Gig Sales | Name received from Leeanne. Knock status, sale label, or list label is not locked. | Pending | Discussed, not locked. Chris and Beck: Converted. | Wait for Leeanne before storing this name. Do not store it as the marketing outcome Converted. |
-| Homes Passed / Workable Home | Name received from Leeanne. Knock status, sale label, or list label is not locked. | Pending | Discussed, not locked. Chris and Beck: No outcome. | Wait for Leeanne before storing this name. |
-| In Contract | Name received from Leeanne. Chris called it a specific reason for not accepting service. The others have not confirmed that. | Pending | Discussed, not locked. Chris: Hard no. Beck earlier: No outcome. | Wait for Leeanne before storing this name. |
-| Mega Sale | Name received from Leeanne. Knock status, sale label, or list label is not locked. | Pending | Discussed, not locked. Chris and Beck: Converted. | Wait for Leeanne before storing this name. Do not store it as the marketing outcome Converted. |
-| Not Hime | Name received from Leeanne, spelled this way. Knock status, sale label, or list label is not locked. | Pending | Not the same item as marketing Not home. Beck wrote Not Home and mapped that to Not home. Chris kept Not Home with Vacant under Not home. Not locked. | Confirm the spelling before storing. Do not treat it as marketing Not home. |
-| Pending | Name received from Leeanne. Knock status, sale label, or list label is not locked. | Pending | Discussed, not locked. Chris and Beck: No outcome. | Wait for Leeanne before storing this name. |
-| Price Concern | Name received from Leeanne. Chris put it with the reasons for not accepting service. The others have not confirmed that. | Pending | Discussed, not locked. Chris: Hard no. Beck earlier: Some interest. | Wait for Leeanne before storing this name. |
-| Talk to Spouse | Name received from Leeanne. Knock status, sale label, or list label is not locked. | Pending | Discussed, not locked. Chris and Beck: Some interest. | Wait for Leeanne before storing this name. |
-| Vacant | Name received from Leeanne. Knock status, sale label, or list label is not locked. | Pending | Discussed, not locked. Chris: Not home. Beck earlier: No outcome. | Wait for Leeanne before storing this name. Chris's Not home here is the marketing outcome, not the knock name. |
-| Role of the 14 names | Which of Leeanne's names are knock statuses, which are sale labels, and which are list labels. | Pending | The marketing column above is not that role. | Do not sort the 14 into those roles until Leeanne says so. |
-| Older codes | Whether today's journey names map onto her list, and whether names that drop are archived. | Pending | Not decided. | Wait for Leeanne. Do not archive the six journey names on this page until she says so. |
-| Follow-up timing | For a code that needs a follow-up, the default might be tomorrow, or a date and time the rep picks. | Pending | Mail stops on Beck's side are separate from the rep's follow-up task. | Wait for Leeanne before setting the rep's follow-up rule. |
-| Follow-up triggers | Which codes require a follow-up task for the rep. | Pending | Not decided. Do not copy the marketing mail rules into this. | Wait for Leeanne before requiring a follow-up. |
+| No answer | The journey leaves the home open. Ready, or Follow-up if a callback exists. | Dropped | None. Not on the 15. | Drop it from the journey. What the rep records instead is still open. |
+| Gated home | The journey leaves the home open, with an access note. | Dropped | None. Not the same name as Gated Community. | Drop it from the journey. Whether Gated Community keeps the access note is still open. |
+| Interested - no time agreed | The journey marks the home Interested, or Follow-up if a callback exists. | Dropped | None. Not on the 15. | Drop it from the journey. What the rep records instead is still open. |
+| Follow up | The journey marks the home Follow-up. | Dropped | None. Not the same name as Follow Up / Go Back. | Drop this journey name. Which stored name is her outcome Follow-up is still open. |
+| Not interested | She kept it on the list of 15. The journey today blocks a later sale. | Kept | Not a sales label. Chris said to put Not Interested back. FieldOS "Not interested" is Hard no. | Keep the name. Whether it still blocks a later sale is still open. Knock status or list label is still open. |
+| Do not contact | The journey blocks later visits and sales. | Dropped | No Do Not Contact outcome exists in marketing today. | Drop it from the journey. What blocks later visits is still open. |
+| Active Customer | Kept on the 15. Not a sales label. | Pending role | Discussed, not locked. Chris and Beck: No outcome. | Store the name. Knock status or list label is still open. |
+| Business | Kept on the 15. Not a sales label. | Pending role | Discussed, not locked. Chris and Beck: No outcome. | Store the name. Knock status or list label is still open. |
+| Competitor | Kept on the 15. Not a sales label. Chris called it a specific reason for not accepting service. The others have not confirmed that. | Pending role | Discussed, not locked. Chris: Hard no. Beck earlier: No outcome. | Store the name. Knock status or list label is still open. |
+| Follow Up / Go Back | Kept on the 15. Not a sales label. | Pending role | Discussed, not locked. Chris and Beck: Some interest. | Store the name. Whether this is her outcome Follow-up is still open. |
+| Gated Community | Kept on the 15. Not a sales label. Chris called it a specific reason for not accepting service. The others have not confirmed that. | Pending role | Discussed, not locked. Chris: Hard no. Beck earlier: no mapping yet. | Store the name. Do not treat it as the dropped journey name Gated home until she says the access note moves with it. |
+| Gig Sales | Sales label. She wrote Gig Sale. The name received on 3 Dec was Gig Sales. | Confirmed role, spelling open | Discussed, not locked. Chris and Beck: Converted. | Store it as a sales label. Confirm Gig Sale or Gig Sales. Do not store it as the marketing outcome Converted. |
+| Homes Passed / Workable Home | Kept on the 15. Not a sales label. | Pending role | Discussed, not locked. Chris and Beck: No outcome. | Store the name. Knock status or list label is still open. |
+| In Contract | Kept on the 15. Not a sales label. Chris called it a specific reason for not accepting service. The others have not confirmed that. | Pending role | Discussed, not locked. Chris: Hard no. Beck earlier: No outcome. | Store the name. Knock status or list label is still open. |
+| Mega Sale | Sales label. | Confirmed | Discussed, not locked. Chris and Beck: Converted. | Store it as a sales label. Do not store it as the marketing outcome Converted. |
+| Not Home | Kept. Not Hime is Not Home. | Confirmed spelling | Beck's marketing outcome uses the same words and stays on his side. | Store the knock name as Not Home. Do not store his marketing outcome as the visit outcome. |
+| Pending | Kept on the 15. Not a sales label. | Pending role | Discussed, not locked. Chris and Beck: No outcome. | Store the name. Knock status or list label is still open. |
+| Price Concern | Kept on the 15. Not a sales label. Chris put it with the reasons for not accepting service. The others have not confirmed that. | Pending role | Discussed, not locked. Chris: Hard no. Beck earlier: Some interest. | Store the name. Knock status or list label is still open. |
+| Talk to Spouse | Kept on the 15. Not a sales label. | Pending role | Discussed, not locked. Chris and Beck: Some interest. | Store the name. Knock status or list label is still open. |
+| Vacant | Kept on the 15. Not a sales label. | Pending role | Discussed, not locked. Chris: Not home. Beck earlier: No outcome. | Store the name. Knock status or list label is still open. Chris's Not home here is the marketing outcome. |
+| Role of the 15 names | Gig Sale and Mega Sale are the only sales labels. The other 13 are kept and are not sales labels. | Partial | The marketing column above is not that role. | Knock status or list label is still open for the 13. |
+| Older codes | She dropped five journey names. She did not say whether a stored visit keeps the old name. | Partial | Not decided. | Drop those five from the journey. Archive of past visits is still open. |
+| Follow-up timing | The outcome Follow-up uses a date and time the rep picks. | Confirmed | Mail stops on Beck's side are separate from the rep's follow-up task. | Use a date and time the rep picks. No next-day default in her note. |
+| Follow-up triggers | The outcome Follow-up requires the rep to set a follow-up. | Partial | Chris said the Some interest category should get the follow-up schedule. She did not name which of the 15 that is. | Require a follow-up on the outcome Follow-up. Which stored name that is, and whether any other name requires one, stay open. |

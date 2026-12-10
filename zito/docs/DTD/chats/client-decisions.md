@@ -4,6 +4,45 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-09 — Leeanne: the 15 names, the two sale labels, and follow-up
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the disposition sheet, sections 1 to 3. The paste shows 10:22 PM. Read the morning of 10 Dec. To Faisal, with Noman and Uzair on copy.
+
+**Leeanne (leeanne.bertrand):**
+
+The 14 names in section 1, plus Not Interested, should be kept on the list. Of those 15, Gig Sale and Mega Sale are the only sales labels. Not Hime should be Not Home.
+
+On the names already in the journey, all should be dropped except Not Interested, which stays as in the first point.
+
+On follow-up, the outcome Follow-up requires the rep to set a follow-up. The follow-up is a date and time the representative picks.
+
+She said most of this was addressed by Chris in a thread 6 days earlier, and asked to be told if something else is still pending. Six days before this paste is the outcome-codes thread of 3 Dec, including Chris’s notes on 3 and 4 Dec.
+
+**Decision / impact:** This answers sections 1, 2, and 3 of the client sheet.
+
+- The list is 15 names: the 14 received on 3 Dec, plus Not Interested.
+- Gig Sale and Mega Sale are the only sales labels. She wrote Gig Sale. The name received on 3 Dec was Gig Sales.
+- Not Hime is stored as Not Home. Beck’s marketing outcome is also called Not home. The app stores the knock name. It does not store his marketing outcome as the visit outcome.
+- Dropped from the journey: No answer, Gated home, Interested - no time agreed, Follow up, and Do not contact.
+- Not Interested stays.
+- The outcome she calls Follow-up requires the rep to pick a date and time. She did not set a next-day default.
+- She pointed at Chris’s earlier thread and did not restate his marketing map. That map stays as logged on 3 and 4 Dec. This paste does not lock it.
+
+**Still open:**
+
+1. The other 13 names are on the list and are not sales labels. She did not say they are knock statuses recorded at the door, and she did not name a list label.
+2. Gig Sale or Gig Sales.
+3. Which stored name is the outcome Follow-up. Follow Up / Go Back stays on the 15. The journey name Follow up is dropped.
+4. She required a follow-up on that one outcome only. Chris’s 4 Dec note said the Some interest category should get the follow-up schedule. She did not say which of the 15 that covers.
+5. She did not name what the rep records in place of No answer, Gated home, or Interested - no time agreed. Gated Community stays, and she did not say it keeps the access note from Gated home.
+6. Do not contact is dropped. She did not say what blocks later visits. Not Interested stays, and she did not say it still blocks a later sale.
+7. She said drop the journey names. She did not say whether a visit already stored under a dropped name keeps that name.
+8. Resume sale, section 5, is not in this note.
+
+**Status:** Logged 2026-12-10. Sections 1, 2, and the follow-up date-and-time rule are in. The eight gaps above are still open. She asked to be told what is still pending.
+
+---
+
 ## 2026-12-09 — Ask Leeanne to lock the open dispositions
 
 **Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the outcome-codes thread below (2026-12-03) and Beck’s knock-status note the same day. Composed about 3:10 PM. Revised about 3:19 PM the same day to add the use cases, including the follow-up rule. Not sent.
@@ -66,7 +105,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **Decision / impact:** Not decided. Beck’s knock-status split stays as logged. This asks Leeanne to lock the open rows on the client page: the 14 names, the six journey names, follow-up, older-name archive, and resume sale. The revision states the use case for each of those, including how a callback moves an open visit onto Follow-up, and that the rep’s follow-up is separate from Beck’s mail timing.
 
-**Status:** Composed 2026-12-09. Revised the same day. Not sent.
+**Status:** Composed 2026-12-09. Revised the same day. Not sent. Leeanne replied on the sheet the same night. See the entry above.
 
 ---
 
@@ -137,7 +176,7 @@ The open questions for Leeanne are on the [Dispositions](../dispositions.md) pag
 
 **Decision / impact:** Ownership is split. The visit outcome stored in DTD is the rep knock status. Beck maps Hard no, Not home, Some interest, and Converted on his side, and those four are not stored as the visit outcome. A sale stays its own event. Leeanne's 14 names stay received, not locked. The 2026-11-27 color treatment is unchanged.
 
-**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne's list is not locked. The ask to lock the open rows, with the client page link, is the entry above. Not sent.
+**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne answered the list the same night. See the entry above. The gaps in that entry stay open.
 
 ---
 
@@ -462,7 +501,7 @@ Those replies are logged. They do not lock Leeanne's 14 names, the spelling of "
 
 The tables above are the marketing-side mapping discussed on 2026-12-03. The app does not store those marketing outcomes as the visit outcome.
 
-**Status:** Logged 2026-12-03. Not locked. Leeanne's 14 names are received, not locked. No reply sent to Chris's mapping yet. Updated 2026-12-09: Beck split ownership. DTD stores the rep knock status. He maps Hard no, Not home, Some interest, and Converted on his side. Those four are not the visit outcome. The ask to lock the open rows is the 2026-12-09 entry above. Not sent.
+**Status:** Logged 2026-12-03. Updated 2026-12-09: Beck split ownership. Updated 2026-12-10: Leeanne kept 15 names, named Gig Sale and Mega Sale as the only sales labels, changed Not Hime to Not Home, dropped five journey names, and set the Follow-up outcome to a date and time the rep picks. See that entry. The gaps listed there stay open. Chris's marketing map is not restated in her paste.
 
 ---
 
@@ -488,7 +527,7 @@ About six days before Chris’s 8 Dec reply.
 
 **File:** `beck/2026-12-02-dtd-data-exchange-draft-v0.1.md` (draft for discussion, not the final contract).
 
-**What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Updated 2026-12-09: DTD stores the rep knock status, and Beck maps the marketing outcomes on his side. Leeanne's 14 names are received, not locked. Still open: how the list is delivered, the form of the read, and `territory_code` values. See the 2026-12-09 knock-status entry.
+**What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Updated 2026-12-09: DTD stores the rep knock status, and Beck maps the marketing outcomes on his side. Leeanne answered the names on 9 Dec at 10:22 PM. See that entry. Still open: how the list is delivered, the form of the read, and `territory_code` values. See the 2026-12-09 knock-status entry.
 
 **Thread after that message (2026-12-03, residential-customer-app-review):**
 
