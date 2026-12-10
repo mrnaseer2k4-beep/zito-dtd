@@ -6,7 +6,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ## 2026-12-10 — Open questions on the assignment date, the home list, packages, and dispositions
 
-**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Rewritten about 4:46 PM. Not sent.
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Rewritten about 4:47 PM. Not sent.
 
 **To:** Leeanne  
 **From:** Faisal / CodesOrbit  
@@ -17,31 +17,31 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 > Hi @leeanne.bertrand,
 >
-> Please confirm five points that are still open beside the disposition list.
+> Five points are still open beside the disposition list. Please confirm each one.
 >
 > 1. Assignment date
 >
-> A manager connects a rep to a territory in the app. The date on that screen is the day the connection starts. Today means the rep holds the territory now. A future date means the rep holds it from that day.
+> A manager connects a rep to a territory in the app. The date on the screen is the day that connection starts. A date of today means the rep holds the territory now. A future date means the rep holds it from that day.
 >
-> The screen shows a start date only. We believe that is right. The connection stays until a manager removes it.
+> The screen has a start date and no end date. We believe that is the right rule. The connection stays until a manager removes it.
 >
-> Beck does not assign territories. His 2 Dec draft reads each assignment back with a start and an end, effective_from and effective_to. While the connection is still in place, the end on our screen is empty. Will Beck fill in an end date on his side, or can that end stay empty until a manager removes the rep?
+> Beck does not assign territories. His 2 Dec draft reads each assignment back with a start and an end, effective_from and effective_to. While the rep is still connected, our end date is empty. Will Beck fill in an end date on his side, or can the end stay empty until a manager removes the rep?
 >
-> The daily home list has a separate expiry, valid_until. Beck sets that when he publishes the list. It is not the assignment date.
+> The daily home list has its own expiry, valid_until. Beck sets that when he publishes the list. That expiry is separate from the assignment.
 >
 > 2. Rep home list
 >
-> Every assigned rep sees every home in the territory, including homes another rep has already dispositioned.
+> Every assigned rep sees every home in the territory, including a home another rep has already dispositioned.
 >
-> Beck's 2 Dec draft is not signed. It says he publishes one full home list per day, before the reps start. A home that is not on that day's list is not visited. The list leaves out current customers, homes with an open order, and homes that refused recently. Please confirm this rule.
+> Beck's 2 Dec draft is not signed. He publishes one full home list per day, before the reps start. A home that is missing from that day's list is not visited. The list leaves out current customers, homes with an open order, and homes that refused recently. Please confirm this rule.
 >
-> We suggest the same list also include homes whose follow-up is due today, together with the other homes to visit today. The rep works that published list. Open sale drafts sit in their own section at the top.
+> Our suggestion: that same list also includes homes whose follow-up is due today, along with the other homes to visit today. The rep works the published list. Open sale drafts sit in their own section at the top.
 >
-> Please also say how the phone learns that today's list is ready. Beck can send a notice, for example a webhook, or the app can pull. Our suggestion is a pull. The app is mobile first, and a rep's time zone can differ from the server and from other reps. The app pulls the list when it is available, from an API endpoint that takes the rep's time zone.
+> How does the phone learn that today's list is ready? Beck can send a notice, such as a webhook, or the app can pull. We suggest a pull. This is a mobile app, and a rep's time zone can differ from the server and from other reps. The app pulls the list when it is available, through an API endpoint that takes the rep's time zone.
 >
 > 3. Offer packages and the disposition list
 >
-> In a later milestone, offer packages are created on the admin panel. The manager does not create them. In that same later work, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed. Please confirm both.
+> In a later milestone, the admin panel creates offer packages. A manager does not create them. In that same later work, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed. Please confirm both.
 >
 > 4. What these names mean at the door
 >
@@ -60,7 +60,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, whether an empty end stays empty until a manager removes the rep, that Beck's daily list includes today's follow-up homes with the other homes to visit, how that list reaches the phone, who creates offer packages, the optional field meaning of eight disposition names, and whether Pending is a choice the rep makes or the status a home already has. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
 
-**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Rewritten about 4:46 PM the same day. Five points. The assignment screen has a start date only. The daily list is a pull that takes the rep's time zone. The names are two lines, visit outcomes and sale outcome. The name meanings are optional. Pending is a choice of two meanings. Not sent.
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Rewritten about 4:47 PM the same day. Five points. The assignment screen has a start date only. The daily list is a pull that takes the rep's time zone. The names are two lines, visit outcomes and sale outcome. The name meanings are optional. Pending is a choice of two meanings. Not sent.
 
 ---
 
