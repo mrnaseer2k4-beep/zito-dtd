@@ -7,9 +7,10 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 ## Included
 
 - Mapbox vs Google Maps (homepage decision + page with Client facing / R&D tabs)
-- Admin provisioning & territory assignment ask  
+- Locked user requirements (`#/requirements`): user provisioning, sales rep use cases, and manager use cases. Source: [`../zito/docs/DTD/locked-requirements.md`](../zito/docs/DTD/locked-requirements.md).
+- Admin provisioning & territory assignment ask (earlier). The locked flow is `#/requirements`.
 - Client decisions / chat log
-- Dispositions (`#/dispositions`): two folder tabs. Client facing is the sheet for Leeanne to mark. R&D and decisions is the working record (standing, marketing notes, and the forward action). Sources: [`../zito/docs/DTD/dispositions-client.md`](../zito/docs/DTD/dispositions-client.md) and [`../zito/docs/DTD/dispositions.md`](../zito/docs/DTD/dispositions.md). The short ownership matrix stays in the 2026-12-09 decisions entry.  
+- Dispositions (`#/dispositions`): two folder tabs. Client facing is the locked list of 15 names and the three actions. R&D and decisions keeps the earlier working record. Sources: [`../zito/docs/DTD/dispositions-client.md`](../zito/docs/DTD/dispositions-client.md) and [`../zito/docs/DTD/dispositions.md`](../zito/docs/DTD/dispositions.md).  
 - Architecture & data ownership  
 - Glossary · Environments · Stakeholders  
 - RAID (log + overview)  
@@ -18,7 +19,7 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - BigQuery integration (Beck draft 0.1: daily home list and event read)
 - Sprints (`#/sprints`): folder tabs, task cards, and tag colors from `metadata.json`
 - Client prototype sale flow ([`prototype-sale-flow.html`](prototype-sale-flow.html)): frozen clickable prototype for start sale, resume sale, and the three sample offer packages. Linked from the homepage. Kept as its own page (not a hash section).
-- User journey ([`user-journey.html`](user-journey.html)): Manager and Reps folder tabs. Each tab has the actions, a journey flowchart, a use-case diagram, and a sequence diagram of the main path. Linked from the homepage. Kept as its own page.
+- User journey ([`user-journey.html`](user-journey.html)): points at `#/requirements`, where the provisioning, rep, and manager flows now sit.
 - Seed and mobile API ([`mobile-api.html`](mobile-api.html)) and Swagger ([`api.html`](api.html), [`openapi/dtd-mobile-v1.yaml`](openapi/dtd-mobile-v1.yaml)). Field-app contract only. Provisioning stays separate. Kept as their own pages.
 - Offline snapshots ([`offline-snapshots.html`](offline-snapshots.html)): planning for what a download can hold, and what still needs a signal. Kept as its own page. The Swagger contract stays the thin M2 snapshot until the open points on that page are confirmed.
 - R&D source for that plan: [`../zito/docs/DTD/rnd/offline-snapshots.md`](../zito/docs/DTD/rnd/offline-snapshots.md), published in the pack at `#/snapshot-rnd`.

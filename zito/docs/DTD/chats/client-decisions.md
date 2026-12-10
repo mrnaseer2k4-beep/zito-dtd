@@ -4,6 +4,54 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-10 — Disposition list and the three actions
+
+**Thread:** residential-customer-app-review. Leeanne’s 9 Dec note, logged above, named the 15. This entry locks the action for the build. 10 Dec 2026 (Asia/Karachi).
+
+**Decision / impact:** The client sheet is the disposition list. The action is the category. Every name in a category does that same thing.
+
+- Visit disposition: Active Customer, Business, Competitor, Gated Community, Homes Passed / Workable Home, In Contract, Not Home, Pending, Price Concern, Talk to Spouse, Vacant, Not Interested. The app saves the name as the visit outcome. No date. No sale.
+- Follow-up: Follow Up / Go Back. The app saves that name as the visit outcome. The rep picks the date and time.
+- Sale label: Gig Sale and Mega Sale. The app starts the sale and saves that label on the sale. Resume sale continues a sale already saved.
+- No longer used: No answer, Gated home, Interested - no time agreed, Follow up, Do not contact.
+
+The sheet is [Dispositions](../dispositions-client.md).
+
+**Status:** Locked 2026-12-10.
+
+---
+
+## 2026-12-09 — Jim: Keycloak for manager and rep sign-in
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. The paste shows 11:41 PM. Read 10 Dec. To Faisal, Fahad, and Leeanne. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/8fbdjmh8n3fzfe8bx36bmhdxir).
+
+**Jim (james.rigas):**
+
+With respect to access security, the direction is a centralized identity and authentication architecture using Keycloak for SSO and MFA, with OIDC for applications such as the DTD app.
+
+Managers and reps authenticate through the same process. Their roles, contractor affiliations, and application permissions are managed within the DTD app. They should not need a ZiP account solely to sign in.
+
+DTD contractors are not expected to use a VPN or to have direct access to the internal network. The application communicates over HTTPS. The backend and ZiP remain private.
+
+Implementation details, a Keycloak test environment, and any interim arrangement are coordinated with Chad. The aim is to avoid building a sign-in that would later be replaced.
+
+He asked whether this is sufficient direction to move forward.
+
+**Decision / impact:** This is the sign-in for managers and reps.
+
+- Same sign-in for both roles: Keycloak, with SSO and MFA, and OIDC for the DTD app.
+- The DTD app holds the role, the contractor affiliation, and the permissions.
+- A ZiP account is not required for that sign-in.
+- No VPN and no direct internal network for these users. The app uses HTTPS. The backend and ZiP stay private.
+- The test environment and any interim arrangement are with Chad. Do not build a separate sign-in that would be replaced.
+- Creating territories and homes stays on the admin panel, with Chris and Nick. A manager connects reps to territories and homes that already exist.
+
+The locked page is [Locked user requirements](../locked-requirements.md).
+
+**Status:** Logged 2026-12-10. This is the direction for manager and rep sign-in. The composed question on how Chris and Nick sign in to the dashboard stays unsent. His note says not to build a sign-in that would be replaced, and to coordinate that dashboard with Chad.
+
+---
+
 ## 2026-12-09 — Leeanne: the 15 names, the two sale labels, and follow-up
 
 **Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the disposition sheet, sections 1 to 3. The paste shows 10:22 PM. Read the morning of 10 Dec. To Faisal, with Noman and Uzair on copy.
@@ -39,7 +87,7 @@ She said most of this was addressed by Chris in a thread 6 days earlier, and ask
 7. She said drop the journey names. She did not say whether a visit already stored under a dropped name keeps that name.
 8. Resume sale, section 5, is not in this note.
 
-**Status:** Logged 2026-12-10. Sections 1, 2, and the follow-up date-and-time rule are in. The eight gaps above are still open. She asked to be told what is still pending.
+**Status:** Logged 2026-12-10. Sections 1, 2, and the follow-up date-and-time rule are in. The client sheet was locked for the build the same day. See the 10 Dec entry.
 
 ---
 
@@ -129,7 +177,7 @@ Leeanne’s 4 Dec note said the admins are Nick and Chris, that a ZiP user is cr
 
 **Decision / impact:** Not decided. Jim’s rule on who edits a territory stays as logged. This only asks how Chris and Nick sign in, and how the dashboard loads the rep and manager lists.
 
-**Status:** Composed 2026-12-09. Not sent.
+**Status:** Composed 2026-12-09. Not sent. Jim’s 9 Dec 11:41 PM note sets Keycloak for managers and reps, and says not to build a sign-in that would be replaced. See that entry. The dashboard details stay with Chad.
 
 ---
 
@@ -159,7 +207,7 @@ He asked whether this adequately resolves item 3.
 
 **Disposition matrix**
 
-The open questions for Leeanne are on the [Dispositions](../dispositions.md) page, Client facing tab. The working record is the R&D and decisions tab on that same page.
+The locked list is the [Dispositions](../dispositions-client.md) page. The R&D tab on that page is the earlier working record.
 
 | Group | Point |
 |---|---|
@@ -176,7 +224,7 @@ The open questions for Leeanne are on the [Dispositions](../dispositions.md) pag
 
 **Decision / impact:** Ownership is split. The visit outcome stored in DTD is the rep knock status. Beck maps Hard no, Not home, Some interest, and Converted on his side, and those four are not stored as the visit outcome. A sale stays its own event. Leeanne's 14 names stay received, not locked. The 2026-11-27 color treatment is unchanged.
 
-**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne answered the list the same night. See the entry above. The gaps in that entry stay open.
+**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne answered the list the same night. The client sheet was locked for the build on 10 Dec. See that entry.
 
 ---
 
@@ -467,7 +515,7 @@ A color-coding and follow-up setup was offered for her review. The color table a
 | Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, Pending, Vacant | No outcome |
 | Gated Community | New. No mapping yet |
 
-Beck wrote **Not Home**. Leeanne's list said **Not Hime**. Updated 2026-12-09: those are not the same item. Beck's marketing "Not home" is used only on his side. Leeanne's knock name "Not Hime" is still open, including the spelling, before it is stored.
+Beck wrote **Not Home**. Leeanne's list said **Not Hime**. Updated 2026-12-09: those are not the same item. Beck's marketing "Not home" is used only on his side. The knock name on the locked list is Not Home. See the 10 Dec entry.
 
 **Chris, after that list (latest, not confirmed by the others):**
 
@@ -536,7 +584,7 @@ About six days before Chris’s 8 Dec reply.
 
 This check is Beck's work. DTD still does not build the BigQuery-to-ZiP reconciliation. The app does need to carry the ZiP order number on each sale so his daily compare can run.
 
-**Status:** Draft received. Comments on v0.1 not sent yet. RAID **D-01** stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build. Updated 2026-12-09: visit outcome ownership is split (DTD knock status, Beck marketing outcomes). Leeanne's 14 names are not locked.
+**Status:** Draft received. Comments on v0.1 not sent yet. RAID **D-01** stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build. Updated 2026-12-09: visit outcome ownership is split (DTD knock status, Beck marketing outcomes). The disposition list was locked for the build on 10 Dec. See that entry.
 
 ---
 

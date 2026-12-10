@@ -1,6 +1,6 @@
 # Dispositions
 
-R&D and decisions. The sheet for Leeanne to mark is [Dispositions — please decide](dispositions-client.md).
+R&D and decisions. The locked list is [Dispositions](dispositions-client.md), dated 2026-12-10.
 
 What the rep records at the door, and what stays on Beck's side.
 
@@ -18,7 +18,7 @@ Three different things have been using similar words.
 
 Leeanne, 9 Dec 2026, 10:22 PM: the list is the 14 names plus Not Interested. Gig Sale and Mega Sale are the only sales labels. Not Hime is Not Home. Drop No answer, Gated home, Interested - no time agreed, Follow up, and Do not contact. The outcome Follow-up requires a date and time the rep picks.
 
-The other 13 names are on the list and are not sales labels. Knock status or list label is still open for them. Gig Sale or Gig Sales is still open. Which stored name is the outcome Follow-up is still open. Resume sale is still open. The rest of the gaps are on the client sheet.
+The client sheet locked the three actions on 10 Dec 2026. This tab keeps the discussion that led there. Build from the client sheet.
 
 The knock name is Not Home. Beck's marketing outcome is also called Not home. The app stores the knock name. It does not store his marketing outcome as the visit outcome.
 
