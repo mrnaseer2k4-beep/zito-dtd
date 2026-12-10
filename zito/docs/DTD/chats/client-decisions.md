@@ -4,6 +4,42 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-10 — Ask Leeanne to confirm the final dispositions and the sale flow
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 2:13 PM. Not sent.
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 10 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Message:**
+
+> Hi @leeanne.bertrand,
+>
+> I have composed the final dispositions for you to lock in. Please go through these two links and confirm the disposition list and the sale flow.
+>
+> Disposition list:
+>
+> [https://mrnaseer2k4-beep.github.io/zito-dtd/#/dispositions](https://mrnaseer2k4-beep.github.io/zito-dtd/#/dispositions)
+>
+> Sale flow:
+>
+> [https://mrnaseer2k4-beep.github.io/zito-dtd/prototype-sale-flow.html](https://mrnaseer2k4-beep.github.io/zito-dtd/prototype-sale-flow.html)
+>
+> The list is the 15 names from your 9 Dec note. Twelve are visit dispositions. Follow Up / Go Back asks the rep for a date and time. Gig Sale and Mega Sale are the only sale labels, and those start the sale on the sale flow page.
+>
+> If these match what you locked, we will build to them.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** Not decided. This asks Leeanne to confirm the composed list and the sale flow. The 10 Dec lock for the build stays as logged until she replies.
+
+**Status:** Composed 2026-12-10, about 2:13 PM (Asia/Karachi). Not sent.
+
+---
+
 ## 2026-12-10 — Disposition list and the three actions
 
 **Thread:** residential-customer-app-review. Leeanne’s 9 Dec note, logged above, named the 15. This entry locks the action for the build. 10 Dec 2026 (Asia/Karachi).
@@ -17,7 +53,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 The sheet is [Dispositions](../dispositions-client.md).
 
-**Status:** Locked 2026-12-10.
+**Status:** Locked 2026-12-10. The note asking Leeanne to confirm these pages is the [10 Dec confirm note](client-decisions.md#2026-12-10-ask-leeanne-to-confirm-the-final-dispositions-and-the-sale-flow). That note is not sent.
 
 ---
 
