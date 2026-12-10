@@ -4,6 +4,80 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-10 — Open questions on the assignment date, the home list, packages, and dispositions
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Not sent.
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 10 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Message:**
+
+> Hi @leeanne.bertrand,
+>
+> Six points are still open beside the disposition list. Please confirm each one.
+>
+> 1. Assignment date
+>
+> The manager connects a rep to a territory in the app. The date on that screen is the day the connection starts. Today means the rep holds the territory now. A future date means the rep holds it from that day. The screen has no end date. The connection stays until a manager removes it.
+>
+> Beck does not set this date, and he does not assign territories. His draft of 2 Dec names both a start and an end on the assignment event he reads back, effective_from and effective_to. Please confirm that the end can be empty when the connection has no end date.
+>
+> His daily home list has its own expiry, valid_until. He sets that when he publishes the list. That date is separate from the assignment.
+>
+> 2. Rep home list
+>
+> Every assigned rep sees every home in the territory, including homes another rep has already dispositioned.
+>
+> Beck's draft of 2 Dec says he publishes one full home list per day, before the reps start. A home that is not on that day's list is not visited. The list leaves out current customers, homes with an open order, and homes that refused recently. That draft is not signed. Please confirm this rule.
+>
+> For the screen, our suggestion is this. Past follow-ups and open sale drafts sit in their own section at the top. Under that, the list is today's homes plus the following days, through a one-week window. A follow-up stays in the top section even when that home is not on today's published list. The rest of the territory's homes stay available.
+>
+> 3. Offer packages and the disposition list
+>
+> Offer packages are created on the admin panel in a later milestone. The manager does not create them. In that same later work, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed. Please confirm both.
+>
+> 4. What these names mean at the door
+>
+> The app action is already composed. These names are visit outcomes, except Gig Sale and Mega Sale, which start a sale. Please say what the rep has found at the door for each name.
+>
+> Active Customer
+>
+> Business
+>
+> Competitor
+>
+> Homes Passed / Workable Home
+>
+> In Contract
+>
+> Pending
+>
+> Gig Sale
+>
+> Mega Sale
+>
+> What is different about a Gig Sale and a Mega Sale once the sale starts?
+>
+> 5. Pending
+>
+> Pending is a visit outcome the rep chooses on purpose. A home with no visit yet has no disposition. Please confirm that.
+>
+> 6. Email when a disposition is saved
+>
+> Saving a disposition does not send an email from DTD. Marketing email stays with Beck. A reminder for the rep's own follow-up, and the notice to the other manager when a territory is reassigned, stay on the notification discussion already open. Please confirm.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, the rep home list against Beck's unsigned daily list, who creates offer packages, the field meaning of eight disposition names, Pending as an explicit visit outcome, and that saving a disposition sends no email from DTD. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
+
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Not sent.
+
+---
+
 ## 2026-12-10 — Ask Leeanne to confirm the final dispositions and the sale flow
 
 **Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 2:13 PM. Not sent.
