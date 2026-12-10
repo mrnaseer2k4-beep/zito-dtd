@@ -6,7 +6,7 @@
 
 The 15 names below are the disposition list. The action is the category. Every name in a category does that same thing.
 
-The log of her 9 Dec note is [Client decisions](chats/client-decisions.md#2026-12-09-leeanne-the-15-names-the-two-sale-labels-and-follow-up). The lock for the build is [Client decisions](chats/client-decisions.md#2026-12-10-disposition-list-and-three-actions). The sale steps are on the [client prototype sale flow](../../../web-docs/prototype-sale-flow.html#start-sale).
+The log of her 9 Dec note is [Client decisions](chats/client-decisions.md#2026-12-09-leeanne-the-15-names-the-two-sale-labels-and-follow-up). The lock for the build is [Client decisions](chats/client-decisions.md#2026-12-10-disposition-list-and-three-actions). Her 10 Dec meanings for eight of the names are [Client decisions](chats/client-decisions.md#2026-12-10-leeanne-packages-confirmed-and-what-the-eight-names-mean). The sale steps are on the [client prototype sale flow](../../../web-docs/prototype-sale-flow.html#start-sale).
 
 ## Flow
 
@@ -22,22 +22,22 @@ Mail timing stays on Beck's side. It does not change which of the three paths th
 
 ## The 15 names
 
-| Name | Category | Outcome |
-|---|---|---|
-| Active Customer | Visit disposition | Visit outcome |
-| Business | Visit disposition | Visit outcome |
-| Competitor | Visit disposition | Visit outcome |
-| Follow Up / Go Back | Follow-up | Visit outcome. The rep picks the date and time. |
-| Gated Community | Visit disposition | Visit outcome |
-| Homes Passed / Workable Home | Visit disposition | Visit outcome |
-| In Contract | Visit disposition | Visit outcome |
-| Not Home | Visit disposition | Visit outcome |
-| Pending | Visit disposition | Visit outcome |
-| Price Concern | Visit disposition | Visit outcome |
-| Talk to Spouse | Visit disposition | Visit outcome |
-| Vacant | Visit disposition | Visit outcome |
-| Not Interested | Visit disposition | Visit outcome |
-| Gig Sale | [Sale label](../../../web-docs/prototype-sale-flow.html#start-sale) | Sale label |
-| Mega Sale | [Sale label](../../../web-docs/prototype-sale-flow.html#start-sale) | Sale label |
+| Name | Category | Outcome | What the rep has found |
+|---|---|---|---|
+| Active Customer | Visit disposition | Visit outcome | Is an Active Customer |
+| Business | Visit disposition | Visit outcome | Is a Business |
+| Competitor | Visit disposition | Visit outcome | Has Competitor Service |
+| Follow Up / Go Back | Follow-up | Visit outcome. The rep picks the date and time. | |
+| Gated Community | Visit disposition | Visit outcome | |
+| Homes Passed / Workable Home | Visit disposition | Visit outcome | Is a Home Passed/Workable Home |
+| In Contract | Visit disposition | Visit outcome | Is in a Contract with another provider |
+| Not Home | Visit disposition | Visit outcome | |
+| Pending | Visit disposition | Visit outcome | Is Pending Sale/Service |
+| Price Concern | Visit disposition | Visit outcome | |
+| Talk to Spouse | Visit disposition | Visit outcome | |
+| Vacant | Visit disposition | Visit outcome | |
+| Not Interested | Visit disposition | Visit outcome | |
+| Gig Sale | [Sale label](../../../web-docs/prototype-sale-flow.html#start-sale) | Sale label | Gig Speed Internet |
+| Mega Sale | [Sale label](../../../web-docs/prototype-sale-flow.html#start-sale) | Sale label | Mega Speed Internet |
 
 These names are no longer used: No answer, Gated home, Interested - no time agreed, Follow up, and Do not contact.

@@ -4,6 +4,126 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-10 — Leeanne: packages confirmed, and what the eight names mean
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. To Faisal. On the five open points. The paste is about 11:38 PM. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/bcxucqyqq7g3pb9ghnjibkkoew).
+
+**Leeanne (leeanne.bertrand):**
+
+1. End date on the assignment: Beck responded.
+2. Rep home list: Beck responded.
+3. Confirmed on both.
+4. Visit outcomes: Is an Active Customer, Is a Business, Has Competitor Service, Is a Home Passed/Workable Home, Is in a Contract with another provider, Is Pending Sale/Service. Sale outcomes are for Gig Speed Internet (Gig Sale) and Mega Speed Internet (Mega Sale). Pending is a visit outcome.
+5. Pending is a visit outcome.
+
+**Decision / impact:** This closes the five points in the open-questions note.
+
+- Points 1 and 2 stand as Beck answered them the same night. The assignment end stays empty until a manager removes the rep. The daily list is the one he publishes, and the phones read it from the DTD server. She did not add a separate rule that homes with a follow-up due today must be on that list.
+- Point 3 confirms both later-milestone rules. The admin panel creates offer packages. A manager does not create them. An admin can add or retire disposition names. Until then, the app uses the 15 names already composed.
+- Point 4 gives the field meaning of the eight names. The action stays as already composed.
+- Point 5, with the line in point 4, makes Pending a visit outcome the rep records. It means the home is pending sale or service. It is not the status a home has before a visit.
+
+| Name | What the rep has found |
+|---|---|
+| Active Customer | Is an Active Customer |
+| Business | Is a Business |
+| Competitor | Has Competitor Service |
+| Homes Passed / Workable Home | Is a Home Passed/Workable Home |
+| In Contract | Is in a Contract with another provider |
+| Pending | Is Pending Sale/Service. A visit outcome. |
+| Gig Sale | Gig Speed Internet |
+| Mega Sale | Mega Speed Internet |
+
+The sheet is [Dispositions](../dispositions-client.md).
+
+**Status:** Logged 2026-12-10. The five points are answered. The draft note stays unsent.
+
+---
+
+## 2026-12-10 — Beck: empty assignment end, and a daily list with a manifest
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. To Faisal. The paste is about 10:03 PM. Read about 11:03 PM the same night. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/usu65u7893rwmnox966rfy4o5c).
+
+**Beck:**
+
+He can answer the two points that are on his side.
+
+The end date of an assignment can stay empty. The app sends the assignment and he only reads it, so `effective_to` is filled when a manager removes the rep.
+
+Pull works for the home list. He will publish one list per day for all reps, before the reps start, together with a small manifest: list date, row count, and `valid_until`. The manifest is written last, so when it is there the list is complete. The DTD server reads the list from there. The phones get it from the DTD server, so the rep's time zone stays on the app side.
+
+**Decision / impact:** This answers the two Beck points in the open-questions note the same day.
+
+- The assignment screen keeps a start date and no end date. `effective_to` stays empty while the rep is connected. It is filled when a manager removes the rep. The app sends that assignment. Beck reads it.
+- The home list is one list per day for all reps, published before the reps start. A manifest carries the list date, the row count, and `valid_until`. The manifest is written last. Its presence means the list is complete.
+- The DTD server reads that published list. Each phone reads the list from the DTD server. The rep's time zone stays in the app. He did not ask for a webhook.
+
+Leeanne answered the remaining points the same night. See the entry above. The note itself is still unsent.
+
+**Status:** Logged 2026-12-10. The empty end date and the pull of the daily list are in.
+
+---
+
+## 2026-12-10 — Open questions on the assignment date, the home list, packages, and dispositions
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Rewritten about 4:47 PM. Not sent.
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 10 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Message:**
+
+> Hi @leeanne.bertrand,
+>
+> Five points are still open beside the disposition list. Please confirm each one.
+>
+> 1. Assignment date
+>
+> A manager connects a rep to a territory in the app. The date on the screen is the day that connection starts. A date of today means the rep holds the territory now. A future date means the rep holds it from that day.
+>
+> The screen has a start date and no end date. We believe that is the right rule. The connection stays until a manager removes it.
+>
+> Beck does not assign territories. His 2 Dec draft reads each assignment back with a start and an end, effective_from and effective_to. While the rep is still connected, our end date is empty. Will Beck fill in an end date on his side, or can the end stay empty until a manager removes the rep?
+>
+> The daily home list has its own expiry, valid_until. Beck sets that when he publishes the list. That expiry is separate from the assignment.
+>
+> 2. Rep home list
+>
+> Every assigned rep sees every home in the territory, including a home another rep has already dispositioned.
+>
+> Beck's 2 Dec draft is not signed. He publishes one full home list per day, before the reps start. A home that is missing from that day's list is not visited. The list leaves out current customers, homes with an open order, and homes that refused recently. Please confirm this rule.
+>
+> Our suggestion: that same list also includes homes whose follow-up is due today, along with the other homes to visit today. The rep works the published list. Open sale drafts sit in their own section at the top.
+>
+> How does the phone learn that today's list is ready? Beck can send a notice, such as a webhook, or the app can pull. We suggest a pull. This is a mobile app, and a rep's time zone can differ from the server and from other reps. The app pulls the list when it is available, through an API endpoint that takes the rep's time zone.
+>
+> 3. Offer packages and the disposition list
+>
+> In a later milestone, the admin panel creates offer packages. A manager does not create them. In that same later work, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed. Please confirm both.
+>
+> 4. What these names mean at the door
+>
+> Visit outcomes: Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, and Pending.
+>
+> Sale outcome: Gig Sale and Mega Sale.
+>
+> Please say what the rep has found at the door for each name, and whether Gig Sale and Mega Sale create any difference. This answer is optional. We need it to understand the business context and to be sure we are building the right thing.
+>
+> 5. Pending
+>
+> Pending is a visit outcome the rep chooses on purpose, or it is the status a home already has before the rep records a visit. Please say which.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, whether an empty end stays empty until a manager removes the rep, that Beck's daily list includes today's follow-up homes with the other homes to visit, how that list reaches the phone, who creates offer packages, the optional field meaning of eight disposition names, and whether Pending is a choice the rep makes or the status a home already has. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
+
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Rewritten about 4:47 PM the same day. Not sent. Leeanne answered all five points about 11:38 PM the same night. See the entry above. The draft text is unchanged.
+
+---
+
 ## 2026-12-10 — Ask Leeanne to confirm the final dispositions and the sale flow
 
 **Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 2:13 PM. Not sent.
