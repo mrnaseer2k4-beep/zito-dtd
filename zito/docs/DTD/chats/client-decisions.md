@@ -6,7 +6,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ## 2026-12-10 — Open questions on the assignment date, the home list, packages, and dispositions
 
-**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Not sent.
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Revised about 3:42 PM to drop the one-week window. Not sent.
 
 **To:** Leeanne  
 **From:** Faisal / CodesOrbit  
@@ -33,7 +33,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 >
 > Beck's draft of 2 Dec says he publishes one full home list per day, before the reps start. A home that is not on that day's list is not visited. The list leaves out current customers, homes with an open order, and homes that refused recently. That draft is not signed. Please confirm this rule.
 >
-> For the screen, our suggestion is this. Past follow-ups and open sale drafts sit in their own section at the top. Under that, the list is today's homes plus the following days, through a one-week window. A follow-up stays in the top section even when that home is not on today's published list. The rest of the territory's homes stay available.
+> For the screen, our suggestion is this. The list is the homes Beck published for today. Past follow-ups and open sale drafts sit in their own section at the top. A follow-up stays in that top section even when that home is not on today's published list.
 >
 > 3. Offer packages and the disposition list
 >
@@ -74,7 +74,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, the rep home list against Beck's unsigned daily list, who creates offer packages, the field meaning of eight disposition names, Pending as an explicit visit outcome, and that saving a disposition sends no email from DTD. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
 
-**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Not sent.
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Revised about 3:42 PM the same day: the home list is today's published homes, with past follow-ups and open sale drafts at the top. Not sent.
 
 ---
 
