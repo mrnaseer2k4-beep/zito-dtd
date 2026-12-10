@@ -6,7 +6,7 @@ What the rep records at the door, and what stays on Beck's side.
 
 The short ownership matrix is in [Client decisions](chats/client-decisions.md#2026-12-09-beck-store-the-knock-status-on-the-dtd-side), dated 2026-12-09. Beck to Faisal, paste time 12:16 AM. This page is the working table for that note: each action, the use case, and the forward action.
 
-The ask to Leeanne, with the public link to the client tab, is in [Client decisions](chats/client-decisions.md#2026-12-09-ask-leeanne-to-lock-the-open-dispositions). Composed 2026-12-09, about 3:10 PM (Asia/Karachi). Not sent.
+The ask to Leeanne, with the public link to the client tab, is in [Client decisions](chats/client-decisions.md#2026-12-09-ask-leeanne-to-lock-the-open-dispositions). Composed 2026-12-09, about 3:10 PM (Asia/Karachi). Revised about 3:19 PM the same day to add the use cases, including the follow-up rule. Not sent.
 
 ## How the words split
 
