@@ -16,7 +16,7 @@
     <div class="hero">
       <div class="badge">Client review</div>
       <h1>Client prototype sale flow</h1>
-      <p>This is the client’s initial clickable prototype: <code>Zito_DTD_v6_Clickable_Prototype.html</code> under <code>client-requirements/html_walkthrough</code>. We do not edit that HTML. Living changes go in the Flutter app. Flutter repo: link to be added.</p>
+      <p>The disposition names on this page match the <a href="index.html#/dispositions">locked disposition list</a>. Gig Sale and Mega Sale use the sale steps below. The clickable file <code>Zito_DTD_v6_Clickable_Prototype.html</code> is left as it was. Living changes go in the Flutter app.</p>
     </div>
 
     <article class="panel">
@@ -48,44 +48,37 @@
         <strong>Not in the prototype.</strong> The prototype hardcodes the three sample offer packages. Later, a manager creates offer packages for a contractor and sets them active or inactive. That later rule is separate, and it is not in this HTML.
       </div>
 
-      <h2 id="dispositions">Dispositions do not open the sale</h2>
-      <p>The sheet says “Choose an outcome or start a sale.”</p>
+      <h2 id="dispositions">Dispositions</h2>
+      <p>These names are the <a href="index.html#/dispositions">locked disposition list</a>. The rep opens a home and picks one. Every name in a category does the same thing.</p>
 
-      <h3 id="leave-open">Leave the address open so Start sale still works</h3>
+      <h3 id="visit-disposition">Visit disposition</h3>
+      <p>The app saves the name as the visit outcome and returns to Homes. This path does not open the sale.</p>
       <table>
         <thead>
-          <tr><th>Outcome</th><th>What the address does</th></tr>
+          <tr><th>Name</th><th>Outcome</th></tr>
         </thead>
         <tbody>
-          <tr>
-            <td>No answer</td>
-            <td>Stays Ready, or Follow-up if a callback exists. The callback and note are kept. There is no automatic next-day revisit.</td>
-          </tr>
-          <tr>
-            <td>Gated home</td>
-            <td>Same as No answer, plus an access note.</td>
-          </tr>
-          <tr>
-            <td>Interested - no time agreed</td>
-            <td>Interested, or Follow-up if a callback exists.</td>
-          </tr>
-          <tr>
-            <td>Follow up tomorrow / Choose follow-up time</td>
-            <td>Follow-up.</td>
-          </tr>
+          <tr><td>Active Customer</td><td>Visit outcome</td></tr>
+          <tr><td>Business</td><td>Visit outcome</td></tr>
+          <tr><td>Competitor</td><td>Visit outcome</td></tr>
+          <tr><td>Gated Community</td><td>Visit outcome</td></tr>
+          <tr><td>Homes Passed / Workable Home</td><td>Visit outcome</td></tr>
+          <tr><td>In Contract</td><td>Visit outcome</td></tr>
+          <tr><td>Not Home</td><td>Visit outcome</td></tr>
+          <tr><td>Pending</td><td>Visit outcome</td></tr>
+          <tr><td>Price Concern</td><td>Visit outcome</td></tr>
+          <tr><td>Talk to Spouse</td><td>Visit outcome</td></tr>
+          <tr><td>Vacant</td><td>Visit outcome</td></tr>
+          <tr><td>Not Interested</td><td>Visit outcome</td></tr>
         </tbody>
       </table>
 
-      <h3 id="block-a-later-sale">Block a later sale</h3>
-      <table>
-        <thead>
-          <tr><th>Outcome</th><th>What it does</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Not interested</td><td>Blocks a later sale.</td></tr>
-          <tr><td>Do not contact</td><td>“This blocks future visits and sales.”</td></tr>
-        </tbody>
-      </table>
+      <h3 id="follow-up">Follow-up</h3>
+      <p>Follow Up / Go Back is saved as the visit outcome. The rep picks a date and time. That is the follow-up. This path does not open the sale.</p>
+
+      <h3 id="sale-label">Sale label</h3>
+      <p><a href="#start-sale">Gig Sale</a> and <a href="#start-sale">Mega Sale</a> start the sale and save that label on it. <a href="#resume-sale">Resume sale</a> continues a sale that was already saved.</p>
+      <p>These names are no longer used: No answer, Gated home, Interested - no time agreed, Follow up, and Do not contact.</p>
 
       <h2 id="resume-sale">Resume sale</h2>
       <p>Resume sale shows only after a draft exists (Save for later, or a validated missing address that wanted an order). Fresh sample data has no drafts.</p>
@@ -94,7 +87,7 @@
         <li>The home card and the address primary button say Resume sale.</li>
         <li>The More/Sale sheet first row also says Resume sale.</li>
       </ul>
-      <p>Resume is blocked if the address is Suppressed, Completed, Booked, or Not interested: “This address is not available for a new sale.”</p>
+      <p>Resume is blocked when the address is Suppressed, Completed, or Booked: “This address is not available for a new sale.”</p>
       <p>Pending, failed, or submitting drafts skip to Booking status:</p>
       <ul>
         <li>Unknown → Check booking</li>
@@ -118,14 +111,12 @@
       </ul>
 
       <h2 id="start-sale">Start sale</h2>
-      <p>On a Homes-to-visit card (Ready, Follow-up, or Interested): Directions, No answer (or Another visit if visited today), More/Sale.</p>
-      <p>More/Sale opens “Choose an outcome or start a sale.” The first row is Start sale, or Resume sale if a draft exists.</p>
-      <p>Start sale creates a draft and opens Choose a package (header New sale), then the same four steps and end states as Resume sale.</p>
-      <p>Other sheet rows record a visit and return to Homes. If the address was visited today, outcomes stay hidden until Record another visit.</p>
+      <p>Choosing the sale label Gig Sale or Mega Sale starts this flow. The other 13 names record the visit and return to Homes.</p>
+      <p>Start sale creates a draft and opens Choose a package (header New sale), then the same four steps and end states as Resume sale. The label, Gig Sale or Mega Sale, is saved on the sale.</p>
     </article>
 
     <footer class="footer">
-      CodesOrbit · Zito DTD — client review. This page describes the frozen clickable prototype. Living changes go in the Flutter app (link to be added). Rebuild of the rest of the pack: <code>python3 build.py</code> from web-docs. This file is kept as its own page.
+      CodesOrbit · Zito DTD — client review. Disposition names match the locked list. The clickable prototype file is left as it was. Living changes go in the Flutter app. This file is kept as its own page.
     </footer>
   </div>
 </body>
