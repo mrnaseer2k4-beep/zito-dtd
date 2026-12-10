@@ -23,6 +23,12 @@ The knock name is Not Home. Beck's marketing outcome is also called Not home. Th
 
 ## 1. The 15 names
 
+A name is used in one of three ways:
+
+- **Knock status.** The rep records it for that visit. DTD stores it as the visit outcome.
+- **Sale label.** A name on the sale. It is not the visit outcome.
+- **List label.** A name on the home in the list. It is not a visit outcome and not a sale.
+
 She kept the 14 names in this section, plus Not Interested. Of those 15, Gig Sale and Mega Sale are the only sales labels.
 
 | Name | Her answer |

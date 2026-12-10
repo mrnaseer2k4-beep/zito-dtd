@@ -45,7 +45,7 @@ She said most of this was addressed by Chris in a thread 6 days earlier, and ask
 
 ## 2026-12-09 — Ask Leeanne to lock the open dispositions
 
-**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the outcome-codes thread below (2026-12-03) and Beck’s knock-status note the same day. Composed about 3:10 PM. Not sent.
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the outcome-codes thread below (2026-12-03) and Beck’s knock-status note the same day. Composed about 3:10 PM. Revised about 3:19 PM the same day to add the use cases, including the follow-up rule. Not sent.
 
 **To:** Leeanne  
 **From:** Faisal / CodesOrbit  
@@ -62,22 +62,50 @@ She said most of this was addressed by Chris in a thread 6 days earlier, and ask
 >
 > Beck’s rows on that page are already settled. The app stores the knock status the rep records at the door. Hard no, Not home, Some interest, and Converted stay on his side. A sale stays its own event. Those rows do not need a new decision.
 >
-> Please mark the open rows so we can lock them.
+> Please mark the open rows so we can lock them. Each open item below includes the use case, so the mark is against what the app does today.
 >
-> For each of the 14 names, say whether the rep records it at the door (knock status), whether it is a sale label, or whether it is a list label. Please also confirm the spelling of "Not Hime" before we store it. That name is not Beck’s marketing "Not home".
+> A name can be used in one of three ways.
 >
-> The journey still uses No answer, Gated home, Interested - no time agreed, Follow up, Not interested, and Do not contact. Please say keep or drop for each. Not interested and Do not contact are not on the 14, so they stay until you say to drop them.
+> Knock status: the rep records it for that visit. DTD stores it as the visit outcome.
 >
-> Please also say which names require a follow-up, and whether that follow-up defaults to the next day or to a date and time the rep picks. If a journey name is replaced by one of the 14, say whether the older name is kept as an archive or removed. Please confirm that resume sale stays the same sale, continued, and is not a knock status.
+> Sale label: a name on the sale. It is not the visit outcome.
+>
+> List label: a name on the home in the list. It is not a visit outcome and not a sale.
+>
+> For each of the 14 names, say which of those three it is. Please also confirm the spelling of "Not Hime" before we store it. That name is not Beck’s marketing "Not home".
+>
+> The journey still uses six names. What each one does now:
+>
+> No answer leaves the home open. The home stays Ready, or moves to Follow-up if a callback already exists.
+>
+> Gated home leaves the home open and keeps an access note. This is not the same name as Gated Community.
+>
+> Interested - no time agreed marks the home Interested, or Follow-up if a callback already exists.
+>
+> Follow up marks the home Follow-up. This is not the same name as Follow Up / Go Back.
+>
+> Not interested blocks a later sale. It is not on the 14.
+>
+> Do not contact blocks later visits and later sales. It is not on the 14.
+>
+> Please say keep or drop for each. A name stays until you say to drop it.
+>
+> Follow-up is the rep’s task in the app. It is separate from Beck’s mail timing. Today, a callback on an open visit is what moves No answer, or Interested - no time agreed, onto Follow-up. Follow up itself is the name that marks the home Follow-up. We have not locked which names must create that task, or when it is due.
+>
+> Please say which names require the rep to set a follow-up. When one is required, is the default the next day, or a date and time the rep picks?
+>
+> If one of the 14 replaces a journey name, the older name is either kept as an archive or removed. Please say which.
+>
+> Resume sale lets the rep continue a sale that was already saved. Please confirm that this stays the same sale, continued, and is not a knock status.
 >
 > A reply on this thread is enough.
 >
 > Thanks,
 > Faisal
 
-**Decision / impact:** Not decided. Beck’s knock-status split stays as logged. This asks Leeanne to lock the open rows on the client page: the 14 names, the six journey names, follow-up, older-name archive, and resume sale.
+**Decision / impact:** Not decided. Beck’s knock-status split stays as logged. This asks Leeanne to lock the open rows on the client page: the 14 names, the six journey names, follow-up, older-name archive, and resume sale. The revision states the use case for each of those, including how a callback moves an open visit onto Follow-up, and that the rep’s follow-up is separate from Beck’s mail timing.
 
-**Status:** Composed 2026-12-09. Not sent. Leeanne replied on the sheet the same night. See the entry above.
+**Status:** Composed 2026-12-09. Revised the same day. Not sent. Leeanne replied on the sheet the same night. See the entry above.
 
 ---
 

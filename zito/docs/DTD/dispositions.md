@@ -6,7 +6,7 @@ What the rep records at the door, and what stays on Beck's side.
 
 The short ownership matrix is in [Client decisions](chats/client-decisions.md#2026-12-09-beck-store-the-knock-status-on-the-dtd-side), dated 2026-12-09. Beck to Faisal, paste time 12:16 AM. This page is the working table for that note: each action, the use case, and the forward action.
 
-Leeanne answered sections 1 to 3 on 9 Dec 2026, 10:22 PM. The log is [Client decisions](chats/client-decisions.md#2026-12-09-leeanne-the-15-names-the-two-sale-labels-and-follow-up). The ask that was composed that afternoon stays unsent.
+Leeanne answered sections 1 to 3 on 9 Dec 2026, 10:22 PM. The log is [Client decisions](chats/client-decisions.md#2026-12-09-leeanne-the-15-names-the-two-sale-labels-and-follow-up). The ask composed that afternoon, and revised to add the use cases, stays unsent.
 
 ## How the words split
 
