@@ -4,6 +4,30 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-10 — Beck: empty assignment end, and a daily list with a manifest
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. To Faisal. The paste is about 10:03 PM. Read about 11:03 PM the same night. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/usu65u7893rwmnox966rfy4o5c).
+
+**Beck:**
+
+He can answer the two points that are on his side.
+
+The end date of an assignment can stay empty. The app sends the assignment and he only reads it, so `effective_to` is filled when a manager removes the rep.
+
+Pull works for the home list. He will publish one list per day for all reps, before the reps start, together with a small manifest: list date, row count, and `valid_until`. The manifest is written last, so when it is there the list is complete. The DTD server reads the list from there. The phones get it from the DTD server, so the rep's time zone stays on the app side.
+
+**Decision / impact:** This answers the two Beck points in the open-questions note the same day.
+
+- The assignment screen keeps a start date and no end date. `effective_to` stays empty while the rep is connected. It is filled when a manager removes the rep. The app sends that assignment. Beck reads it.
+- The home list is one list per day for all reps, published before the reps start. A manifest carries the list date, the row count, and `valid_until`. The manifest is written last. Its presence means the list is complete.
+- The DTD server reads that published list. Each phone reads the list from the DTD server. The rep's time zone stays in the app. He did not ask for a webhook.
+
+The other points in that note stay open. The note itself is still unsent.
+
+**Status:** Logged 2026-12-10. The empty end date and the pull of the daily list are in.
+
+---
+
 ## 2026-12-10 — Open questions on the assignment date, the home list, packages, and dispositions
 
 **Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Rewritten about 4:47 PM. Not sent.
@@ -60,7 +84,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, whether an empty end stays empty until a manager removes the rep, that Beck's daily list includes today's follow-up homes with the other homes to visit, how that list reaches the phone, who creates offer packages, the optional field meaning of eight disposition names, and whether Pending is a choice the rep makes or the status a home already has. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
 
-**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Rewritten about 4:47 PM the same day. Five points. The assignment screen has a start date only. The daily list is a pull that takes the rep's time zone. The names are two lines, visit outcomes and sale outcome. The name meanings are optional. Pending is a choice of two meanings. Not sent.
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Rewritten about 4:47 PM the same day. Five points. Not sent. Beck answered the empty end date and the daily-list pull the same night. See the entry above. The draft text is unchanged.
 
 ---
 
