@@ -6,7 +6,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ## 2026-12-10 — Open questions on the assignment date, the home list, packages, and dispositions
 
-**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Revised about 4:26 PM. Not sent.
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Rewritten about 4:29 PM. Not sent.
 
 **To:** Leeanne  
 **From:** Faisal / CodesOrbit  
@@ -17,11 +17,11 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 > Hi @leeanne.bertrand,
 >
-> Five points are still open beside the disposition list. Please confirm each one.
+> Please confirm five points that are still open beside the disposition list.
 >
 > 1. Assignment date
 >
-> The manager connects a rep to a territory in the app. The date on that screen is the day the connection starts. Today means the rep holds the territory now. A future date means the rep holds it from that day. There is no end date. The connection stays until a manager removes it.
+> When a manager connects a rep to a territory, the date on that screen is the day the connection starts. Today means the rep holds the territory now. A future date means the rep holds it from that day. There is no end date. The connection stays until a manager removes it.
 >
 > Beck does not set this date, and he does not assign territories. His 2 Dec draft names both a start and an end on the assignment he reads back, effective_from and effective_to. Please confirm the end can be empty when the connection has no end date.
 >
@@ -33,7 +33,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 >
 > Beck's 2 Dec draft says he publishes one full home list per day, before the reps start. A home that is not on that day's list is not visited. The list leaves out current customers, homes with an open order, and homes that refused recently. That draft is not signed. Please confirm this rule.
 >
-> Our suggestion: on that same daily list, Beck also includes homes whose follow-up is due today, along with the other homes to visit today. The rep works the list he published. Open sale drafts sit in their own section at the top.
+> Our suggestion is that the same daily list also includes homes whose follow-up is due today, along with the other homes to visit today. The rep works the list Beck published. Open sale drafts sit in their own section at the top.
 >
 > 3. Offer packages and the disposition list
 >
@@ -41,7 +41,9 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 >
 > 4. What these names mean at the door
 >
-> The app action is already composed for every name below. Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, and Pending are visit outcomes. Gig Sale and Mega Sale are composed too: each one starts the sale. Please say what the rep has found at the door for each name. This answer is optional. We need it to understand the business context and to be sure we are building the right thing.
+> The action for every name below is already composed. Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, and Pending are visit outcomes. Gig Sale and Mega Sale are composed as well. Each one starts the sale.
+>
+> Please say what the rep has found at the door for each name, and what is different about a Gig Sale and a Mega Sale once the sale starts. This answer is optional. We need it to understand the business context and to be sure we are building the right thing.
 >
 > Active Customer
 >
@@ -59,8 +61,6 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 >
 > Mega Sale
 >
-> What is different about a Gig Sale and a Mega Sale once the sale starts?
->
 > 5. Pending
 >
 > Pending is a visit outcome the rep chooses on purpose, or it is the status a home already has before the rep records a visit. Please say which.
@@ -70,7 +70,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, that Beck's daily list includes today's follow-up homes with the other homes to visit, who creates offer packages, the optional field meaning of eight disposition names, and whether Pending is a choice the rep makes or the status a home already has. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
 
-**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Revised about 4:26 PM the same day. Five points. Gig Sale and Mega Sale are included in the composed actions. The name meanings are optional. Pending is a choice of two meanings. The email question is removed. Not sent.
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Rewritten about 4:29 PM the same day. Five points. Gig Sale and Mega Sale are included in the composed actions. The name meanings are optional. Pending is a choice of two meanings. Not sent.
 
 ---
 
