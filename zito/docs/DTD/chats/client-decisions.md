@@ -6,7 +6,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ## 2026-12-10 — Open questions on the assignment date, the home list, packages, and dispositions
 
-**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Revised about 3:46 PM. Not sent.
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Revised about 4:19 PM. Not sent.
 
 **To:** Leeanne  
 **From:** Faisal / CodesOrbit  
@@ -17,23 +17,23 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 > Hi @leeanne.bertrand,
 >
-> Six points are still open beside the disposition list. Please confirm each one.
+> Five points are still open beside the disposition list. Please confirm each one.
 >
 > 1. Assignment date
 >
-> The manager connects a rep to a territory in the app. The date on that screen is the day the connection starts. Today means the rep holds the territory now. A future date means the rep holds it from that day. The screen has no end date. The connection stays until a manager removes it.
+> The manager connects a rep to a territory in the app. The date on that screen is the day the connection starts. Today means the rep holds the territory now. A future date means the rep holds it from that day. There is no end date. The connection stays until a manager removes it.
 >
-> Beck does not set this date, and he does not assign territories. His draft of 2 Dec names both a start and an end on the assignment event he reads back, effective_from and effective_to. Please confirm that the end can be empty when the connection has no end date.
+> Beck does not set this date, and he does not assign territories. His 2 Dec draft names both a start and an end on the assignment he reads back, effective_from and effective_to. Please confirm the end can be empty when the connection has no end date.
 >
-> His daily home list has its own expiry, valid_until. He sets that when he publishes the list. That date is separate from the assignment.
+> The daily home list has its own expiry, valid_until. Beck sets that when he publishes the list. That date is separate from the assignment.
 >
 > 2. Rep home list
 >
 > Every assigned rep sees every home in the territory, including homes another rep has already dispositioned.
 >
-> Beck's draft of 2 Dec says he publishes one full home list per day, before the reps start. A home that is not on that day's list is not visited. The list leaves out current customers, homes with an open order, and homes that refused recently. That draft is not signed. Please confirm this rule.
+> Beck's 2 Dec draft says he publishes one full home list per day, before the reps start. A home that is not on that day's list is not visited. The list leaves out current customers, homes with an open order, and homes that refused recently. That draft is not signed. Please confirm this rule.
 >
-> For the list, our suggestion is this. Beck includes homes whose follow-up is due today on that same daily list, along with the other homes to visit today. The rep works the list he published. Open sale drafts sit in their own section at the top.
+> Our suggestion: on that same daily list, Beck also includes homes whose follow-up is due today, along with the other homes to visit today. The rep works the list he published. Open sale drafts sit in their own section at the top.
 >
 > 3. Offer packages and the disposition list
 >
@@ -63,18 +63,14 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 >
 > 5. Pending
 >
-> Pending is a visit outcome the rep chooses on purpose. A home with no visit yet has no disposition. Please confirm that.
->
-> 6. Email when a disposition is saved
->
-> Saving a disposition does not send an email from DTD. Marketing email stays with Beck. A reminder for the rep's own follow-up, and the notice to the other manager when a territory is reassigned, stay on the notification discussion already open. Please confirm.
+> Pending is a visit outcome the rep chooses on purpose, or it is the status a home already has before the rep records a visit. Please say which.
 >
 > Thanks,
 > Faisal
 
-**Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, that Beck's daily list includes today's follow-up homes with the other homes to visit, who creates offer packages, the field meaning of eight disposition names, Pending as an explicit visit outcome, and that saving a disposition sends no email from DTD. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
+**Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, that Beck's daily list includes today's follow-up homes with the other homes to visit, who creates offer packages, the field meaning of eight disposition names, and whether Pending is a choice the rep makes or the status a home already has. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
 
-**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Revised about 3:46 PM the same day: Beck includes homes whose follow-up is due today on the daily list, with the other homes to visit today. Not sent.
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Revised about 4:19 PM the same day. Five points. Pending is a choice of two meanings. The email question is removed. Not sent.
 
 ---
 
