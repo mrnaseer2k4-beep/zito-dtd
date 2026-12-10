@@ -4,6 +4,42 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-10 — Leeanne: packages confirmed, and what the eight names mean
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. To Faisal. On the five open points. The paste is about 11:38 PM. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/bcxucqyqq7g3pb9ghnjibkkoew).
+
+**Leeanne (leeanne.bertrand):**
+
+1. End date on the assignment: Beck responded.
+2. Rep home list: Beck responded.
+3. Confirmed on both.
+4. Visit outcomes: Is an Active Customer, Is a Business, Has Competitor Service, Is a Home Passed/Workable Home, Is in a Contract with another provider, Is Pending Sale/Service. Sale outcomes are for Gig Speed Internet (Gig Sale) and Mega Speed Internet (Mega Sale). Pending is a visit outcome.
+5. Pending is a visit outcome.
+
+**Decision / impact:** This closes the five points in the open-questions note.
+
+- Points 1 and 2 stand as Beck answered them the same night. The assignment end stays empty until a manager removes the rep. The daily list is the one he publishes, and the phones read it from the DTD server. She did not add a separate rule that homes with a follow-up due today must be on that list.
+- Point 3 confirms both later-milestone rules. The admin panel creates offer packages. A manager does not create them. An admin can add or retire disposition names. Until then, the app uses the 15 names already composed.
+- Point 4 gives the field meaning of the eight names. The action stays as already composed.
+- Point 5, with the line in point 4, makes Pending a visit outcome the rep records. It means the home is pending sale or service. It is not the status a home has before a visit.
+
+| Name | What the rep has found |
+|---|---|
+| Active Customer | Is an Active Customer |
+| Business | Is a Business |
+| Competitor | Has Competitor Service |
+| Homes Passed / Workable Home | Is a Home Passed/Workable Home |
+| In Contract | Is in a Contract with another provider |
+| Pending | Is Pending Sale/Service. A visit outcome. |
+| Gig Sale | Gig Speed Internet |
+| Mega Sale | Mega Speed Internet |
+
+The sheet is [Dispositions](../dispositions-client.md).
+
+**Status:** Logged 2026-12-10. The five points are answered. The draft note stays unsent.
+
+---
+
 ## 2026-12-10 — Beck: empty assignment end, and a daily list with a manifest
 
 **Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. To Faisal. The paste is about 10:03 PM. Read about 11:03 PM the same night. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/usu65u7893rwmnox966rfy4o5c).
@@ -22,7 +58,7 @@ Pull works for the home list. He will publish one list per day for all reps, bef
 - The home list is one list per day for all reps, published before the reps start. A manifest carries the list date, the row count, and `valid_until`. The manifest is written last. Its presence means the list is complete.
 - The DTD server reads that published list. Each phone reads the list from the DTD server. The rep's time zone stays in the app. He did not ask for a webhook.
 
-The other points in that note stay open. The note itself is still unsent.
+Leeanne answered the remaining points the same night. See the entry above. The note itself is still unsent.
 
 **Status:** Logged 2026-12-10. The empty end date and the pull of the daily list are in.
 
@@ -84,7 +120,7 @@ The other points in that note stay open. The note itself is still unsent.
 
 **Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, whether an empty end stays empty until a manager removes the rep, that Beck's daily list includes today's follow-up homes with the other homes to visit, how that list reaches the phone, who creates offer packages, the optional field meaning of eight disposition names, and whether Pending is a choice the rep makes or the status a home already has. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
 
-**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Rewritten about 4:47 PM the same day. Five points. Not sent. Beck answered the empty end date and the daily-list pull the same night. See the entry above. The draft text is unchanged.
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Rewritten about 4:47 PM the same day. Not sent. Leeanne answered all five points about 11:38 PM the same night. See the entry above. The draft text is unchanged.
 
 ---
 

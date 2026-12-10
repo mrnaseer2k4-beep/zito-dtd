@@ -201,7 +201,7 @@ DOD_API_SECTION = """
 OFFER_PACKAGE_GLOSSARY_ROW = (
     "<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package "
     "(prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. "
-    "Later, a manager creates offer packages for a contractor and sets them active or inactive.</td></tr>"
+    "Later, the admin panel creates offer packages for a contractor and sets them active or inactive. A manager does not create them.</td></tr>"
 )
 
 # Hash route for each page. GitHub Pages only has to serve index.html.
