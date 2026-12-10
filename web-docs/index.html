@@ -1108,24 +1108,25 @@
 </div>
 <div role="tabpanel" id="rep-usecases" aria-labelledby="rep-usecases-tab" hidden>
 <h1 id="sales-rep-use-cases">Sales rep use cases</h1>
+<p><a href="#/dispositions">Disposition list</a> · <a href="prototype-sale-flow.html">Sale flow</a></p>
 <p>The rep sees the home list and the map for every territory they hold. Every assigned rep sees every home in that territory, including homes another rep has already dispositioned. One downloaded snapshot covers those territories: the polygon and the home pins.</p>
-<p>At a home the rep records one of the 15 dispositions, starts a sale, or resumes a sale. The full sheet is <a href="#/dispositions">Dispositions</a>. The <a href="prototype-sale-flow.html#start-sale">sale label</a> steps are on the client prototype sale flow.</p>
+<p>At a home the rep records one of the <a href="#/dispositions">15 dispositions</a>, or <a href="prototype-sale-flow.html#start-sale">starts a sale, or resumes a sale</a>.</p>
 <table>
 <thead><tr><th>Name</th><th>Category</th><th>Outcome</th></tr></thead>
 <tbody>
-<tr><td>Active Customer</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Business</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Competitor</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Follow Up / Go Back</td><td>Follow-up</td><td>Visit outcome. The rep picks the date and time.</td></tr>
-<tr><td>Gated Community</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Homes Passed / Workable Home</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>In Contract</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Not Home</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Pending</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Price Concern</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Talk to Spouse</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Vacant</td><td>Visit disposition</td><td>Visit outcome</td></tr>
-<tr><td>Not Interested</td><td>Visit disposition</td><td>Visit outcome</td></tr>
+<tr><td>Active Customer</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Business</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Competitor</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Follow Up / Go Back</td><td><a href="#/dispositions">Follow-up</a></td><td>Visit outcome. The rep picks the date and time.</td></tr>
+<tr><td>Gated Community</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Homes Passed / Workable Home</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>In Contract</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Not Home</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Pending</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Price Concern</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Talk to Spouse</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Vacant</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
+<tr><td>Not Interested</td><td><a href="#/dispositions">Visit disposition</a></td><td>Visit outcome</td></tr>
 <tr><td>Gig Sale</td><td><a href="prototype-sale-flow.html#start-sale">Sale label</a></td><td>Sale label</td></tr>
 <tr><td>Mega Sale</td><td><a href="prototype-sale-flow.html#start-sale">Sale label</a></td><td>Sale label</td></tr>
 </tbody></table>
@@ -1134,7 +1135,11 @@
   open["Open the home list and the map"] --> pick["Pick one of the 15 names"]
   pick --> visit["Visit disposition: save the name as the visit outcome"]
   pick --> follow["Follow Up / Go Back: save the name, then a date and time"]
-  pick --> sale["Gig Sale or Mega Sale: start the sale and save the label"]</div>
+  pick --> sale["Gig Sale or Mega Sale: start the sale and save the label"]
+  click pick "index.html#/dispositions" "Disposition list"
+  click visit "index.html#/dispositions" "Disposition list"
+  click follow "index.html#/dispositions" "Disposition list"
+  click sale "prototype-sale-flow.html#start-sale" "Sale flow"</div>
 </div>
 <div role="tabpanel" id="manager-usecases" aria-labelledby="manager-usecases-tab" hidden>
 <h1 id="manager-use-cases">Manager use cases</h1>
