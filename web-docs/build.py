@@ -153,6 +153,16 @@ PAGES: list[tuple[str, str, str, str]] = [
 # They are not generated from Library markdown.
 STATIC_PAGES: list[tuple[str, str, str]] = [
     (
+        "fieldconnect-flow.html",
+        "FieldConnect flow Fahad presented",
+        "The mobile UI flow shown to the client. Seven role journeys. A saved copy of the live link.",
+    ),
+    (
+        "client-v6-prototype.html",
+        "Client v6 prototype",
+        "The HTML UI the client returned after changing some of those flows.",
+    ),
+    (
         "prototype-sale-flow.html",
         "Client prototype sale flow",
         "Frozen clickable prototype: start sale, resume sale, and the three sample offer packages. Living changes go in the Flutter app.",

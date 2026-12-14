@@ -78,6 +78,12 @@ Sprint detail: `zito/docs/DTD/sprints/m2/`.
 
 **Staging deploy (2026-12-14):** Repo `zitomedia-corp/dtd-sales-app-flutter`. Backend work is a pull request from `backend` into `staging`. Flutter work is a pull request from `dev-flutter` into `staging`. `staging` is the branch deployed for the APIs and the admin panel (`/dtd-admin`). Logins are on the Environments page: `chris@zito.local` and `nick@zito.local`, the DTD app user `dtd.sales` (role Residential CSR DTD Sales Team), the manager `manager.demo@example.com`, and the shared sales-rep password.
 
+**UI lineage for the review build (2026-12-14):**
+
+1. Fahad presented [Zito FieldConnect Mobile UI Flow](https://zito-dtd-mobile-flow-e7nuo6olta-uc.a.run.app/). Saved copy: `client-requirements/html_walkthrough/fieldconnect-mobile-ui-flow.html`. Web pack: `web-docs/fieldconnect-flow.html`. That share is the ~2026-11-12 entry in `chats/client-decisions.md`. Seven role journeys, synthetic data. The rep journey covers assigned addresses, the map, a missing address, a visit, eligibility, packages, the customer, consent, an appointment, confirmation, reschedule, and sync. The manager journey covers reassignment and exceptions.
+2. The client changed some of those flows and returned another UI as HTML. Stored copy: `client-requirements/html_walkthrough/Zito_DTD_v6_Clickable_Prototype.html`. Web pack: `web-docs/client-v6-prototype.html`. Title: “Zito DTD | v6 Clean Field Workflow Prototype.” Its manager screen reassigns either one address or a whole territory. The Desktop file `Zito_DTD_v6_Clickable_Prototype (1).html` could not be copied in this session.
+3. CodesOrbit took some flows from the client HTML, merged them with the FieldConnect flow, and put that into the app as the changes sent for review.
+
 ---
 
 ## 4. People
@@ -116,3 +122,6 @@ When a session creates a file, append a row before the session ends: date, path,
 | 2026-12-02 | `web-docs/404.html` | GitHub Pages missing-page file. Known old doc addresses redirect into the hash app; other addresses show not found |
 | 2026-12-03 | `zito/docs/DTD/beck/2026-12-02-dtd-data-exchange-draft-v0.1.md` | Beck's BigQuery data-exchange draft v0.1. LLM feed, and the web-docs page `#/bigquery`. Not the final contract |
 | 2026-12-03 | `zito/docs/DTD/sprints/m2/deliverable.md` | M2 exit in plain language: rep work queue, online reassignment, and the read-only assignment snapshot. Later journey items stay out of the exit |
+| 2026-12-14 | `zito/docs/DTD/client-requirements/html_walkthrough/fieldconnect-mobile-ui-flow.html` | Saved copy of the FieldConnect flow Fahad presented |
+| 2026-12-14 | `web-docs/fieldconnect-flow.html` | Same FieldConnect flow, linked from the client web pack |
+| 2026-12-14 | `web-docs/client-v6-prototype.html` | Client-returned v6 prototype, linked from the client web pack |

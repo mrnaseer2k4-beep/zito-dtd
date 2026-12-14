@@ -4,6 +4,21 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-14 — Two UI sources for the review build
+
+Fahad presented the FieldConnect mobile flow to the client. The client changed some flows and returned another UI as HTML. CodesOrbit took some flows from that HTML, merged them with the FieldConnect flow, and put that into the app as the changes sent for review.
+
+| What | Open |
+|------|------|
+| Flow Fahad presented | [FieldConnect flow](../../../web-docs/fieldconnect-flow.html) · [live](https://zito-dtd-mobile-flow-e7nuo6olta-uc.a.run.app/) · library copy [fieldconnect-mobile-ui-flow.html](../client-requirements/html_walkthrough/fieldconnect-mobile-ui-flow.html) |
+| HTML the client returned | [Client v6 prototype](../../../web-docs/client-v6-prototype.html) · library copy [Zito_DTD_v6_Clickable_Prototype.html](../client-requirements/html_walkthrough/Zito_DTD_v6_Clickable_Prototype.html) |
+
+The share with James is the ~2026-11-12 entry below. The Desktop file `Zito_DTD_v6_Clickable_Prototype (1).html` could not be copied in; the stored client UI is the library file of that name.
+
+**Status:** Logged 2026-12-14 from Faisal. Not a new client decision.
+
+---
+
 ## 2026-12-10 — Leeanne: packages confirmed, and what the eight names mean
 
 **Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. To Faisal. On the five open points. The paste is about 11:38 PM. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/bcxucqyqq7g3pb9ghnjibkkoew).
