@@ -2,7 +2,7 @@
 
 **Read this file first** in a new chat or on another account. It records what is already verified so the next session does not repeat the same reading.
 
-**Last verified:** 2026-12-03  
+**Last verified:** 2026-12-14  
 **Repo:** `Github/zito-dtd` · branch **`zito-req`** · https://github.com/mrnaseer2k4-beep/zito-dtd  
 **Active sprint:** **Sprint 2 / M2** (2026-11-30 → 2026-12-11)
 
@@ -75,6 +75,8 @@ CSR messages stay in `zito/docs/CSR/chats/client-decisions.md`.
 **Sprint 2 exit:** rep dashboard, address list, map with list switch, read-only assignment snapshot, manager reassignment with audit. The offline Mapbox pack demo (`sprints/m2/offline-map-download-demo.md`) is parallel work, not the exit. Full offline visit/sale writes are Milestone 3.
 
 Sprint detail: `zito/docs/DTD/sprints/m2/`.
+
+**Staging deploy (2026-12-14):** Repo `zitomedia-corp/dtd-sales-app-flutter`. Backend work is a pull request from `backend` into `staging`. Flutter work is a pull request from `dev-flutter` into `staging`. `staging` is the branch deployed for the APIs and the admin panel (`/dtd-admin`). Logins are in `environments.md` under **Internal — staging logins**, and that section is stripped from the client pack.
 
 ---
 

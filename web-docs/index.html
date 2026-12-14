@@ -1497,10 +1497,37 @@
 <tr><td><strong>Health</strong></td><td><code>http://zipsand-csr-staging-base.zito.media/dtd-api/health</code></td></tr>
 </tbody></table>
 <p><strong>Setup:</strong> Same pattern as the CSR API — systemd service + Apache reverse proxy.</p>
-<p><strong>Source:</strong> DTD Sales API from repo <code>dtd-sales-app-flutter</code>, backend branch (deployed by Ahmad Imran, 2026-11-26).</p>
-<p><strong>Flutter:</strong> Point the app at the <strong>Base URL</strong> above for staging integration (auth wiring next — Uzair).</p>
+<p><strong>Repo:</strong> <a href="https://github.com/zitomedia-corp/dtd-sales-app-flutter">dtd-sales-app-flutter</a>.</p>
+<p><strong>Deployed branch:</strong> <code>staging</code>. This is the branch that runs the APIs and the admin panel.</p>
+<p><strong>Flutter:</strong> The staging app uses the Base URL above.</p>
 <p><strong>Observability:</strong> OpenTelemetry is <strong>production-intent / decision-table only</strong> — <strong>not</strong> on staging now. <strong>PII excluded</strong> from OTel telemetry. See <a href="#/decisions">client-decisions</a> (2026-11-30 OTel) · RAID <strong>D-11</strong>.</p>
 <p><strong>Mattermost:</strong> <a href="https://mattermost.codesorbit.com/codesorbit/pl/c1ftxukxhty3mg8zs3ow71jyde">staging deploy note</a></p>
+<h2 id="code-merge">Code merge</h2>
+<p>Work does not deploy from the feature branches. Open a pull request into <code>staging</code>.</p>
+<table>
+<thead><tr><th>Work</th><th>Branch</th><th>Pull request</th></tr></thead>
+<tbody>
+<tr><td>Backend</td><td><a href="https://github.com/zitomedia-corp/dtd-sales-app-flutter/tree/backend"><code>backend</code></a></td><td>Into <a href="https://github.com/zitomedia-corp/dtd-sales-app-flutter/tree/staging"><code>staging</code></a></td></tr>
+<tr><td>Flutter app</td><td><a href="https://github.com/zitomedia-corp/dtd-sales-app-flutter/tree/dev-flutter"><code>dev-flutter</code></a></td><td>Into <a href="https://github.com/zitomedia-corp/dtd-sales-app-flutter/tree/staging"><code>staging</code></a></td></tr>
+</tbody></table>
+<p>Recorded 2026-12-14. Both pull requests into <code>staging</code> were open then.</p>
+<h2 id="admin-panel-staging">Admin panel (staging)</h2>
+<table>
+<thead><tr><th></th><th></th></tr></thead>
+<tbody>
+<tr><td><strong>Panel</strong></td><td>https://zipsand-csr-staging-base.zito.media/dtd-admin</td></tr>
+</tbody></table>
+<p>What an admin can do there:</p>
+<ul>
+<li>Create a contractor</li>
+<li>Invite or add a manager under that contractor</li>
+<li>Search and assign sales reps to the contractor</li>
+<li>Create territories and homes</li>
+<li>Assign one or more sales reps to a territory</li>
+<li>View dashboard stats, overall or filtered by contractor</li>
+<li>Update their own admin email and password from Account</li>
+</ul>
+<p>Sales rep app (staging): a sales rep who is already assigned in the admin panel signs in with their real username.</p>
     </article>
 </section>
 
@@ -1557,7 +1584,7 @@
 <tr><td>D-07</td><td>Dependency</td><td>Sample territories / addresses / reps for staging</td><td>Leeanne / Zito</td><td>Needed to demo M2</td><td>M2</td><td>Open</td><td>Seed into <strong>DTD</strong> store (DTD-owned roster); not a ZiP org extract</td></tr>
 <tr><td>D-08</td><td>Dependency</td><td>M2 Manager staging user/role + credentials (reassignment testing)</td><td>Leeanne</td><td>Blocks manager reassignment QA/demo</td><td>M2</td><td>Open — ask logged 2026-11-27</td><td>Follow up; creds private (not in docs); see client-decisions 27 Nov</td></tr>
 <tr><td>D-09</td><td>Dependency</td><td>Device / push notifications — Jim: basic push useful (new assignments, reassignments, scheduled customer follow-up reminders); M2 vs later TBD</td><td>Jim / CodesOrbit</td><td>Milestone fit undecided until spike; full build not committed to M2 yet</td><td>M2 spike → TBD</td><td>Client replied — <strong>spike</strong> (~2d FE+BE + 1d testing) to assess M2 fit; milestone decision after spike</td><td>Run tagged <strong>spike</strong> in M2 sprint docs; decide M2 vs later from spike outcome; see client-decisions push section · <a href="#/">sprint spike</a></td></tr>
-<tr><td>D-10</td><td>Dependency</td><td>Light DTD admin (Option A) — contractors/users CRUD + deactivate (keep visit/sales history), membership, ZiP auth link, territory assignments; managers self-serve own reps; Zito full visibility/admin across contractors</td><td>Leeanne + Nick + Faisal (detailed Qs / permissions); Jim principles</td><td><strong>Must be available before production</strong> (Jim 2026-12-01); M2 may still seed (<strong>D-07</strong>) for field-app flows</td><td>Pre-production (milestone TBD with Leeanne/Nick)</td><td>Option A + <strong>Jim principles accepted</strong>; detailed Qs pending Leeanne/Nick</td><td>Drive numbered Qs with Leeanne/Nick quickly; schedule admin before prod; keep org simple; history on reassignment; minimize duplicate entry — see client-decisions 2026-12-01 · draft ask · org-control-hierarchy</td></tr>
+<tr><td>D-10</td><td>Dependency</td><td>Light DTD admin (Option A) — contractors/users CRUD + deactivate (keep visit/sales history), membership, ZiP auth link, territory assignments; managers self-serve own reps; Zito full visibility/admin across contractors</td><td>Leeanne + Nick + Faisal (detailed Qs / permissions); Jim principles</td><td><strong>Must be available before production</strong> (Jim 2026-12-01); M2 may still seed (<strong>D-07</strong>) for field-app flows</td><td>Pre-production (milestone TBD with Leeanne/Nick)</td><td>Option A + <strong>Jim principles accepted</strong>; staging panel live 2026-12-14 at <code>/dtd-admin</code> (logins in environments, internal section); detailed Qs pending Leeanne/Nick</td><td>Drive numbered Qs with Leeanne/Nick quickly; schedule admin before prod; keep org simple; history on reassignment; minimize duplicate entry — see <a href="#/environments">environments</a> · client-decisions 2026-12-01 · draft ask · org-control-hierarchy</td></tr>
 <tr><td>D-11</td><td>Dependency</td><td>OpenTelemetry on DTD backend — <strong>production-intent / decision-table only</strong> (not staging now); <strong>PII excluded</strong> from telemetry</td><td>Client R&D / CodesOrbit</td><td>OTel logged for prod planning only — not a staging prerequisite; PII excluded; client may reply on sink/retention/egress or skip</td><td>Prod planning</td><td>Open — logged 2026-11-30; staging OTel not required; PII excluded</td><td>Optional client R&D (sink/retention/egress) or skip; PII must stay out of spans/metrics; see client-decisions 30 Nov (OTel)</td></tr>
 <tr><td>D-12</td><td>Dependency</td><td>Capacity planning — year-1 volumes / sync shape / geography</td><td>Jim (volumes); Leeanne may supplement; CodesOrbit</td><td>Informs sync design, field-hour & map planning, ops baselines; event-bus still needs retention/access guidance</td><td>Prod planning / M2+</td><td><strong>Partial</strong> — Jim replied 2026-11-30 (~50 reps, peak 10–15≤20 concurrent, 3–5 managers, 30–40 visits & 2–5 sales/rep/day, 4 US TZs, peak 3–8pm local, multi-hour offline + concurrent reconnect sync, design for growth; all reps via contractors)</td><td>Apply Jim baseline; wait Leeanne if any modify; size for sync storms; retention/access still open for bus lock — see <a href="#/critical-history">critical-history-broker</a> · client-decisions 30 Nov (capacity) · <a href="#/">timezone-sync-cron</a></td></tr>
 <tr><td>D-13</td><td>Dependency</td><td>Concurrent manager reassignment vs offline rep snapshot — Jim: online-only; soft warning if easy; notify reps on reconnect; preserve offline visit/sales; <strong>CodesOrbit:</strong> after reassignment, <strong>notify other manager(s)</strong> that XYZ reassigned (in-app/push; email/approval TBD in draft ask)</td><td>Jim / CodesOrbit</td><td>Locks conflict rules, sync UX, manager UX</td><td>M2</td><td>Decided (Jim) + peer-manager notify assumption</td><td>Soft warning; peer-manager notify after change; reconnect notify; preserve visit/sales; confirm email/approval in <a href="#/admin">draft ask</a> · client-decisions · manager-reps R&D</td></tr>
@@ -2236,7 +2263,7 @@ If-None-Match: snp_12
 <li>[ ] Loading / empty / error / offline-aware UI states where the user waits on network or cache</li>
 <li>[ ] No secrets in client; staging/prod config via env</li>
 <li>[ ] API changes: update <a href="openapi/dtd-mobile-v1.yaml">dtd-mobile-v1.yaml</a> and the <a href="api.html">Swagger page</a>, with an example request and response. New lists use an opaque cursor. Protected routes require a bearer token. Provisioning stays a separate contract.</li>
-<li>[ ] Reviewed by peer or lead; merged to agreed branch</li>
+<li>[ ] Reviewed by peer or lead; merged by pull request into <code>staging</code> (<code>backend</code> for the API, <code>dev-flutter</code> for the app). See <a href="#/environments">environments</a></li>
 </ul>
 <h2 id="offline-sync-product-rule">Offline / sync (product rule)</h2>
 <ul>

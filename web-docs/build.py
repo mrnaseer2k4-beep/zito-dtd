@@ -603,6 +603,7 @@ def strip_internal_sections(md: str, slug: str) -> str:
     if slug == "environments":
         md = md.replace("NestJS DTD Sales API", "DTD Sales API")
         md = md.replace("branch `backend/`", "backend branch")
+        md = re.sub(r"\n## Internal — staging logins[\s\S]*$", "\n", md)
     if slug == "beck-data-exchange":
         md = md.replace(
             "**Feed this file** when working on the daily home list or on events Beck reads. Do not treat it as signed.\n\n",

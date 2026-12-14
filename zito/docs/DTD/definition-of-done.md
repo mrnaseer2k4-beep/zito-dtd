@@ -9,7 +9,7 @@ Applies to all user stories, system stories, and subtasks unless a story explici
 - [ ] Loading / empty / error / offline-aware UI states where the user waits on network or cache
 - [ ] No secrets in client; staging/prod config via env
 - [ ] API changes: versioned contract + Postman/example updated
-- [ ] Reviewed by peer or lead; merged to agreed branch
+- [ ] Reviewed by peer or lead; merged by pull request into `staging` (`backend` for the API, `dev-flutter` for the app). See [environments](environments.md)
 
 ## Offline / sync (product rule)
 - [ ] **Read path:** Prefer **local cache** when present; show freshness / last-sync; degrade clearly when stale or missing

@@ -15,10 +15,52 @@ Staging URLs and deploy notes for the DTD Sales API (field app backend). Client-
 
 **Setup:** Same pattern as the CSR API — systemd service + Apache reverse proxy.
 
-**Source:** NestJS DTD Sales API from repo `dtd-sales-app-flutter`, branch `backend/` (deployed by Ahmad Imran, 2026-11-26).
+**Repo:** [dtd-sales-app-flutter](https://github.com/zitomedia-corp/dtd-sales-app-flutter).
 
-**Flutter:** Point the app at the **Base URL** above for staging integration (auth wiring next — Uzair).
+**Deployed branch:** `staging`. This is the branch that runs the APIs and the admin panel.
+
+**Flutter:** The staging app uses the Base URL above.
 
 **Observability:** OpenTelemetry is **production-intent / decision-table only** — **not** on staging now. **PII excluded** from OTel telemetry. See [client-decisions](chats/client-decisions.md) (2026-11-30 OTel) · RAID **D-11**.
 
 **Mattermost:** [staging deploy note](https://mattermost.codesorbit.com/codesorbit/pl/c1ftxukxhty3mg8zs3ow71jyde)
+
+## Code merge
+
+Work does not deploy from the feature branches. Open a pull request into `staging`.
+
+| Work | Branch | Pull request |
+|------|--------|----------------|
+| Backend | [`backend`](https://github.com/zitomedia-corp/dtd-sales-app-flutter/tree/backend) | Into [`staging`](https://github.com/zitomedia-corp/dtd-sales-app-flutter/tree/staging) |
+| Flutter app | [`dev-flutter`](https://github.com/zitomedia-corp/dtd-sales-app-flutter/tree/dev-flutter) | Into [`staging`](https://github.com/zitomedia-corp/dtd-sales-app-flutter/tree/staging) |
+
+Recorded 2026-12-14. Both pull requests into `staging` were open then.
+
+## Admin panel (staging)
+
+| | |
+|--|--|
+| **Panel** | https://zipsand-csr-staging-base.zito.media/dtd-admin |
+
+What an admin can do there:
+
+- Create a contractor
+- Invite or add a manager under that contractor
+- Search and assign sales reps to the contractor
+- Create territories and homes
+- Assign one or more sales reps to a territory
+- View dashboard stats, overall or filtered by contractor
+- Update their own admin email and password from Account
+
+Sales rep app (staging): a sales rep who is already assigned in the admin panel signs in with their real username.
+
+## Internal — staging logins
+
+This section stays in the library. The client web pack strips it.
+
+**DTD Admin (staging)**
+
+- `chris@zito.local` / `Password123!`
+- `nick@zito.local` / `Password123!`
+
+**Sales rep app (staging):** any sales rep already assigned in admin signs in with their real username and the shared password `Password123!`.
