@@ -52,12 +52,6 @@ What an admin can do there:
 - View dashboard stats, overall or filtered by contractor
 - Update their own admin email and password from Account
 
-Sales rep app (staging): a sales rep who is already assigned in the admin panel signs in with their real username.
-
-## Internal — staging logins
-
-This section stays in the library. The client web pack strips it.
-
 **DTD Admin (staging)**
 
 - `chris@zito.local` / `Password123!`

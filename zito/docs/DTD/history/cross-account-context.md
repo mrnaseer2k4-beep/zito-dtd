@@ -76,7 +76,7 @@ CSR messages stay in `zito/docs/CSR/chats/client-decisions.md`.
 
 Sprint detail: `zito/docs/DTD/sprints/m2/`.
 
-**Staging deploy (2026-12-14):** Repo `zitomedia-corp/dtd-sales-app-flutter`. Backend work is a pull request from `backend` into `staging`. Flutter work is a pull request from `dev-flutter` into `staging`. `staging` is the branch deployed for the APIs and the admin panel (`/dtd-admin`). Logins are in `environments.md` under **Internal — staging logins**, and that section is stripped from the client pack.
+**Staging deploy (2026-12-14):** Repo `zitomedia-corp/dtd-sales-app-flutter`. Backend work is a pull request from `backend` into `staging`. Flutter work is a pull request from `dev-flutter` into `staging`. `staging` is the branch deployed for the APIs and the admin panel (`/dtd-admin`). Logins are on the Environments page: `chris@zito.local` and `nick@zito.local`, and the shared sales-rep password.
 
 ---
 
