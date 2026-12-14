@@ -57,4 +57,15 @@ What an admin can do there:
 - `chris@zito.local` / `Password123!`
 - `nick@zito.local` / `Password123!`
 
+**DTD app login (staging)**
+
+- Username: `dtd.sales`
+- Password: `WohTwPQ1bg`
+- Role: Residential CSR DTD Sales Team
+
+**Manager (staging)**
+
+- Email: `manager.demo@example.com`
+- Password: `Password123!`
+
 **Sales rep app (staging):** any sales rep already assigned in admin signs in with their real username and the shared password `Password123!`.
