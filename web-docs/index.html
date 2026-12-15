@@ -513,6 +513,20 @@
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
 <hr>
+<h2 id="2026-12-15-leeanne-the-app-stores-the-zip-package-id"><span id="2026-12-15--leeanne-the-app-stores-the-zip-package-id"></span>2026-12-15 — Leeanne: the app stores the ZiP package id</h2>
+<p><strong>Thread:</strong> residential-customer-app-review, <strong>15 Dec 2026 (Asia/Karachi)</strong>. To Faisal. About 44 minutes before a paste read at 6:28 PM PKT the same day. The message was sent. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/yfy35rf9s3ygufaigshp9jqu3y">Mattermost</a>.</p>
+<p><strong>Leeanne (leeanne.bertrand):</strong></p>
+<p>The app should hold the Zito_Franch_Pkg_Rate id. That id translates to the M_Product and maps to the corresponding record in ZiP. The same holds for Eero and equipment. The admin updates these records in the app as they change.</p>
+<p>Example:</p>
+<table>
+<thead><tr><th>Zito_Franch_Pkg_Rate_ID</th><th>ZiP record</th><th>Sale label</th></tr></thead>
+<tbody>
+<tr><td>1005307</td><td>Zito Gig Speed Internet - Discount- 1st Month Free</td><td>Gig Sale</td></tr>
+</tbody></table>
+<p><strong>Decision / impact:</strong> This sits beside <a href="#/decisions/2026-12-15-jim-zip-owns-offers-and-prices">Jim's note</a> the same day. ZiP owns the offers and the prices. The app stores the id that maps to ZiP. It does not create the price. The admin keeps those ids current in the app.</p>
+<p>This does not answer Jim's question on whether everyone agrees. That agreement stays unrecorded.</p>
+<p><strong>Status:</strong> Logged 2026-12-15. The message was sent. Older drafts that were not sent stay unsent.</p>
+<hr>
 <h2 id="2026-12-15-jim-zip-owns-offers-and-prices"><span id="2026-12-15--jim-zip-owns-offers-and-prices"></span>2026-12-15 — Jim: ZiP owns offers and prices</h2>
 <p><strong>Thread:</strong> residential-customer-app-review, <strong>15 Dec 2026 (Asia/Karachi)</strong>. To Faisal, Leeanne, and Chris. About 5 minutes before a paste read at 3:59 PM PKT the same day. The message was sent. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/7b5j4o1ctjdmxfw6bwyx4t5rch">Mattermost</a>.</p>
 <p><strong>Jim:</strong></p>
@@ -1246,7 +1260,7 @@
 <p>The manager signs in with Keycloak and sees the reps of their contractor. Reps are split into unassigned and assigned. An assigned rep shows each territory, who assigned it, and since when.</p>
 <p>The manager connects reps to territories and homes. Creating and editing a territory, including adding or removing homes, is on the admin panel. A manager does not change the territory or the homes.</p>
 <p>A rep can hold several territories. A territory can have several active reps. The manager selects and unselects reps, then saves. History records who, when, and a short reason. Every assigned rep sees every home in that territory. Managers direct door splitting outside the app.</p>
-<p>ZiP is the source for offers and prices. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Reps sell the offers selected for the campaign. Jim asked on 15 Dec 2026 whether everyone agrees, and that agreement is not recorded. See <a href="#/decisions/2026-12-15-jim-zip-owns-offers-and-prices">Client decisions</a>. In a later milestone, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed.</p>
+<p>ZiP is the source for offers and prices. The app stores the Zito_Franch_Pkg_Rate id. That id translates to M_Product and maps to the ZiP record. The same holds for Eero and equipment. The admin updates these records in the app as they change. The app does not create the price. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Reps sell the offers selected for the campaign. Jim asked on 15 Dec 2026 whether everyone agrees, and that agreement is not recorded. Leeanne's note on the id does not answer that question. See <a href="#/decisions/2026-12-15-jim-zip-owns-offers-and-prices">Jim's note</a> and <a href="#/decisions/2026-12-15-leeanne-the-app-stores-the-zip-package-id">Leeanne's note</a>. In a later milestone, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed.</p>
 <div class="chart" role="img" aria-label="Manager use cases">flowchart TD
   login["Sign in with Keycloak"] --> reps["See this contractor's reps"]
   reps --> connect["Connect reps to territories and homes that already exist"]
@@ -1511,7 +1525,7 @@
 <tr><td><strong>AD_User</strong></td><td>iDempiere/ZiP user identity (login principal)</td></tr>
 <tr><td><strong>backend</strong></td><td>CodesOrbit API layer for DTD (client-facing: say “backend”, not Nest)</td></tr>
 <tr><td><strong>critical-history</strong></td><td>Immutable who/what/when history for reassignment, roster/admin changes, deactivate, territory assignment (and sales history on reassignment)</td></tr>
-<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package (prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. ZiP is the source for offers and prices. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Jim asked on 15 Dec 2026 whether everyone agrees. That agreement is not recorded.</td></tr></tbody></table>
+<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package (prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. ZiP is the source for offers and prices. The app stores the Zito_Franch_Pkg_Rate id that maps to the ZiP record. The app does not create the price. The admin updates those ids as they change. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Jim asked on 15 Dec 2026 whether everyone agrees. That agreement is not recorded. The id note does not answer that question.</td></tr></tbody></table>
     </article>
 </section>
 

@@ -4,6 +4,28 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-15 — Leeanne: the app stores the ZiP package id
+
+**Thread:** residential-customer-app-review, **15 Dec 2026 (Asia/Karachi)**. To Faisal. About 44 minutes before a paste read at 6:28 PM PKT the same day. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/yfy35rf9s3ygufaigshp9jqu3y).
+
+**Leeanne (leeanne.bertrand):**
+
+The app should hold the Zito_Franch_Pkg_Rate id. That id translates to the M_Product and maps to the corresponding record in ZiP. The same holds for Eero and equipment. The admin updates these records in the app as they change.
+
+Example:
+
+| Zito_Franch_Pkg_Rate_ID | ZiP record | Sale label |
+|---|---|---|
+| 1005307 | Zito Gig Speed Internet - Discount- 1st Month Free | Gig Sale |
+
+**Decision / impact:** This sits beside [Jim's note](#2026-12-15-jim-zip-owns-offers-and-prices) the same day. ZiP owns the offers and the prices. The app stores the id that maps to ZiP. It does not create the price. The admin keeps those ids current in the app.
+
+This does not answer Jim's question on whether everyone agrees. That agreement stays unrecorded.
+
+**Status:** Logged 2026-12-15. The message was sent. Older drafts that were not sent stay unsent.
+
+---
+
 ## 2026-12-15 — Jim: ZiP owns offers and prices
 
 **Thread:** residential-customer-app-review, **15 Dec 2026 (Asia/Karachi)**. To Faisal, Leeanne, and Chris. About 5 minutes before a paste read at 3:59 PM PKT the same day. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/7b5j4o1ctjdmxfw6bwyx4t5rch).
