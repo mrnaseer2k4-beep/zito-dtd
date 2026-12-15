@@ -72,7 +72,7 @@ The manager connects reps to territories and homes. Creating and editing a terri
 
 A rep can hold several territories. A territory can have several active reps. The manager selects and unselects reps, then saves. History records who, when, and a short reason. Every assigned rep sees every home in that territory. Managers direct door splitting outside the app.
 
-In a later milestone, the admin panel creates offer packages for the contractor and sets them active or inactive. A manager does not create them. Reps sell the active ones. In that same later work, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed.
+ZiP is the source for offers and prices. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Reps sell the offers selected for the campaign. Jim asked on 15 Dec 2026 whether everyone agrees, and that agreement is not recorded. In a later milestone, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed.
 
 ```mermaid
 flowchart TD

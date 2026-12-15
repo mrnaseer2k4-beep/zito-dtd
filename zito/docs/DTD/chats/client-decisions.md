@@ -4,6 +4,24 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-15 — Jim: ZiP owns offers and prices
+
+**Thread:** residential-customer-app-review, **15 Dec 2026 (Asia/Karachi)**. To Faisal, Leeanne, and Chris. About 5 minutes before a paste read at 3:59 PM PKT the same day. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/7b5j4o1ctjdmxfw6bwyx4t5rch).
+
+**Jim:**
+
+ZiP should be the authoritative source for all offers and pricing. The DTD administrative dashboard may be used to determine which of the ZiP-approved offers are available for a particular DTD campaign, but pricing should not be created or maintained independently in the DTD application. He asked whether everyone agrees.
+
+Thanks, Jim.
+
+**Decision / impact:** This is Jim's answer on where offers and prices come from. ZiP owns them. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them.
+
+He asked whether everyone agrees. Leeanne, Chris, and Faisal are not recorded as having agreed. Leeanne's 10 Dec confirm, that the admin panel handles offer packages and a manager does not, stays as she wrote it.
+
+**Status:** Logged 2026-12-15. The message was sent. Older drafts that were not sent stay unsent. Agreement from the others is not recorded.
+
+---
+
 ## 2026-12-14 — Leeanne: Gig Sale and Mega Sale show their own promos and prices
 
 **Thread:** residential-customer-app-review. Posted the night of 14 Dec 2026 (Asia/Karachi). The paste was read at 2:59 PM PKT on 15 Dec 2026. These messages were sent.
