@@ -48,7 +48,7 @@ The rep sees the home list and the map for every territory they hold. Every assi
 
 [Disposition list](dispositions-client.md) · [Sale flow](../../../web-docs/prototype-sale-flow.html)
 
-At a home the rep records one of the [15 dispositions](dispositions-client.md), or [starts a sale, or resumes a sale](../../../web-docs/prototype-sale-flow.html#start-sale).
+At a home the rep records one of the [15 dispositions](dispositions-client.md), or [starts a sale, or resumes a sale](../../../web-docs/prototype-sale-flow.html#start-sale). Gig Sale shows Gig Speed promos and prices. Mega Sale shows Mega promos and prices. The quoted price matches the screen. The rep selects that plan, then adds the required quantities of modem/ONU and/or eero. Leeanne confirmed this the night of 14 Dec 2026. A process to flag an offer when the quoted price does not match the screen is not locked.
 
 With no signal, the visit or the sale draft stays on the phone. Booking the installation waits until sync. The server then accepts the visit and the sale under that rep.
 

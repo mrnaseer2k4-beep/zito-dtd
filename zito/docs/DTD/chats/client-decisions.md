@@ -4,6 +4,37 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-14 — Leeanne: Gig Sale and Mega Sale show their own promos and prices
+
+**Thread:** residential-customer-app-review. Posted the night of 14 Dec 2026 (Asia/Karachi). The paste was read at 2:59 PM PKT on 15 Dec 2026. These messages were sent.
+
+**Leeanne (leeanne.bertrand)**, to Faisal, about 16 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/ddbpixub37gz5kjus599c5xeiy).
+
+Confirmed. Gig Sales shows Gig Speed promos and prices. Mega Sale shows Mega promos and prices. She asked Chris whether he can describe the process to flag and offer when the price quoted does not match the price on the screen.
+
+**Chris**, to Leeanne and Faisal, about 15 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/db689cabupnp7rj4n8xkqjrm3y).
+
+He is not sure he follows that scenario. The app pulls its info from ZiP, so he asks how there could be a mismatch in the offer.
+
+**Leeanne**, to Faisal, about 15 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/qc1rry9qn7bu5ryyr6e6rthwmy).
+
+The quoted price must always match what is displayed on screen. Reps should select either the Gig or Mega plan, both of which have fixed promotional pricing, and then add the required quantities of equipment (modem/ONU and/or eero).
+
+**Decision / impact:** The confirm is locked. The sale label stays Gig Sale. She wrote Gig Sales in the first note.
+
+- Gig Sale shows Gig Speed promos and prices.
+- Mega Sale shows Mega promos and prices.
+- The quoted price matches the price on the screen.
+- The rep selects the Gig plan or the Mega plan. Each plan has fixed promotional pricing. The rep then adds the required quantities of equipment: modem/ONU and/or eero.
+
+A process to flag and offer when the quoted price does not match the screen is not locked. Chris did not describe that process. Leeanne's follow-up is that the quoted price must match the screen. No flag flow is part of this confirm.
+
+The sheet is [Dispositions](../dispositions-client.md). The sale steps are on the [client prototype sale flow](../../../web-docs/prototype-sale-flow.html#start-sale).
+
+**Status:** Logged 2026-12-15. These three messages were sent. Older drafts that were not sent stay unsent.
+
+---
+
 ## 2026-12-14 — Two UI sources for the review build
 
 Fahad presented the FieldConnect mobile flow to the client. The client changed some flows and returned another UI as HTML. CodesOrbit took some flows from that HTML, merged them with the FieldConnect flow, and put that into the app as the changes sent for review.

@@ -513,6 +513,25 @@
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
 <hr>
+<h2 id="2026-12-14-leeanne-gig-sale-and-mega-sale-show-their-own-promos-and-prices"><span id="2026-12-14--leeanne-gig-sale-and-mega-sale-show-their-own-promos-and-prices"></span>2026-12-14 — Leeanne: Gig Sale and Mega Sale show their own promos and prices</h2>
+<p><strong>Thread:</strong> residential-customer-app-review. Posted the night of 14 Dec 2026 (Asia/Karachi). The paste was read at 2:59 PM PKT on 15 Dec 2026. These messages were sent.</p>
+<p><strong>Leeanne (leeanne.bertrand)</strong>, to Faisal, about 16 hours before that paste. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/ddbpixub37gz5kjus599c5xeiy">Mattermost</a>.</p>
+<p>Confirmed. Gig Sales shows Gig Speed promos and prices. Mega Sale shows Mega promos and prices. She asked Chris whether he can describe the process to flag and offer when the price quoted does not match the price on the screen.</p>
+<p><strong>Chris</strong>, to Leeanne and Faisal, about 15 hours before that paste. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/db689cabupnp7rj4n8xkqjrm3y">Mattermost</a>.</p>
+<p>He is not sure he follows that scenario. The app pulls its info from ZiP, so he asks how there could be a mismatch in the offer.</p>
+<p><strong>Leeanne</strong>, to Faisal, about 15 hours before that paste. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/qc1rry9qn7bu5ryyr6e6rthwmy">Mattermost</a>.</p>
+<p>The quoted price must always match what is displayed on screen. Reps should select either the Gig or Mega plan, both of which have fixed promotional pricing, and then add the required quantities of equipment (modem/ONU and/or eero).</p>
+<p><strong>Decision / impact:</strong> The confirm is locked. The sale label stays Gig Sale. She wrote Gig Sales in the first note.</p>
+<ul>
+<li>Gig Sale shows Gig Speed promos and prices.</li>
+<li>Mega Sale shows Mega promos and prices.</li>
+<li>The quoted price matches the price on the screen.</li>
+<li>The rep selects the Gig plan or the Mega plan. Each plan has fixed promotional pricing. The rep then adds the required quantities of equipment: modem/ONU and/or eero.</li>
+</ul>
+<p>A process to flag and offer when the quoted price does not match the screen is not locked. Chris did not describe that process. Leeanne's follow-up is that the quoted price must match the screen. No flag flow is part of this confirm.</p>
+<p>The sheet is <a href="#/dispositions">Dispositions</a>. The sale steps are on the <a href="prototype-sale-flow.html#start-sale">client prototype sale flow</a>.</p>
+<p><strong>Status:</strong> Logged 2026-12-15. These three messages were sent. Older drafts that were not sent stay unsent.</p>
+<hr>
 <h2 id="2026-12-14-two-ui-sources-for-the-review-build">2026-12-14 — Two UI sources for the review build</h2>
 <p>Fahad presented the FieldConnect mobile flow to the client. The client changed some flows and returned another UI as HTML. CodesOrbit took some flows from that HTML, merged them with the FieldConnect flow, and put that into the app as the changes sent for review.</p>
 <ul>
@@ -1202,6 +1221,7 @@
 <tr><td>Mega Sale</td><td><a href="prototype-sale-flow.html#start-sale">Sale label</a></td><td>Sale label</td></tr>
 </tbody></table>
 <p>With no signal, the visit or the sale draft stays on the phone. Booking the installation waits until sync. The server then accepts the visit and the sale under that rep.</p>
+<p>Gig Sale shows Gig Speed promos and prices. Mega Sale shows Mega promos and prices. The quoted price matches the screen. The rep selects that plan, then adds the required quantities of modem/ONU and/or eero. Leeanne confirmed this the night of 14 Dec 2026. A process to flag an offer when the quoted price does not match the screen is not locked.</p>
 <div class="chart" role="img" aria-label="Sales rep disposition flow">flowchart TD
   open["Open the home list and the map"] --> pick["Pick one of the 15 names"]
   pick --> visit["Visit disposition: save the name as the visit outcome"]
@@ -1243,13 +1263,13 @@
 <h1 id="dispositions-locked">Dispositions</h1>
 <p><strong>Audience:</strong> Leeanne   <strong>Date:</strong> 2026-12-10   <strong>Status:</strong> Locked</p>
 <p>The 15 names below are the disposition list. The action is the category. Every name in a category does that same thing.</p>
-<p>The log of her 9 Dec note is <a href="#/decisions/2026-12-09-leeanne-the-15-names-the-two-sale-labels-and-follow-up">Client decisions</a>. The lock for the build is <a href="#/decisions/2026-12-10-disposition-list-and-three-actions">Client decisions</a>. Her 10 Dec meanings for eight of the names are <a href="#/decisions/2026-12-10-leeanne-packages-confirmed-and-what-the-eight-names-mean">Client decisions</a>. The sale steps are on the <a href="prototype-sale-flow.html#start-sale">client prototype sale flow</a>.</p>
+<p>The log of her 9 Dec note is <a href="#/decisions/2026-12-09-leeanne-the-15-names-the-two-sale-labels-and-follow-up">Client decisions</a>. The lock for the build is <a href="#/decisions/2026-12-10-disposition-list-and-three-actions">Client decisions</a>. Her 10 Dec meanings for eight of the names are <a href="#/decisions/2026-12-10-leeanne-packages-confirmed-and-what-the-eight-names-mean">Client decisions</a>. Her 14 Dec confirm of what the two sale screens show is <a href="#/decisions/2026-12-14-leeanne-gig-sale-and-mega-sale-show-their-own-promos-and-prices">Client decisions</a>. The sale steps are on the <a href="prototype-sale-flow.html#start-sale">client prototype sale flow</a>.</p>
 <h2 id="flow">Flow</h2>
 <p>The rep opens a home and picks one of the 15 names.</p>
 <ol>
 <li><strong>Visit disposition.</strong> The app saves that name as the visit outcome. It does not ask for a date, and it does not start a sale.</li>
 <li><strong>Follow-up.</strong> The app saves Follow Up / Go Back as the visit outcome. The rep picks a date and time. That date and time is the follow-up.</li>
-<li><strong><a href="prototype-sale-flow.html#start-sale">Sale label</a>.</strong> The app starts the sale and saves Gig Sale or Mega Sale on the sale. Resume sale continues a sale that was already saved. The steps are on that sale flow page.</li>
+<li><strong><a href="prototype-sale-flow.html#start-sale">Sale label</a>.</strong> The app starts the sale and saves Gig Sale or Mega Sale on the sale. Gig Sale shows Gig Speed promos and prices. Mega Sale shows Mega promos and prices. The quoted price matches the screen. The rep then adds the required quantities of modem/ONU and/or eero. Resume sale continues a sale that was already saved. The steps are on that sale flow page.</li>
 </ol>
 <p>With no signal, the visit or the sale draft stays on the phone. When the phone syncs, the server accepts it under that rep. Booking the installation waits until that sync.</p>
 <p>Mail timing stays on Beck's side. It does not change which of the three paths the rep runs.</p>
@@ -1270,8 +1290,8 @@
 <tr><td>Talk to Spouse</td><td>Visit disposition</td><td>Visit outcome</td><td></td></tr>
 <tr><td>Vacant</td><td>Visit disposition</td><td>Visit outcome</td><td></td></tr>
 <tr><td>Not Interested</td><td>Visit disposition</td><td>Visit outcome</td><td></td></tr>
-<tr><td>Gig Sale</td><td><a href="prototype-sale-flow.html#start-sale">Sale label</a></td><td>Sale label</td><td>Gig Speed Internet</td></tr>
-<tr><td>Mega Sale</td><td><a href="prototype-sale-flow.html#start-sale">Sale label</a></td><td>Sale label</td><td>Mega Speed Internet</td></tr>
+<tr><td>Gig Sale</td><td><a href="prototype-sale-flow.html#start-sale">Sale label</a></td><td>Sale label</td><td>Gig Speed Internet. The sale shows Gig Speed promos and prices.</td></tr>
+<tr><td>Mega Sale</td><td><a href="prototype-sale-flow.html#start-sale">Sale label</a></td><td>Sale label</td><td>Mega Speed Internet. The sale shows Mega promos and prices.</td></tr>
 </tbody></table>
 <p>These names are no longer used: No answer, Gated home, Interested - no time agreed, Follow up, and Do not contact.</p>
 </div>
