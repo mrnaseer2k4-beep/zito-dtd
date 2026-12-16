@@ -8,7 +8,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **From:** Faisal, **16 Dec 2026 (Asia/Karachi)**. About 6:13 PM PKT. This is not a client message.
 
-**Decision / impact:** [Milestone 2 and 3 overview](../../../web-docs/2026-12-16-milestone-2-and-3-overview.md) is the milestone 2 and 3 report Faisal will share with the client. It describes the admin panel and the mobile app as prepared on 16 Dec 2026. It is not a new client decision. The logged decisions stay as they are.
+**Decision / impact:** [Milestone 2 and 3 overview](../../../web-docs/2026-12-16-milestone-2-and-3-overview.html) is the milestone 2 and 3 report Faisal will share with the client. It describes the admin panel and the mobile app as prepared on 16 Dec 2026. It is not a new client decision. The logged decisions stay as they are.
 
 **Status:** Logged 2026-12-16, about 6:13 PM PKT. The report is the file above.
 
