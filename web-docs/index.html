@@ -1538,8 +1538,12 @@
     <article class="panel">
 <h1 id="dtd-environments"><span id="dtd--environments"></span>DTD — Environments</h1>
 <p>Staging URLs and deploy notes for the DTD Sales API (field app backend). Client-facing copy says “backend” not Nest.</p>
-<p><strong>Related:</strong> <a href="#/architecture">architecture / data ownership</a> · <a href="#/decisions">client-decisions</a></p>
+<p><strong>Related:</strong> <a href="#/architecture">architecture / data ownership</a> · <a href="#/decisions">client-decisions</a> · <a href="#/raid">RAID I-03</a></p>
 <hr>
+<h2 id="network-access">Network access</h2>
+<p><strong>Status:</strong> Current. Recorded from Faisal, about 6:06 PM PKT on 16 Dec 2026. This is a project constraint. It is not a client message.</p>
+<p>The DTD APIs and the admin panel are currently restricted to the internal DTD network. A tester outside this network, or without explicit network access, cannot use the app. This limitation will be resolved once public network configurations are finalized.</p>
+<p>This does not change who may sign in. The sign-in direction stays <a href="#/decisions/2026-12-09-jim-keycloak-for-manager-and-rep-sign-in">Jim's 9 Dec note</a>: contractors are not expected to use a VPN or the internal network, and the app uses HTTPS.</p>
 <h2 id="staging">Staging</h2>
 <table>
 <thead><tr><th></th><th></th></tr></thead>
@@ -1671,6 +1675,7 @@
 <tr><td>R-07</td><td>Risk</td><td>Expectation that Mapbox offline basemap packs also mean <strong>in-app offline turn-by-turn</strong></td><td>Product / client</td><td>Scope / cost / pack-size creep; Navigation SDK + routing tiles</td><td>M2+</td><td>Mitigated — design locked</td><td>Offline Mapbox packs = <strong>basemap only</strong>. TBT stays on native maps apps. Mapbox offline TBT is possible but <strong>not feasible</strong> for current plan (extra effort, larger tiles, separate metering) — <a href="#/mapbox">maps R&D</a></td></tr>
 <tr><td>I-01</td><td>Issue</td><td>Walkthrough had pre-login role select; API is post-login</td><td>Flutter / UX</td><td>Auth UX change</td><td>M1/M2</td><td>Open</td><td>Client decide flow; then Uzair</td></tr>
 <tr><td>I-02</td><td>Issue</td><td>Dispositions / outdoor contrast / offline labeling from walkthrough feedback</td><td>Flutter</td><td>UX debt</td><td>M2</td><td>Open</td><td>Small UX pass early in sprint if capacity</td></tr>
+<tr><td>I-03</td><td>Issue</td><td>Network access. The DTD APIs and the admin panel are currently restricted to the internal DTD network. A tester outside this network, or without explicit network access, cannot use the app. This ends once public network configurations are finalized. Not a rule about who may sign in.</td><td>Faisal</td><td>Testers outside the internal network cannot use the app</td><td>Staging</td><td>Current — recorded 2026-12-16, about 6:06 PM PKT</td><td>See <a href="#/environments">Environments</a>. Sign-in stays <a href="#/decisions/2026-12-09-jim-keycloak-for-manager-and-rep-sign-in">Jim's 9 Dec note</a>.</td></tr>
 </tbody></table>
 <p><strong>Types:</strong> R = Risk · A = Assumption · I = Issue · D = Dependency</p>
     </article>

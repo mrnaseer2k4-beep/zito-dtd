@@ -2,9 +2,17 @@
 
 Staging URLs and deploy notes for the DTD Sales API (field app backend). Client-facing copy says “backend” not Nest.
 
-**Related:** [architecture / data ownership](architecture-data-ownership.md) · [client-decisions](chats/client-decisions.md)
+**Related:** [architecture / data ownership](architecture-data-ownership.md) · [client-decisions](chats/client-decisions.md) · [RAID I-03](raid/raid-log.md)
 
 ---
+
+## Network access
+
+**Status:** Current. Recorded from Faisal, about 6:06 PM PKT on 16 Dec 2026. This is a project constraint. It is not a client message.
+
+The DTD APIs and the admin panel are currently restricted to the internal DTD network. A tester outside this network, or without explicit network access, cannot use the app. This limitation will be resolved once public network configurations are finalized.
+
+This does not change who may sign in. The sign-in direction stays [Jim's 9 Dec note](chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in): contractors are not expected to use a VPN or the internal network, and the app uses HTTPS.
 
 ## Staging
 
