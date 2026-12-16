@@ -45,7 +45,7 @@
     </div>
     <h2 class="section-label">Milestones report</h2>
     <div class="grid">
-      <a class="card" href="2026-12-16-milestone-2-and-3-overview.html"><h2>Milestone 2 and 3</h2><p>Admin panel and mobile app. Demo credentials and user roles are on this page.</p></a>
+      <a class="card" href="#/milestones"><h2>Milestone 2 and 3</h2><p>Admin panel and mobile app. Demo credentials and user roles are on this page.</p></a>
     </div>
     </section>
     <section data-route="missing" hidden>
@@ -519,7 +519,7 @@
 <hr>
 <h2 id="2026-12-16-milestone-2-and-3-client-report"><span id="2026-12-16--milestone-2-and-3-client-report"></span>2026-12-16 — Milestone 2 and 3 client report</h2>
 <p><strong>From:</strong> Faisal, <strong>16 Dec 2026 (Asia/Karachi)</strong>. About 6:13 PM PKT. This is not a client message.</p>
-<p><strong>Decision / impact:</strong> <a href="2026-12-16-milestone-2-and-3-overview.html">Milestone 2 and 3 overview</a> is the milestone 2 and 3 report Faisal will share with the client. It describes the admin panel and the mobile app as prepared on 16 Dec 2026. It is not a new client decision. The logged decisions stay as they are.</p>
+<p><strong>Decision / impact:</strong> <a href="#/milestones">Milestone 2 and 3 overview</a> is the milestone 2 and 3 report Faisal will share with the client. It describes the admin panel and the mobile app as prepared on 16 Dec 2026. It is not a new client decision. The logged decisions stay as they are.</p>
 <p><strong>Status:</strong> Logged 2026-12-16, about 6:13 PM PKT. The report is the file above.</p>
 <hr>
 <h2 id="2026-12-15-leeanne-the-app-stores-the-zip-package-id"><span id="2026-12-15--leeanne-the-app-stores-the-zip-package-id"></span>2026-12-15 — Leeanne: the app stores the ZiP package id</h2>
@@ -2525,6 +2525,75 @@ If-None-Match: snp_12
     </article>
 </section>
 
+
+<section data-route="milestones" data-title="Milestone 2 and 3" hidden>
+    <div class="hero">
+      <div class="badge">Milestones report</div>
+      <h1>Milestone 2 and 3</h1>
+      <p>Admin panel and mobile app. Prepared on 16 December 2026. This page records the report. It is not a new client decision.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>Admin</h2><p>Admin panel. Manage contractors, managers, sales reps, and territories, and view overall statistics.</p></div>
+      <div class="card"><h2>Manager</h2><p>Mobile app. Assign territories to sales reps. Adding a territory in the app is old work from before the lock, and it will be removed in the next milestone.</p></div>
+      <div class="card"><h2>Sales Rep</h2><p>Mobile app. Work assigned territories and update sale statuses.</p></div>
+    </div>
+    <article class="panel">
+      <p><strong>Admin URL:</strong> <a href="http://zipsand-csr-staging-base.zito.media/dtd-admin/login">http://zipsand-csr-staging-base.zito.media/dtd-admin/login</a></p>
+
+      <h2 id="demo-login-credentials">Demo login credentials</h2>
+      <p>Use these accounts to try the admin panel and the mobile app.</p>
+      <table>
+        <thead>
+          <tr><th>Role</th><th>Sign in to</th><th>Email / username</th><th>Password</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Admin</td><td>Admin panel</td><td><code>chris@zito.local</code></td><td><code>Password123!</code></td></tr>
+          <tr><td>Manager</td><td>Mobile app</td><td><code>manager.demo@example.com</code></td><td><code>Password123!</code></td></tr>
+          <tr><td>Sales Rep</td><td>Mobile app</td><td><code>dtd.user</code></td><td><code>WohTwPQ1bg</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="admin-panel">Admin panel</h2>
+      <h3 id="login">Login</h3>
+      <p>The admin signs in to access the panel.</p>
+      <h3 id="dashboard">Dashboard</h3>
+      <p>The dashboard gives the admin a summary of these totals: contractors, territories, sales reps, and managers.</p>
+      <h3 id="contractors">Contractors</h3>
+      <p>The admin can add new contractors and edit existing ones. When editing a contractor, only the name can be changed.</p>
+      <p>Opening a contractor allows the admin to add managers, add sales reps, and add territories.</p>
+      <p><strong>Assignment rule:</strong> each manager and each sales rep can belong to only one contractor. Once added to a contractor, that person is no longer shown as available to any other contractor.</p>
+      <h3 id="territories-and-addresses">Territories and addresses</h3>
+      <p>The admin can add addresses within a territory and delete them when they are no longer needed.</p>
+      <h3 id="managers">Managers</h3>
+      <p>The admin can add a new manager with a name, an email, and a password.</p>
+      <h3 id="dispositions">Dispositions</h3>
+      <p>The Dispositions section shows the list of dispositions that have been added to the system.</p>
+      <h3 id="account">Account</h3>
+      <p>The admin can update the email address and password for their account.</p>
+
+      <h2 id="mobile-app">Mobile app</h2>
+      <p>The mobile app supports two roles: Manager and Sales Rep.</p>
+      <h3 id="manager">Manager</h3>
+      <p>After logging in, a manager assigns a territory to a sales rep. The app still lets a manager add a territory. That is old work from before the lock, and it will be removed in the next milestone.</p>
+      <h3 id="sales-rep">Sales Rep</h3>
+      <p>After logging in, a sales rep can view assigned territories, filter between territories when more than one is assigned, download maps for offline use, and update the sale status.</p>
+
+      <h2 id="how-it-works-together">How it works together</h2>
+      <ol>
+        <li>The admin adds a contractor.</li>
+        <li>The admin adds managers and sales reps to that contractor.</li>
+        <li>The admin adds territories in the panel. A manager adding a territory in the app is old work from before the lock, and it will be removed in the next milestone.</li>
+        <li>The manager assigns a territory to a sales rep.</li>
+        <li>The sales rep opens the assigned territory, downloads the offline map if needed, and updates sale statuses in the field.</li>
+      </ol>
+
+      <h2 id="note">Notes</h2>
+      <div class="note"><strong>Editing.</strong> At present, only the contractor name can be edited. Editing of other details is not yet enabled. Once the fields required in the process are confirmed, editing for them will be enabled in the next milestone.</div>
+      <div class="note"><strong>User accounts.</strong> Sales reps are currently imported from Zito, while managers are created directly within DTD. A future SSO integration will handle provisioning for all users.</div>
+      <div class="note"><strong>Offline data.</strong> Saving data locally while offline is not yet fully working. That work is on hold until the data schema is stable.</div>
+      <div class="note"><strong>Network access.</strong> The DTD APIs and admin panel are currently restricted to the internal DTD network. Testers outside this network, or those without explicit network access, cannot use the app. This limitation will be resolved once public network configurations are finalized.</div>
+    </article>
+</section>
 
 <section data-route="sprints" data-title="Sprints" hidden>
     <div class="hero">
