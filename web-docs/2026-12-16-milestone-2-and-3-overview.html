@@ -4,128 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Milestone 2 and 3 · DTD</title>
+  <link rel="canonical" href="index.html#/milestones">
+  <meta http-equiv="refresh" content="0; url=index.html#/milestones">
   <link rel="stylesheet" href="styles.css?v=6">
+  <script>location.replace("index.html#/milestones");</script>
 </head>
 <body>
   <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="index.html#/">DTD <span>Web docs</span></a>
-      <div class="crumb"><a href="index.html#/">All topics</a> · <a href="index.html#/">Milestones report</a></div>
-    </header>
-
-    <div class="hero">
-      <div class="badge">Milestones report</div>
-      <h1>Admin panel and mobile app</h1>
-      <p>Prepared on 16 December 2026. Milestone 2 and 3. This page is the overview to share. It records what the report states. It is not a new client decision.</p>
-    </div>
-
-    <article class="panel">
-      <p><strong>Admin URL:</strong> <a href="http://zipsand-csr-staging-base.zito.media/dtd-admin/login">http://zipsand-csr-staging-base.zito.media/dtd-admin/login</a></p>
-
-      <h2 id="demo-login-credentials">Demo login credentials</h2>
-      <p>Use these accounts to try the admin panel and the mobile app.</p>
-      <table>
-        <thead>
-          <tr><th>Role</th><th>Sign in to</th><th>Email / username</th><th>Password</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Admin</td><td>Admin panel</td><td><code>chris@zito.local</code></td><td><code>Password123!</code></td></tr>
-          <tr><td>Manager</td><td>Mobile app</td><td><code>manager.demo@example.com</code></td><td><code>Password123!</code></td></tr>
-          <tr><td>Sales Rep</td><td>Mobile app</td><td><code>dtd.user</code></td><td><code>WohTwPQ1bg</code></td></tr>
-        </tbody>
-      </table>
-
-      <h2 id="user-roles">User roles</h2>
-      <table>
-        <thead>
-          <tr><th>Role</th><th>Where they work</th><th>Main responsibilities</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Admin</td><td>Admin panel</td><td>Manage contractors, managers, sales reps and territories, and view overall statistics</td></tr>
-          <tr><td>Manager</td><td>Mobile app</td><td>Add territories and assign them to sales reps</td></tr>
-          <tr><td>Sales Rep</td><td>Mobile app</td><td>Work assigned territories and update sale statuses</td></tr>
-        </tbody>
-      </table>
-
-      <h2 id="admin-panel">Admin panel</h2>
-
-      <h3 id="login">Login</h3>
-      <p>The admin signs in to access the panel.</p>
-
-      <h3 id="dashboard">Dashboard</h3>
-      <p>The dashboard gives the admin a summary of the following totals:</p>
-      <ul>
-        <li>Contractors</li>
-        <li>Territories</li>
-        <li>Sales reps</li>
-        <li>Managers</li>
-      </ul>
-
-      <h3 id="contractors">Contractors</h3>
-      <p>The admin can add new contractors and edit existing ones. When editing a contractor, only the name can be changed.</p>
-      <p>Opening a contractor allows the admin to:</p>
-      <ul>
-        <li>Add managers to the contractor</li>
-        <li>Add sales reps to the contractor</li>
-        <li>Add territories</li>
-      </ul>
-      <p><strong>Assignment rule:</strong> each manager and each sales rep can belong to only one contractor. Once added to a contractor, that person is no longer shown as available to any other contractor.</p>
-
-      <h3 id="territories-and-addresses">Territories and addresses</h3>
-      <p>The admin can add addresses within a territory and delete them when they are no longer needed.</p>
-
-      <h3 id="managers">Managers</h3>
-      <p>The admin can add a new manager by providing:</p>
-      <ul>
-        <li>Name</li>
-        <li>Email</li>
-        <li>Password</li>
-      </ul>
-
-      <h3 id="dispositions">Dispositions</h3>
-      <p>The Dispositions section shows the list of dispositions that have been added to the system.</p>
-
-      <h3 id="account">Account</h3>
-      <p>The admin can update the email address and password for their account.</p>
-
-      <h2 id="mobile-app">Mobile app</h2>
-      <p>The mobile app supports two roles: Manager and Sales Rep.</p>
-
-      <h3 id="manager">Manager</h3>
-      <p>After logging in, a manager can:</p>
-      <ul>
-        <li>Add a territory</li>
-        <li>Assign that territory to a sales rep</li>
-      </ul>
-
-      <h3 id="sales-rep">Sales Rep</h3>
-      <p>After logging in, a sales rep can:</p>
-      <ul>
-        <li>View their assigned territories</li>
-        <li>Filter between territories when more than one is assigned</li>
-        <li>Download maps for offline use</li>
-        <li>Update the sale status</li>
-      </ul>
-
-      <h2 id="how-it-works-together">How it works together</h2>
-      <ol>
-        <li>The admin adds a contractor.</li>
-        <li>The admin adds managers and sales reps to that contractor.</li>
-        <li>Territories are added by the admin in the panel or by a manager in the app.</li>
-        <li>The manager assigns a territory to a sales rep.</li>
-        <li>The sales rep opens the assigned territory, downloads the offline map if needed, and updates sale statuses in the field.</li>
-      </ol>
-
-      <h2 id="note">Note</h2>
-      <p><strong>Editing:</strong> at present, only the contractor name can be edited. Editing of other details is not yet enabled. Once you confirm the fields required in the process, we will enable editing for them in the next milestone.</p>
-      <p><strong>User accounts:</strong> sales reps are currently imported from Zito, while managers are created directly within DTD. A future SSO integration will handle provisioning for all users.</p>
-      <p><strong>Offline data:</strong> saving data locally while offline is not yet fully working. We are holding off on completing it until the data schema is stable.</p>
-      <p><strong>Network access restriction:</strong> The DTD APIs and admin panel are currently restricted to the internal DTD network. Testers outside this network, or those without explicit network access, cannot use the app. This limitation will be resolved once public network configurations are finalized.</p>
-    </article>
-
-    <footer class="footer">
-      CodesOrbit · Zito DTD — milestones report. Prepared 16 December 2026. Milestone 2 and 3.
-    </footer>
+    <p><a href="index.html#/milestones">Open the Milestone 2 and 3 report</a></p>
   </div>
 </body>
 </html>
