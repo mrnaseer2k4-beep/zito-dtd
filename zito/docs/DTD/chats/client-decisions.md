@@ -4,6 +4,16 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-16 — Milestone 2 and 3 client report
+
+**From:** Faisal, **16 Dec 2026 (Asia/Karachi)**. About 6:13 PM PKT. This is not a client message.
+
+**Decision / impact:** [Milestone 2 and 3 overview](../../../web-docs/2026-12-16-milestone-2-and-3-overview.md) is the milestone 2 and 3 report Faisal will share with the client. It describes the admin panel and the mobile app as prepared on 16 Dec 2026. It is not a new client decision. The logged decisions stay as they are.
+
+**Status:** Logged 2026-12-16, about 6:13 PM PKT. The report is the file above.
+
+---
+
 ## 2026-12-15 — Leeanne: the app stores the ZiP package id
 
 **Thread:** residential-customer-app-review, **15 Dec 2026 (Asia/Karachi)**. To Faisal. About 44 minutes before a paste read at 6:28 PM PKT the same day. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/yfy35rf9s3ygufaigshp9jqu3y).
