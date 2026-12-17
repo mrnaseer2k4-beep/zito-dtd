@@ -1,0 +1,12 @@
+---
+description: Sprint plans keep edge cases in their own section beside acceptance criteria
+alwaysApply: true
+---
+
+# Sprint planning — edge cases
+
+When planning a sprint, each story or task that has acceptance criteria also gets a separate **Edge cases** section beside it. Do not fold edge cases into the acceptance list.
+
+- **Acceptance criteria** stay the bar for done on the main path.
+- **Edge cases** name the boundaries and failures around that story and the expected behavior: empty or missing data, overlapping writes, offline and reconnect, permission and contractor boundaries, and partial failure.
+- If a case is out of scope, say so in **Edge cases** instead of leaving it unstated.

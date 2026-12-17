@@ -2,55 +2,9 @@
 
 **To:** Leeanne / Jim (James) / Nick  
 **From:** CodesOrbit (Faisal / team)  
-**Status:** Answers logged 2026-12-08. Home visibility on a shared territory is confirmed (Chris, 2026-12-09). Still open: who creates the rep; what a removed rep keeps. A draft ask to Leeanne for manager ZiP accounts is logged the same day, not sent.  
-**Date:** Ask 2026-11-30 (Jim principles 2026-12-01). Leeanne’s “please review” note about 2026-12-02. Leeanne’s PDF reply and Faisal’s recommendation about 2026-12-04. Chris’s answers about 00:30 PKT on 2026-12-08. Assignment screen decided in our chat on 8 Dec 2026 (Asia/Karachi). Draft ask to Leeanne the same day, not sent. Chris confirmed shared-territory home visibility on 9 Dec 2026 (Asia/Karachi).  
-**Note:** Conversational use-case check. **Seed** for current milestone app flows; **admin required before production** (Jim principle / **D-10**). App users from [Jim capacity](https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose) (**D-12**). Principles: [Jim reply](https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco). Posts: [client-decisions](client-decisions.md).
-
----
-
-## Answers
-
-The 30 Nov ask assumed **one exclusive primary** rep per territory. **Chris replaced that** on 2026-12-08. Territory ownership is **not** exclusive.
-
-| Point | Answer | Who |
-|-------|--------|-----|
-| Contractor | The **company**, not a person. **No contractor login.** | Chris |
-| Manager login | Managers use the **same login as reps.** | Chris |
-| Admins | **Nick Wilson** and **Chris Ruding.** | Leeanne, on the PDF reply. Chris did not restate this. |
-| ZiP link | **Create the ZiP user first**, then the admin **links** that account. | Leeanne, on the PDF reply. Chris did not restate this. |
-| ZiP ERP | **No ZiP ERP use** in this app. | Leeanne, on the PDF reply. Chris did not restate this. |
-| Rep and territories | One rep can hold **multiple territories.** | Chris |
-| Two managers | A contractor can have **two managers**, and **both can assign.** | Chris |
-| Territory ownership | **Not exclusive.** Areas have had **3 to 5 reps** working the same area at once. That is **rare**, but it happens. | Chris |
-| First assignment of a new territory | **Admin or manager** (both). | Chris |
-| Peer notify after reassignment | **Push and email.** Chris asked “can we do a push and email?” The client wants **both.** | Chris |
-| Approval before a reassignment sticks | **No.** | Chris |
-| Contractor boundary | Agents must **stay assigned to the proper contractor** for invoicing and area assignment. | Chris |
-| Who stands the org up | The admin creates the **contractor** and the **manager**. The manager adds and deletes **territories**. | Leeanne |
-| Assignment screen | The From section lists every rep already assigned to that territory, with an Update button beside it. Update opens the full sales-rep list. The manager selects and unselects reps, then saves. The old screen transferred a territory from one assigned rep to another. That no longer fits. | Decided in our chat, 8 Dec 2026 |
-| Homes on a shared territory | **Confirmed (Chris, 2026-12-09).** Every agent assigned to the territory sees every home in it, including homes another agent has already statused. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. No home-by-home assignment flow. | Chris |
-| Rep removed | **Open.** They lose those homes immediately. Unsynced visits stay under the rep who made them. | Not confirmed |
-
-**Still open — who creates the rep.** Do not treat either side as the rule.
-
-- **Leeanne:** the manager adds and deletes reps.
-- **Faisal:** the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list.
-- **Chris did not choose.**
-
-**Confirmed — homes on a shared territory (Chris, 2026-12-09).** Every agent assigned to the territory sees every home in it, including homes another agent has already statused. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. There is no home-by-home assignment flow.
-
-**Still open — shared territory screen (8 Dec 2026).** One point is still a working assumption, not locked:
-
-- When a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.
-
-## Draft ask to Leeanne — manager accounts in ZiP
-
-**To:** Leeanne  
-**From:** Faisal / CodesOrbit  
-**Date:** 8 Dec 2026 (Asia/Karachi)  
-**Status:** Draft. Not sent.
-
-> Hi Leeanne, ZiP currently has sales reps only, and no manager accounts. Chris confirmed that managers sign in the same way as reps, through ZiP, and DTD only links that account. Could you register managers in ZiP under a manager role, and create several so we can test across contractors? About 6 to 7 managers, preferably on different contractors, and about 9 to 10 reps. We need that spread to test a rep on more than one territory, more than one rep on the same area, and two managers assigning inside one contractor.
+**Status:** Sent — Jim principles accepted 2026-12-01. The locked flow is [Locked user requirements](../locked-requirements.md). Jim, 9 Dec 2026, 11:41 PM: managers and reps sign in with Keycloak. A manager connects reps to territories and homes. Creating territories and homes is the admin panel.  
+**Date:** 2026-11-30 (reply logged 2026-12-01)  
+**Note:** Conversational use-case check. **Seed** for current milestone app flows; **admin required before production** (Jim principle / **D-10**). App users from [Jim capacity](https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose) (**D-12**). Principles: [Jim reply](https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco).
 
 ---
 
@@ -73,11 +27,11 @@ From Jim’s capacity note, field/app users are:
 | Who | In the app? | How we read it |
 |-----|-------------|----------------|
 | **Reps** | **Yes** | Work through contractors (not Zito employees); primary field users |
-| **Contractor managers** | **Yes** | See / reassign that contractor’s reps and territories. **Same login as reps** (Chris, 2026-12-08). |
-| **Contractor** | **No login** | The **company**, not a person (Chris, 2026-12-08). Admin maintains the record. |
-| **Admin** | **Dashboard only** (later) | **Nick Wilson** and **Chris Ruding** (Leeanne). Not a field-app role. |
+| **Contractor managers** | **Yes** | See / reassign that contractor’s reps and territories |
+| **Contractor** | **No login** | Org / company boundary only — Admin maintains the record later |
+| **Admin** | **Dashboard only** (later) | Provisions people and links; not a field-app role |
 
-Cross-contractor isolation stands. Chris: agents must stay assigned to the proper contractor for invoicing and area assignment.
+Cross-contractor isolation is assumed throughout (managers only see resources under their own contractor) — we won’t re-ask that.
 
 ---
 
@@ -85,26 +39,25 @@ Cross-contractor isolation stands. Chris: agents must stay assigned to the prope
 
 **Use case — stand up a contractor team**
 
-1. Admin creates a **Contractor** company record (no login). Leeanne: the admin creates the contractor. Chris confirmed the contractor is the company, not a person.
-2. Admin adds **Managers** under that contractor. They use the **same login as reps.** Leeanne: the admin creates the manager.
-3. **Who creates the rep is still open.** Leeanne: the manager adds and deletes reps. Faisal: the admin creates and updates the rep and sets the contractor, because a ZiP people list does not show the contractor, and people already in DTD under another contractor must be left off a manager’s list. Chris did not choose.
-4. Leeanne: **create the ZiP user first**, then the admin **links** that account. **No ZiP ERP use** in this app. Chris did not restate these.
-5. **First assignment** of a new territory can be done by **admin or manager.** Leeanne: the manager adds and deletes territories.
-6. On leave, deactivate in DTD; visit/sales history is kept. The person stays tied to the proper contractor.
+1. Admin creates a **Contractor** org record (boundary only — not a login).
+2. Admin adds **Managers** under that contractor (they log into the DTD app).
+3. Admin adds **Reps** under that contractor and **links** each to a **ZiP login** so they can sign into DTD.
+4. Admin and/or managers set initial territories / address assignments.
+5. On leave, Admin **deactivates** in DTD; visit/sales history is kept.
 
 **What we’re assuming**
 
-- **ZiP = login / auth only for DTD.** Reps and managers use that same login so DTD can issue its own session. The DTD app does **not** use ZiP for ERP functions — no ZiP ERP screens or ERP APIs as part of DTD field work. Leeanne confirmed no ZiP ERP use. Chris did not restate it.
-- **DTD** owns contractor, manager, rep, and territory assignment.
-- Day-to-day joiners/leavers later run through light **DTD admin**, not ongoing CodesOrbit seed. Which role creates the rep is the open point above.
+- **ZiP = login / auth only for DTD.** Reps (and managers, if they also use ZiP) authenticate with ZiP username/password so DTD can issue its own session. The DTD app does **not** use ZiP for ERP functions for these users — no ZiP ERP screens or ERP APIs as part of DTD field work.
+- **DTD** owns contractor ↔ manager ↔ rep ↔ territory/assignment.
+- Day-to-day joiners/leavers later run through light **DTD admin**, not ongoing CodesOrbit seed.
 
-**Questions — answered, except who creates the rep**
+**Questions**
 
-1. **Contractor** is the company, not a person. No contractor login. **Answered (Chris).**
-2. **Managers** use the same login as reps. **Answered (Chris).**
-3. **Admins** are Nick Wilson and Chris Ruding. **Answered (Leeanne).** Chris did not restate this.
-4. Create the ZiP user first, then the admin links that account. **Answered (Leeanne).** Chris did not restate this. This does not decide who creates the DTD rep.
-5. No ZiP ERP use in this app. **Answered (Leeanne).** Chris did not restate this.
+1. Confirm: **Contractor** is org-only (no contractor person login on the DTD app)?
+2. Do **managers** also log in via **ZiP auth** (same pattern as reps), or DTD-only accounts (invite email + password)?
+3. Who is **Admin** — DTD-only operator, or reuse an existing ZiP/iDempiere admin for the dashboard?
+4. When Admin adds a **rep**, is it always “link an existing ZiP user,” or can Admin create someone who is not in ZiP yet?
+5. Please confirm **ZiP auth-only for DTD** (no ZiP ERP functions for DTD reps through this app) — or tell us if any ZiP ERP use is still expected for reps.
 
 ---
 
@@ -113,40 +66,28 @@ Cross-contractor isolation stands. Chris: agents must stay assigned to the prope
 **Use case — manager runs turf**
 
 1. Manager (online) sees reps under their contractor.
-2. The old screen transferred a territory from one assigned rep to another. That no longer fits. Chris said one territory can be held by multiple reps.
-3. **New screen (decided in our chat, 8 Dec 2026):** The From section lists every rep already assigned to that territory, with an Update button beside it. Update opens the full sales-rep list. The manager selects and unselects reps, then saves. A contractor can have two managers, and both can assign. History records who, when, and a short reason.
-4. There is no home-by-home assignment flow. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app (Chris, 2026-12-09).
-5. Manager assignment stays **online-only**; offline reps keep last snapshot until sync; offline visit/sales are preserved (as Jim confirmed).
-6. After the change completes, notify the other manager(s). Chris wants that notice by **push and email.** No approval before it sticks.
+2. Manager assigns / **reassigns** a territory or address group to a rep (effective date + reason + who/what/when audit).
+3. New assignee gets permitted history; prior assignee loses that turf after the change.
+4. Manager reassignment stays **online-only**; offline reps keep last snapshot until sync; offline visit/sales are preserved (as Jim confirmed).
 
-**Confirmed (Chris, 2026-12-09)**
+**What we’re assuming for assignment rules**
 
-- Every agent assigned to the territory sees every home in it, including homes another agent has already statused. Managers and admins direct that activity outside the app.
-
-**Still open for confirm**
-
-- When a rep is removed, they lose those homes immediately, and unsynced visits stay under the rep who made them.
-
-**Assignment rules (Chris, 2026-12-08, unless noted)**
-
-- A **rep can hold more than one territory** at once (same contractor).
-- Territory ownership is **not exclusive.** The 30 Nov ask had assumed one primary assignee. Chris replaced that. Areas have had **3 to 5 reps** working the same area at once. That is rare, but it happens.
-- **Assignment screen (our chat, 8 Dec 2026):** From lists every rep already on that territory. Update opens the full sales-rep list. The manager selects and unselects, then saves. This replaces the transfer screen.
-- **Two managers** under the same contractor can both assign (with audit). Per Jim: show a **warning** when another manager already changed the assignment, if easy.
-- **First assignment** of a new territory: **admin or manager.**
-- Peer notify: **push and email.**
-- **No approval** before a reassignment sticks.
+- A **rep can hold more than one territory** at once (same contractor), unless you say otherwise.
+- **One primary assignee** per territory / address group at a time; reassignment moves it (unless you want shared turf).
+- **Two managers under the same contractor** can both reassign that contractor’s reps (with audit). Per Jim: show a **warning** when another manager already changed the assignment, if easy. **After the reassignment completes**, we will **notify the other manager(s)** that an already-assigned rep / territory was reassigned by **Manager XYZ** (e.g. in-app and/or push once that channel exists).
 
 **Questions**
 
-6. Can one **rep** hold **multiple territories** at once? **Yes (Chris).**
-7. Can **two managers** (same contractor) both assign? **Yes. Both can assign (Chris).**
-8. Is territory ownership **exclusive**? **No (Chris).** Not one primary assignee. 3 to 5 reps on the same area has happened. Rare, and it happens.
-9. Who does the **first** assignment of a new territory? **Admin or manager (Chris).**
-10. Peer-manager notify: Chris asked “can we do a push and email?” **Push and email (Chris).**
-11. Approval before a reassignment sticks? **No (Chris).**
-12. Does every rep who holds the territory see every home in it? **Yes (Chris, 2026-12-09).** Including homes another rep has already statused. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. No home-by-home assignment flow.
-13. When a rep is removed, do they lose those homes immediately, with unsynced visits staying under the rep who made them? **Open.**
+6. Can one **rep** hold **multiple territories** at once? (Default: **yes**.)
+7. Can **two managers** (same contractor) both assign territories to the **same** rep? (Default: **yes**, with audit + warning + peer notify as above.)
+8. Is territory ownership **exclusive** (one primary assignee), or can two reps share overlapping turf? (Default: **exclusive** / one primary.)
+9. Who does the **first** assignment of a new territory — **Admin**, **Manager**, or both?
+10. For the peer-manager notify after reassignment — is **in-app + push** (when push lands) enough, or do you also want **email**?
+11. Should any reassignment require **approval** (e.g. second manager or Admin) before it sticks, or is notify-after-the-fact enough?
+
+**Update 2026-12-09 (Jim), item 3:** Creating and editing a territory, including adding or removing homes, is for Chris and Nick on the administrative dashboard. A contractor manager assigns and reassigns that contractor’s reps to territories already allocated to the contractor, and does not modify the territory. He asked whether this resolves item 3. See [client decisions](client-decisions.md#2026-12-09-jim-who-creates-a-territory-item-3).
+
+**Open, same day:** How Chris and Nick sign in to that dashboard, and how it loads the rep and manager lists. Either each has a ZiP admin-role account that can list reps and managers, or the dashboard uses its own sign-in and reads those lists the way CSR does, with a super-admin account held on the server. Not sent. See [client decisions](client-decisions.md#2026-12-09-how-chris-and-nick-sign-in-to-the-admin-dashboard).
 
 ---
 
@@ -155,9 +96,9 @@ Cross-contractor isolation stands. Chris: agents must stay assigned to the prope
 | Now (field-app milestone) | Before production (**D-10**) |
 |---------------------------|------------------------------|
 | Seed: ≥1 contractor org, manager(s), ≥2 reps, territories, sample assignments | Functional **admin** CRUD, ZiP **auth** link, deactivate-with-history |
-| Field app: **reps** + **managers**; same login; ZiP is not used for ERP in this app | Managers assign for their contractor; Zito admins are Nick Wilson and Chris Ruding; stop relying on CodesOrbit seed for routine roster changes |
+| Field app: **reps** + **managers**; ZiP used for **login only** | Managers self-serve own reps/assignments; Zito cross-contractor visibility + admin; stop relying on CodesOrbit seed for routine roster changes |
 
-We’ll seed what the app needs to demo and test. The numbered questions above are answered except **who creates the rep** and what a removed rep keeps. A draft ask to Leeanne (8 Dec 2026, not sent) asks her to register about 6 to 7 managers and about 9 to 10 reps in ZiP so that spread can be tested.
+We’ll seed what the app needs to demo and test. Detailed answers on **1, 2, 5, 6–8, 10, 11** (and any challenge to Jim’s principles) from **Leeanne / Nick** unblock architecture.
 
 Thanks,  
 CodesOrbit
@@ -168,19 +109,10 @@ CodesOrbit
 
 | Topic | Working assumption |
 |-------|--------------------|
-| App users | Reps + contractor managers; contractor = the company, no login (Chris 2026-12-08) |
-| ZiP for DTD | Login only. Create the ZiP user first, then the admin links it. No ZiP ERP in this app (Leeanne; Chris did not restate) |
-| Admins | Nick Wilson and Chris Ruding (Leeanne) |
-| Cross-contractor | Agents stay on the proper contractor for invoicing and area assignment (Chris) |
-| Territory cardinality | Rep holds multiple territories. Territory is **not** exclusive: 3 to 5 reps on one area has happened; rare (Chris). Replaces one primary assignee. |
-| Assignment screen | From lists every rep already on the territory. Update opens the full sales-rep list. Select and unselect, then save. Replaces the transfer screen (our chat, 8 Dec 2026). |
-| Homes on a shared territory | **Confirmed (Chris, 2026-12-09).** Every assigned rep sees every home, including homes another rep already dispositioned. Managers and admins direct door splitting outside the app. |
-| Rep removed | **Open.** They lose those homes immediately. Unsynced visits stay under the rep who made them. |
-| Leeanne draft, 8 Dec 2026 | **Not sent.** Asks her to register about 6 to 7 managers (preferably on different contractors) and about 9 to 10 reps in ZiP, under a manager role for the managers. |
-| Managers | A contractor can have two managers; both can assign (Chris) |
-| First assignment | Admin or manager (Chris) |
-| Peer notify | Push and email (Chris). No approval gate (Chris) |
-| Who creates the rep | **Open.** Leeanne: manager adds and deletes reps. Faisal: admin creates and updates the rep and sets the contractor. Chris did not choose. |
+| App users | Reps + contractor managers; contractor = org only (**D-12** Jim) |
+| ZiP for DTD | **Auth / login only** — no ZiP ERP functions for DTD reps in this app |
+| Cross-contractor | Understood / not re-asked |
+| Concurrent managers (**D-13**) | Soft warning if easy + **notify other manager(s)** that XYZ reassigned; optional ask: email / approval |
 | Seed vs admin | Seed for current app milestone; **admin before production** (Jim principles / **D-10**) |
 | Jim principles | Simple org/admin; manager self-serve; Zito full visibility/admin; history; minimize duplicate entry |
 
