@@ -1,0 +1,12 @@
+---
+description: Never stage or commit .DS_Store files
+alwaysApply: true
+---
+
+# Ignore .DS_Store
+
+Leave every `.DS_Store` file out of git. Do not stage, commit, or mention them as work.
+
+- `.gitignore` lists `.DS_Store`.
+- If one is already tracked, remove it from the index with `git rm --cached` and leave the file on disk.
+- Do not include a `.DS_Store` change in a commit with other work.

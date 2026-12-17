@@ -11,8 +11,10 @@ permissions:
   pages: write
   id-token: write
 
+# Keep this off the "pages" group. GitHub's branch publisher also uses that
+# group, and cancel-in-progress there stops the /docs build.
 concurrency:
-  group: pages
+  group: pages-main-actions
   cancel-in-progress: true
 
 jobs:

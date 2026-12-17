@@ -4,6 +4,453 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-16 — Milestone 2 and 3 client report
+
+**From:** Faisal, **16 Dec 2026 (Asia/Karachi)**. About 6:13 PM PKT. This is not a client message.
+
+**Decision / impact:** [Milestone 2 and 3 overview](../../../web-docs/index.html#/milestones) is the milestone 2 and 3 report Faisal will share with the client. It describes the admin panel and the mobile app as prepared on 16 Dec 2026. It is not a new client decision. The logged decisions stay as they are.
+
+**Status:** Logged 2026-12-16, about 6:13 PM PKT. The report is the file above.
+
+---
+
+## 2026-12-15 — Leeanne: the app stores the ZiP package id
+
+**Thread:** residential-customer-app-review, **15 Dec 2026 (Asia/Karachi)**. To Faisal. About 44 minutes before a paste read at 6:28 PM PKT the same day. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/yfy35rf9s3ygufaigshp9jqu3y).
+
+**Leeanne (leeanne.bertrand):**
+
+The app should hold the Zito_Franch_Pkg_Rate id. That id translates to the M_Product and maps to the corresponding record in ZiP. The same holds for Eero and equipment. The admin updates these records in the app as they change.
+
+Example:
+
+| Zito_Franch_Pkg_Rate_ID | ZiP record | Sale label |
+|---|---|---|
+| 1005307 | Zito Gig Speed Internet - Discount- 1st Month Free | Gig Sale |
+
+**Decision / impact:** This sits beside [Jim's note](#2026-12-15-jim-zip-owns-offers-and-prices) the same day. ZiP owns the offers and the prices. The app stores the id that maps to ZiP. It does not create the price. The admin keeps those ids current in the app.
+
+This does not answer Jim's question on whether everyone agrees. That agreement stays unrecorded.
+
+**Status:** Logged 2026-12-15. The message was sent. Older drafts that were not sent stay unsent.
+
+---
+
+## 2026-12-15 — Jim: ZiP owns offers and prices
+
+**Thread:** residential-customer-app-review, **15 Dec 2026 (Asia/Karachi)**. To Faisal, Leeanne, and Chris. About 5 minutes before a paste read at 3:59 PM PKT the same day. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/7b5j4o1ctjdmxfw6bwyx4t5rch).
+
+**Jim:**
+
+ZiP should be the authoritative source for all offers and pricing. The DTD administrative dashboard may be used to determine which of the ZiP-approved offers are available for a particular DTD campaign, but pricing should not be created or maintained independently in the DTD application. He asked whether everyone agrees.
+
+Thanks, Jim.
+
+**Decision / impact:** This is Jim's answer on where offers and prices come from. ZiP owns them. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them.
+
+He asked whether everyone agrees. Leeanne, Chris, and Faisal are not recorded as having agreed. Leeanne's 10 Dec confirm, that the admin panel handles offer packages and a manager does not, stays as she wrote it.
+
+**Status:** Logged 2026-12-15. The message was sent. Older drafts that were not sent stay unsent. Agreement from the others is not recorded.
+
+---
+
+## 2026-12-14 — Leeanne: Gig Sale and Mega Sale show their own promos and prices
+
+**Thread:** residential-customer-app-review. Posted the night of 14 Dec 2026 (Asia/Karachi). The paste was read at 2:59 PM PKT on 15 Dec 2026. These messages were sent.
+
+**Leeanne (leeanne.bertrand)**, to Faisal, about 16 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/ddbpixub37gz5kjus599c5xeiy).
+
+Confirmed. Gig Sales shows Gig Speed promos and prices. Mega Sale shows Mega promos and prices. She asked Chris whether he can describe the process to flag and offer when the price quoted does not match the price on the screen.
+
+**Chris**, to Leeanne and Faisal, about 15 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/db689cabupnp7rj4n8xkqjrm3y).
+
+He is not sure he follows that scenario. The app pulls its info from ZiP, so he asks how there could be a mismatch in the offer.
+
+**Leeanne**, to Faisal, about 15 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/qc1rry9qn7bu5ryyr6e6rthwmy).
+
+The quoted price must always match what is displayed on screen. Reps should select either the Gig or Mega plan, both of which have fixed promotional pricing, and then add the required quantities of equipment (modem/ONU and/or eero).
+
+**Decision / impact:** The confirm is locked. The sale label stays Gig Sale. She wrote Gig Sales in the first note.
+
+- Gig Sale shows Gig Speed promos and prices.
+- Mega Sale shows Mega promos and prices.
+- The quoted price matches the price on the screen.
+- The rep selects the Gig plan or the Mega plan. Each plan has fixed promotional pricing. The rep then adds the required quantities of equipment: modem/ONU and/or eero.
+
+A process to flag and offer when the quoted price does not match the screen is not locked. Chris did not describe that process. Leeanne's follow-up is that the quoted price must match the screen. No flag flow is part of this confirm.
+
+The sheet is [Dispositions](../dispositions-client.md). The sale steps are on the [client prototype sale flow](../../../web-docs/prototype-sale-flow.html#start-sale).
+
+**Status:** Logged 2026-12-15. These three messages were sent. Older drafts that were not sent stay unsent.
+
+---
+
+## 2026-12-14 — Two UI sources for the review build
+
+Fahad presented the FieldConnect mobile flow to the client. The client changed some flows and returned another UI as HTML. CodesOrbit took some flows from that HTML, merged them with the FieldConnect flow, and put that into the app as the changes sent for review.
+
+| What | Open |
+|------|------|
+| Flow Fahad presented | [FieldConnect flow](../../../web-docs/fieldconnect-flow.html) · [live](https://zito-dtd-mobile-flow-e7nuo6olta-uc.a.run.app/) · library copy [fieldconnect-mobile-ui-flow.html](../client-requirements/html_walkthrough/fieldconnect-mobile-ui-flow.html) |
+| HTML the client returned | [Client v6 prototype](../../../web-docs/client-v6-prototype.html) · library copy [Zito_DTD_v6_Clickable_Prototype.html](../client-requirements/html_walkthrough/Zito_DTD_v6_Clickable_Prototype.html) |
+
+The share with James is the ~2026-11-12 entry below. The Desktop file `Zito_DTD_v6_Clickable_Prototype (1).html` could not be copied in; the stored client UI is the library file of that name.
+
+**Status:** Logged 2026-12-14 from Faisal. Not a new client decision.
+
+---
+
+## 2026-12-10 — Leeanne: packages confirmed, and what the eight names mean
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. To Faisal. On the five open points. The paste is about 11:38 PM. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/bcxucqyqq7g3pb9ghnjibkkoew).
+
+**Leeanne (leeanne.bertrand):**
+
+1. End date on the assignment: Beck responded.
+2. Rep home list: Beck responded.
+3. Confirmed on both.
+4. Visit outcomes: Is an Active Customer, Is a Business, Has Competitor Service, Is a Home Passed/Workable Home, Is in a Contract with another provider, Is Pending Sale/Service. Sale outcomes are for Gig Speed Internet (Gig Sale) and Mega Speed Internet (Mega Sale). Pending is a visit outcome.
+5. Pending is a visit outcome.
+
+**Decision / impact:** This closes the five points in the open-questions note.
+
+- Points 1 and 2 stand as Beck answered them the same night. The assignment end stays empty until a manager removes the rep. The daily list is the one he publishes, and the phones read it from the DTD server. She did not add a separate rule that homes with a follow-up due today must be on that list.
+- Point 3 confirms both later-milestone rules. The admin panel creates offer packages. A manager does not create them. An admin can add or retire disposition names. Until then, the app uses the 15 names already composed.
+- Point 4 gives the field meaning of the eight names. The action stays as already composed.
+- Point 5, with the line in point 4, makes Pending a visit outcome the rep records. It means the home is pending sale or service. It is not the status a home has before a visit.
+
+| Name | What the rep has found |
+|---|---|
+| Active Customer | Is an Active Customer |
+| Business | Is a Business |
+| Competitor | Has Competitor Service |
+| Homes Passed / Workable Home | Is a Home Passed/Workable Home |
+| In Contract | Is in a Contract with another provider |
+| Pending | Is Pending Sale/Service. A visit outcome. |
+| Gig Sale | Gig Speed Internet |
+| Mega Sale | Mega Speed Internet |
+
+The sheet is [Dispositions](../dispositions-client.md).
+
+**Status:** Logged 2026-12-10. The five points are answered. The draft note stays unsent.
+
+---
+
+## 2026-12-10 — Beck: empty assignment end, and a daily list with a manifest
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. To Faisal. The paste is about 10:03 PM. Read about 11:03 PM the same night. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/usu65u7893rwmnox966rfy4o5c).
+
+**Beck:**
+
+He can answer the two points that are on his side.
+
+The end date of an assignment can stay empty. The app sends the assignment and he only reads it, so `effective_to` is filled when a manager removes the rep.
+
+Pull works for the home list. He will publish one list per day for all reps, before the reps start, together with a small manifest: list date, row count, and `valid_until`. The manifest is written last, so when it is there the list is complete. The DTD server reads the list from there. The phones get it from the DTD server, so the rep's time zone stays on the app side.
+
+**Decision / impact:** This answers the two Beck points in the open-questions note the same day.
+
+- The assignment screen keeps a start date and no end date. `effective_to` stays empty while the rep is connected. It is filled when a manager removes the rep. The app sends that assignment. Beck reads it.
+- The home list is one list per day for all reps, published before the reps start. A manifest carries the list date, the row count, and `valid_until`. The manifest is written last. Its presence means the list is complete.
+- The DTD server reads that published list. Each phone reads the list from the DTD server. The rep's time zone stays in the app. He did not ask for a webhook.
+
+Leeanne answered the remaining points the same night. See the entry above. The note itself is still unsent.
+
+**Status:** Logged 2026-12-10. The empty end date and the pull of the daily list are in.
+
+---
+
+## 2026-12-10 — Open questions on the assignment date, the home list, packages, and dispositions
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 3:38 PM. Rewritten about 4:47 PM. Not sent.
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 10 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Message:**
+
+> Hi @leeanne.bertrand,
+>
+> Five points are still open beside the disposition list. Please confirm each one.
+>
+> 1. Assignment date
+>
+> A manager connects a rep to a territory in the app. The date on the screen is the day that connection starts. A date of today means the rep holds the territory now. A future date means the rep holds it from that day.
+>
+> The screen has a start date and no end date. We believe that is the right rule. The connection stays until a manager removes it.
+>
+> Beck does not assign territories. His 2 Dec draft reads each assignment back with a start and an end, effective_from and effective_to. While the rep is still connected, our end date is empty. Will Beck fill in an end date on his side, or can the end stay empty until a manager removes the rep?
+>
+> The daily home list has its own expiry, valid_until. Beck sets that when he publishes the list. That expiry is separate from the assignment.
+>
+> 2. Rep home list
+>
+> Every assigned rep sees every home in the territory, including a home another rep has already dispositioned.
+>
+> Beck's 2 Dec draft is not signed. He publishes one full home list per day, before the reps start. A home that is missing from that day's list is not visited. The list leaves out current customers, homes with an open order, and homes that refused recently. Please confirm this rule.
+>
+> Our suggestion: that same list also includes homes whose follow-up is due today, along with the other homes to visit today. The rep works the published list. Open sale drafts sit in their own section at the top.
+>
+> How does the phone learn that today's list is ready? Beck can send a notice, such as a webhook, or the app can pull. We suggest a pull. This is a mobile app, and a rep's time zone can differ from the server and from other reps. The app pulls the list when it is available, through an API endpoint that takes the rep's time zone.
+>
+> 3. Offer packages and the disposition list
+>
+> In a later milestone, the admin panel creates offer packages. A manager does not create them. In that same later work, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed. Please confirm both.
+>
+> 4. What these names mean at the door
+>
+> Visit outcomes: Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, and Pending.
+>
+> Sale outcome: Gig Sale and Mega Sale.
+>
+> Please say what the rep has found at the door for each name, and whether Gig Sale and Mega Sale create any difference. This answer is optional. We need it to understand the business context and to be sure we are building the right thing.
+>
+> 5. Pending
+>
+> Pending is a visit outcome the rep chooses on purpose, or it is the status a home already has before the rep records a visit. Please say which.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** Not decided. This asks Leeanne to confirm the assignment start date with no end, whether an empty end stays empty until a manager removes the rep, that Beck's daily list includes today's follow-up homes with the other homes to visit, how that list reaches the phone, who creates offer packages, the optional field meaning of eight disposition names, and whether Pending is a choice the rep makes or the status a home already has. The 10 Dec disposition lock and Chris's every-home rule stay as logged until she replies.
+
+**Status:** Composed 2026-12-10, about 3:38 PM (Asia/Karachi). Rewritten about 4:47 PM the same day. Not sent. Leeanne answered all five points about 11:38 PM the same night. See the entry above. The draft text is unchanged.
+
+---
+
+## 2026-12-10 — Ask Leeanne to confirm the final dispositions and the sale flow
+
+**Thread:** residential-customer-app-review, **10 Dec 2026 (Asia/Karachi)**. Composed about 2:13 PM. Not sent.
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 10 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Message:**
+
+> Hi @leeanne.bertrand,
+>
+> I have composed the final dispositions for you to lock in. Please go through these two links and confirm the disposition list and the sale flow.
+>
+> Disposition list:
+>
+> [https://mrnaseer2k4-beep.github.io/zito-dtd/#/dispositions](https://mrnaseer2k4-beep.github.io/zito-dtd/#/dispositions)
+>
+> Sale flow:
+>
+> [https://mrnaseer2k4-beep.github.io/zito-dtd/prototype-sale-flow.html](https://mrnaseer2k4-beep.github.io/zito-dtd/prototype-sale-flow.html)
+>
+> The list is the 15 names from your 9 Dec note. Twelve are visit dispositions. Follow Up / Go Back asks the rep for a date and time. Gig Sale and Mega Sale are the only sale labels, and those start the sale on the sale flow page.
+>
+> If these match what you locked, we will build to them.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** Not decided. This asks Leeanne to confirm the composed list and the sale flow. The 10 Dec lock for the build stays as logged until she replies.
+
+**Status:** Composed 2026-12-10, about 2:13 PM (Asia/Karachi). Not sent.
+
+---
+
+## 2026-12-10 — Disposition list and the three actions
+
+**Thread:** residential-customer-app-review. Leeanne’s 9 Dec note, logged above, named the 15. This entry locks the action for the build. 10 Dec 2026 (Asia/Karachi).
+
+**Decision / impact:** The client sheet is the disposition list. The action is the category. Every name in a category does that same thing.
+
+- Visit disposition: Active Customer, Business, Competitor, Gated Community, Homes Passed / Workable Home, In Contract, Not Home, Pending, Price Concern, Talk to Spouse, Vacant, Not Interested. The app saves the name as the visit outcome. No date. No sale.
+- Follow-up: Follow Up / Go Back. The app saves that name as the visit outcome. The rep picks the date and time.
+- Sale label: Gig Sale and Mega Sale. The app starts the sale and saves that label on the sale. Resume sale continues a sale already saved.
+- No longer used: No answer, Gated home, Interested - no time agreed, Follow up, Do not contact.
+
+The sheet is [Dispositions](../dispositions-client.md).
+
+**Status:** Locked 2026-12-10. The note asking Leeanne to confirm these pages is the [10 Dec confirm note](client-decisions.md#2026-12-10-ask-leeanne-to-confirm-the-final-dispositions-and-the-sale-flow). That note is not sent.
+
+---
+
+## 2026-12-09 — Jim: Keycloak for manager and rep sign-in
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. The paste shows 11:41 PM. Read 10 Dec. To Faisal, Fahad, and Leeanne. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/8fbdjmh8n3fzfe8bx36bmhdxir).
+
+**Jim (james.rigas):**
+
+With respect to access security, the direction is a centralized identity and authentication architecture using Keycloak for SSO and MFA, with OIDC for applications such as the DTD app.
+
+Managers and reps authenticate through the same process. Their roles, contractor affiliations, and application permissions are managed within the DTD app. They should not need a ZiP account solely to sign in.
+
+DTD contractors are not expected to use a VPN or to have direct access to the internal network. The application communicates over HTTPS. The backend and ZiP remain private.
+
+Implementation details, a Keycloak test environment, and any interim arrangement are coordinated with Chad. The aim is to avoid building a sign-in that would later be replaced.
+
+He asked whether this is sufficient direction to move forward.
+
+**Decision / impact:** This is the sign-in for managers and reps.
+
+- Same sign-in for both roles: Keycloak, with SSO and MFA, and OIDC for the DTD app.
+- The DTD app holds the role, the contractor affiliation, and the permissions.
+- A ZiP account is not required for that sign-in.
+- No VPN and no direct internal network for these users. The app uses HTTPS. The backend and ZiP stay private.
+- The test environment and any interim arrangement are with Chad. Do not build a separate sign-in that would be replaced.
+- Creating territories and homes stays on the admin panel, with Chris and Nick. A manager connects reps to territories and homes that already exist.
+
+The locked page is [Locked user requirements](../locked-requirements.md).
+
+**Status:** Logged 2026-12-10. This is the direction for manager and rep sign-in. The composed question on how Chris and Nick sign in to the dashboard stays unsent. His note says not to build a sign-in that would be replaced, and to coordinate that dashboard with Chad.
+
+---
+
+## 2026-12-09 — Leeanne: the 15 names, the two sale labels, and follow-up
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the disposition sheet, sections 1 to 3. The paste shows 10:22 PM. Read the morning of 10 Dec. To Faisal, with Noman and Uzair on copy.
+
+**Leeanne (leeanne.bertrand):**
+
+The 14 names in section 1, plus Not Interested, should be kept on the list. Of those 15, Gig Sale and Mega Sale are the only sales labels. Not Hime should be Not Home.
+
+On the names already in the journey, all should be dropped except Not Interested, which stays as in the first point.
+
+On follow-up, the outcome Follow-up requires the rep to set a follow-up. The follow-up is a date and time the representative picks.
+
+She said most of this was addressed by Chris in a thread 6 days earlier, and asked to be told if something else is still pending. Six days before this paste is the outcome-codes thread of 3 Dec, including Chris’s notes on 3 and 4 Dec.
+
+**Decision / impact:** This answers sections 1, 2, and 3 of the client sheet.
+
+- The list is 15 names: the 14 received on 3 Dec, plus Not Interested.
+- Gig Sale and Mega Sale are the only sales labels. She wrote Gig Sale. The name received on 3 Dec was Gig Sales.
+- Not Hime is stored as Not Home. Beck’s marketing outcome is also called Not home. The app stores the knock name. It does not store his marketing outcome as the visit outcome.
+- Dropped from the journey: No answer, Gated home, Interested - no time agreed, Follow up, and Do not contact.
+- Not Interested stays.
+- The outcome she calls Follow-up requires the rep to pick a date and time. She did not set a next-day default.
+- She pointed at Chris’s earlier thread and did not restate his marketing map. That map stays as logged on 3 and 4 Dec. This paste does not lock it.
+
+**Still open:**
+
+1. The other 13 names are on the list and are not sales labels. She did not say they are knock statuses recorded at the door, and she did not name a list label.
+2. Gig Sale or Gig Sales.
+3. Which stored name is the outcome Follow-up. Follow Up / Go Back stays on the 15. The journey name Follow up is dropped.
+4. She required a follow-up on that one outcome only. Chris’s 4 Dec note said the Some interest category should get the follow-up schedule. She did not say which of the 15 that covers.
+5. She did not name what the rep records in place of No answer, Gated home, or Interested - no time agreed. Gated Community stays, and she did not say it keeps the access note from Gated home.
+6. Do not contact is dropped. She did not say what blocks later visits. Not Interested stays, and she did not say it still blocks a later sale.
+7. She said drop the journey names. She did not say whether a visit already stored under a dropped name keeps that name.
+8. Resume sale, section 5, is not in this note.
+
+**Status:** Logged 2026-12-10. Sections 1, 2, and the follow-up date-and-time rule are in. The client sheet was locked for the build the same day. See the 10 Dec entry.
+
+---
+
+## 2026-12-09 — Ask Leeanne to lock the open dispositions
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the outcome-codes thread below (2026-12-03) and Beck’s knock-status note the same day. Composed about 3:10 PM. Revised about 3:19 PM the same day to add the use cases, including the follow-up rule. Not sent.
+
+**To:** Leeanne  
+**From:** Faisal / CodesOrbit  
+**Date:** 9 Dec 2026 (Asia/Karachi)  
+**Status:** Draft. Not sent.
+
+**Message:**
+
+> Hi Leeanne,
+>
+> The dispositions that are still open are on one page. The Client facing tab is the one to mark:
+>
+> [https://mrnaseer2k4-beep.github.io/zito-dtd/#/dispositions](https://mrnaseer2k4-beep.github.io/zito-dtd/#/dispositions)
+>
+> Beck’s rows on that page are already settled. The app stores the knock status the rep records at the door. Hard no, Not home, Some interest, and Converted stay on his side. A sale stays its own event. Those rows do not need a new decision.
+>
+> Please mark the open rows so we can lock them. Each open item below includes the use case, so the mark is against what the app does today.
+>
+> A name can be used in one of three ways.
+>
+> Knock status: the rep records it for that visit. DTD stores it as the visit outcome.
+>
+> Sale label: a name on the sale. It is not the visit outcome.
+>
+> List label: a name on the home in the list. It is not a visit outcome and not a sale.
+>
+> For each of the 14 names, say which of those three it is. Please also confirm the spelling of "Not Hime" before we store it. That name is not Beck’s marketing "Not home".
+>
+> The journey still uses six names. What each one does now:
+>
+> No answer leaves the home open. The home stays Ready, or moves to Follow-up if a callback already exists.
+>
+> Gated home leaves the home open and keeps an access note. This is not the same name as Gated Community.
+>
+> Interested - no time agreed marks the home Interested, or Follow-up if a callback already exists.
+>
+> Follow up marks the home Follow-up. This is not the same name as Follow Up / Go Back.
+>
+> Not interested blocks a later sale. It is not on the 14.
+>
+> Do not contact blocks later visits and later sales. It is not on the 14.
+>
+> Please say keep or drop for each. A name stays until you say to drop it.
+>
+> Follow-up is the rep’s task in the app. It is separate from Beck’s mail timing. Today, a callback on an open visit is what moves No answer, or Interested - no time agreed, onto Follow-up. Follow up itself is the name that marks the home Follow-up. We have not locked which names must create that task, or when it is due.
+>
+> Please say which names require the rep to set a follow-up. When one is required, is the default the next day, or a date and time the rep picks?
+>
+> If one of the 14 replaces a journey name, the older name is either kept as an archive or removed. Please say which.
+>
+> Resume sale lets the rep continue a sale that was already saved. Please confirm that this stays the same sale, continued, and is not a knock status.
+>
+> A reply on this thread is enough.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** Not decided. Beck’s knock-status split stays as logged. This asks Leeanne to lock the open rows on the client page: the 14 names, the six journey names, follow-up, older-name archive, and resume sale. The revision states the use case for each of those, including how a callback moves an open visit onto Follow-up, and that the rep’s follow-up is separate from Beck’s mail timing.
+
+**Status:** Composed 2026-12-09. Revised the same day. Not sent. Leeanne replied on the sheet the same night. See the entry above.
+
+---
+
+## 2026-12-09 — How Chris and Nick sign in to the admin dashboard
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. Follow-up on Jim’s item 3 below, that Chris and Nick use the administrative dashboard. Composed the same afternoon. Not sent.
+
+**Question (CodesOrbit → Jim, Leeanne, Chris, and Nick):**
+
+> Jim’s note puts creating and editing territories, including homes, with Chris and Nick on the administrative dashboard.
+>
+> Please confirm how those two sign in.
+>
+> If Chris and Nick each have a ZiP account with an admin role, they would sign in with that account. We would expect that role to be able to list reps and managers.
+>
+> If they do not have a ZiP account for this, the dashboard would use its own sign-in, with no ZiP authentication for them. The rep and manager lists would then be read the way CSR already does: the server holds the credentials of a super-admin account and uses those to load the lists.
+>
+> Which of the two should we use?
+
+Leeanne’s 4 Dec note said the admins are Nick and Chris, that a ZiP user is created first and then linked, and that this app does not use ZiP ERP. That note does not say whether Chris and Nick themselves sign in to the dashboard as ZiP users.
+
+**Decision / impact:** Not decided. Jim’s rule on who edits a territory stays as logged. This only asks how Chris and Nick sign in, and how the dashboard loads the rep and manager lists.
+
+**Status:** Composed 2026-12-09. Not sent. Jim’s 9 Dec 11:41 PM note sets Keycloak for managers and reps, and says not to build a sign-in that would be replaced. See that entry. The dashboard details stay with Chad.
+
+---
+
+## 2026-12-09 — Jim: who creates a territory (item 3)
+
+**Thread:** residential-customer-app-review, **9 Dec 2026 (Asia/Karachi)**. On the four built items below (2026-12-08), item 3. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/iextsxd537fb38ohaqhj6grnpy). The paste is about 2:22 PM.
+
+**Jim (james.rigas)** to Faisal, Leeanne, Chris, and Nick:
+
+With respect to item 3, creating and editing territories, including adding or removing homes in those territories, should be restricted to Chris and Nick through the administrative dashboard. Zito wants to keep control of the areas where contractors are authorized to operate.
+
+A contractor manager should be able to assign and reassign that contractor’s reps to territories allocated to the contractor. The manager should not be able to modify the territories themselves.
+
+He asked whether this adequately resolves item 3.
+
+**Decision / impact:** This answers item 3 of the 8 Dec draft. Create and edit of a territory, and adding or removing homes in it, sit with Chris and Nick on the admin dashboard. A contractor manager assigns and reassigns that contractor’s reps onto territories already allocated to the contractor, and does not change the territory. Items 1, 2, and 4 of that draft stay open. No reply from Leeanne, Chris, or Nick is in this paste. See the [admin page](draft-ask-admin-provisioning-assignment-flow.md).
+
+**Status:** Logged 2026-12-09. Jim’s rule on item 3 is in. He asked if it resolves the item. The other three built-item confirms stay open. How Chris and Nick sign in to that dashboard is the question above. Not sent.
+
+---
+
 ## 2026-12-09 — Beck: store the knock status on the DTD side
 
 **Thread:** residential-customer-app-review, **9 Dec 2026**. On the outcome-codes thread below (2026-12-03). [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/r9wsnxktwi8xtboswgt1ycqwqr). The paste shows 12:16 AM.
@@ -12,7 +459,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 **Disposition matrix**
 
-Each action, its use case, and the forward action are on the [Dispositions](../dispositions.md) page.
+The locked list is the [Dispositions](../dispositions-client.md) page. The R&D tab on that page is the earlier working record.
 
 | Group | Point |
 |---|---|
@@ -29,7 +476,7 @@ Each action, its use case, and the forward action are on the [Dispositions](../d
 
 **Decision / impact:** Ownership is split. The visit outcome stored in DTD is the rep knock status. Beck maps Hard no, Not home, Some interest, and Converted on his side, and those four are not stored as the visit outcome. A sale stays its own event. Leeanne's 14 names stay received, not locked. The 2026-11-27 color treatment is unchanged.
 
-**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne's list is not locked. Waiting on Leeanne for the open rows.
+**Status:** Logged 2026-12-09. Knock status versus marketing outcome is split. Leeanne answered the list the same night. The client sheet was locked for the build on 10 Dec. See that entry.
 
 ---
 
@@ -43,7 +490,7 @@ All agents assigned to a territory should see all homes available in that territ
 
 **Faisal (sent, 9 Dec 2026)** to Leeanne and Chris: Asked them, when they have a moment, to look at the remaining questions above. Those questions are a key dependency for the current milestone, and clearing them soon helps stay on track for the deadline. This reply does not decide anything.
 
-**Decision / impact:** This confirms the open home rule on the 2026-12-08 shared-territory screen. Every assigned rep sees every home in the territory, including homes another rep already dispositioned. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. The unsent homes draft to Leeanne stays unsent. The removal rule in that draft is still open. The four built-item confirms stay open.
+**Decision / impact:** This confirms the open home rule on the 2026-12-08 shared-territory screen. Every assigned rep sees every home in the territory, including homes another rep already dispositioned. Door-by-door splitting stays outside the app. Managers and admins direct that activity outside the app. The unsent homes draft to Leeanne stays unsent. The removal rule in that draft is still open. Items 1, 2, and 4 of the built-item draft stay open. Item 3 was answered later the same day by Jim. See the entry above.
 
 **Status:** Sent reply logged. Home visibility locked. Removal rule not locked.
 
@@ -111,7 +558,7 @@ Not sent. The reply above is what was already sent. This follow-up stays a draft
 > Thanks,
 > Faisal
 
-Not sent. These four confirms stay open until Leeanne and Jim reply. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.
+Not sent. Jim replied on item 3 on 9 Dec 2026. See the entry above. Items 1, 2, and 4 stay open. The 8 Dec entries below still record what Chris said, and the 7 Dec entry records Fahad’s note. A separate draft the same day, also not sent, asks Leeanne to register manager accounts in ZiP.
 
 ---
 
@@ -320,7 +767,7 @@ A color-coding and follow-up setup was offered for her review. The color table a
 | Active Customer, Business, Competitor, Homes Passed / Workable Home, In Contract, Pending, Vacant | No outcome |
 | Gated Community | New. No mapping yet |
 
-Beck wrote **Not Home**. Leeanne's list said **Not Hime**. Updated 2026-12-09: those are not the same item. Beck's marketing "Not home" is used only on his side. Leeanne's knock name "Not Hime" is still open, including the spelling, before it is stored.
+Beck wrote **Not Home**. Leeanne's list said **Not Hime**. Updated 2026-12-09: those are not the same item. Beck's marketing "Not home" is used only on his side. The knock name on the locked list is Not Home. See the 10 Dec entry.
 
 **Chris, after that list (latest, not confirmed by the others):**
 
@@ -344,9 +791,17 @@ Not Interested and Do Not Contact are still off Leeanne's list. Chris had said t
 
 **Already on record (do not treat as this list):** 2026-11-26 asked to expand dispositions to the client reference and named only Vacant and Business. 2026-11-27 locked the color treatment: home list card uses a tinted background and colored text; the sale sheet shows names only. The names in the M1 list were not written down.
 
+**Reply on this thread (2026-12-04, residential-customer-app-review), kept from the main copy of the log:**
+
+- **Beck:** The mapping is correct. The mapping logic stays on his side in BigQuery. The app only stores the outcome codes and sends the code with each visit. If Not Interested is on the list, he will map it to Hard no.
+- **Chris:** Focus on the new app. Not Interested should be considered a hard no. Follow-ups should be scheduled rather than defaulted. The category Some interest should get the follow-up schedule.
+- **Beck, to be clear:** Store the rep knock-status outcomes on the DTD side, not the marketing outcome. The four marketing outcomes (Hard no, Not home, Some interest, Converted) are used only on his side.
+
+Those replies are logged. They do not lock Leeanne's 14 names, the spelling of "Not Hime", or the follow-up rule. The open questions are on the [Dispositions](../dispositions.md) page, Client facing tab. The R&D and decisions tab is the working record. The ask to Leeanne, with the public link, is the [2026-12-09 entry](client-decisions.md#2026-12-09-ask-leeanne-to-lock-the-open-dispositions). Not sent.
+
 The tables above are the marketing-side mapping discussed on 2026-12-03. The app does not store those marketing outcomes as the visit outcome.
 
-**Status:** Logged 2026-12-03. Not locked. Leeanne's 14 names are received, not locked. No reply sent to Chris's mapping yet. Updated 2026-12-09: Beck split ownership. DTD stores the rep knock status. He maps Hard no, Not home, Some interest, and Converted on his side. Those four are not the visit outcome. See the 2026-12-09 entry.
+**Status:** Logged 2026-12-03. Updated 2026-12-09: Beck split ownership. Updated 2026-12-10: Leeanne kept 15 names, named Gig Sale and Mega Sale as the only sales labels, changed Not Hime to Not Home, dropped five journey names, and set the Follow-up outcome to a date and time the rep picks. See that entry. The gaps listed there stay open. Chris's marketing map is not restated in her paste.
 
 ---
 
@@ -372,7 +827,7 @@ About six days before Chris’s 8 Dec reply.
 
 **File:** `beck/2026-12-02-dtd-data-exchange-draft-v0.1.md` (draft for discussion, not the final contract).
 
-**What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Updated 2026-12-09: DTD stores the rep knock status, and Beck maps the marketing outcomes on his side. Leeanne's 14 names are received, not locked. Still open: how the list is delivered, the form of the read, and `territory_code` values. See the 2026-12-09 knock-status entry.
+**What the draft says:** Beck publishes one full home list per day. A home that is not on today's list is not visited. The list leaves out customers, homes with an open order, and homes that refused recently. DTD stores visit, correction, sale, missing-home, location-matched, and assignment events. Beck reads those events from the DTD server in `sequence` order, plus a daily count. DTD does not build a sender. Updated 2026-12-09: DTD stores the rep knock status, and Beck maps the marketing outcomes on his side. Leeanne answered the names on 9 Dec at 10:22 PM. See that entry. Still open: how the list is delivered, the form of the read, and `territory_code` values. See the 2026-12-09 knock-status entry.
 
 **Thread after that message (2026-12-03, residential-customer-app-review):**
 
@@ -381,7 +836,7 @@ About six days before Chris’s 8 Dec reply.
 
 This check is Beck's work. DTD still does not build the BigQuery-to-ZiP reconciliation. The app does need to carry the ZiP order number on each sale so his daily compare can run.
 
-**Status:** Draft received. Comments on v0.1 not sent yet. RAID **D-01** stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build. Updated 2026-12-09: visit outcome ownership is split (DTD knock status, Beck marketing outcomes). Leeanne's 14 names are not locked.
+**Status:** Draft received. Comments on v0.1 not sent yet. RAID **D-01** stays open until the contract is agreed. The ZiP reconciliation is logged as Beck's daily check, not as a DTD build. Updated 2026-12-09: visit outcome ownership is split (DTD knock status, Beck marketing outcomes). The disposition list was locked for the build on 10 Dec. See that entry.
 
 ---
 

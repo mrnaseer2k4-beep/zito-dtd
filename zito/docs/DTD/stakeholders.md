@@ -6,8 +6,7 @@
 |--------|--------------------------|--------|
 | James Rigas | Owner | Approves plan/scope; clarifications on development plan |
 | Leeanne Bertrand | Director | Day-to-day contact for resources, configuration, walkthrough feedback; detailed admin/org Qs with Faisal |
-| Nick Wilson | Admin | Leeanne (about 4 Dec 2026): admins are Nick Wilson and Chris Ruding. Jim had asked Nick + Leeanne to work the detailed provisioning questions with Faisal. |
-| Chris Ruding | Admin | Same admin pair as Nick Wilson (Leeanne). Answered the provisioning questions about 00:30 PKT on 8 Dec 2026. Did not choose who creates the rep. |
+| Nick | (new to residential-customer-app-review channel, 2026-12-01) | Jim asked Nick + Leeanne to work detailed admin/provisioning questions with Faisal |
 | Beck | Analytics | Beck integration / visit-sale events / reporting side |
 | Chad | Tech (unconfirmed) | Appears technical; exact ownership TBD |
 
