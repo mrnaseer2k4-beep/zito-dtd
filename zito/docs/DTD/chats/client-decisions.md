@@ -19,7 +19,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 >
 > The five known notices, why each one exists, the count from your 30 November figures, and the Novu comparison are here:
 >
-> https://mrnaseer2k4-beep.github.io/zito-dtd/#/handoffs/notification-recommendation
+> https://mrnaseer2k4-beep.github.io/zito-dtd/#/notifications
 >
 > Novu can send in-app, email, and mobile push. The push still goes through Firebase, and a mail sender is still required. For these notices the development effort is about the same, and Novu can take a little more. That extra is given back by the time we would not spend running Novu's infrastructure.
 >
@@ -28,7 +28,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 > Thanks,
 > Faisal
 
-**Decision / impact:** This is our recommendation. It is not locked. The detail, the volume arithmetic, and Novu's published prices are on the [handoffs page](../../../web-docs/index.html#/handoffs/notification-recommendation). Building waits until the sign-off, and it sits after Milestone 4 and Milestone 5.
+**Decision / impact:** This is our recommendation. It is not locked. The detail, the volume arithmetic, and Novu's published prices are on the [notification service page](../../../web-docs/index.html#/notifications). Building waits until the sign-off, and it sits after Milestone 4 and Milestone 5.
 
 **Status:** Logged 2026-12-17, about 3:22 PM PKT. Draft. Not sent.
 
