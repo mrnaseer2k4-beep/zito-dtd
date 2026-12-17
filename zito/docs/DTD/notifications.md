@@ -29,7 +29,7 @@ If more Zito apps join later, each new app on Novu is another workflow, and that
 |---|---|---|---|
 | New assignment | In-app and push | A manager assigns a territory to a rep | That rep, so they know the territory is theirs to work |
 | Assignment change | In-app and push | A manager adds or removes a rep on a territory | The reps who were added or removed, so their list matches the assignment |
-| Other managers | Push and email | A manager changes an assignment another manager of that contractor already made | The other managers of that contractor, so they know who changed it. The change already stands. Nobody approves it |
+| Other managers | In-app and push | A manager changes an assignment another manager of that contractor already made | The other managers of that contractor, so they know who changed it. They also get an email. The change already stands. Nobody approves it |
 | Follow up | In-app and push | A Follow Up or Go Back time arrives | The rep who set it, so they go back at the time they chose |
 | Territory changed offline | In-app and push | A rep's territory changed while the phone had no signal | That rep, when the phone connects. The server sends it, and the phone shows it when the signal returns. Visit work already on the phone stays |
 
