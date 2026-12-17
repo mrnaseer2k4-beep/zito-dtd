@@ -25,13 +25,13 @@ If more Zito apps join later, each new app on Novu is another workflow, and that
 
 ## Known notices and why they exist
 
-| Notice | When | Who is told, and why |
-|---|---|---|
-| New assignment | A manager assigns a territory to a rep | That rep, in the app and by push, so they know the territory is theirs to work |
-| Assignment change | A manager adds or removes a rep on a territory | The reps who were added or removed, in the app and by push, so their list matches the assignment |
-| Other managers | A manager changes an assignment another manager of that contractor already made | The other managers of that contractor, by push and email, so they know who changed it. The change already stands. Nobody approves it |
-| Follow up | A Follow Up or Go Back time arrives | The rep who set it, in the app and by push, so they go back at the time they chose |
-| Territory changed offline | A rep's territory changed while the phone had no signal | That rep, in the app when the phone connects, so they learn about the change. Visit work already on the phone stays |
+| Notice | Type | When | Who is told, and why |
+|---|---|---|---|
+| New assignment | In-app and push | A manager assigns a territory to a rep | That rep, so they know the territory is theirs to work |
+| Assignment change | In-app and push | A manager adds or removes a rep on a territory | The reps who were added or removed, so their list matches the assignment |
+| Other managers | Push and email | A manager changes an assignment another manager of that contractor already made | The other managers of that contractor, so they know who changed it. The change already stands. Nobody approves it |
+| Follow up | In-app and push | A Follow Up or Go Back time arrives | The rep who set it, so they go back at the time they chose |
+| Territory changed offline | In-app | A rep's territory changed while the phone had no signal | That rep, when the phone connects, so they learn about the change. Visit work already on the phone stays |
 
 Marketing mail stays with Beck. A finished map download is a notice from the map on the phone. Neither one is this service. Text messages stay out. Building these notices waits until you sign off, and it sits after Milestone 4 and Milestone 5.
 
