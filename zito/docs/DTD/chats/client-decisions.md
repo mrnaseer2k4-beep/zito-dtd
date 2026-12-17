@@ -4,6 +4,36 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-17 — Recommendation on the notification service
+
+**To:** Jim, and Fahad  
+**From:** Faisal / CodesOrbit  
+**Date:** 17 Dec 2026 (Asia/Karachi). Composed about 3:22 PM PKT.  
+**Status:** Draft. Not sent.
+
+**Message:**
+
+> Hi Jim,
+>
+> On the shared notification service, our recommendation is to build a small service ourselves. More than one app can call it. One service holds the in-app list and sends the mobile push through Firebase. One mail sender sends the email.
+>
+> The five known notices, why each one exists, the count from your 30 November figures, and the Novu comparison are here:
+>
+> https://mrnaseer2k4-beep.github.io/zito-dtd/#/handoffs/notification-recommendation
+>
+> Novu can send in-app, email, and mobile push. The push still goes through Firebase, and a mail sender is still required. For these notices the development effort is about the same, and Novu can take a little more. That extra is given back by the time we would not spend running Novu's infrastructure.
+>
+> One question: will you need AI workflows in this notification path in the near future? If you will not, Novu is more than these notices need. Each notice would take an extra network hop through Novu, and Novu Cloud adds its own bill on top of Firebase and the mail sender.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** This is our recommendation. It is not locked. The detail, the volume arithmetic, and Novu's published prices are on the [handoffs page](../../../web-docs/index.html#/handoffs/notification-recommendation). Building waits until the sign-off, and it sits after Milestone 4 and Milestone 5.
+
+**Status:** Logged 2026-12-17, about 3:22 PM PKT. Draft. Not sent.
+
+---
+
 ## 2026-12-17 — Jim: shared notification service, own build or Novu
 
 **Thread:** residential-customer-app-review, **17 Dec 2026 (Asia/Karachi)**. About 2:25 PM PKT. To Faisal and Fahad. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/j8dz6ctqyirk5e9gbhzebs6sne).
