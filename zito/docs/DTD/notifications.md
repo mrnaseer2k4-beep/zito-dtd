@@ -15,11 +15,11 @@ This is our judgment for these five notices. It is not a quote. The small servic
 |---|---|---|---|
 | Time | Baseline | About the same. About 10% less if the phone reads its list from Novu and we skip our own inbox store | About 15–25% more the first time, from standing the stack up |
 | Cost of the build | Baseline | About the same, because it follows the time | About 15–25% more |
-| Cost of keeping it running, at about 2,000 to 5,000 notices a month | We watch one small service on the DTD server | Less. The platform is already up. Firebase and the mail sender are still in both, and this volume sits inside Novu's free allowance. The platform bill can increase as we grow | About two to three times the work |
+| Cost of keeping it running, at about 2,000 to 5,000 notices a month | No server that stays on. Lambda, a queue, DynamoDB, and Firebase sit inside their free allowances. A small service on the DTD server is still possible | Less at this volume, because the platform is already up. Firebase and the mail sender are still in both, and this volume sits inside Novu's free allowance. The platform bill can increase as we grow | About two to three times the work |
 
 Novu Cloud is less to keep running at this volume, because Novu already runs the platform. The build stays about the same. The triggers, the device token on the phone, and the in-app list are still ours. Novu replaces the sender and the inbox store, and that time goes into Novu workflows, subscribers, Firebase, and the mail sender. For these five notices those two sides meet in the middle.
 
-The platform bill can increase as we grow. Today's count sits inside the free allowance. More notices, or more apps, can move Novu Cloud onto a paid plan, on top of Firebase and the mail sender.
+The platform bill can increase as we grow. Today's count sits inside the free allowance. More notices, or more apps, can move Novu Cloud onto a paid plan, on top of Firebase and the mail sender. The same higher count stays cheap on Lambda, a queue, and DynamoDB, because those pieces are priced per request and this volume is still small for them.
 
 If more Zito apps join later, each new app on Novu is another workflow, and that can become the smaller path. For DTD alone, the small service is the smaller one.
 
@@ -76,7 +76,20 @@ A ceiling we are not planning: one notice for every visit would be 38,500 to 44,
 
 ## What we would run
 
-For about 2,000 to 5,000 notices a month, one notification service on the DTD server is enough. It uses the DTD database for the in-app list and the device tokens. Firebase sends the push. The mail sender Zito already uses sends the other-manager email. Even if the follow-ups bunch at the start of a field day, that is a small stream for one service.
+We may not need a separate server that stays on. For about 2,000 to 5,000 notices a month, AWS serverless is enough, and more than one app can call it.
+
+- Lambda runs the send when a notice happens, then stops.
+- A queue (SQS) holds the notice so the app does not wait.
+- DynamoDB holds the in-app list and the device tokens.
+- Firebase sends the mobile push.
+- The mail sender Zito already uses sends the other-manager email.
+- SNS is optional. Firebase already delivers the phone alert, so SNS is only a fan-out.
+
+At this volume those AWS pieces sit inside their free allowances, and Firebase does not charge per push. Novu Cloud is also inside its free allowance here. The difference shows up as the count grows. Novu charges for each extra run. These AWS pieces stay cheap at a higher count.
+
+A small service on the DTD server is still possible. It uses the DTD database for the same list and the same device tokens. Serverless is the path that does not need a machine running all the time.
+
+The five triggers, the device token, and the in-app list are still ours either way. Even if the follow-ups bunch at the start of a field day, that is a small stream.
 
 ## Novu's published price
 
