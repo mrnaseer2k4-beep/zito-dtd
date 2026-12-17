@@ -14,7 +14,7 @@ With respect to notifications, he believes it was left that CodesOrbit would com
 
 Given the availability of AI coding tools, would we recommend developing our own lightweight service leveraging open-source libraries, or adopting an existing open-source platform such as Novu?
 
-How would the two approaches compare in terms of development cost, functionality, and ongoing maintenance?
+How would the two approaches compare on the build, what each can do, and what it takes to keep running?
 
 Thanks, Jim.
 
