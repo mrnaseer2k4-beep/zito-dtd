@@ -21,11 +21,10 @@ The locked sale rules are already set, and the prototype shows the steps. Gig Sa
 
 ## Still left from earlier milestones
 
-These are not new Milestone 4 features. The sale cannot be honest until the first three are in place.
+These are not new Milestone 4 features. They sit with the sale. Proper offline caching for the mobile-first app is after Milestone 4 and Milestone 5.
 
 | Left from earlier work | Why it sits in front of Milestone 4 |
 |---|---|
-| Saving a visit or a sale draft on the phone is not fully working | The lock says the draft stays on the phone, and booking waits until sync |
 | The 13 visit outcomes, plus Follow Up / Go Back with a date and time | The report only records a sale-status update |
 | A manager adding a territory in the app | Old work from before the lock. The admin adds territories. This comes out in the next milestone |
 | Several reps on one territory, with a reason and a history of who assigned it | Locked on 8 December. The delivered app assigns one rep |
@@ -43,13 +42,12 @@ The APIs and the admin panel are still limited to the internal network. People o
 Finish the carry-in above, then build the pre-sale flow on ZiP data.
 
 1. The rep opens a home and records one of the 15 names. A visit name returns to the home list. Follow Up / Go Back asks for a date and time. Gig Sale or Mega Sale opens the draft.
-2. The draft stays on the phone with no signal, including after the app restarts. Sync sends it once.
-3. The admin creates territories and homes. The manager only connects reps to territories that already exist, including more than one rep on a territory. The manager-created territory screen comes out.
-4. Customer and address match against ZiP, including a duplicate review.
-5. Serviceability comes back as eligible, ineligible, uncertain, or retry.
-6. Choose a package shows the ZiP offer for that sale label, with the price and the equipment quantities. The admin maintains the package ids. A manager does not create packages.
-7. The draft keeps the rep, the contractor, the campaign, and the location, and it can be resumed.
-8. Before the draft can move on, the app rechecks the ZiP price. The price on the screen is the price that continues. A cached price is not submitted as current.
+2. The admin creates territories and homes. The manager only connects reps to territories that already exist, including more than one rep on a territory. The manager-created territory screen comes out.
+3. Customer and address match against ZiP, including a duplicate review.
+4. Serviceability comes back as eligible, ineligible, uncertain, or retry.
+5. Choose a package shows the ZiP offer for that sale label, with the price and the equipment quantities. The admin maintains the package ids. A manager does not create packages.
+6. The draft keeps the rep, the contractor, the campaign, and the location, and the rep can resume it while the phone can reach the server.
+7. Before the draft can move on, the app rechecks the ZiP price. The price on the screen is the price that continues. A cached price is not submitted as current.
 
 A suppressed or ineligible home cannot continue into the sale. There is no flag-and-offer path. The admin does not add or retire disposition names in this milestone. The app keeps the 15 names already composed.
 
@@ -58,11 +56,17 @@ A suppressed or ineligible home cannot continue into the sale. There is no flag-
 1. Customer contact, then the existing Zito agreement and cancellation notice, consent, and signature. Zito provides the forms and confirms how they are delivered. There is no new document system.
 2. The review shows the package, the equipment, the rechecked price, and the rep, contractor, and campaign.
 3. Submit creates one ZiP order. A retry uses the same request id and does not create a second order.
-4. The rep picks an installation slot only after the phone has synced. Booking does not run while the draft is still only on the phone.
+4. The rep picks an installation slot while the phone can reach the server.
 5. Reschedule picks a new slot and a reason. The old slot and the new slot both stay in the history.
 6. The rep can see booked, not accepted, failed, and unknown, and can recover from a failed or unknown booking.
 7. Sale and appointment events stay on the DTD server for Beck to read. The payload waits on the Beck contract. This milestone does not invent that payload.
 
 ## After Milestone 5
 
-Production readiness, UAT, public network access, and a full Beck reconciliation stay in the later window. Disposition-catalog editing and notifications stay out until they are approved.
+Proper offline caching for the mobile-first app comes after Milestone 4 and Milestone 5.
+
+The locked rule still stands. With no signal, the visit or the sale draft stays on the phone. Booking the installation waits until that draft has synced. The server then accepts the visit and the sale under that rep. Milestones 4 and 5 build the sale, the order, and the appointment while the phone can reach the server. The cache that keeps the same work on the phone with no signal comes after both.
+
+That cache holds the assignment, the homes, the visit, and the sale draft. Each change is sent once when the signal returns, including after the app restarts. The map download already in the app is the basemap. The offline cache is the field data.
+
+Production readiness, UAT, public network access, and a full Beck reconciliation stay in the same later window. Disposition-catalog editing and notifications stay out until they are approved.
