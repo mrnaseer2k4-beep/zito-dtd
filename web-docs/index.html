@@ -2671,6 +2671,22 @@ If-None-Match: snp_12
       <h1>Notification service</h1>
       <p>17 December 2026. This is our recommendation. It is not locked until you reply. More than one app can use the same two services. The handoff list only asks when you can deliver the sign-off.</p>
     </div>
+    <section class="decision">
+      <div class="badge">Our service vs Novu</div>
+      <h2>Time and cost</h2>
+      <p>This is our judgment for these five notices. It is not a quote. The small service we would build is the baseline.</p>
+      <table>
+        <thead>
+          <tr><th></th><th>Small service we build</th><th>Novu Cloud</th><th>Novu we run ourselves</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Time</td><td>Baseline</td><td>About 10–15% more</td><td>About 15–25% more the first time, mostly from standing the stack up</td></tr>
+          <tr><td>Cost of the build</td><td>Baseline</td><td>About 10–15% more, because it follows the time</td><td>About 15–25% more</td></tr>
+          <tr><td>Cost of keeping it running, at about 2,000 to 5,000 notices a month</td><td>One service on the DTD server, Firebase, and the mail sender already in use</td><td>About the same. Firebase and the mail sender are in both, and this volume sits inside Novu's free allowance</td><td>About two to three times the work</td></tr>
+        </tbody>
+      </table>
+      <p>The triggers are the same either way. Novu replaces the sender. The in-app list, the device token, and the five triggers stay with us. If more Zito apps join later, each new app on Novu is another workflow, and that can become the smaller path. For DTD alone, the small service is the smaller one.</p>
+    </section>
     <div class="grid">
       <div class="card"><h2>Our service</h2><p>One service for the in-app list and Firebase push. One mail sender for the email. A new app is another caller.</p></div>
       <div class="card"><h2>Five notices</h2><p>About 2,045 a month in the base case, and 4,640 in the high case, from Jim's 30 November figures.</p></div>
@@ -2694,7 +2710,7 @@ If-None-Match: snp_12
 
       <h2 id="why-not-novu">Why Novu is not the fit right now</h2>
       <p>Novu is an open-source notification platform. It can send in-app, email, and mobile push. The mobile push goes through Firebase. The phone still gets a Firebase device token, and Novu sends through Firebase with that token. Novu does not send the email itself. A mail sender is still connected to it.</p>
-      <p>Building the five notices ourselves takes about the same development effort as connecting them through Novu, and Novu can take a little more. That extra is given back by the time we would spend running Novu's infrastructure. We would rather spend that time on the notices.</p>
+      <p>Novu Cloud takes about 10–15% more time, and about 10–15% more on the build. The comparison is in the panel above. That extra is given back by the time we would spend running Novu's infrastructure. We would rather spend that time on the notices.</p>
       <p>A self-hosted Novu install is an API, a worker, a websocket service, a dashboard, MongoDB, and Redis, and we would still connect Firebase and a mail sender. Novu's own single-machine guide sizes that at 4 processors and 8 GB of memory for the Novu services, plus MongoDB at 2 GB of memory and 20 GB of disk, Redis at 2 GB, and object storage. Their larger guide splits those pieces across many machines. Our notices do not need that.</p>
 
       <h2 id="notification-volume">How many notices, from Jim's year-1 figures</h2>
