@@ -4,6 +4,41 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-17 — Jim: shared notification service, own build or Novu
+
+**Thread:** residential-customer-app-review, **17 Dec 2026 (Asia/Karachi)**. About 2:25 PM PKT. To Faisal and Fahad. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/j8dz6ctqyirk5e9gbhzebs6sne).
+
+**Jim (james.rigas):**
+
+With respect to notifications, he believes it was left that CodesOrbit would come back with a recommended approach for a shared notification service across their applications.
+
+Given the availability of AI coding tools, would we recommend developing our own lightweight service leveraging open-source libraries, or adopting an existing open-source platform such as Novu?
+
+How would the two approaches compare in terms of development cost, functionality, and ongoing maintenance?
+
+Thanks, Jim.
+
+**Decision / impact:** This follows the [8 Dec note](#2026-12-08-jim-shared-notification-service-across-apps). The shared service is still not locked. Jim now asks for a recommendation: a lightweight service of our own using open-source libraries, or an existing open-source platform such as Novu. He asked how the two compare on the build, what each can do, and what it takes to keep running. No recommendation is recorded yet. Notifications stay on the [handoffs page](../../../web-docs/index.html#/handoffs).
+
+**Reply (draft, not sent):**
+
+> Hi Jim,
+>
+> Thanks for keeping us on this.
+>
+> Notifications are on the handoffs list:
+>
+> https://mrnaseer2k4-beep.github.io/zito-dtd/#/handoffs
+>
+> We will come back with a recommendation: a lightweight service of our own using open-source libraries, or an existing open-source platform such as Novu, and how the two compare on the build, what each can do, and what it takes to keep running.
+>
+> Thanks,
+> Faisal
+
+**Status:** Logged 2026-12-17, about 2:49 PM PKT. Jim's message was sent. The reply is a draft and has not been sent.
+
+---
+
 ## 2026-12-17 — Handoffs for the upcoming milestones
 
 **To:** Jim, Leeanne, Chris, and Chad  
