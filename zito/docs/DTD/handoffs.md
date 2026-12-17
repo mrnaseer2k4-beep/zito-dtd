@@ -68,7 +68,7 @@ For each row, please tell us when is the best time for you to deliver it.
 |---|---|---|
 | Confirm and lock the schema so we can build edit and delete. A delete does not remove the record. It toggles the status, so the change can be undone. | Edit and delete on the admin records | Leeanne |
 | Seed managers through ZiP. Reps already come from ZiP. Managers are created in the admin panel with no ZiP integration. | Manager sign-in and the admin panel | Chad and Leeanne |
-| Mapbox as the in-app map. The 1 December demo showed a territory map the rep can download. The recommendation is Mapbox. | The map the rep already downloads | James and Leeanne |
+| The Mapbox key for the in-app map. The territory map the rep downloads already uses Mapbox. No other map decision is open. | The map the rep already downloads | James |
 | The Beck contract. Draft 0.1 on 2 December is a full home list each day, and Beck reads events from the DTD server. It is not final. | A suppressed home must stay out of a normal sale in Milestone 4. The event shape is Milestone 5. | Leeanne and Beck |
 
 ## Already set on our side
