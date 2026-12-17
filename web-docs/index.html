@@ -47,6 +47,10 @@
     <div class="grid">
       <a class="card" href="#/milestones"><h2>Milestone 2 and 3</h2><p>Admin panel and mobile app. Demo credentials and user roles are on this page.</p></a>
     </div>
+    <h2 class="section-label">Handoffs</h2>
+    <div class="grid">
+      <a class="card" href="#/handoffs"><h2>Handoffs to lock</h2><p>A separate DTD server, SSO, and a sign-off on notifications. Please tell us when you can deliver each one.</p></a>
+    </div>
     </section>
     <section data-route="missing" hidden>
       <div class="hero">
@@ -2592,6 +2596,82 @@ If-None-Match: snp_12
       <div class="note"><strong>User accounts.</strong> Sales reps are currently imported from Zito, while managers are created directly within DTD. A future SSO integration will handle provisioning for all users.</div>
       <div class="note"><strong>Offline data.</strong> Saving data locally while offline is not yet fully working. That work is on hold until the data schema is stable.</div>
       <div class="note"><strong>Network access.</strong> The DTD APIs and admin panel are currently restricted to the internal DTD network. Testers outside this network, or those without explicit network access, cannot use the app. This limitation will be resolved once public network configurations are finalized.</div>
+    </article>
+</section>
+
+<section data-route="handoffs" data-title="Handoffs to lock" hidden>
+    <div class="hero">
+      <div class="badge">Handoffs</div>
+      <h1>Handoffs to lock</h1>
+      <p>Prepared on 17 December 2026. This page is the list we need you to lock. It is not a new decision until you reply. We have not set dates. For each item, please tell us when is the best time for you to deliver it.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>DTD server</h2><p>A separate server, with no network binding. The app and the admin panel open over HTTPS.</p></div>
+      <div class="card"><h2>SSO</h2><p>Keycloak is the direction. We need the full-launch information, and when that launch is.</p></div>
+      <div class="card"><h2>Notifications</h2><p>Sign off on a separate server for all apps, or notifications only on the DTD server.</p></div>
+    </div>
+    <article class="panel">
+      <h2 id="separate-server">Separate server for DTD</h2>
+      <p>On 9 December Jim locked the access rule. A contractor does not use a VPN and does not use the internal network. The app talks to the server over HTTPS. ZiP stays private.</p>
+      <p>Today the APIs and the admin panel run on the shared CSR staging host, and only inside the internal network. That was recorded on 16 December. People outside that network cannot try the app.</p>
+      <p><strong>What we need.</strong> A separate server for DTD, with no network binding. The app and the admin panel open over HTTPS without the internal network and without a VPN. ZiP stays on the private network. The DTD server talks to ZiP from inside. A contractor never opens ZiP.</p>
+      <p><strong>From Chad, with Jim.</strong> When is the best time for you to deliver this?</p>
+
+      <h2 id="sso">SSO</h2>
+      <p>Locked on 9 December. Managers and reps sign in the same way, through Keycloak, with SSO and MFA, over OIDC. The DTD app holds the role, the contractor, and the permissions. A ZiP account is not required for that sign-in. The test environment is coordinated with Chad. We will not build a different sign-in that would be replaced.</p>
+      <p>The demo still uses the local accounts on the <a href="#/milestones">Milestone 2 and 3 report</a>.</p>
+      <p><strong>What we need from Chad.</strong></p>
+      <ul>
+        <li>A Keycloak test realm for DTD.</li>
+        <li>The client settings the app and the admin panel will use.</li>
+        <li>One test manager and one test rep.</li>
+        <li>How Chris and Nick sign in to the admin panel.</li>
+        <li>The SSO information for the full launch, and when that full launch is.</li>
+      </ul>
+      <p>When is the best time for you to deliver this?</p>
+
+      <h2 id="notifications">Notifications</h2>
+      <p>On 7 December, DTD notifications were not approved. On 8 December Jim asked for a common notification service used across all applications, with in-app, push, and email. The approach is not locked. Leeanne described the residential tech app as an in-app bell, not text messages. Chris asked that the other managers hear about a reassignment by push and email, and that the change stands with no approval.</p>
+      <p><strong>Please sign off on one.</strong></p>
+      <ol>
+        <li>A separate notification server for all Zito apps. It covers in-app, push, and email. DTD is the first app that sends into it. If Zito already has a service the other apps use, DTD uses that.</li>
+        <li>Notifications integrated only on the DTD server.</li>
+      </ol>
+      <p>Text messages stay out. Building these notices waits until you sign off. That build sits after Milestone 4 and Milestone 5.</p>
+      <p>When is the best time for you to deliver this?</p>
+
+      <h3 id="notification-types">Types, triggers, and actions</h3>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Trigger</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>New assignment</td><td>A manager assigns a territory to a rep</td><td>Tell that rep in the app, and send a push</td></tr>
+          <tr><td>Assignment change</td><td>A manager adds or removes a rep on a territory</td><td>Tell the reps who were added or removed, in the app and with a push</td></tr>
+          <tr><td>Peer manager</td><td>A manager changes an assignment another manager already made</td><td>Tell the other managers of that contractor by push and email. The change stands. Nobody approves it.</td></tr>
+          <tr><td>Follow up</td><td>A Follow Up or Go Back time arrives</td><td>Tell the rep who set it, in the app and with a push</td></tr>
+          <tr><td>Territory changed offline</td><td>A rep's territory changed while the phone had no signal</td><td>Tell that rep in the app when the phone connects</td></tr>
+        </tbody>
+      </table>
+      <p>Marketing mail stays with Beck. A finished map download is a notice from the map on the phone. Neither one is this service.</p>
+
+      <h2 id="other-handoffs">Other handoffs</h2>
+      <p>For each row, please tell us when is the best time for you to deliver it.</p>
+      <table>
+        <thead>
+          <tr><th>What we need</th><th>Why</th><th>From</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Confirm and lock the schema so we can build edit and delete. A delete does not remove the record. It toggles the status, so the change can be undone.</td><td>Edit and delete on the admin records</td><td>Leeanne</td></tr>
+          <tr><td>Seed managers through ZiP. Reps already come from ZiP. Managers are created in the admin panel with no ZiP integration.</td><td>Manager sign-in and the admin panel</td><td>Chad and Leeanne</td></tr>
+          <tr><td>Mapbox as the in-app map. The 1 December demo showed a territory map the rep can download. The recommendation is Mapbox.</td><td>The map the rep already downloads</td><td>James and Leeanne</td></tr>
+          <tr><td>The Beck contract. Draft 0.1 on 2 December is a full home list each day, and Beck reads events from the DTD server. It is not final.</td><td>A suppressed home must stay out of a normal sale in Milestone 4. The event shape is Milestone 5.</td><td>Leeanne and Beck</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="already-set">Already set on our side</h2>
+      <div class="note"><strong>Offline caching.</strong> Proper offline caching for the mobile-first app comes after Milestone 4 and Milestone 5. With no signal, the visit or the sale draft stays on the phone, and booking waits until that draft has synced. Milestones 4 and 5 do the sale, the order, and the appointment while the phone can reach the server.</div>
+      <div class="note"><strong>Out until you lock them.</strong> There is no flag-and-offer path unless you lock one. The app keeps the 15 disposition names already composed.</div>
     </article>
 </section>
 
