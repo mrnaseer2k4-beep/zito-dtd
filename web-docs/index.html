@@ -525,6 +525,18 @@
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
 <hr>
+<h2 id="2026-12-17-revised-comparison-novu-cloud-is-about-the-same-to-build"><span id="2026-12-17--revised-comparison-novu-cloud-is-about-the-same-to-build"></span>2026-12-17 — Revised comparison: Novu Cloud is about the same to build</h2>
+<p><strong>Date:</strong> 17 Dec 2026 (Asia/Karachi). About 6:20 PM PKT.<br>
+<strong>Status:</strong> Logged. The draft note to Jim is still not sent.</p>
+<p>The earlier panel said Novu Cloud was about 10–15% more to build. That treated the Novu wiring as extra on top of the same triggers. With Novu Cloud already up, that extra is gone, and the build lands about level.</p>
+<p><strong>Revised judgment, now on the notification page.</strong> The small service we would build is the baseline.</p>
+<ul>
+<li><strong>Time.</strong> Novu Cloud is about the same. About 10% less if the phone reads its list from Novu and we skip our own inbox store. Running Novu ourselves is about 15–25% more the first time, from standing the stack up.</li>
+<li><strong>Cost of the build.</strong> About the same for Novu Cloud, because it follows the time. About 15–25% more if we run Novu ourselves.</li>
+<li><strong>Cost of keeping it running,</strong> at about 2,000 to 5,000 notices a month. Novu Cloud is less, because the platform is already up. Firebase and the mail sender are still in both, and this volume sits inside Novu's free allowance. The platform bill can increase as we grow. Running Novu ourselves is about two to three times the work.</li>
+</ul>
+<p><strong>Decision / impact:</strong> The <a href="#/notifications">notification service page</a> now uses this comparison. The recommendation is still the small service. It is not locked. Building waits until the sign-off, and it sits after Milestone 4 and Milestone 5. The draft to Jim stays unsent.</p>
+<hr>
 <h2 id="2026-12-17-recommendation-on-the-notification-service"><span id="2026-12-17--recommendation-on-the-notification-service"></span>2026-12-17 — Recommendation on the notification service</h2>
 <p><strong>To:</strong> Jim, and Fahad<br>
 <strong>From:</strong> Faisal / CodesOrbit<br>
@@ -2680,12 +2692,14 @@ If-None-Match: snp_12
           <tr><th></th><th>Small service we build</th><th>Novu Cloud</th><th>Novu we run ourselves</th></tr>
         </thead>
         <tbody>
-          <tr><td>Time</td><td>Baseline</td><td>About 10–15% more</td><td>About 15–25% more the first time, mostly from standing the stack up</td></tr>
-          <tr><td>Cost of the build</td><td>Baseline</td><td>About 10–15% more, because it follows the time</td><td>About 15–25% more</td></tr>
-          <tr><td>Cost of keeping it running, at about 2,000 to 5,000 notices a month</td><td>One service on the DTD server, Firebase, and the mail sender already in use</td><td>About the same. Firebase and the mail sender are in both, and this volume sits inside Novu's free allowance</td><td>About two to three times the work</td></tr>
+          <tr><td>Time</td><td>Baseline</td><td>About the same. About 10% less if the phone reads its list from Novu and we skip our own inbox store</td><td>About 15–25% more the first time, from standing the stack up</td></tr>
+          <tr><td>Cost of the build</td><td>Baseline</td><td>About the same, because it follows the time</td><td>About 15–25% more</td></tr>
+          <tr><td>Cost of keeping it running, at about 2,000 to 5,000 notices a month</td><td>We watch one small service on the DTD server</td><td>Less. The platform is already up. Firebase and the mail sender are still in both, and this volume sits inside Novu's free allowance. The platform bill can increase as we grow</td><td>About two to three times the work</td></tr>
         </tbody>
       </table>
-      <p>The triggers are the same either way. Novu replaces the sender. The in-app list, the device token, and the five triggers stay with us. If more Zito apps join later, each new app on Novu is another workflow, and that can become the smaller path. For DTD alone, the small service is the smaller one.</p>
+      <p>Novu Cloud is less to keep running at this volume, because Novu already runs the platform. The build stays about the same. The triggers, the device token on the phone, and the in-app list are still ours. Novu replaces the sender and the inbox store, and that time goes into Novu workflows, subscribers, Firebase, and the mail sender. For these five notices those two sides meet in the middle.</p>
+      <p>The platform bill can increase as we grow. Today's count sits inside the free allowance. More notices, or more apps, can move Novu Cloud onto a paid plan, on top of Firebase and the mail sender.</p>
+      <p>If more Zito apps join later, each new app on Novu is another workflow, and that can become the smaller path. For DTD alone, the small service is the smaller one.</p>
     </section>
     <div class="grid">
       <div class="card"><h2>Our service</h2><p>One service for the in-app list and Firebase push. One mail sender for the email. A new app is another caller.</p></div>
@@ -2710,7 +2724,7 @@ If-None-Match: snp_12
 
       <h2 id="why-not-novu">Why Novu is not the fit right now</h2>
       <p>Novu is an open-source notification platform. It can send in-app, email, and mobile push. The mobile push goes through Firebase. The phone still gets a Firebase device token, and Novu sends through Firebase with that token. Novu does not send the email itself. A mail sender is still connected to it.</p>
-      <p>Novu Cloud takes about 10–15% more time, and about 10–15% more on the build. The comparison is in the panel above. That extra is given back by the time we would spend running Novu's infrastructure. We would rather spend that time on the notices.</p>
+      <p>Novu Cloud is about the same to build. The comparison is in the panel above. It is less to keep running at this volume, because the platform is already up, and that bill can increase as we grow. We would rather spend the time on the notices.</p>
       <p>A self-hosted Novu install is an API, a worker, a websocket service, a dashboard, MongoDB, and Redis, and we would still connect Firebase and a mail sender. Novu's own single-machine guide sizes that at 4 processors and 8 GB of memory for the Novu services, plus MongoDB at 2 GB of memory and 20 GB of disk, Redis at 2 GB, and object storage. Their larger guide splits those pieces across many machines. Our notices do not need that.</p>
 
       <h2 id="notification-volume">How many notices, from Jim's year-1 figures</h2>
@@ -2744,7 +2758,7 @@ If-None-Match: snp_12
         </tbody>
       </table>
       <p>Our base case, 2,045 runs, and our high case, 4,640 runs, both sit inside the free 10,000. The ceiling of one notice per visit does not. At 44,000 runs, Pro would be $30 plus 14,000 runs above 30,000. That is 14 × $1.20 = $16.80, so $46.80 for the month. We are not planning that volume.</p>
-      <p>The Novu bill is not the reason to skip it. The reason is the extra system, the extra hop, and the infrastructure, for five notices that one service can send.</p>
+      <p>At this volume the Novu bill is not the reason to skip it. That bill can increase as we grow. The reason to skip it now is the extra system, the extra hop, and the infrastructure, for five notices that one service can send.</p>
 
       <h2 id="notification-question">Question</h2>
       <p>Will you need AI workflows in this notification path in the near future? If you will not, Novu is more than these notices need. Each notice would take an extra network hop through Novu, and Novu Cloud adds its own bill on top of Firebase and the mail sender.</p>
