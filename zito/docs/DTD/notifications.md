@@ -7,6 +7,18 @@ More than one app can use the same two services. One notification service holds 
 
 The handoff list still asks when you can deliver the sign-off. This page is the feature.
 
+## Time and cost
+
+This is our judgment for these five notices. It is not a quote. The small service we would build is the baseline.
+
+| | Small service we build | Novu Cloud | Novu we run ourselves |
+|---|---|---|---|
+| Time | Baseline | About 10–15% more | About 15–25% more the first time, mostly from standing the stack up |
+| Cost of the build | Baseline | About 10–15% more, because it follows the time | About 15–25% more |
+| Cost of keeping it running, at about 2,000 to 5,000 notices a month | One service on the DTD server, Firebase, and the mail sender already in use | About the same. Firebase and the mail sender are in both, and this volume sits inside Novu's free allowance | About two to three times the work |
+
+The triggers are the same either way. Novu replaces the sender. The in-app list, the device token, and the five triggers stay with us. If more Zito apps join later, each new app on Novu is another workflow, and that can become the smaller path. For DTD alone, the small service is the smaller one.
+
 ## Known notices and why they exist
 
 | Notice | When | Who is told, and why |
@@ -23,7 +35,7 @@ Marketing mail stays with Beck. A finished map download is a notice from the map
 
 Novu is an open-source notification platform. It can send in-app, email, and mobile push. The mobile push goes through Firebase. The phone still gets a Firebase device token, and Novu sends through Firebase with that token. Novu does not send the email itself. A mail sender is still connected to it.
 
-Building the five notices ourselves takes about the same development effort as connecting them through Novu, and Novu can take a little more. That extra is given back by the time we would spend running Novu's infrastructure. We would rather spend that time on the notices.
+Novu Cloud takes about 10–15% more time, and about 10–15% more on the build. The comparison is above. That extra is given back by the time we would spend running Novu's infrastructure. We would rather spend that time on the notices.
 
 A self-hosted Novu install is an API, a worker, a websocket service, a dashboard, MongoDB, and Redis, and we would still connect Firebase and a mail sender. Novu's own single-machine guide sizes that at 4 processors and 8 GB of memory for the Novu services, plus MongoDB at 2 GB of memory and 20 GB of disk, Redis at 2 GB, and object storage. Their larger guide splits those pieces across many machines. Our notices do not need that.
 
