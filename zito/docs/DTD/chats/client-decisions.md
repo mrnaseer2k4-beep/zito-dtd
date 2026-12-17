@@ -4,6 +4,40 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-17 — Handoffs for the upcoming milestones
+
+**To:** Jim, Leeanne, Chris, and Chad  
+**From:** Faisal / CodesOrbit  
+**Date:** 17 Dec 2026 (Asia/Karachi). Composed about 1:18 PM PKT.  
+**Status:** Draft. Not sent.
+
+**Message:**
+
+> Hi Jim, Leeanne, Chris, and Chad,
+>
+> The next milestones are the sales draft, then the consent, the order, and the appointment. A few items sit with you before we can place that work. The list is here:
+>
+> https://mrnaseer2k4-beep.github.io/zito-dtd/#/handoffs
+>
+> - Separate server for DTD
+> - SSO
+> - Notifications
+> - Schema for edit and delete
+> - Managers through ZiP
+> - Mapbox key
+> - Beck contract
+>
+> Please tell us, on each one, when is the best time for you to deliver it. We have not set those dates. Your timing is what we will use to adjust the upcoming milestones.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** This asks the client when they can deliver each handoff, so Milestones 4 and 5 can be adjusted. The names are the message. The detail stays on the [handoffs page](../../../web-docs/index.html#/handoffs). It is not a new client decision.
+
+**Status:** Logged 2026-12-17, about 1:18 PM PKT. Draft. Not sent.
+
+---
+
 ## 2026-12-16 — Milestone 2 and 3 client report
 
 **From:** Faisal, **16 Dec 2026 (Asia/Karachi)**. About 6:13 PM PKT. This is not a client message.
