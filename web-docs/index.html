@@ -47,6 +47,10 @@
     <div class="grid">
       <a class="card" href="#/milestones"><h2>Milestone 2 and 3</h2><p>Admin panel and mobile app. Demo credentials and user roles are on this page.</p></a>
     </div>
+    <h2 class="section-label">Notifications</h2>
+    <div class="grid">
+      <a class="card" href="#/notifications"><h2>Notification service</h2><p>The five known notices, why a small service fits, and the question on AI workflows.</p></a>
+    </div>
     <h2 class="section-label">Handoffs</h2>
     <div class="grid">
       <a class="card" href="#/handoffs"><h2>Handoffs to lock</h2><p>A separate DTD server, SSO, and a sign-off on notifications. Please tell us when you can deliver each one.</p></a>
@@ -531,12 +535,12 @@
 <p>Hi Jim,</p>
 <p>On the shared notification service, our recommendation is to build a small service ourselves. More than one app can call it. One service holds the in-app list and sends the mobile push through Firebase. One mail sender sends the email.</p>
 <p>The five known notices, why each one exists, the count from your 30 November figures, and the Novu comparison are here:</p>
-<p><a href="https://mrnaseer2k4-beep.github.io/zito-dtd/#/handoffs/notification-recommendation">https://mrnaseer2k4-beep.github.io/zito-dtd/#/handoffs/notification-recommendation</a></p>
+<p><a href="https://mrnaseer2k4-beep.github.io/zito-dtd/#/notifications">https://mrnaseer2k4-beep.github.io/zito-dtd/#/notifications</a></p>
 <p>Novu can send in-app, email, and mobile push. The push still goes through Firebase, and a mail sender is still required. For these notices the development effort is about the same, and Novu can take a little more. That extra is given back by the time we would not spend running Novu's infrastructure.</p>
 <p>One question: will you need AI workflows in this notification path in the near future? If you will not, Novu is more than these notices need. Each notice would take an extra network hop through Novu, and Novu Cloud adds its own bill on top of Firebase and the mail sender.</p>
 <p>Thanks,<br>Faisal</p>
 </blockquote>
-<p><strong>Decision / impact:</strong> This is our recommendation. It is not locked. The detail, the volume arithmetic, and Novu's published prices are on the <a href="#/handoffs/notification-recommendation">handoffs page</a>. Building waits until the sign-off, and it sits after Milestone 4 and Milestone 5.</p>
+<p><strong>Decision / impact:</strong> This is our recommendation. It is not locked. The detail, the volume arithmetic, and Novu's published prices are on the <a href="#/notifications">notification service page</a>. Building waits until the sign-off, and it sits after Milestone 4 and Milestone 5.</p>
 <p><strong>Status:</strong> Logged 2026-12-17, about 3:22 PM PKT. Draft. Not sent.</p>
 <hr>
 <h2 id="2026-12-17-jim-shared-notification-service-own-build-or-novu"><span id="2026-12-17--jim-shared-notification-service-own-build-or-novu"></span>2026-12-17 — Jim: shared notification service, own build or Novu</h2>
@@ -2661,6 +2665,76 @@ If-None-Match: snp_12
     </article>
 </section>
 
+<section data-route="notifications" data-title="Notification service" hidden>
+    <div class="hero">
+      <div class="badge">Notifications</div>
+      <h1>Notification service</h1>
+      <p>17 December 2026. This is our recommendation. It is not locked until you reply. More than one app can use the same two services. The handoff list only asks when you can deliver the sign-off.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h2>Our service</h2><p>One service for the in-app list and Firebase push. One mail sender for the email. A new app is another caller.</p></div>
+      <div class="card"><h2>Five notices</h2><p>About 2,045 a month in the base case, and 4,640 in the high case, from Jim's 30 November figures.</p></div>
+      <div class="card"><h2>Novu</h2><p>It can send mobile push through Firebase. For these notices it is more system than we need.</p></div>
+    </div>
+    <article class="panel">
+      <h2 id="known-notices">Known notices and why they exist</h2>
+      <table>
+        <thead>
+          <tr><th>Notice</th><th>When</th><th>Who is told, and why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>New assignment</td><td>A manager assigns a territory to a rep</td><td>That rep, in the app and by push, so they know the territory is theirs to work</td></tr>
+          <tr><td>Assignment change</td><td>A manager adds or removes a rep on a territory</td><td>The reps who were added or removed, in the app and by push, so their list matches the assignment</td></tr>
+          <tr><td>Other managers</td><td>A manager changes an assignment another manager of that contractor already made</td><td>The other managers of that contractor, by push and email, so they know who changed it. The change already stands. Nobody approves it</td></tr>
+          <tr><td>Follow up</td><td>A Follow Up or Go Back time arrives</td><td>The rep who set it, in the app and by push, so they go back at the time they chose</td></tr>
+          <tr><td>Territory changed offline</td><td>A rep's territory changed while the phone had no signal</td><td>That rep, in the app when the phone connects, so they learn about the change. Visit work already on the phone stays</td></tr>
+        </tbody>
+      </table>
+      <p>Marketing mail stays with Beck. A finished map download is a notice from the map on the phone. Neither one is this service. Text messages stay out. Building these notices waits until you sign off, and it sits after Milestone 4 and Milestone 5.</p>
+
+      <h2 id="why-not-novu">Why Novu is not the fit right now</h2>
+      <p>Novu is an open-source notification platform. It can send in-app, email, and mobile push. The mobile push goes through Firebase. The phone still gets a Firebase device token, and Novu sends through Firebase with that token. Novu does not send the email itself. A mail sender is still connected to it.</p>
+      <p>Building the five notices ourselves takes about the same development effort as connecting them through Novu, and Novu can take a little more. That extra is given back by the time we would spend running Novu's infrastructure. We would rather spend that time on the notices.</p>
+      <p>A self-hosted Novu install is an API, a worker, a websocket service, a dashboard, MongoDB, and Redis, and we would still connect Firebase and a mail sender. Novu's own single-machine guide sizes that at 4 processors and 8 GB of memory for the Novu services, plus MongoDB at 2 GB of memory and 20 GB of disk, Redis at 2 GB, and object storage. Their larger guide splits those pieces across many machines. Our notices do not need that.</p>
+
+      <h2 id="notification-volume">How many notices, from Jim's year-1 figures</h2>
+      <p>Jim's figures from 30 November 2026: about 50 reps, 3 to 5 contractor managers, about 30 to 40 home visits a rep a day, and about 2 to 5 sales a rep a day. A visit is not a notice. The notices above are assignments and follow-ups.</p>
+      <p>These planning assumptions sit on top of his figures. He did not give them.</p>
+      <ul>
+        <li>22 field days in a month.</li>
+        <li>The base case uses 35 visits a rep a day, the middle of his 30 to 40. The high case uses 40.</li>
+        <li>Follow Up or Go Back is 5 percent of visits in the base case and 10 percent in the high case. We do not have this share from the field.</li>
+        <li>Each rep has 2 assignment notices a month in the base case and 4 in the high case.</li>
+        <li>The other-manager email is 20 a month in the base case and 40 in the high case. There are only 3 to 5 managers in total.</li>
+        <li>One Novu workflow run is one notice to one person. In-app and push in the same run count once. That is how Novu's published pricing describes a run.</li>
+      </ul>
+      <p><strong>Base case.</strong> Visits in a month: 50 reps × 35 visits × 22 days = 38,500 visits. These are not notices. Follow-up notices: 5 percent of 38,500 = 1,925. Assignment notices: 50 × 2 = 100. Other-manager emails: 20. Notices in a month: 1,925 + 100 + 20 = 2,045.</p>
+      <p><strong>High case.</strong> Visits: 50 × 40 × 22 = 44,000. Follow-up notices: 10 percent of 44,000 = 4,400. Assignment notices: 200. Other-manager emails: 40. Notices in a month: 4,640.</p>
+      <p>A ceiling we are not planning: one notice for every visit would be 38,500 to 44,000 notices a month. That is not this list.</p>
+
+      <h2 id="notification-specs">What we would run</h2>
+      <p>For about 2,000 to 5,000 notices a month, one notification service on the DTD server is enough. It uses the DTD database for the in-app list and the device tokens. Firebase sends the push. The mail sender Zito already uses sends the other-manager email. Even if the follow-ups bunch at the start of a field day, that is a small stream for one service.</p>
+
+      <h2 id="novu-price">Novu's published price</h2>
+      <p>Checked on Novu's pricing page in December 2026. A workflow run is one workflow for one person. Channels inside that run are not billed again. The price does not include the mail sender or Firebase.</p>
+      <table>
+        <thead>
+          <tr><th>Plan</th><th>Price</th><th>Included runs a month</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Free</td><td>$0</td><td>10,000. New runs stop at that line until the month resets</td></tr>
+          <tr><td>Pro</td><td>$30, then $1.20 per 1,000 more runs</td><td>30,000</td></tr>
+          <tr><td>Self-hosted community edition</td><td>No Novu fee</td><td>We run the Novu pieces ourselves</td></tr>
+        </tbody>
+      </table>
+      <p>Our base case, 2,045 runs, and our high case, 4,640 runs, both sit inside the free 10,000. The ceiling of one notice per visit does not. At 44,000 runs, Pro would be $30 plus 14,000 runs above 30,000. That is 14 × $1.20 = $16.80, so $46.80 for the month. We are not planning that volume.</p>
+      <p>The Novu bill is not the reason to skip it. The reason is the extra system, the extra hop, and the infrastructure, for five notices that one service can send.</p>
+
+      <h2 id="notification-question">Question</h2>
+      <p>Will you need AI workflows in this notification path in the near future? If you will not, Novu is more than these notices need. Each notice would take an extra network hop through Novu, and Novu Cloud adds its own bill on top of Firebase and the mail sender.</p>
+    </article>
+</section>
+
 <section data-route="handoffs" data-title="Handoffs to lock" hidden>
     <div class="hero">
       <div class="badge">Handoffs</div>
@@ -2692,7 +2766,7 @@ If-None-Match: snp_12
       </ul>
       <p>When is the best time for you to deliver this?</p>
 
-      <h2 id="notifications">Notifications</h2>
+      <h2 id="handoff-notifications">Notifications</h2>
       <p>On 7 December, DTD notifications were not approved. On 8 December Jim asked for a common notification service used across all applications, with in-app, push, and email. The approach is not locked. Leeanne described the residential tech app as an in-app bell, not text messages. Chris asked that the other managers hear about a reassignment by push and email, and that the change stands with no approval.</p>
       <p><strong>Please sign off on one.</strong></p>
       <ol>
@@ -2701,64 +2775,7 @@ If-None-Match: snp_12
       </ol>
       <p>Text messages stay out. Building these notices waits until you sign off. That build sits after Milestone 4 and Milestone 5.</p>
       <p>When is the best time for you to deliver this?</p>
-
-      <h3 id="notification-types">Known notices and why they exist</h3>
-      <table>
-        <thead>
-          <tr><th>Notice</th><th>When</th><th>Who is told, and why</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>New assignment</td><td>A manager assigns a territory to a rep</td><td>That rep, in the app and by push, so they know the territory is theirs to work</td></tr>
-          <tr><td>Assignment change</td><td>A manager adds or removes a rep on a territory</td><td>The reps who were added or removed, in the app and by push, so their list matches the assignment</td></tr>
-          <tr><td>Other managers</td><td>A manager changes an assignment another manager of that contractor already made</td><td>The other managers of that contractor, by push and email, so they know who changed it. The change already stands. Nobody approves it</td></tr>
-          <tr><td>Follow up</td><td>A Follow Up or Go Back time arrives</td><td>The rep who set it, in the app and by push, so they go back at the time they chose</td></tr>
-          <tr><td>Territory changed offline</td><td>A rep's territory changed while the phone had no signal</td><td>That rep, in the app when the phone connects, so they learn about the change. Visit work already on the phone stays</td></tr>
-        </tbody>
-      </table>
-      <p>Marketing mail stays with Beck. A finished map download is a notice from the map on the phone. Neither one is this service.</p>
-
-      <h2 id="notification-recommendation">Our recommendation</h2>
-      <p><strong>17 December 2026.</strong> This is our recommendation. It is not locked until you reply.</p>
-      <p>More than one app can use the same two services. One notification service holds the in-app list and sends the mobile push through Firebase. One mail sender sends the email. A new app is another caller. It does not need its own platform.</p>
-      <p>Novu is an open-source notification platform. It can send in-app, email, and mobile push. The mobile push goes through Firebase. The phone still gets a Firebase device token, and Novu sends through Firebase with that token. Novu does not send the email itself. A mail sender is still connected to it.</p>
-      <p>Novu is not the right fit for these notices at this time. Building the five notices ourselves takes about the same development effort as connecting them through Novu, and Novu can take a little more. That extra is given back by the time we would spend running Novu's infrastructure. We would rather spend that time on the notices.</p>
-      <p>A self-hosted Novu install is an API, a worker, a websocket service, a dashboard, MongoDB, and Redis, and we would still connect Firebase and a mail sender. Novu's own single-machine guide sizes that at 4 processors and 8 GB of memory for the Novu services, plus MongoDB at 2 GB of memory and 20 GB of disk, Redis at 2 GB, and object storage. Their larger guide splits those pieces across many machines. Our notices do not need that.</p>
-
-      <h3 id="notification-volume">How many notices, from Jim's year-1 figures</h3>
-      <p>Jim's figures from 30 November 2026: about 50 reps, 3 to 5 contractor managers, about 30 to 40 home visits a rep a day, and about 2 to 5 sales a rep a day. A visit is not a notice. The notices above are assignments and follow-ups.</p>
-      <p>These planning assumptions sit on top of his figures. He did not give them.</p>
-      <ul>
-        <li>22 field days in a month.</li>
-        <li>The base case uses 35 visits a rep a day, the middle of his 30 to 40. The high case uses 40.</li>
-        <li>Follow Up or Go Back is 5 percent of visits in the base case and 10 percent in the high case. We do not have this share from the field.</li>
-        <li>Each rep has 2 assignment notices a month in the base case and 4 in the high case.</li>
-        <li>The other-manager email is 20 a month in the base case and 40 in the high case. There are only 3 to 5 managers in total.</li>
-        <li>One Novu workflow run is one notice to one person. In-app and push in the same run count once. That is how Novu's published pricing describes a run.</li>
-      </ul>
-      <p><strong>Base case.</strong> Visits in a month: 50 reps × 35 visits × 22 days = 38,500 visits. These are not notices. Follow-up notices: 5 percent of 38,500 = 1,925. Assignment notices: 50 × 2 = 100. Other-manager emails: 20. Notices in a month: 1,925 + 100 + 20 = 2,045.</p>
-      <p><strong>High case.</strong> Visits: 50 × 40 × 22 = 44,000. Follow-up notices: 10 percent of 44,000 = 4,400. Assignment notices: 200. Other-manager emails: 40. Notices in a month: 4,640.</p>
-      <p>A ceiling we are not planning: one notice for every visit would be 38,500 to 44,000 notices a month. That is not this list.</p>
-
-      <h3 id="notification-specs">What we would run</h3>
-      <p>For about 2,000 to 5,000 notices a month, one notification service on the DTD server is enough. It uses the DTD database for the in-app list and the device tokens. Firebase sends the push. The mail sender Zito already uses sends the other-manager email. Even if the follow-ups bunch at the start of a field day, that is a small stream for one service.</p>
-
-      <h3 id="novu-price">Novu's published price</h3>
-      <p>Checked on Novu's pricing page in December 2026. A workflow run is one workflow for one person. Channels inside that run are not billed again. The price does not include the mail sender or Firebase.</p>
-      <table>
-        <thead>
-          <tr><th>Plan</th><th>Price</th><th>Included runs a month</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Free</td><td>$0</td><td>10,000. New runs stop at that line until the month resets</td></tr>
-          <tr><td>Pro</td><td>$30, then $1.20 per 1,000 more runs</td><td>30,000</td></tr>
-          <tr><td>Self-hosted community edition</td><td>No Novu fee</td><td>We run the Novu pieces ourselves</td></tr>
-        </tbody>
-      </table>
-      <p>Our base case, 2,045 runs, and our high case, 4,640 runs, both sit inside the free 10,000. The ceiling of one notice per visit does not. At 44,000 runs, Pro would be $30 plus 14,000 runs above 30,000. That is 14 × $1.20 = $16.80, so $46.80 for the month. We are not planning that volume.</p>
-      <p>The Novu bill is not the reason to skip it. The reason is the extra system, the extra hop, and the infrastructure, for five notices that one service can send.</p>
-
-      <h3 id="notification-question">Question</h3>
-      <p>Will you need AI workflows in this notification path in the near future? If you will not, Novu is more than these notices need. Each notice would take an extra network hop through Novu, and Novu Cloud adds its own bill on top of Firebase and the mail sender.</p>
+      <p>The recommendation, the known notices, and the count are on the <a href="#/notifications">notification service</a> page. They are not part of this handoff list.</p>
 
       <h2 id="other-handoffs">Other handoffs</h2>
       <p>For each row, please tell us when is the best time for you to deliver it.</p>
