@@ -13,11 +13,15 @@ This is our judgment for these five notices. It is not a quote. The small servic
 
 | | Small service we build | Novu Cloud | Novu we run ourselves |
 |---|---|---|---|
-| Time | Baseline | About 10–15% more | About 15–25% more the first time, mostly from standing the stack up |
-| Cost of the build | Baseline | About 10–15% more, because it follows the time | About 15–25% more |
-| Cost of keeping it running, at about 2,000 to 5,000 notices a month | One service on the DTD server, Firebase, and the mail sender already in use | About the same. Firebase and the mail sender are in both, and this volume sits inside Novu's free allowance | About two to three times the work |
+| Time | Baseline | About the same. About 10% less if the phone reads its list from Novu and we skip our own inbox store | About 15–25% more the first time, from standing the stack up |
+| Cost of the build | Baseline | About the same, because it follows the time | About 15–25% more |
+| Cost of keeping it running, at about 2,000 to 5,000 notices a month | We watch one small service on the DTD server | Less. The platform is already up. Firebase and the mail sender are still in both, and this volume sits inside Novu's free allowance. The platform bill can increase as we grow | About two to three times the work |
 
-The triggers are the same either way. Novu replaces the sender. The in-app list, the device token, and the five triggers stay with us. If more Zito apps join later, each new app on Novu is another workflow, and that can become the smaller path. For DTD alone, the small service is the smaller one.
+Novu Cloud is less to keep running at this volume, because Novu already runs the platform. The build stays about the same. The triggers, the device token on the phone, and the in-app list are still ours. Novu replaces the sender and the inbox store, and that time goes into Novu workflows, subscribers, Firebase, and the mail sender. For these five notices those two sides meet in the middle.
+
+The platform bill can increase as we grow. Today's count sits inside the free allowance. More notices, or more apps, can move Novu Cloud onto a paid plan, on top of Firebase and the mail sender.
+
+If more Zito apps join later, each new app on Novu is another workflow, and that can become the smaller path. For DTD alone, the small service is the smaller one.
 
 ## Known notices and why they exist
 
@@ -35,7 +39,7 @@ Marketing mail stays with Beck. A finished map download is a notice from the map
 
 Novu is an open-source notification platform. It can send in-app, email, and mobile push. The mobile push goes through Firebase. The phone still gets a Firebase device token, and Novu sends through Firebase with that token. Novu does not send the email itself. A mail sender is still connected to it.
 
-Novu Cloud takes about 10–15% more time, and about 10–15% more on the build. The comparison is above. That extra is given back by the time we would spend running Novu's infrastructure. We would rather spend that time on the notices.
+Novu Cloud is about the same to build. The comparison is above. It is less to keep running at this volume, because the platform is already up, and that bill can increase as we grow. We would rather spend the time on the notices.
 
 A self-hosted Novu install is an API, a worker, a websocket service, a dashboard, MongoDB, and Redis, and we would still connect Firebase and a mail sender. Novu's own single-machine guide sizes that at 4 processors and 8 GB of memory for the Novu services, plus MongoDB at 2 GB of memory and 20 GB of disk, Redis at 2 GB, and object storage. Their larger guide splits those pieces across many machines. Our notices do not need that.
 
@@ -86,7 +90,7 @@ Checked on Novu's pricing page in December 2026. A workflow run is one workflow 
 
 Our base case, 2,045 runs, and our high case, 4,640 runs, both sit inside the free 10,000. The ceiling of one notice per visit does not. At 44,000 runs, Pro would be $30 plus 14,000 runs above 30,000. That is 14 × $1.20 = $16.80, so $46.80 for the month. We are not planning that volume.
 
-The Novu bill is not the reason to skip it. The reason is the extra system, the extra hop, and the infrastructure, for five notices that one service can send.
+At this volume the Novu bill is not the reason to skip it. That bill can increase as we grow. The reason to skip it now is the extra system, the extra hop, and the infrastructure, for five notices that one service can send.
 
 ## Question
 

@@ -4,6 +4,23 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-17 — Revised comparison: Novu Cloud is about the same to build
+
+**Date:** 17 Dec 2026 (Asia/Karachi). About 6:20 PM PKT.  
+**Status:** Logged. The draft note to Jim is still not sent.
+
+The earlier panel said Novu Cloud was about 10–15% more to build. That treated the Novu wiring as extra on top of the same triggers. With Novu Cloud already up, that extra is gone, and the build lands about level.
+
+**Revised judgment, now on the notification page.** The small service we would build is the baseline.
+
+- **Time.** Novu Cloud is about the same. About 10% less if the phone reads its list from Novu and we skip our own inbox store. Running Novu ourselves is about 15–25% more the first time, from standing the stack up.
+- **Cost of the build.** About the same for Novu Cloud, because it follows the time. About 15–25% more if we run Novu ourselves.
+- **Cost of keeping it running,** at about 2,000 to 5,000 notices a month. Novu Cloud is less, because the platform is already up. Firebase and the mail sender are still in both, and this volume sits inside Novu's free allowance. The platform bill can increase as we grow. Running Novu ourselves is about two to three times the work.
+
+**Decision / impact:** The [notification service page](../../../web-docs/index.html#/notifications) now uses this comparison. The recommendation is still the small service. It is not locked. Building waits until the sign-off, and it sits after Milestone 4 and Milestone 5. The draft to Jim stays unsent.
+
+---
+
 ## 2026-12-17 — Recommendation on the notification service
 
 **To:** Jim, and Fahad  
