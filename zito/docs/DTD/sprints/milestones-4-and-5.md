@@ -35,7 +35,7 @@ These are not new Milestone 4 features. They sit with the sale. Proper offline c
 
 Two decisions stay open, so this plan does not pick them. Who creates the rep is still open. Jim asked on 15 December whether everyone agrees that ZiP owns offers and prices, and that agreement is not recorded. Leeanne’s package-id note is what the sale uses until that is answered. Notifications are not approved.
 
-The APIs and the admin panel are still limited to the internal network. People outside that network cannot try the app until the public configuration is finished.
+The APIs and the admin panel are still limited to the internal network. People outside that network cannot try the app until the public configuration is finished. The handoffs we are asking you to lock, and when you can deliver them, are on the [handoffs page](../../../web-docs/index.html#/handoffs).
 
 ## Milestone 4 — sales draft
 
