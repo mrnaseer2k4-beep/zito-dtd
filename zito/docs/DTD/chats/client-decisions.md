@@ -24,32 +24,62 @@ A couple of pointers on the iOS testing for Milestone 2 and 3.
 
 > Hi Leeanne,
 >
-> Thanks for the iOS notes.
+> Thanks for the iOS notes on Milestone 2 and 3. Here is where each point stands, and the follow-up we can take.
 >
-> The app name should read Zito DTD. We will correct Zitto.
+> 1. Territories on the left panel
 >
-> A manager does not add a home. Chris and Nick add territories and homes on the admin panel. A manager connects reps to homes that already exist.
+> The admin dashboard opens a contractor, and the territories sit under that contractor. A Territories item on the left panel was outside the Milestone 2 and 3 deliverable. We can add it so the admin can click and review the list.
 >
-> A reported missing home does not create a location, so it does not appear as a home in the assigned territory. Zito validates that report.
+> 2. App name
 >
-> These are not in the Milestone 2 and 3 deliverables. We can discuss them.
+> The name should read Zito DTD. We will correct Zitto DTD.
 >
-> Territories on the left panel of the admin dashboard. Today the admin opens a contractor to reach the territories.
+> 3. Manager, add a new home
 >
-> A way to correct a Not Interested record that was set by mistake. The current journey locks it. Who can reopen it is not decided.
+> The manager screen still shows Assign New Home. That control was outside the Milestone 2 and 3 deliverable. In the locked flow, Chris and Nick add territories and homes on the admin panel, and the manager connects reps to homes that already exist. We can discuss whether that button stays. If it stays, we will make it add the home.
 >
-> Where the rep sees reported missing homes and saved forms. Those screens are not in this milestone. The sale draft sits with the sale, after this milestone.
+> 4. Missing home in the assigned territory
 >
-> A manager view of the status the rep set, and a sync of new locations from the rep to the manager. The manager role in this milestone assigns territories. A new location is added by the admin, not by the sales rep.
+> Reporting a missing home sends a note for Zito to validate. The assigned territory shows the homes already on that territory. We can discuss where the rep sees the report while it is waiting.
 >
-> If the rep's own record also failed to keep the status, tell us and we will treat that as a defect.
+> 5. Not Interested
+>
+> The record locks because the earlier journey treated Not Interested as a closed home. The later notes settled the name and the save. What happens after the save, and how a wrong save is corrected, stayed open.
+>
+> The sequence:
+>
+> On 3 December you sent the outcome codes. We asked which outcomes need a follow-up, and when that follow-up is due.
+>
+> On 9 December you kept Not Interested on the list of 15, and you dropped Do Not Contact. That note settled the names. Whether Not Interested still closes the home, and what now blocks a later visit, stayed open.
+>
+> On 10 December the list was locked for the build. A visit name is saved as the visit outcome. Follow Up / Go Back also takes a date and time. Gig Sale and Mega Sale start the sale. The lock covers that save. What the home does afterwards stayed open.
+>
+> The same night you gave the field meaning of eight names, and you said Pending is a visit outcome. The action after each name stayed for a later confirm.
+>
+> Follow-up to fix a wrong record. Please confirm two points.
+>
+> After Not Interested, does the home stay closed for a later visit and a later sale?
+>
+> If the rep saved Not Interested on the wrong home, who can correct it: the rep, the manager, or the admin? Should the original save stay in the history?
+>
+> Once those two are confirmed, we will add the correction so a mistaken update can be reopened.
+>
+> 6. Reported missing homes and saved forms
+>
+> The Milestone 2 and 3 app shows the assigned territories and the sale status. A screen for the reported missing homes, and a screen for the saved forms, sit with the later visit and sale work. We can discuss where the rep should see both.
+>
+> 7. Status and new locations for the manager
+>
+> In this milestone the manager assigns a territory to a sales rep. A manager view of the status the rep set was outside that deliverable. A new home is added by the admin. A missing-home report is a note for Zito to validate. We can discuss a manager view of the status, and of those reports.
+>
+> If the sales rep's own record also failed to keep the status, please tell us and we will correct that.
 >
 > Thanks,
 > Faisal
 
-**Decision / impact:** This is a reply to the iOS notes. It is not sent. The name Zitto is a defect to correct. A manager adding a home, and a missing-home report creating a location, are outside the locked flow. The left-panel Territories item, correcting a Not Interested record, where missing homes and saved forms are seen, and a manager view of the rep's status, are not in the Milestone 2 and 3 deliverables and can be discussed.
+**Decision / impact:** This is a reply to the iOS notes. It is not sent. The name Zitto DTD is a defect to correct. Assign New Home is on the manager screen and was outside the Milestone 2 and 3 deliverable. A missing-home report waits for Zito to validate it, and the assigned territory shows the homes already on that territory. Not Interested locks the home from the earlier journey. The 3 December, 9 December, and 10 December notes settled the names and the save. The action after each disposition, and the correction of a wrong Not Interested, stayed open. The reply asks Leeanne to confirm whether the home stays closed, and who can correct a wrong save. The left-panel Territories item, where missing homes and saved forms are seen, and a manager view of the rep's status, can be discussed.
 
-**Status:** Logged 2026-12-19, about 12:03 PM PKT. Draft. Not sent.
+**Status:** Logged 2026-12-19, about 12:16 PM PKT. Draft revised. Not sent.
 
 ---
 
