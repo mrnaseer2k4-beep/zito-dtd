@@ -4,6 +4,55 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-19 — Leeanne: iOS testing notes on Milestone 2 and 3
+
+**Thread:** residential-customer-app-review, **19 Dec 2026 (Asia/Karachi)**. About 1:00 AM PKT. To Faisal, Fahad copied. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/hzrr5r9xptngfmocuypcnouemy).
+
+**Leeanne (leeanne.bertrand):**
+
+A couple of pointers on the iOS testing for Milestone 2 and 3.
+
+1. On the Admin Dashboard, can Territories be added on the left panel so the user can click and review.
+2. Change the name on the app from Zitto DTD to Zito DTD.
+3. In the Manager role, she was unable to add a new Home.
+4. In the User role, reporting a missing home, the home did not appear in her assigned territory.
+5. Not Interested locks the record. What if the user inadvertently updates an incorrect record. How does this get corrected?
+6. In the User role, where does she see the reported missing homes and the saved forms?
+7. When a sales rep updates the status of a location, it does not appear to update the status on the same record for the Manager role, and it does not appear to sync new locations from the sales rep to the manager.
+
+**Reply (draft, not sent):**
+
+> Hi Leeanne,
+>
+> Thanks for the iOS notes.
+>
+> The app name should read Zito DTD. We will correct Zitto.
+>
+> A manager does not add a home. Chris and Nick add territories and homes on the admin panel. A manager connects reps to homes that already exist.
+>
+> A reported missing home does not create a location, so it does not appear as a home in the assigned territory. Zito validates that report.
+>
+> These are not in the Milestone 2 and 3 deliverables. We can discuss them.
+>
+> Territories on the left panel of the admin dashboard. Today the admin opens a contractor to reach the territories.
+>
+> A way to correct a Not Interested record that was set by mistake. The current journey locks it. Who can reopen it is not decided.
+>
+> Where the rep sees reported missing homes and saved forms. Those screens are not in this milestone. The sale draft sits with the sale, after this milestone.
+>
+> A manager view of the status the rep set, and a sync of new locations from the rep to the manager. The manager role in this milestone assigns territories. A new location is added by the admin, not by the sales rep.
+>
+> If the rep's own record also failed to keep the status, tell us and we will treat that as a defect.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** This is a reply to the iOS notes. It is not sent. The name Zitto is a defect to correct. A manager adding a home, and a missing-home report creating a location, are outside the locked flow. The left-panel Territories item, correcting a Not Interested record, where missing homes and saved forms are seen, and a manager view of the rep's status, are not in the Milestone 2 and 3 deliverables and can be discussed.
+
+**Status:** Logged 2026-12-19, about 12:03 PM PKT. Draft. Not sent.
+
+---
+
 ## 2026-12-17 — Revised comparison: Novu Cloud is about the same to build
 
 **Date:** 17 Dec 2026 (Asia/Karachi). About 6:20 PM PKT.  
