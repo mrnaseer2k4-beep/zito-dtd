@@ -28,7 +28,7 @@ A couple of pointers on the iOS testing for Milestone 2 and 3.
 >
 > 1. Territories on the left panel
 >
-> The admin dashboard opens a contractor, and the territories sit under that contractor. A Territories item on the left panel was outside the Milestone 2 and 3 deliverable. We can add it so the admin can click and review the list.
+> The contractor is the organizational boundary. Every rep, every manager, and every territory lives within that contractor. The admin opens the contractor, and the territories for that contractor are there.
 >
 > 2. App name
 >
@@ -77,9 +77,9 @@ A couple of pointers on the iOS testing for Milestone 2 and 3.
 > Thanks,
 > Faisal
 
-**Decision / impact:** This is a reply to the iOS notes. It is not sent. The name Zitto DTD is a defect to correct. Assign New Home is on the manager screen and was outside the Milestone 2 and 3 deliverable. A missing-home report waits for Zito to validate it, and the assigned territory shows the homes already on that territory. Not Interested locks the home from the earlier journey. The 3 December, 9 December, and 10 December notes settled the names and the save. The action after each disposition, and the correction of a wrong Not Interested, stayed open. The reply asks Leeanne to confirm whether the home stays closed, and who can correct a wrong save. The left-panel Territories item, where missing homes and saved forms are seen, and a manager view of the rep's status, can be discussed.
+**Decision / impact:** This is a reply to the iOS notes. It is not sent. The name Zitto DTD is a defect to correct. Assign New Home is on the manager screen and was outside the Milestone 2 and 3 deliverable. A missing-home report waits for Zito to validate it, and the assigned territory shows the homes already on that territory. Not Interested locks the home from the earlier journey. The 3 December, 9 December, and 10 December notes settled the names and the save. The action after each disposition, and the correction of a wrong Not Interested, stayed open. The reply asks Leeanne to confirm whether the home stays closed, and who can correct a wrong save. The reply says the contractor is the organizational boundary, and every rep, manager, and territory lives within it. Where missing homes and saved forms are seen, and a manager view of the rep's status, can be discussed.
 
-**Status:** Logged 2026-12-19, about 12:16 PM PKT. Draft revised. Not sent.
+**Status:** Logged 2026-12-19, about 12:31 PM PKT. Draft revised. Not sent.
 
 ---
 
