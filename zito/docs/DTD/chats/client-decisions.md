@@ -12,9 +12,11 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 If the rep saves Not Interested on the wrong home, having the manager fix it is acceptable.
 
-**Decision / impact:** This answers the correction question in the 19 Dec draft. If a rep saves Not Interested on the wrong home, the manager can correct it. She did not say whether the home stays closed for a later visit and a later sale. She did not say whether the original save stays in the history. She did not say whether the rep or the admin can also correct it.
+**Decision / impact:** This answers the correction question in the 19 Dec draft. If a rep saves Not Interested on the wrong home, the manager can correct it. She did not say whether the original save stays in the history. She did not say whether the rep or the admin can also correct it.
 
-**Status:** Logged 2026-12-21, about 9:53 AM PKT. The 19 Dec draft is still logged as not sent.
+**Assumption, 21 Dec 2026:** On the basis of her note and this chat, if Not Interested is set, a manager can change that status back to open. After that, the home is open to a sale again, and the rep can set any disposition. Her note names the wrong home and the manager. The reopen, the sale, and any disposition are the reading from this chat. This is RAID **A-07**. It is an assumption. It is not a new lock.
+
+**Status:** Logged 2026-12-21, about 9:53 AM PKT. Assumption added about 10:00 AM PKT. The 19 Dec draft is still logged as not sent.
 
 ---
 
