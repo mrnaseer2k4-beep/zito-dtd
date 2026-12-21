@@ -530,6 +530,16 @@
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
 <hr>
+<h2 id="2026-12-20-jim-self-hosted-novu-community-edition"><span id="2026-12-20--jim-self-hosted-novu-community-edition"></span>2026-12-20 — Jim: self-hosted Novu Community Edition</h2>
+<p><strong>Thread:</strong> residential-customer-app-review, <strong>20 Dec 2026</strong>. The paste shows 10:42 PM. Read 21 Dec 2026. To Dustin Kemp. Leeanne Bertrand and Fahad copied. The message was sent. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/imjfm688wbn7fjommag7jgqwby">Mattermost</a>.</p>
+<p><strong>Jim (james.rigas):</strong></p>
+<p>We are considering having CodesOrbit deploy the open-source Community Edition of Novu as a centralized notification service, initially for the DTD app but with the ability to support our other applications over time.</p>
+<p>Our preference is to self-host it on Zito's infrastructure rather than use Novu's cloud service. It runs in Docker containers and utilizes MongoDB and Redis.</p>
+<p>Given our existing infrastructure, how much incremental effort do you think would be involved in hosting, securing and maintaining Novu? Do you see any significant concerns with this approach?</p>
+<p>Thanks, Jim</p>
+<p><strong>Decision / impact:</strong> Jim is considering self-hosted Novu Community Edition as the centralized notification service. DTD would use it first, and other Zito apps could use it later. He prefers Zito infrastructure over Novu Cloud. He asked Dustin how much extra effort hosting, securing, and maintaining it would take, and whether Dustin sees a significant concern. This is not a lock. Dustin's answer is not in this paste. Our 17 December recommendation, a small service of our own, is still not locked. The comparison is on the <a href="#/notifications">notification service page</a>.</p>
+<p><strong>Status:</strong> Logged 2026-12-21, about 2:40 PM PKT. No reply from Dustin is logged.</p>
+<hr>
 <h2 id="2026-12-19-leeanne-interim-sales-rep-and-manager-accounts-on-staging"><span id="2026-12-19--leeanne-interim-sales-rep-and-manager-accounts-on-staging"></span>2026-12-19 — Leeanne: interim sales rep and manager accounts on staging</h2>
 <p><strong>Thread:</strong> residential-customer-app-review. The paste on <strong>21 Dec 2026</strong> shows 2 days ago. To Faisal. The message was sent. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/4hyj5416dibipqro5s86fxu37y">Mattermost</a>.</p>
 <p><strong>Leeanne (leeanne.bertrand):</strong></p>
@@ -2793,7 +2803,7 @@ If-None-Match: snp_12
     <div class="hero">
       <div class="badge">Notifications</div>
       <h1>Notification service</h1>
-      <p>17 December 2026. This is our recommendation. It is not locked until you reply. More than one app can use the same two services. The handoff list only asks when you can deliver the sign-off.</p>
+      <p>17 December 2026. This is our recommendation. It is not locked until you reply. On 20 December Jim said Zito is considering self-hosted Novu Community Edition and asked Dustin about the hosting effort. That note is not a lock. More than one app can use the same two services. The handoff list only asks when you can deliver the sign-off.</p>
     </div>
     <section class="decision">
       <div class="badge">Our service vs Novu</div>
@@ -3133,7 +3143,7 @@ If-None-Match: snp_12
       <p>Dustin's 20 December outline is on the Docs tab of <a href="#/sso">Authentication flow using SSO</a>. The working enrollment and login steps are on the <a href="#/sso/sso-flow">Flow tab</a>.</p>
 
       <h2 id="handoff-notifications">Notifications</h2>
-      <p>On 7 December, DTD notifications were not approved. On 8 December Jim asked for a common notification service used across all applications, with in-app, push, and email. The approach is not locked. Leeanne described the residential tech app as an in-app bell, not text messages. Chris asked that the other managers hear about a reassignment by push and email, and that the change stands with no approval.</p>
+      <p>On 7 December, DTD notifications were not approved. On 8 December Jim asked for a common notification service used across all applications, with in-app, push, and email. The approach is not locked. On 20 December Jim said Zito is considering self-hosted Novu Community Edition, and he asked Dustin about hosting, securing, and maintaining it. That note is not a lock. Leeanne described the residential tech app as an in-app bell, not text messages. Chris asked that the other managers hear about a reassignment by push and email, and that the change stands with no approval.</p>
       <p><strong>Please sign off on one.</strong></p>
       <ol>
         <li>A separate notification server for all Zito apps. It covers in-app, push, and email. DTD is the first app that sends into it. If Zito already has a service the other apps use, DTD uses that.</li>

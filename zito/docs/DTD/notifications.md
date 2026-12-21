@@ -1,7 +1,7 @@
 # Notification service
 
 **Date:** 17 December 2026  
-**Status:** Our recommendation. It is not locked until you reply.
+**Status:** Our recommendation. It is not locked until you reply. On 20 December Jim said Zito is considering self-hosted Novu Community Edition and asked Dustin about the hosting effort. That note is not a lock.
 
 More than one app can use the same two services. One notification service holds the in-app list and sends the mobile push through Firebase. One mail sender sends the email. A new app is another caller. It does not need its own platform.
 

@@ -4,6 +4,26 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-20 — Jim: self-hosted Novu Community Edition
+
+**Thread:** residential-customer-app-review, **20 Dec 2026**. The paste shows 10:42 PM. Read 21 Dec 2026. To Dustin Kemp. Leeanne Bertrand and Fahad copied. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/imjfm688wbn7fjommag7jgqwby).
+
+**Jim (james.rigas):**
+
+We are considering having CodesOrbit deploy the open-source Community Edition of Novu as a centralized notification service, initially for the DTD app but with the ability to support our other applications over time.
+
+Our preference is to self-host it on Zito's infrastructure rather than use Novu's cloud service. It runs in Docker containers and utilizes MongoDB and Redis.
+
+Given our existing infrastructure, how much incremental effort do you think would be involved in hosting, securing and maintaining Novu? Do you see any significant concerns with this approach?
+
+Thanks, Jim
+
+**Decision / impact:** Jim is considering self-hosted Novu Community Edition as the centralized notification service. DTD would use it first, and other Zito apps could use it later. He prefers Zito infrastructure over Novu Cloud. He asked Dustin how much extra effort hosting, securing, and maintaining it would take, and whether Dustin sees a significant concern. This is not a lock. Dustin's answer is not in this paste. Our 17 December recommendation, a small service of our own, is still not locked. The comparison is on the [notification service page](../../../web-docs/index.html#/notifications).
+
+**Status:** Logged 2026-12-21, about 2:40 PM PKT. No reply from Dustin is logged.
+
+---
+
 ## 2026-12-19 — Leeanne: interim sales rep and manager accounts on staging
 
 **Thread:** residential-customer-app-review. The paste on **21 Dec 2026** shows 2 days ago. To Faisal. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/4hyj5416dibipqro5s86fxu37y).
