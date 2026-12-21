@@ -10,6 +10,7 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - Locked user requirements (`#/requirements`): user provisioning, sales rep use cases, and manager use cases. Source: [`../zito/docs/DTD/locked-requirements.md`](../zito/docs/DTD/locked-requirements.md).
 - Admin provisioning & territory assignment ask (earlier). The locked flow is `#/requirements`.
 - Authentication flow using SSO (`#/sso`): two folder tabs. Docs is first and holds Dustin's outline. Flow is second and holds the side-by-side charts for rep and manager provisioning, and for rep and manager SSO login. Source: [`../zito/docs/DTD/sso-authentication.md`](../zito/docs/DTD/sso-authentication.md).
+- DTD Authentication Overview (`#/auth-overview`): markdown copy of the architecture Leeanne sent with Dustin. Source: [`../zito/docs/DTD/dtd-authentication-overview.md`](../zito/docs/DTD/dtd-authentication-overview.md).
 - Client decisions / chat log
 - Dispositions (`#/dispositions`): two folder tabs. Client facing is the locked list of 15 names and the three actions. R&D and decisions keeps the earlier working record. Sources: [`../zito/docs/DTD/dispositions-client.md`](../zito/docs/DTD/dispositions-client.md) and [`../zito/docs/DTD/dispositions.md`](../zito/docs/DTD/dispositions.md).  
 - Architecture & data ownership  

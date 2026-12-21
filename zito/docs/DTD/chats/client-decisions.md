@@ -4,6 +4,44 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-19 — Leeanne: interim sales rep and manager accounts on staging
+
+**Thread:** residential-customer-app-review. The paste on **21 Dec 2026** shows 2 days ago. To Faisal. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/4hyj5416dibipqro5s86fxu37y).
+
+**Leeanne (leeanne.bertrand):**
+
+For interim testing she has created Sales Rep and Manager accounts on the staging server. The sales reps are `dtd.user1`, `dtd.user2`, through `dtd.user9`, with passwords `user1`, `user2`, through `user9`. The managers use the same format: `dtd.manager1`, `dtd.manager 2`, through `dtd.manager9`, with passwords `manager1`, `manager 2`, through `manager9`.
+
+She wrote a space in `dtd.manager 2` and in `manager 2`. The other names in the same note have no space.
+
+**Decision / impact:** These are the interim staging accounts for sales reps and managers, until Keycloak is in place. They follow her 18 December note that sales reps and managers can be created in the ERP for the interim. The accounts are listed on [Environments](../environments.md). This does not lock Keycloak, and it does not replace the earlier demo accounts already on that page.
+
+**Status:** Logged 2026-12-21, about 12:15 PM PKT.
+
+---
+
+## 2026-12-18 — Leeanne: authentication architecture, and interim ERP users
+
+**Thread:** residential-customer-app-review. The paste on **21 Dec 2026** shows 3 days ago. To Faisal. James Rigas, Chris Ruding, and Dustin Kemp copied. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/4awgkd6dx3dfuphijmsc6gcsmr).
+
+**Leeanne (leeanne.bertrand):**
+
+Here is the authentication architecture that Dustin and I have outlined. For the interim, until Keycloak is in place, we can create the Sales Reps and Managers in the ERP system. Please confirm this is consistent with your understanding of the project.
+
+The attached file is `DTD Authentication Overview.pdf`. The markdown copy is [DTD Authentication Overview](../dtd-authentication-overview.md).
+
+**Decision / impact:** This is the outline she sent with Dustin. It is not locked. She asked Faisal to confirm that it matches the project. No reply is logged as sent.
+
+The overview says a DTD user never signs in to ZiP. Keycloak holds identity and MFA. DTD PostgreSQL holds the role, the contractor, and the permissions. The DTD backend calls ZiP with one service account.
+
+Until Keycloak is in place, she says sales reps and managers can be created in the ERP. Jim's 9 December note said the interim arrangement is coordinated with Chad, and not to build a sign-in that would later be replaced. That interim step is not confirmed here.
+
+The overview says an admin or a manager creates the user in the DTD admin panel, and the backend then creates the Keycloak user. The working enrollment flow searches iDempiere and enrolls that person. Those two steps are not the same. This log does not pick one.
+
+**Status:** Logged 2026-12-21, about 12:10 PM PKT. Confirmation not sent.
+
+---
+
 ## 2026-12-20 — Dustin: Keycloak outline, and the information needed
 
 **Thread:** residential-customer-app-review, **20 Dec 2026**. The paste shows 8:20 PM. To Faisal. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/mxje3n3icj869d1ue5q6gc4krr).

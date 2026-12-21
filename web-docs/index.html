@@ -54,6 +54,7 @@
     <h2 class="section-label">Authentication</h2>
     <div class="grid">
       <a class="card" href="#/sso"><h2>Authentication flow using SSO</h2><p>Docs tab first: Dustin's outline. Flow tab second: rep and manager enrollment, then the Keycloak login.</p></a>
+      <a class="card" href="#/auth-overview"><h2>DTD Authentication Overview</h2><p>The architecture Leeanne sent with Dustin. Markdown copy of the PDF. Not a lock.</p></a>
     </div>
     <h2 class="section-label">Handoffs</h2>
     <div class="grid">
@@ -528,6 +529,25 @@
     <article class="panel">
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
+<hr>
+<h2 id="2026-12-19-leeanne-interim-sales-rep-and-manager-accounts-on-staging"><span id="2026-12-19--leeanne-interim-sales-rep-and-manager-accounts-on-staging"></span>2026-12-19 — Leeanne: interim sales rep and manager accounts on staging</h2>
+<p><strong>Thread:</strong> residential-customer-app-review. The paste on <strong>21 Dec 2026</strong> shows 2 days ago. To Faisal. The message was sent. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/4hyj5416dibipqro5s86fxu37y">Mattermost</a>.</p>
+<p><strong>Leeanne (leeanne.bertrand):</strong></p>
+<p>For interim testing she has created Sales Rep and Manager accounts on the staging server. The sales reps are <code>dtd.user1</code>, <code>dtd.user2</code>, through <code>dtd.user9</code>, with passwords <code>user1</code>, <code>user2</code>, through <code>user9</code>. The managers use the same format: <code>dtd.manager1</code>, <code>dtd.manager 2</code>, through <code>dtd.manager9</code>, with passwords <code>manager1</code>, <code>manager 2</code>, through <code>manager9</code>.</p>
+<p>She wrote a space in <code>dtd.manager 2</code> and in <code>manager 2</code>. The other names in the same note have no space.</p>
+<p><strong>Decision / impact:</strong> These are the interim staging accounts for sales reps and managers, until Keycloak is in place. They follow her 18 December note that sales reps and managers can be created in the ERP for the interim. The accounts are listed on <a href="#/environments">Environments</a>. This does not lock Keycloak, and it does not replace the earlier demo accounts already on that page.</p>
+<p><strong>Status:</strong> Logged 2026-12-21, about 12:15 PM PKT.</p>
+<hr>
+<h2 id="2026-12-18-leeanne-authentication-architecture-and-interim-erp-users"><span id="2026-12-18--leeanne-authentication-architecture-and-interim-erp-users"></span>2026-12-18 — Leeanne: authentication architecture, and interim ERP users</h2>
+<p><strong>Thread:</strong> residential-customer-app-review. The paste on <strong>21 Dec 2026</strong> shows 3 days ago. To Faisal. James Rigas, Chris Ruding, and Dustin Kemp copied. The message was sent. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/4awgkd6dx3dfuphijmsc6gcsmr">Mattermost</a>.</p>
+<p><strong>Leeanne (leeanne.bertrand):</strong></p>
+<p>Here is the authentication architecture that Dustin and I have outlined. For the interim, until Keycloak is in place, we can create the Sales Reps and Managers in the ERP system. Please confirm this is consistent with your understanding of the project.</p>
+<p>The attached file is <code>DTD Authentication Overview.pdf</code>. The markdown copy is <a href="#/auth-overview">DTD Authentication Overview</a>.</p>
+<p><strong>Decision / impact:</strong> This is the outline she sent with Dustin. It is not locked. She asked Faisal to confirm that it matches the project. No reply is logged as sent.</p>
+<p>The overview says a DTD user never signs in to ZiP. Keycloak holds identity and MFA. DTD PostgreSQL holds the role, the contractor, and the permissions. The DTD backend calls ZiP with one service account.</p>
+<p>Until Keycloak is in place, she says sales reps and managers can be created in the ERP. Jim's 9 December note said the interim arrangement is coordinated with Chad, and not to build a sign-in that would later be replaced. That interim step is not confirmed here.</p>
+<p>The overview says an admin or a manager creates the user in the DTD admin panel, and the backend then creates the Keycloak user. The working enrollment flow searches iDempiere and enrolls that person. Those two steps are not the same. This log does not pick one.</p>
+<p><strong>Status:</strong> Logged 2026-12-21, about 12:10 PM PKT. Confirmation not sent.</p>
 <hr>
 <h2 id="2026-12-20-dustin-keycloak-outline-and-the-information-needed"><span id="2026-12-20--dustin-keycloak-outline-and-the-information-needed"></span>2026-12-20 — Dustin: Keycloak outline, and the information needed</h2>
 <p><strong>Thread:</strong> residential-customer-app-review, <strong>20 Dec 2026</strong>. The paste shows 8:20 PM. To Faisal. The message was sent. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/mxje3n3icj869d1ue5q6gc4krr">Mattermost</a>.</p>
@@ -1772,6 +1792,15 @@
 <li>Password: <code>Password123!</code></li>
 </ul>
 <p><strong>Sales rep app (staging):</strong> any sales rep already assigned in admin signs in with their real username and the shared password <code>Password123!</code>.</p>
+<p><strong>Interim sales rep and manager accounts (staging)</strong></p>
+<p>Leeanne created these on about 19 December 2026 for interim testing, until Keycloak is in place. The log is <a href="#/decisions/2026-12-19-leeanne-interim-sales-rep-and-manager-accounts-on-staging">Client decisions</a>.</p>
+<table>
+<thead><tr><th>Role</th><th>Username</th><th>Password</th></tr></thead>
+<tbody>
+<tr><td>Sales rep</td><td><code>dtd.user1</code> through <code>dtd.user9</code></td><td><code>user1</code> through <code>user9</code></td></tr>
+<tr><td>Manager</td><td><code>dtd.manager1</code> through <code>dtd.manager9</code></td><td><code>manager1</code> through <code>manager9</code></td></tr>
+</tbody></table>
+<p>She wrote a space in <code>dtd.manager 2</code> and in <code>manager 2</code>. The other names in that note have no space.</p>
     </article>
 </section>
 
@@ -2874,6 +2903,7 @@ If-None-Match: snp_12
   </div>
 <div role="tabpanel" id="sso-docs" aria-labelledby="sso-docs-tab">
       <p>Dustin's outline is the proposed setup for that sign-in, and for the dedicated DTD server. His message is <a href="#/decisions/2026-12-20-dustin-keycloak-outline-and-the-information-needed">Client decisions</a>.</p>
+      <p>Leeanne later sent <code>DTD Authentication Overview.pdf</code>, the architecture she and Dustin outlined. The markdown copy is <a href="#/auth-overview">DTD Authentication Overview</a>. Her message is <a href="#/decisions/2026-12-18-leeanne-authentication-architecture-and-interim-erp-users">Client decisions</a>. That overview is not locked.</p>
 
       <h2 id="dedicated-dtd-server">Dedicated DTD server</h2>
       <ul>
@@ -3009,6 +3039,64 @@ If-None-Match: snp_12
       <p>Do admins also sign in to the admin panel with Keycloak SSO? Chris and Nick use the admin panel. This flow covers reps and managers. It does not decide the admin panel sign-in.</p>
 </div>
 </div>
+    </article>
+</section>
+
+<section data-route="auth-overview" data-title="DTD Authentication Overview" hidden>
+    <div class="hero">
+      <div class="badge">Authentication</div>
+      <h1>DTD Authentication Overview</h1>
+      <p>21 December 2026. Markdown copy of <code>DTD Authentication Overview.pdf</code>. Leeanne Bertrand sent the file on about 18 December 2026. She asked Faisal to confirm that this architecture matches the project. This copy is not a new lock. The log is <a href="#/decisions/2026-12-18-leeanne-authentication-architecture-and-interim-erp-users">Client decisions</a>.</p>
+    </div>
+    <article class="panel">
+      <p>Leeanne said this is the authentication architecture that Dustin and she outlined. The source file is <code>DTD Authentication Overview.pdf</code>.</p>
+      <p>With the decoupled Zito-DTD architecture, individual DTD users never authenticate directly to ZiP, and ZiP no longer manages per-user DTD roles or permissions. Instead, authentication, application authorization, and ERP communication are cleanly split into three distinct layers.</p>
+
+      <h2 id="zip-communication">1. How the DTD Server Communicates with ZiP</h2>
+      <p>Instead of forwarding each rep's credentials to ZiP, the Node/NestJS backend acts as a trusted broker using a single backend service account in ZiP.</p>
+      <div class="chart" role="img" aria-label="DTD server communication with ZiP">flowchart TD
+  app["Flutter App / Admin UI"]
+  app -->|"1. OIDC Login + MFA"| keycloak["Keycloak (Zito-DTD)"]
+  keycloak -->|"Issues signed JWT (sub UUID)"| app
+  app -->|"2. HTTPS + Bearer JWT"| api["Node/NestJS Middleware"]
+  api --> jwks["Verifies JWT via Keycloak JWKS"]
+  api --> role["Checks Role and Contractor in DTD PostgreSQL"]
+  api -->|"3. Private Internal Call"| zip["iDempiere (ZiP)"]
+  zip --- svc["Single ZiP Service Account / API Key"]</div>
+      <ul>
+        <li><strong>What happens on ZiP v7.4 (Today):</strong> Because v7.4 doesn't support native SSO/OIDC, we create one dedicated service user inside ZiP (for example, <code>svc_dtd_api</code>) with only the exact API/REST/OSGi role permissions the DTD app needs (customer lookup, serviceability, order creation, appointment booking). Every approved request from the DTD backend executes over your private internal network under that service account, passing the rep's name, ID, and contractor attribution as data fields in the order/transaction payload rather than as the ZiP login user.</li>
+        <li><strong>What changes on ZiP v13 (Later):</strong> iDempiere v11+ through v13 includes built-in OIDC SSO support for web logins (and modern REST APIs with JWT/API key/OAuth support). Even after upgrading to v13, the DTD backend should typically continue using its private service account/API token pattern—so upgrading ZiP requires zero changes to how DTD contractors log in.</li>
+      </ul>
+
+      <h2 id="roles-permissions">2. How Roles &amp; Permissions Are Assigned (Replacing ZiP)</h2>
+      <p>Today, ZiP handles both who you are (user login) and what you can do (ZiP Role). Moving to Zito-DTD separates those two jobs:</p>
+      <table>
+        <thead><tr><th>Layer</th><th>System of Record</th><th>What It Controls</th></tr></thead>
+        <tbody>
+          <tr><td>Identity &amp; MFA ("Who are you?")</td><td>Keycloak (Zito-DTD)</td><td>Username/email, password, TOTP/WebAuthn MFA, and active/disabled session state. Stores no territory or contractor data.</td></tr>
+          <tr><td>DTD Roles &amp; Boundaries ("What can you do?")</td><td>DTD PostgreSQL DB</td><td>Assigns each user's immutable Keycloak <code>sub</code> UUID to their role (Sales Rep, Contractor Manager, Zito Sales Management, or Admin), their single <code>contractor_id</code>, and their assigned territories/permissions.</td></tr>
+          <tr><td>ERP Transaction Access ("Can the app talk to ZiP?")</td><td>iDempiere (ZiP)</td><td>Assigns permissions to one backend service role (<code>svc_dtd_api</code>)—not per contractor or rep.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="new-user-access">Step-by-Step: How a New User Gets Access</h3>
+      <ol>
+        <li>Admin/Manager creates the user in the DTD Admin Panel and selects their role (Sales Rep or Contractor Manager) and contractor.</li>
+        <li>NestJS writes both records:
+          <ul>
+            <li>Creates the local user in Keycloak (Zito-DTD) via the <code>dtd-admin-service</code> REST API (with required password + TOTP MFA setup).</li>
+            <li>Saves the user's Keycloak <code>sub</code> UUID, role, and <code>contractor_id</code> in DTD PostgreSQL.</li>
+          </ul>
+        </li>
+        <li>Every API call is enforced in NestJS: When the user logs in and sends their Keycloak bearer JWT to the DTD API, NestJS verifies the JWT signature, looks up their <code>sub</code> UUID in DTD PostgreSQL, and enforces whether they can view a contractor, reassign a territory, or submit an order—before ever making the backend service call to ZiP.</li>
+      </ol>
+
+      <h2 id="auditing">3. Auditing &amp; Attribution Without Individual ZiP Accounts</h2>
+      <p>If you need to know which rep or manager triggered an order or change inside ZiP:</p>
+      <ul>
+        <li><strong>Inside DTD &amp; Beck/BigQuery:</strong> Every action is tied to the exact Keycloak <code>sub</code> UUID, rep ID, contractor ID, and timestamp in DTD PostgreSQL (and passed to Beck's reconciliation pipeline).</li>
+        <li><strong>Inside ZiP:</strong> The backend attaches the DTD request ID, rep identifier, and contractor identifier directly onto the ZiP order/transaction record when calling the API, while ZiP's audit log records the single <code>svc_dtd_api</code> service account as the integrating system.</li>
+      </ul>
     </article>
 </section>
 
