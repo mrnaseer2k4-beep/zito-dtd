@@ -1,7 +1,7 @@
 # Authentication flow using SSO
 
 **Date:** 21 December 2026  
-**Status:** Dustin Kemp's outline, received 20 December 2026. This is the proposed approach. It is not locked until we reply.
+**Status:** Dustin Kemp's outline, received 20 December 2026. A draft reply says the outline fits the 9 December sign-in. The draft is not sent, and the outline is not locked.
 
 Jim locked the direction on 9 December. Managers and reps sign in the same way, through Keycloak, with SSO and MFA, over OIDC. The DTD app holds the role, the contractor, and the permissions. A ZiP account is not required for that sign-in. The log is [Client decisions](chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in).
 
