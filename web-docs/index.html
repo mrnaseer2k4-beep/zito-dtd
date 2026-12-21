@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Client review pack · DTD</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <div class="wrap">
@@ -53,7 +53,7 @@
     </div>
     <h2 class="section-label">Authentication</h2>
     <div class="grid">
-      <a class="card" href="#/sso"><h2>Authentication flow using SSO</h2><p>Dustin's outline for the dedicated DTD server and the Keycloak sign-in, and the information he asked us to provide.</p></a>
+      <a class="card" href="#/sso"><h2>Authentication flow using SSO</h2><p>Docs tab first: Dustin's outline. Flow tab second: rep and manager enrollment, then the Keycloak login.</p></a>
     </div>
     <h2 class="section-label">Handoffs</h2>
     <div class="grid">
@@ -436,7 +436,7 @@
     </div>
     <article class="panel">
 <h1 id="admin-provisioning-territory-assignment-flow">Admin provisioning & territory assignment flow</h1>
-<p><strong>Locked 10 Dec 2026.</strong> The current flow is <a href="#/requirements">Locked user requirements</a>. Managers and reps sign in with Keycloak. A manager connects reps to territories and homes. Creating territories and homes is the admin panel. This page is the earlier ask.</p>
+<p><strong>Locked 10 Dec 2026.</strong> The current flow is <a href="#/requirements">Locked user requirements</a>. Managers and reps sign in with Keycloak. A manager connects reps to territories and homes. Creating territories and homes is the admin panel. This page is the earlier ask. The working enrollment and the Keycloak login are on the Flow tab of <a href="#/sso/sso-flow">Authentication flow using SSO</a>. Docs is the first tab. Whether admins also sign in to this panel with Keycloak SSO is still open.</p>
 <p><strong>To:</strong> Leeanne / Jim (James) / Nick   <strong>From:</strong> CodesOrbit (Faisal / team)   <strong>Status:</strong> Sent — Jim principles accepted 2026-12-01; detailed Qs with <strong>Leeanne + Nick</strong>   <strong>Date:</strong> 2026-11-30 (reply logged 2026-12-01)   <strong>Note:</strong> Conversational use-case check. <strong>Seed</strong> for current milestone app flows; <strong>admin required before production</strong> (Jim principle / <strong>D-10</strong>). App users from <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Jim capacity</a> (<strong>D-12</strong>). Principles: <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Jim reply</a>.</p>
 <hr>
 <h2 id="message-paste">Message (paste)</h2>
@@ -534,7 +534,7 @@
 <p><strong>Dustin (Dustin Kemp):</strong></p>
 <p>After reviewing the DTD web docs, he put together an outline of the proposed Keycloak integration. He also identified items and information needed from our team as the implementation moves forward.</p>
 <p>He asked us to review the proposed approach and say if it aligns with our expectations. He also asked for the requested information so setup and integration can be coordinated.</p>
-<p>The outline is <code>Zito DTD - Dedicated Server and Keycloak SSO Outline.pdf</code>. The markdown copy is <a href="#/sso">Authentication flow using SSO</a>.</p>
+<p>The outline is <code>Zito DTD - Dedicated Server and Keycloak SSO Outline.pdf</code>. The markdown copy is <a href="#/sso">Authentication flow using SSO</a>. Docs is the first tab. Flow is the second tab.</p>
 <p><strong>Reply (draft, not sent):</strong></p>
 <blockquote>
 <p>Hi Dustin,</p>
@@ -1360,7 +1360,7 @@
 <h1 id="user-provisioning">User provisioning</h1>
 <p><strong>Date:</strong> 2026-12-10   <strong>Status:</strong> Locked</p>
 <p>Managers and reps sign in through the same process.</p>
-<p>Jim (james.rigas), 9 Dec 2026, 11:41 PM (Asia/Karachi), to Faisal, Fahad, and Leeanne. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/8fbdjmh8n3fzfe8bx36bmhdxir">Mattermost</a>. The log is <a href="#/decisions/2026-12-09-jim-keycloak-for-manager-and-rep-sign-in">Client decisions</a>.</p>
+<p>Jim (james.rigas), 9 Dec 2026, 11:41 PM (Asia/Karachi), to Faisal, Fahad, and Leeanne. <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/8fbdjmh8n3fzfe8bx36bmhdxir">Mattermost</a>. The log is <a href="#/decisions/2026-12-09-jim-keycloak-for-manager-and-rep-sign-in">Client decisions</a>. The outline and the working sign-in steps are <a href="#/sso">Authentication flow using SSO</a>. Docs is the first tab. Flow is the second tab.</p>
 <ul>
 <li>Keycloak provides SSO and MFA. The DTD app uses OIDC.</li>
 <li>The role, the contractor, and the application permissions are managed in the DTD app.</li>
@@ -1380,8 +1380,8 @@
 <h2 id="provisioning-flow">Flow</h2>
 <ol>
 <li>Admin creates the contractor. The contractor is the company record, not a login.</li>
-<li>Admin adds the managers and the reps under that contractor, with the role, the contractor, and the permissions.</li>
-<li>Those people sign in with Keycloak.</li>
+<li>Admin adds the managers and the reps under that contractor, with the role, the contractor, and the permissions. A sales rep is added the same way as a manager. Admin searches iDempiere for that person, selects them, and enrolls them under the contractor. The working steps are on the Flow tab of <a href="#/sso/sso-flow">Authentication flow using SSO</a>.</li>
+<li>Those people sign in with Keycloak. The app uses the Keycloak token. DTD reads the role, the contractor, and the permissions from the enrolled record. The login steps are on the Flow tab of <a href="#/sso/sso-flow">Authentication flow using SSO</a>.</li>
 <li>Admin creates the territories and the homes on the admin panel. Chris and Nick do that work.</li>
 <li>The manager connects reps to territories and homes that already exist.</li>
 </ol>
@@ -1430,7 +1430,7 @@
 </div>
 <div role="tabpanel" id="manager-usecases" aria-labelledby="manager-usecases-tab" hidden>
 <h1 id="manager-use-cases">Manager use cases</h1>
-<p>The manager signs in with Keycloak and sees the reps of their contractor. Reps are split into unassigned and assigned. An assigned rep shows each territory, who assigned it, and since when.</p>
+<p>The manager signs in with Keycloak and sees the reps of their contractor. The app uses the Keycloak token. DTD reads the manager role from the enrolled record. The login steps are on the Flow tab of <a href="#/sso/sso-flow">Authentication flow using SSO</a>. Reps are split into unassigned and assigned. An assigned rep shows each territory, who assigned it, and since when.</p>
 <p>The manager connects reps to territories and homes. Creating and editing a territory, including adding or removing homes, is on the admin panel. A manager does not change the territory or the homes.</p>
 <p>A rep can hold several territories. A territory can have several active reps. The manager selects and unselects reps, then saves. History records who, when, and a short reason. Every assigned rep sees every home in that territory. Managers direct door splitting outside the app.</p>
 <p>ZiP is the source for offers and prices. The app stores the Zito_Franch_Pkg_Rate id. That id translates to M_Product and maps to the ZiP record. The same holds for Eero and equipment. The admin updates these records in the app as they change. The app does not create the price. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Reps sell the offers selected for the campaign. Jim asked on 15 Dec 2026 whether everyone agrees, and that agreement is not recorded. Leeanne's note on the id does not answer that question. See <a href="#/decisions/2026-12-15-jim-zip-owns-offers-and-prices">Jim's note</a> and <a href="#/decisions/2026-12-15-leeanne-the-app-stores-the-zip-package-id">Leeanne's note</a>. In a later milestone, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed.</p>
@@ -1716,7 +1716,7 @@
 <h2 id="network-access">Network access</h2>
 <p><strong>Status:</strong> Current. Recorded from Faisal, about 6:06 PM PKT on 16 Dec 2026. This is a project constraint. It is not a client message.</p>
 <p>The DTD APIs and the admin panel are currently restricted to the internal DTD network. A tester outside this network, or without explicit network access, cannot use the app. This limitation will be resolved once public network configurations are finalized.</p>
-<p>This does not change who may sign in. The sign-in direction stays <a href="#/decisions/2026-12-09-jim-keycloak-for-manager-and-rep-sign-in">Jim's 9 Dec note</a>: contractors are not expected to use a VPN or the internal network, and the app uses HTTPS.</p>
+<p>This does not change who may sign in. The sign-in direction stays <a href="#/decisions/2026-12-09-jim-keycloak-for-manager-and-rep-sign-in">Jim's 9 Dec note</a>: contractors are not expected to use a VPN or the internal network, and the app uses HTTPS. The outline and the working sign-in steps are <a href="#/sso">Authentication flow using SSO</a>.</p>
 <h2 id="staging">Staging</h2>
 <table>
 <thead><tr><th></th><th></th></tr></thead>
@@ -1887,7 +1887,7 @@
 <h2 id="intro">Intro</h2>
 <p>This note states the <strong>requirements-correct</strong> org and control model for Door-to-Door (DTD). <strong>Contractor</strong> is the boundary org unit. Managers and reps belong <strong>under</strong> a contractor; a manager does not sit above contractors as a parent.</p>
 <p>If informal phrasing says “managers manage contractors and assign reps to them,” treat that as incorrect: <strong>contractor is the parent boundary; managers sit under it</strong> and manage that contractor’s reps and territory/address assignments.</p>
-<p><strong>Sign-in, updated 10 Dec 2026 from Jim’s note of 9 Dec, 11:41 PM:</strong> managers and reps use the same Keycloak sign-in (SSO and MFA, OIDC). A ZiP account is not required for that sign-in. The DTD app holds the role, the contractor, and the permissions. The app uses HTTPS. The backend and ZiP stay private. See <a href="#/decisions/2026-12-09-jim-keycloak-for-manager-and-rep-sign-in">Client decisions</a>.</p>
+<p><strong>Sign-in, updated 10 Dec 2026 from Jim’s note of 9 Dec, 11:41 PM:</strong> managers and reps use the same Keycloak sign-in (SSO and MFA, OIDC). A ZiP account is not required for that sign-in. The DTD app holds the role, the contractor, and the permissions. The app uses HTTPS. The backend and ZiP stay private. See <a href="#/decisions/2026-12-09-jim-keycloak-for-manager-and-rep-sign-in">Client decisions</a>. The outline and the working sign-in steps are <a href="#/sso">Authentication flow using SSO</a>.</p>
 <p><strong>DTD roster</strong> owns org links (contractor ↔ manager ↔ reps ↔ territories/addresses). <strong>Jim agrees with Leeanne</strong> on that DTD data-ownership posture. DTD does not use ZiP ERP functions for these users.</p>
 <p><strong>M2 staging:</strong> seed the roster; no scoped web admin panel required for M2 field-app exit.</p>
 <p><strong>Before production (Jim 2026-12-01):</strong> light DTD admin must be available to operate DTD; contractor managers self-serve own reps/assignments; <strong>Zito</strong> keeps full visibility + admin across contractors; keep assignment/sales history; keep admin simple. Detailed Qs with Leeanne + Nick.</p>
@@ -2863,10 +2863,16 @@ If-None-Match: snp_12
     <div class="hero">
       <div class="badge">Authentication</div>
       <h1>Authentication flow using SSO</h1>
-      <p>21 December 2026. Dustin Kemp's outline, received 20 December 2026. A draft reply says the outline fits the 9 December sign-in. The draft is not sent, and the outline is not locked.</p>
+      <p>21 December 2026. Docs tab first: Dustin Kemp's outline, received 20 December 2026. A draft reply says the outline fits the 9 December sign-in. The draft is not sent, and the outline is not locked. Flow tab second: the working enrollment and sign-in steps. This working flow is not a new client lock.</p>
     </div>
     <article class="panel">
       <p>Jim locked the direction on 9 December. Managers and reps sign in the same way, through Keycloak, with SSO and MFA, over OIDC. The DTD app holds the role, the contractor, and the permissions. A ZiP account is not required for that sign-in. The log is <a href="#/decisions/2026-12-09-jim-keycloak-for-manager-and-rep-sign-in">Client decisions</a>.</p>
+<div class="tabs" data-tabs>
+  <div class="tablist" role="tablist" aria-label="Authentication flow using SSO">
+    <button type="button" role="tab" id="sso-docs-tab" aria-selected="true" aria-controls="sso-docs">Docs</button>
+    <button type="button" role="tab" id="sso-flow-tab" aria-selected="false" aria-controls="sso-flow">Flow</button>
+  </div>
+<div role="tabpanel" id="sso-docs" aria-labelledby="sso-docs-tab">
       <p>Dustin's outline is the proposed setup for that sign-in, and for the dedicated DTD server. His message is <a href="#/decisions/2026-12-20-dustin-keycloak-outline-and-the-information-needed">Client decisions</a>.</p>
 
       <h2 id="dedicated-dtd-server">Dedicated DTD server</h2>
@@ -2943,6 +2949,66 @@ If-None-Match: snp_12
       <ul>
         <li>Email addresses or usernames to use when creating the initial test manager and test sales rep in Zito-DTD-Dev.</li>
       </ul>
+</div>
+<div role="tabpanel" id="sso-flow" aria-labelledby="sso-flow-tab" hidden>
+      <p>This is the working flow. A sales rep is added the same way as a manager. Admin enrolls the person under a contractor. The person then signs in with Keycloak. The app uses the Keycloak token. DTD reads the role, the contractor, and the permissions from the enrolled record.</p>
+      <p>The locked sign-in is <a href="#/requirements">Locked user requirements</a>. The earlier admin ask is <a href="#/admin">Admin provisioning and territory assignment</a>.</p>
+      <div class="chart-pair">
+        <div>
+          <h3 id="provision-chart">Rep/manager provision (admin panel)</h3>
+          <div class="chart" role="img" aria-label="Rep and manager provision">flowchart TD
+  open["Admin opens the contractor"] --> search["Search iDempiere for a rep or a manager"]
+  search --> select["Select the person"]
+  select --> enroll["Enroll under the contractor, with the role and the permissions"]
+  enroll --> store["DTD stores the person and the Keycloak sub"]
+  store --> ready["The person can sign in"]</div>
+        </div>
+        <div>
+          <h3 id="login-chart">Rep/manager SSO login</h3>
+          <div class="chart" role="img" aria-label="Rep and manager SSO login">flowchart TD
+  open["Rep or manager opens the app"] --> pkce["Keycloak login with PKCE and MFA"]
+  pkce --> token["App keeps the Keycloak token"]
+  token --> check["DTD verifies the token locally"]
+  check --> role["DTD reads the enrolled role, contractor, and permissions"]
+  role --> shell["The matching shell opens"]</div>
+        </div>
+      </div>
+
+      <h2 id="enroll-person">Rep/manager provision (admin panel)</h2>
+      <ol>
+        <li>Admin signs in to the admin panel.</li>
+        <li>Admin opens the contractor. The contractor is the company record. It has no login.</li>
+        <li>Admin searches iDempiere for a sales rep or a manager.</li>
+        <li>Admin selects that person.</li>
+        <li>Admin enrolls that person under this contractor, with the role and the permissions.</li>
+        <li>DTD stores the enrolled person: the iDempiere person, the contractor, the role, and the permissions.</li>
+        <li>DTD makes sure that person has a Keycloak login, and stores the Keycloak <code>sub</code> on the enrolled record.</li>
+        <li>The person can now sign in. Enrollment happens before login.</li>
+      </ol>
+
+      <h2 id="sso-login">Rep/manager SSO login</h2>
+      <ol>
+        <li>Admin has already enrolled the person under a contractor, and DTD has stored that person's Keycloak <code>sub</code>.</li>
+        <li>The person opens the app.</li>
+        <li>The app starts Authorization Code with PKCE S256 against the DTD realm.</li>
+        <li>Keycloak asks for the login and MFA.</li>
+        <li>Keycloak returns an authorization code to the app.</li>
+        <li>The app exchanges that code, with the PKCE verifier, for Keycloak tokens. The app keeps the Keycloak access token and the Keycloak refresh token.</li>
+        <li>The app stores the refresh token in the iOS Keychain or the Android Keystore.</li>
+        <li>The app calls the DTD backend with the Keycloak access token.</li>
+        <li>The DTD backend verifies that token locally: signature, issuer, audience, and expiry.</li>
+        <li>The backend looks up the enrolled person by <code>sub</code>.</li>
+        <li>If that person is enrolled, the backend reads the role, the contractor, and the permissions from DTD, and the matching shell opens.</li>
+        <li>If that person is not enrolled, the backend refuses the call. The Keycloak login alone does not open the app.</li>
+        <li>Later calls send the same Keycloak access token. On each call the backend repeats the local token check and the DTD enrollment check.</li>
+        <li>When the access token expires, the app uses the Keycloak refresh token to get a new access token. If the user was disabled in Keycloak, that refresh fails.</li>
+        <li>The access token stays short-lived. Disable in Keycloak takes effect when the current access token expires, or on that next refresh.</li>
+      </ol>
+
+      <h2 id="admin-sso-question">Open question</h2>
+      <p>Do admins also sign in to the admin panel with Keycloak SSO? Chris and Nick use the admin panel. This flow covers reps and managers. It does not decide the admin panel sign-in.</p>
+</div>
+</div>
     </article>
 </section>
 
@@ -2976,7 +3042,7 @@ If-None-Match: snp_12
         <li>The SSO information for the full launch, and when that full launch is.</li>
       </ul>
       <p>When is the best time for you to deliver this?</p>
-      <p>Dustin's 20 December outline for the dedicated server and the Keycloak sign-in is on <a href="#/sso">Authentication flow using SSO</a>.</p>
+      <p>Dustin's 20 December outline is on the Docs tab of <a href="#/sso">Authentication flow using SSO</a>. The working enrollment and login steps are on the <a href="#/sso/sso-flow">Flow tab</a>.</p>
 
       <h2 id="handoff-notifications">Notifications</h2>
       <p>On 7 December, DTD notifications were not approved. On 8 December Jim asked for a common notification service used across all applications, with in-app, push, and email. The approach is not locked. Leeanne described the residential tech app as an in-app bell, not text messages. Chris asked that the other managers hear about a reassignment by push and email, and that the change stands with no approval.</p>
@@ -3073,8 +3139,15 @@ function showRoute() {
   if (anchorId) {
     requestAnimationFrame(function () {
       var anchor = document.getElementById(anchorId);
-      if (anchor) anchor.scrollIntoView();
-      else window.scrollTo(0, 0);
+      if (anchor) {
+        var panel = anchor.closest('[role="tabpanel"]');
+        if (panel && panel.hidden) {
+          var root = panel.closest("[data-tabs]");
+          var tab = root && root.querySelector('[aria-controls="' + panel.id + '"]');
+          if (tab) tab.click();
+        }
+        anchor.scrollIntoView();
+      } else window.scrollTo(0, 0);
     });
   } else {
     window.scrollTo(0, 0);

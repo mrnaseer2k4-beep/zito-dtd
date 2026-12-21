@@ -223,6 +223,24 @@ pre code { background: transparent; color: inherit; padding: 0; }
   overflow-x: auto;
 }
 
+.chart-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  margin: 1rem 0;
+}
+
+.chart-pair h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.chart-pair .chart {
+  margin: 0;
+}
+
 blockquote {
   margin: 1rem 0;
   padding: 0.2rem 0 0.2rem 1rem;
@@ -591,4 +609,5 @@ section[hidden] { display: none; }
   .panel { padding: 1rem; }
   .sprint-detail { padding-left: 1rem; }
   .tabs [role="tabpanel"] { padding: 0.4rem 0.85rem 1.1rem; }
+  .chart-pair { grid-template-columns: 1fr; }
 }

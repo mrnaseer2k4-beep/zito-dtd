@@ -12,7 +12,7 @@ Staging URLs and deploy notes for the DTD Sales API (field app backend). Client-
 
 The DTD APIs and the admin panel are currently restricted to the internal DTD network. A tester outside this network, or without explicit network access, cannot use the app. This limitation will be resolved once public network configurations are finalized.
 
-This does not change who may sign in. The sign-in direction stays [Jim's 9 Dec note](chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in): contractors are not expected to use a VPN or the internal network, and the app uses HTTPS.
+This does not change who may sign in. The sign-in direction stays [Jim's 9 Dec note](chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in): contractors are not expected to use a VPN or the internal network, and the app uses HTTPS. The outline and the working sign-in steps are [Authentication flow using SSO](sso-authentication.md).
 
 ## Staging
 

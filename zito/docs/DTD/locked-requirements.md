@@ -9,7 +9,7 @@ Three areas: user provisioning, sales rep use cases, and manager use cases.
 
 Managers and reps sign in through the same process.
 
-Jim (james.rigas), 9 Dec 2026, 11:41 PM (Asia/Karachi), to Faisal, Fahad, and Leeanne. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/8fbdjmh8n3fzfe8bx36bmhdxir). The log is [Client decisions](chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in).
+Jim (james.rigas), 9 Dec 2026, 11:41 PM (Asia/Karachi), to Faisal, Fahad, and Leeanne. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/8fbdjmh8n3fzfe8bx36bmhdxir). The log is [Client decisions](chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in). The outline and the working sign-in steps are [Authentication flow using SSO](sso-authentication.md). Docs is the first tab. Flow is the second tab.
 
 - Keycloak provides SSO and MFA. The DTD app uses OIDC.
 - The role, the contractor, and the application permissions are managed in the DTD app.
@@ -28,8 +28,8 @@ Jim (james.rigas), 9 Dec 2026, 11:41 PM (Asia/Karachi), to Faisal, Fahad, and Le
 ### Flow
 
 1. Admin creates the contractor. The contractor is the company record, not a login.
-2. Admin adds the managers and the reps under that contractor, with the role, the contractor, and the permissions.
-3. Those people sign in with Keycloak.
+2. Admin adds the managers and the reps under that contractor, with the role, the contractor, and the permissions. A sales rep is added the same way as a manager. Admin searches iDempiere for that person, selects them, and enrolls them under the contractor. The working steps are on the Flow tab of [Authentication flow using SSO](sso-authentication.md).
+3. Those people sign in with Keycloak. The app uses the Keycloak token. DTD reads the role, the contractor, and the permissions from the enrolled record. The login steps are on the Flow tab of [Authentication flow using SSO](sso-authentication.md).
 4. Admin creates the territories and the homes on the admin panel. Chris and Nick do that work.
 5. The manager connects reps to territories and homes that already exist.
 
@@ -66,7 +66,7 @@ flowchart TD
 
 ## Manager use cases
 
-The manager signs in with Keycloak and sees the reps of their contractor. Reps are split into unassigned and assigned. An assigned rep shows each territory, who assigned it, and since when.
+The manager signs in with Keycloak and sees the reps of their contractor. The app uses the Keycloak token. DTD reads the manager role from the enrolled record. The login steps are on the Flow tab of [Authentication flow using SSO](sso-authentication.md). Reps are split into unassigned and assigned. An assigned rep shows each territory, who assigned it, and since when.
 
 The manager connects reps to territories and homes. Creating and editing a territory, including adding or removing homes, is on the admin panel. A manager does not change the territory or the homes.
 

@@ -14,7 +14,7 @@ After reviewing the DTD web docs, he put together an outline of the proposed Key
 
 He asked us to review the proposed approach and say if it aligns with our expectations. He also asked for the requested information so setup and integration can be coordinated.
 
-The outline is `Zito DTD - Dedicated Server and Keycloak SSO Outline.pdf`. The markdown copy is [Authentication flow using SSO](../sso-authentication.md).
+The outline is `Zito DTD - Dedicated Server and Keycloak SSO Outline.pdf`. The markdown copy is [Authentication flow using SSO](../sso-authentication.md). Docs is the first tab. Flow is the second tab.
 
 **Reply (draft, not sent):**
 
