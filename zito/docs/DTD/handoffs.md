@@ -39,7 +39,7 @@ The outline is on the Docs tab of [Authentication flow using SSO](sso-authentica
 
 ## Notifications
 
-On 7 December, DTD notifications were not approved. On 8 December Jim asked for a common notification service used across all applications, with in-app, push, and email. The approach is not locked. Leeanne described the residential tech app as an in-app bell, not text messages. Chris asked that the other managers hear about a reassignment by push and email, and that the change stands with no approval.
+On 7 December, DTD notifications were not approved. On 8 December Jim asked for a common notification service used across all applications, with in-app, push, and email. The approach is not locked. On 20 December Jim said Zito is considering self-hosted Novu Community Edition, and he asked Dustin about hosting, securing, and maintaining it. That note is not a lock. Leeanne described the residential tech app as an in-app bell, not text messages. Chris asked that the other managers hear about a reassignment by push and email, and that the change stands with no approval.
 
 **Please sign off on one.**
 
