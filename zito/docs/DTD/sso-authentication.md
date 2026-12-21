@@ -1,7 +1,7 @@
 # Authentication flow using SSO
 
 **Date:** 21 December 2026  
-**Status:** Docs tab: Dustin Kemp's outline, received 20 December 2026. The outline is not locked. Flow tab: the working enrollment and sign-in steps, written 21 December 2026. This working flow is not a new client lock.
+**Status:** Docs tab: Dustin Kemp's outline, received 20 December 2026. A draft reply says the outline fits the 9 December sign-in. The draft is not sent, and the outline is not locked. Flow tab: the working enrollment and sign-in steps, written 21 December 2026. This working flow is not a new client lock.
 
 The page has two tabs. **Docs** is first. **Flow** is second.
 

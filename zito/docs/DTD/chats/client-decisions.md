@@ -14,11 +14,38 @@ After reviewing the DTD web docs, he put together an outline of the proposed Key
 
 He asked us to review the proposed approach and say if it aligns with our expectations. He also asked for the requested information so setup and integration can be coordinated.
 
-The outline is `Zito DTD - Dedicated Server and Keycloak SSO Outline.pdf`. The markdown copy is [Authentication flow using SSO](../sso-authentication.md).
+The outline is `Zito DTD - Dedicated Server and Keycloak SSO Outline.pdf`. The markdown copy is [Authentication flow using SSO](../sso-authentication.md). Docs is the first tab. Flow is the second tab.
 
-**Decision / impact:** This is Dustin's proposed approach for the dedicated DTD server and the Keycloak sign-in. It is not locked. He asked for server specs and routing, the Keycloak redirect URIs and web origins, confirmation of the token claims and lifetimes, and the identifiers for the initial test manager and test sales rep. No reply is logged yet.
+**Reply (draft, not sent):**
 
-**Status:** Logged 2026-12-21, about 10:13 AM PKT. The message was sent. No reply is sent.
+> Hi Dustin,
+>
+> Thanks for the outline. It fits the sign-in locked on 9 December.
+>
+> The dedicated server, public HTTPS with no VPN, and ZiP staying on the private network fit. The DTD backend is the only caller of ZiP. The Keycloak admin API staying off the public internet also fits. The DTD backend will call it from the private network, or from an egress address you allowlist.
+>
+> The dedicated realms, Authorization Code with PKCE, mandatory MFA, and local Keycloak users fit. A ZiP account is not required for this sign-in. The DTD app keeps the role, the contractor, and the permissions. Mapping the person by sub, email, given_name, and family_name is enough. The role does not need to come from Keycloak.
+>
+> The three clients fit. The mobile app is a public client with PKCE. The backend service client fits user creation, disabling, MFA reset, and session revocation. For the admin panel we will confirm a public SPA or a confidential client with a BFF when we send the callback URLs.
+>
+> Local admin accounts for Chris and Nick in Zito-DTD-Dev fit. That is how they sign in to the admin panel.
+>
+> On the information you asked for:
+>
+> 1. Server specs and routing. The host runs the DTD API, the admin panel, and PostgreSQL. Current staging uses a systemd service and a reverse proxy. We will send the OS, CPU, RAM, disk, listen ports, and runtime dependencies for the dedicated host. Current staging uses one host, with the API and the admin panel on separate paths. We can use that layout, or separate HTTPS names. Please say which you prefer.
+>
+> 2. Redirect URIs. We will send the exact iOS and Android callback URIs, the post-logout URI if we use one, and the admin callback URLs.
+>
+> 3. Tokens. sub, email, given_name, and family_name are sufficient. The current access token lasts 15 minutes. We will keep the access token short-lived. The refresh token needs to cover a field day with no signal. Refresh and offline tokens stay in the iOS Keychain and the Android Keystore. Disabling the user blocks the next online refresh.
+>
+> 4. Test accounts. We will send the email addresses for the test manager and the test sales rep.
+>
+> Thanks,
+> Faisal
+
+**Decision / impact:** The draft says Dustin's outline fits the 9 December sign-in. It is not sent, and the outline is not locked. The claims are sufficient. The access token stays short-lived. The refresh token needs to cover a field day with no signal. The host specs, the redirect URIs, the admin client type, and the test account emails are still to send. Current staging uses one host with separate paths. The draft asks Dustin which layout he prefers.
+
+**Status:** Logged 2026-12-21, about 10:18 AM PKT. Draft reply. Not sent.
 
 ---
 
