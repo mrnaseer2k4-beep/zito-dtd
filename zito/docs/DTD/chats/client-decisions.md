@@ -4,6 +4,24 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-20 — Dustin: Keycloak outline, and the information needed
+
+**Thread:** residential-customer-app-review, **20 Dec 2026**. The paste shows 8:20 PM. To Faisal. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/mxje3n3icj869d1ue5q6gc4krr).
+
+**Dustin (Dustin Kemp):**
+
+After reviewing the DTD web docs, he put together an outline of the proposed Keycloak integration. He also identified items and information needed from our team as the implementation moves forward.
+
+He asked us to review the proposed approach and say if it aligns with our expectations. He also asked for the requested information so setup and integration can be coordinated.
+
+The outline is `Zito DTD - Dedicated Server and Keycloak SSO Outline.pdf`. The markdown copy is [Authentication flow using SSO](../sso-authentication.md).
+
+**Decision / impact:** This is Dustin's proposed approach for the dedicated DTD server and the Keycloak sign-in. It is not locked. He asked for server specs and routing, the Keycloak redirect URIs and web origins, confirmation of the token claims and lifetimes, and the identifiers for the initial test manager and test sales rep. No reply is logged yet.
+
+**Status:** Logged 2026-12-21, about 10:13 AM PKT. The message was sent. No reply is sent.
+
+---
+
 ## 2026-12-20 — Leeanne: a manager can correct a wrong Not Interested
 
 **Thread:** residential-customer-app-review, **20 Dec 2026 (Asia/Karachi)**. About 6:53 PM PKT. To Faisal. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/ws1x83nc43y67razqfmen1ddra).
