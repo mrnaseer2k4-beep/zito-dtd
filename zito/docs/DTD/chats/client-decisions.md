@@ -4,6 +4,20 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-20 — Leeanne: a manager can correct a wrong Not Interested
+
+**Thread:** residential-customer-app-review, **20 Dec 2026 (Asia/Karachi)**. About 6:53 PM PKT. To Faisal. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/ws1x83nc43y67razqfmen1ddra).
+
+**Leeanne (leeanne.bertrand):**
+
+If the rep saves Not Interested on the wrong home, having the manager fix it is acceptable.
+
+**Decision / impact:** This answers the correction question in the 19 Dec draft. If a rep saves Not Interested on the wrong home, the manager can correct it. She did not say whether the home stays closed for a later visit and a later sale. She did not say whether the original save stays in the history. She did not say whether the rep or the admin can also correct it.
+
+**Status:** Logged 2026-12-21, about 9:53 AM PKT. The 19 Dec draft is still logged as not sent.
+
+---
+
 ## 2026-12-19 — Leeanne: iOS testing notes on Milestone 2 and 3
 
 **Thread:** residential-customer-app-review, **19 Dec 2026 (Asia/Karachi)**. About 1:00 AM PKT. To Faisal, Fahad copied. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/hzrr5r9xptngfmocuypcnouemy).
