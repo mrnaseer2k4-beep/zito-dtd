@@ -76,7 +76,7 @@ CSR messages stay in `zito/docs/CSR/chats/client-decisions.md`.
 
 Sprint detail: `zito/docs/DTD/sprints/m2/`.
 
-**Staging deploy (2026-12-14):** Repo `zitomedia-corp/dtd-sales-app-flutter`. Backend work is a pull request from `backend` into `staging`. Flutter work is a pull request from `dev-flutter` into `staging`. `staging` is the branch deployed for the APIs and the admin panel (`/dtd-admin`). Logins are on the Environments page: `chris@zito.local` and `nick@zito.local`, the DTD app user `dtd.sales` (role Residential CSR DTD Sales Team), the manager `manager.demo@example.com`, and the shared sales-rep password.
+**Staging deploy (2026-12-14):** Repo `zitomedia-corp/dtd-sales-app-flutter`. Backend work is a pull request from `backend` into `staging`. Flutter work is a pull request from `dev-flutter` into `staging`. `staging` is the branch deployed for the APIs and the admin panel (`/dtd-admin`). Logins are on the Environments page: `chris@zito.local` and `nick@zito.local`, the DTD app user `dtd.sales` (role Residential CSR DTD Sales Team), the manager `manager.demo@example.com`, and the shared sales-rep password. On about 19 December 2026 Leeanne added interim staging accounts `dtd.user1` through `dtd.user9` and `dtd.manager1` through `dtd.manager9`.
 
 **UI lineage for the review build (2026-12-14):**
 
@@ -125,3 +125,5 @@ When a session creates a file, append a row before the session ends: date, path,
 | 2026-12-14 | `zito/docs/DTD/client-requirements/html_walkthrough/fieldconnect-mobile-ui-flow.html` | Saved copy of the FieldConnect flow Fahad presented |
 | 2026-12-14 | `web-docs/fieldconnect-flow.html` | Same FieldConnect flow, linked from the client web pack |
 | 2026-12-14 | `web-docs/client-v6-prototype.html` | Client-returned v6 prototype, linked from the client web pack |
+| 2026-12-21 | `zito/docs/DTD/dtd-authentication-overview.md` | Markdown copy of Leeanne's DTD Authentication Overview PDF. Not a lock |
+| 2026-12-21 | `zito/docs/DTD/DTD Authentication Overview.pdf` | Source PDF Leeanne sent with the authentication architecture |

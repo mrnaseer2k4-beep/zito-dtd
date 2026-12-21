@@ -11,6 +11,8 @@ Jim locked the direction on 9 December. Managers and reps sign in the same way, 
 
 Dustin's outline is the proposed setup for that sign-in, and for the dedicated DTD server. The source is `Zito DTD - Dedicated Server and Keycloak SSO Outline.pdf`. His message is [Client decisions](chats/client-decisions.md#2026-12-20-dustin-keycloak-outline-and-the-information-needed).
 
+Leeanne later sent `DTD Authentication Overview.pdf`, the architecture she and Dustin outlined. The markdown copy is [DTD Authentication Overview](dtd-authentication-overview.md). Her message is [Client decisions](chats/client-decisions.md#2026-12-18-leeanne-authentication-architecture-and-interim-erp-users). That overview is not locked.
+
 ### Dedicated DTD server
 
 - **Host isolation.** Zito will provision a separate server or VM for DTD.
