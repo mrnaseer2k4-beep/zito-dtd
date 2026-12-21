@@ -13,7 +13,7 @@ This note states the **requirements-correct** org and control model for Door-to-
 
 If informal phrasing says “managers manage contractors and assign reps to them,” treat that as incorrect: **contractor is the parent boundary; managers sit under it** and manage that contractor’s reps and territory/address assignments.
 
-**Sign-in, updated 10 Dec 2026 from Jim’s note of 9 Dec, 11:41 PM:** managers and reps use the same Keycloak sign-in (SSO and MFA, OIDC). A ZiP account is not required for that sign-in. The DTD app holds the role, the contractor, and the permissions. The app uses HTTPS. The backend and ZiP stay private. See [Client decisions](../chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in).
+**Sign-in, updated 10 Dec 2026 from Jim’s note of 9 Dec, 11:41 PM:** managers and reps use the same Keycloak sign-in (SSO and MFA, OIDC). A ZiP account is not required for that sign-in. The DTD app holds the role, the contractor, and the permissions. The app uses HTTPS. The backend and ZiP stay private. See [Client decisions](../chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in). The outline and the working sign-in steps are [Authentication flow using SSO](../sso-authentication.md).
 
 **DTD roster** owns org links (contractor ↔ manager ↔ reps ↔ territories/addresses). **Jim agrees with Leeanne** on that DTD data-ownership posture. DTD does not use ZiP ERP functions for these users.
 

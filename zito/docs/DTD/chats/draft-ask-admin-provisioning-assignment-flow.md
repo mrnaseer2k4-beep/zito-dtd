@@ -2,7 +2,7 @@
 
 **To:** Leeanne / Jim (James) / Nick  
 **From:** CodesOrbit (Faisal / team)  
-**Status:** Sent — Jim principles accepted 2026-12-01. The locked flow is [Locked user requirements](../locked-requirements.md). Jim, 9 Dec 2026, 11:41 PM: managers and reps sign in with Keycloak. A manager connects reps to territories and homes. Creating territories and homes is the admin panel.  
+**Status:** Sent — Jim principles accepted 2026-12-01. The locked flow is [Locked user requirements](../locked-requirements.md). Jim, 9 Dec 2026, 11:41 PM: managers and reps sign in with Keycloak. A manager connects reps to territories and homes. Creating territories and homes is the admin panel. A sales rep is enrolled the same way as a manager. The working enrollment and the Keycloak login are on the Flow tab of [Authentication flow using SSO](../sso-authentication.md). Docs is the first tab. Whether admins also sign in to the admin panel with Keycloak SSO is still open.  
 **Date:** 2026-11-30 (reply logged 2026-12-01)  
 **Note:** Conversational use-case check. **Seed** for current milestone app flows; **admin required before production** (Jim principle / **D-10**). App users from [Jim capacity](https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose) (**D-12**). Principles: [Jim reply](https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco).
 

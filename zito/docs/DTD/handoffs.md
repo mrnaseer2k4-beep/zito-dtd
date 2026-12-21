@@ -23,6 +23,8 @@ Locked on 9 December. Managers and reps sign in the same way, through Keycloak, 
 
 The demo still uses the local accounts on the [Milestone 2 and 3 report](../../../web-docs/index.html#/milestones).
 
+The outline is on the Docs tab of [Authentication flow using SSO](sso-authentication.md). The working enrollment and login steps are on the Flow tab.
+
 **What we need.**
 
 - A Keycloak test realm for DTD.
