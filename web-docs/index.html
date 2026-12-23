@@ -437,7 +437,7 @@
     </div>
     <article class="panel">
 <h1 id="admin-provisioning-territory-assignment-flow">Admin provisioning & territory assignment flow</h1>
-<p><strong>Locked 10 Dec 2026.</strong> The current flow is <a href="#/requirements">Locked user requirements</a>. Managers and reps sign in with Keycloak. A manager connects reps to territories and homes. Creating territories and homes is the admin panel. This page is the earlier ask. The working enrollment and the Keycloak login are on the Flow tab of <a href="#/sso/sso-flow">Authentication flow using SSO</a>. Docs is the first tab. Whether admins also sign in to this panel with Keycloak SSO is still open.</p>
+<p><strong>Locked 10 Dec 2026.</strong> The current flow is <a href="#/requirements">Locked user requirements</a>. Managers and reps sign in with Keycloak. A manager connects reps to territories and homes. Creating territories and homes is the admin panel. This page is the earlier ask. The working enrollment and the Keycloak login are on the Flow tab of <a href="#/sso/sso-flow">Authentication flow using SSO</a>. Docs is the first tab. Dustin said on 23 December 2026 that admins use the same SSO and MFA sign-in. See <a href="#/decisions/2026-12-23-dustin-admins-use-the-same-sso-and-keycloak-admin-rest-api-is-enough">that note</a>.</p>
 <p><strong>To:</strong> Leeanne / Jim (James) / Nick   <strong>From:</strong> CodesOrbit (Faisal / team)   <strong>Status:</strong> Sent — Jim principles accepted 2026-12-01; detailed Qs with <strong>Leeanne + Nick</strong>   <strong>Date:</strong> 2026-11-30 (reply logged 2026-12-01)   <strong>Note:</strong> Conversational use-case check. <strong>Seed</strong> for current milestone app flows; <strong>admin required before production</strong> (Jim principle / <strong>D-10</strong>). App users from <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/c57ckiwheirq7e4e1brbeuoose">Jim capacity</a> (<strong>D-12</strong>). Principles: <a href="https://chat.zitomedia.net/residential-customer-app-review/pl/w5p8k1yg9jrjxr835ke89wbzco">Jim reply</a>.</p>
 <hr>
 <h2 id="message-paste">Message (paste)</h2>
@@ -529,6 +529,26 @@
     <article class="panel">
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
+<hr>
+<h2 id="2026-12-23-dustin-admins-use-the-same-sso-and-keycloak-admin-rest-api-is-enough"><span id="2026-12-23--dustin-admins-use-the-same-sso-and-keycloak-admin-rest-api-is-enough"></span>2026-12-23 — Dustin: admins use the same SSO, and Keycloak Admin REST API is enough</h2>
+<p><strong>Thread:</strong> residential-customer-app-review. The paste on <strong>23 Dec 2026</strong> shows 5 hours ago, so about 6:50 PM PKT. To Faisal. The message was sent. The paste has no Mattermost link. He said he attached an updated version of the document. That attachment is not in this paste.</p>
+<p><strong>Dustin (Dustin Kemp):</strong></p>
+<p>@faisal_naseer I have attached an updated version of the document. My apologies for the oversight; I was under the impression that administrative access was already incorporated into the Manager role.</p>
+<p>Admins would also utilize the SSO/MFA sign in process as Managers and Sales Reps would.</p>
+<p>Our Keycloak 26.1.4 stack does not have SCIM configured, and for a pure local-user DTD realm where the DTD Admin Panel drives provisioning, the Keycloak Admin REST API is sufficient.</p>
+<p>If a User Is Disabled, or Name/Email Changes in Keycloak → What DTD Should Update:</p>
+<p>Primary rule: Keep Keycloak’s immutable sub UUID as the permanent join key in DTD PostgreSQL.</p>
+<p>Disabled / session revoked in Keycloak: Treat enabled=false (or revoked sessions) as an immediate authorization failure in the NestJS API (401/403 on API/refresh/sync), mark the DTD account inactive/suspended in app state, and trigger the app’s session-expired/wipe path on reconnect.</p>
+<p>Name or email changed out-of-band in Keycloak: Refresh cached email, given_name, and family_name in DTD PostgreSQL from the OIDC token claims on next sign-in (and/or a lightweight Admin API read/reconciliation job) so audit logs and UI display stay accurate.</p>
+<p>If an Admin Disables or Updates a User in DTD → What DTD Should Update in Keycloak:</p>
+<p>Disable / offboard: Call the Keycloak Admin REST API to set enabled: false and revoke active sessions/logout the user so existing tokens cannot keep syncing.</p>
+<p>Name or email update: Call the Keycloak Admin REST API to update firstName, lastName, and email (and emailVerified if re-verified).</p>
+<p>Role, contractor, or territory changes: Update DTD PostgreSQL only—we would not put contractor/territory boundaries into Keycloak unless a specific downstream requirement calls for it.</p>
+<p><strong>Decision / impact:</strong> Dustin said admins use the same SSO and MFA sign-in as managers and sales reps. He had thought administrative access was already part of the manager role. The open question on <a href="#/sso/sso-flow">Authentication flow using SSO</a> is answered by this note: admins sign in with Keycloak SSO. This note does not lock the rest of his outline.</p>
+<p>His Keycloak stack is 26.1.4, and SCIM is not configured. For a local-user DTD realm where the admin panel drives provisioning, he said the Keycloak Admin REST API is sufficient.</p>
+<p>The join key stays the Keycloak <code>sub</code> UUID. If Keycloak disables the user or revokes sessions, the API fails the call, the DTD account is marked inactive or suspended, and the app uses the session-expired path on reconnect. He wrote NestJS API. The client-facing name for that service is the backend. If a name or email changes in Keycloak, DTD refreshes the cached email, given name, and family name from the token on the next sign-in, or from an Admin API read. If an admin disables a user in DTD, DTD sets <code>enabled: false</code> in Keycloak and revokes sessions. A name or email update in DTD is written back to Keycloak. Role, contractor, and territory stay in DTD PostgreSQL.</p>
+<p>The updated document he attached is not in this paste.</p>
+<p><strong>Status:</strong> Logged 2026-12-23, about 11:55 PM PKT. Attachment not in the paste.</p>
 <hr>
 <h2 id="2026-12-23-not-for-knocking-is-already-removed-and-the-manager-only-removes-a-rep-from-a-territory"><span id="2026-12-23--not-for-knocking-is-already-removed-and-the-manager-only-removes-a-rep-from-a-territory"></span>2026-12-23 — Not for knocking is already removed, and the manager only removes a rep from a territory</h2>
 <p><strong>Source:</strong> this chat, <strong>23 Dec 2026</strong>, about 11:45 PM PKT and 11:49 PM PKT. These are CodesOrbit notes for the reply to Chris. They are not a client message. The reply to Chris was drafted and not sent.</p>
@@ -3094,8 +3114,8 @@ If-None-Match: snp_12
         <li>The access token stays short-lived. Disable in Keycloak takes effect when the current access token expires, or on that next refresh.</li>
       </ol>
 
-      <h2 id="admin-sso-question">Open question</h2>
-      <p>Do admins also sign in to the admin panel with Keycloak SSO? Chris and Nick use the admin panel. This flow covers reps and managers. It does not decide the admin panel sign-in.</p>
+      <h2 id="admin-sso-question">Admin sign-in</h2>
+      <p>Dustin said on 23 December 2026 that admins use the same SSO and MFA sign-in as managers and sales reps. Chris and Nick use the admin panel. The log is <a href="#/decisions/2026-12-23-dustin-admins-use-the-same-sso-and-keycloak-admin-rest-api-is-enough">Client decisions</a>. He also said SCIM is not configured on Keycloak 26.1.4, and the Keycloak Admin REST API is sufficient for this local-user realm. The updated document he attached is not in that paste. This note does not lock the rest of his outline.</p>
 </div>
 </div>
     </article>

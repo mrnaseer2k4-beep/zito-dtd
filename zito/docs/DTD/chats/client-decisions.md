@@ -4,6 +4,39 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-23 — Dustin: admins use the same SSO, and Keycloak Admin REST API is enough
+
+**Thread:** residential-customer-app-review. The paste on **23 Dec 2026** shows 5 hours ago, so about 6:50 PM PKT. To Faisal. The message was sent. The paste has no Mattermost link. He said he attached an updated version of the document. That attachment is not in this paste.
+
+**Dustin (Dustin Kemp):**
+
+@faisal_naseer I have attached an updated version of the document. My apologies for the oversight; I was under the impression that administrative access was already incorporated into the Manager role.
+
+Admins would also utilize the SSO/MFA sign in process as Managers and Sales Reps would.
+Our Keycloak 26.1.4 stack does not have SCIM configured, and for a pure local-user DTD realm where the DTD Admin Panel drives provisioning, the Keycloak Admin REST API is sufficient.
+If a User Is Disabled, or Name/Email Changes in Keycloak → What DTD Should Update:
+
+Primary rule: Keep Keycloak’s immutable sub UUID as the permanent join key in DTD PostgreSQL.
+Disabled / session revoked in Keycloak: Treat enabled=false (or revoked sessions) as an immediate authorization failure in the NestJS API (401/403 on API/refresh/sync), mark the DTD account inactive/suspended in app state, and trigger the app’s session-expired/wipe path on reconnect.
+Name or email changed out-of-band in Keycloak: Refresh cached email, given_name, and family_name in DTD PostgreSQL from the OIDC token claims on next sign-in (and/or a lightweight Admin API read/reconciliation job) so audit logs and UI display stay accurate.
+If an Admin Disables or Updates a User in DTD → What DTD Should Update in Keycloak:
+
+Disable / offboard: Call the Keycloak Admin REST API to set enabled: false and revoke active sessions/logout the user so existing tokens cannot keep syncing.
+Name or email update: Call the Keycloak Admin REST API to update firstName, lastName, and email (and emailVerified if re-verified).
+Role, contractor, or territory changes: Update DTD PostgreSQL only—we would not put contractor/territory boundaries into Keycloak unless a specific downstream requirement calls for it.
+
+**Decision / impact:** Dustin said admins use the same SSO and MFA sign-in as managers and sales reps. He had thought administrative access was already part of the manager role. The open question on [Authentication flow using SSO](../sso-authentication.md) is answered by this note: admins sign in with Keycloak SSO. This note does not lock the rest of his outline.
+
+His Keycloak stack is 26.1.4, and SCIM is not configured. For a local-user DTD realm where the admin panel drives provisioning, he said the Keycloak Admin REST API is sufficient.
+
+The join key stays the Keycloak `sub` UUID. If Keycloak disables the user or revokes sessions, the API fails the call, the DTD account is marked inactive or suspended, and the app uses the session-expired path on reconnect. He wrote NestJS API. The client-facing name for that service is the backend. If a name or email changes in Keycloak, DTD refreshes the cached email, given name, and family name from the token on the next sign-in, or from an Admin API read. If an admin disables a user in DTD, DTD sets `enabled: false` in Keycloak and revokes sessions. A name or email update in DTD is written back to Keycloak. Role, contractor, and territory stay in DTD PostgreSQL.
+
+The updated document he attached is not in this paste.
+
+**Status:** Logged 2026-12-23, about 11:55 PM PKT. Attachment not in the paste.
+
+---
+
 ## 2026-12-23 — Not for knocking is already removed, and the manager only removes a rep from a territory
 
 **Source:** this chat, **23 Dec 2026**, about 11:45 PM PKT and 11:49 PM PKT. These are CodesOrbit notes for the reply to Chris. They are not a client message. The reply to Chris was drafted and not sent.

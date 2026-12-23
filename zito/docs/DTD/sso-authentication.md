@@ -137,6 +137,6 @@ flowchart TD
   role --> shell["The matching shell opens"]
 ```
 
-### Open question
+### Admin sign-in
 
-Do admins also sign in to the admin panel with Keycloak SSO? Chris and Nick use the admin panel. This flow covers reps and managers. It does not decide the admin panel sign-in.
+Dustin said on 23 December 2026 that admins use the same SSO and MFA sign-in as managers and sales reps. Chris and Nick use the admin panel. The log is [Client decisions](chats/client-decisions.md#2026-12-23-dustin-admins-use-the-same-sso-and-keycloak-admin-rest-api-is-enough). He also said SCIM is not configured on Keycloak 26.1.4, and the Keycloak Admin REST API is sufficient for this local-user realm. The updated document he attached is not in that paste. This note does not lock the rest of his outline.
