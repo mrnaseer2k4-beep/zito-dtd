@@ -6,7 +6,7 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ## 2026-12-23 — Dustin: admins use the same SSO, and Keycloak Admin REST API is enough
 
-**Thread:** residential-customer-app-review. The paste on **23 Dec 2026** shows 5 hours ago, so about 6:50 PM PKT. To Faisal. The message was sent. The paste has no Mattermost link. He said he attached an updated version of the document. That attachment is not in this paste.
+**Thread:** residential-customer-app-review. The paste on **23 Dec 2026** shows 5 hours ago, so about 6:50 PM PKT. To Faisal. The message was sent. The paste has no Mattermost link. He said he attached an updated version of the document. That attachment was not in the paste. The file was provided later on 23 December 2026 as `DTD Authentication Overview - Updated 12.22.26.pdf`. The PDF is signed Dustin Kemp, 22 December 2026. The markdown copy is [DTD Authentication Overview, updated 22 December](../dtd-authentication-overview-updated-2026-12-22.md). That copy is not a lock.
 
 **Dustin (Dustin Kemp):**
 
@@ -31,9 +31,9 @@ His Keycloak stack is 26.1.4, and SCIM is not configured. For a local-user DTD r
 
 The join key stays the Keycloak `sub` UUID. If Keycloak disables the user or revokes sessions, the API fails the call, the DTD account is marked inactive or suspended, and the app uses the session-expired path on reconnect. He wrote NestJS API. The client-facing name for that service is the backend. If a name or email changes in Keycloak, DTD refreshes the cached email, given name, and family name from the token on the next sign-in, or from an Admin API read. If an admin disables a user in DTD, DTD sets `enabled: false` in Keycloak and revokes sessions. A name or email update in DTD is written back to Keycloak. Role, contractor, and territory stay in DTD PostgreSQL.
 
-The updated document he attached is not in this paste.
+The updated document was provided later. The markdown copy is [DTD Authentication Overview, updated 22 December](../dtd-authentication-overview-updated-2026-12-22.md). That copy is not a lock. The PDF says a manager can add territories or assign them to reps. The [locked manager use cases](../locked-requirements.md) say creating and editing a territory stays on the admin panel. This log does not change that lock.
 
-**Status:** Logged 2026-12-23, about 11:55 PM PKT. Attachment not in the paste.
+**Status:** Logged 2026-12-23, about 11:55 PM PKT. The updated PDF was stored later the same night.
 
 ---
 

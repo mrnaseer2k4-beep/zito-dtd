@@ -13,6 +13,8 @@ Dustin's outline is the proposed setup for that sign-in, and for the dedicated D
 
 Leeanne later sent `DTD Authentication Overview.pdf`, the architecture she and Dustin outlined. The markdown copy is [DTD Authentication Overview](dtd-authentication-overview.md). Her message is [Client decisions](chats/client-decisions.md#2026-12-18-leeanne-authentication-architecture-and-interim-erp-users). That overview is not locked.
 
+The updated file is `DTD Authentication Overview - Updated 12.22.26.pdf`. The PDF is signed Dustin Kemp, 22 December 2026. The markdown copy is [DTD Authentication Overview, updated 22 December](dtd-authentication-overview-updated-2026-12-22.md). That copy is not a lock.
+
 ### Dedicated DTD server
 
 - **Host isolation.** Zito will provision a separate server or VM for DTD.
@@ -139,4 +141,4 @@ flowchart TD
 
 ### Admin sign-in
 
-Dustin said on 23 December 2026 that admins use the same SSO and MFA sign-in as managers and sales reps. Chris and Nick use the admin panel. The log is [Client decisions](chats/client-decisions.md#2026-12-23-dustin-admins-use-the-same-sso-and-keycloak-admin-rest-api-is-enough). He also said SCIM is not configured on Keycloak 26.1.4, and the Keycloak Admin REST API is sufficient for this local-user realm. The updated document he attached is not in that paste. This note does not lock the rest of his outline.
+Dustin said on 23 December 2026 that admins use the same SSO and MFA sign-in as managers and sales reps. Chris and Nick use the admin panel. The log is [Client decisions](chats/client-decisions.md#2026-12-23-dustin-admins-use-the-same-sso-and-keycloak-admin-rest-api-is-enough). He also said SCIM is not configured on Keycloak 26.1.4, and the Keycloak Admin REST API is sufficient for this local-user realm. The updated document was provided later. The markdown copy is [DTD Authentication Overview, updated 22 December](dtd-authentication-overview-updated-2026-12-22.md). This note does not lock the rest of his outline.
