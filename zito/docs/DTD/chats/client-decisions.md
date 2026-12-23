@@ -4,6 +4,26 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-23 — Not for knocking is already removed, and the manager only removes a rep from a territory
+
+**Source:** this chat, **23 Dec 2026**, about 11:45 PM PKT and 11:49 PM PKT. These are CodesOrbit notes for the reply to Chris. They are not a client message. The reply to Chris was drafted and not sent.
+
+**CodesOrbit:**
+
+Not for knocking we have already removed this from the build we have provided and its no more part .. the screenshots are from the initial UI prototype which may have outdated sections
+
+the manager only de associate reps from territories and reps are enabled and disabled from admin panel by admins
+
+**Decision / impact:** “Not for knocking” has already been removed from the build provided to the client. It is no longer part of the app. The screenshots Chris reviewed are from the initial UI prototype, and some sections on that prototype may be out of date. The client v6 HTML still contains that section. That file is the earlier prototype.
+
+The manager only removes a rep from a territory. Admins enable and disable reps on the admin panel. The [manager use cases](../locked-requirements.md) still say the manager connects reps to territories and homes, and selects and unselects reps. This note does not rewrite that page. Creating and editing a territory stays on the admin panel.
+
+The stats screen is still not locked. Chris’s review is still open.
+
+**Status:** Logged 2026-12-23, about 11:50 PM PKT. Reply to Chris not sent.
+
+---
+
 ## 2026-12-23 — Leeanne and Chris on the contractor manager requirements
 
 **Thread:** residential-customer-app-review. The paste on **23 Dec 2026** shows Leeanne 3 hours ago and Chris 2 hours ago. Both messages were sent.
@@ -38,13 +58,13 @@ Chris did not confirm that lock. He said what he opened still looks like the use
 
 The sale already uses Gig Sale and Mega Sale. His note matches that pair. Adding 2G later through the admin portal is what he described. It is not a lock of a third plan now.
 
-The [manager use cases](../locked-requirements.md) say the manager connects reps to territories and homes that already exist. Creating and editing a territory, including adding or removing homes, is on the admin panel. A manager does not change the territory or the homes. Chris’s expectation of adding territories is not the same as that text. An earlier 4 December note said the manager adds and deletes reps and territories, and who creates the rep stayed open. This log does not pick a side.
+The [manager use cases](../locked-requirements.md) say the manager connects reps to territories and homes that already exist. Creating and editing a territory, including adding or removing homes, is on the admin panel. A manager does not change the territory or the homes. Chris’s expectation of adding territories is not the same as that text. An earlier 4 December note said the manager adds and deletes reps and territories. A later note the same night says the manager only removes a rep from a territory, and admins enable and disable reps on the admin panel. See [that note](#2026-12-23-not-for-knocking-is-already-removed-and-the-manager-only-removes-a-rep-from-a-territory).
 
-“Not for knocking” is a section on the client v6 homes list. Hiding those homes from the agent is what Chris asked. This log does not decide that.
+“Not for knocking” is a section on the client v6 homes list. Chris asked why it was included. A later note the same night says that section has already been removed from the build provided to the client, and the screenshots are from the initial UI prototype. See [that note](#2026-12-23-not-for-knocking-is-already-removed-and-the-manager-only-removes-a-rep-from-a-territory).
 
 The stats screen is not locked. The rest of the lock ask is not in this paste.
 
-**Status:** Logged 2026-12-23, about 11:40 PM PKT. Stats screen not locked. Chris’s review is open.
+**Status:** Logged 2026-12-23, about 11:40 PM PKT. Stats screen not locked. Chris’s review is open. The later note the same night records the build and the manager rule.
 
 ---
 
