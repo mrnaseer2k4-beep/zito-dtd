@@ -4,6 +4,103 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-23 — Dustin: admins use the same SSO, and Keycloak Admin REST API is enough
+
+**Thread:** residential-customer-app-review. The paste on **23 Dec 2026** shows 5 hours ago, so about 6:50 PM PKT. To Faisal. The message was sent. The paste has no Mattermost link. He said he attached an updated version of the document. That attachment is not in this paste.
+
+**Dustin (Dustin Kemp):**
+
+@faisal_naseer I have attached an updated version of the document. My apologies for the oversight; I was under the impression that administrative access was already incorporated into the Manager role.
+
+Admins would also utilize the SSO/MFA sign in process as Managers and Sales Reps would.
+Our Keycloak 26.1.4 stack does not have SCIM configured, and for a pure local-user DTD realm where the DTD Admin Panel drives provisioning, the Keycloak Admin REST API is sufficient.
+If a User Is Disabled, or Name/Email Changes in Keycloak → What DTD Should Update:
+
+Primary rule: Keep Keycloak’s immutable sub UUID as the permanent join key in DTD PostgreSQL.
+Disabled / session revoked in Keycloak: Treat enabled=false (or revoked sessions) as an immediate authorization failure in the NestJS API (401/403 on API/refresh/sync), mark the DTD account inactive/suspended in app state, and trigger the app’s session-expired/wipe path on reconnect.
+Name or email changed out-of-band in Keycloak: Refresh cached email, given_name, and family_name in DTD PostgreSQL from the OIDC token claims on next sign-in (and/or a lightweight Admin API read/reconciliation job) so audit logs and UI display stay accurate.
+If an Admin Disables or Updates a User in DTD → What DTD Should Update in Keycloak:
+
+Disable / offboard: Call the Keycloak Admin REST API to set enabled: false and revoke active sessions/logout the user so existing tokens cannot keep syncing.
+Name or email update: Call the Keycloak Admin REST API to update firstName, lastName, and email (and emailVerified if re-verified).
+Role, contractor, or territory changes: Update DTD PostgreSQL only—we would not put contractor/territory boundaries into Keycloak unless a specific downstream requirement calls for it.
+
+**Decision / impact:** Dustin said admins use the same SSO and MFA sign-in as managers and sales reps. He had thought administrative access was already part of the manager role. The open question on [Authentication flow using SSO](../sso-authentication.md) is answered by this note: admins sign in with Keycloak SSO. This note does not lock the rest of his outline.
+
+His Keycloak stack is 26.1.4, and SCIM is not configured. For a local-user DTD realm where the admin panel drives provisioning, he said the Keycloak Admin REST API is sufficient.
+
+The join key stays the Keycloak `sub` UUID. If Keycloak disables the user or revokes sessions, the API fails the call, the DTD account is marked inactive or suspended, and the app uses the session-expired path on reconnect. He wrote NestJS API. The client-facing name for that service is the backend. If a name or email changes in Keycloak, DTD refreshes the cached email, given name, and family name from the token on the next sign-in, or from an Admin API read. If an admin disables a user in DTD, DTD sets `enabled: false` in Keycloak and revokes sessions. A name or email update in DTD is written back to Keycloak. Role, contractor, and territory stay in DTD PostgreSQL.
+
+The updated document he attached is not in this paste.
+
+**Status:** Logged 2026-12-23, about 11:55 PM PKT. Attachment not in the paste.
+
+---
+
+## 2026-12-23 — Not for knocking is already removed, and the manager only removes a rep from a territory
+
+**Source:** this chat, **23 Dec 2026**, about 11:45 PM PKT and 11:49 PM PKT. These are CodesOrbit notes for the reply to Chris. They are not a client message. The reply to Chris was drafted and not sent.
+
+**CodesOrbit:**
+
+Not for knocking we have already removed this from the build we have provided and its no more part .. the screenshots are from the initial UI prototype which may have outdated sections
+
+the manager only de associate reps from territories and reps are enabled and disabled from admin panel by admins
+
+**Decision / impact:** “Not for knocking” has already been removed from the build provided to the client. It is no longer part of the app. The screenshots Chris reviewed are from the initial UI prototype, and some sections on that prototype may be out of date. The client v6 HTML still contains that section. That file is the earlier prototype.
+
+The manager only removes a rep from a territory. Admins enable and disable reps on the admin panel. The [manager use cases](../locked-requirements.md) still say the manager connects reps to territories and homes, and selects and unselects reps. This note does not rewrite that page. Creating and editing a territory stays on the admin panel.
+
+The stats screen is still not locked. Chris’s review is still open.
+
+**Status:** Logged 2026-12-23, about 11:50 PM PKT. Reply to Chris not sent.
+
+---
+
+## 2026-12-23 — Leeanne and Chris on the contractor manager requirements
+
+**Thread:** residential-customer-app-review. The paste on **23 Dec 2026** shows Leeanne 3 hours ago and Chris 2 hours ago. Both messages were sent.
+
+Leeanne: [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/6tg4dc13zbd7idmwxebdk6y5gh).
+
+Chris: [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/wsk3f443ttf7789r5dh14u44iw).
+
+The same paste includes the start of the message those replies answer. That message asks to lock the contractor manager stats screen. The paste stops at “and both dates”. The rest of that sent message is not in this paste.
+
+**Leeanne (leeanne.bertrand):**
+
+@faisal_naseer , I don't see any necessary changes. @chris.ruding , would you review the Contractor Manager requirements and update any required changes?
+
+**Chris (chris.ruding):**
+
+@faisal_naseer @leeanne.bertrand Maybe I am missing something but this still looks like the user interface. Why are we including a section for "not for knocking"? Those should just be hidden from the agent/user. 2- We only sell either Mega or Gig speed service. I am not sure what those tiers are but we really only need those 2 at this point. We may add 2G next year to their offering, but that should be something we can add through the admin portal. Was the link for the contractor manager? I guess I was expecting to see more function for adding, deactivating and assigning territories to agents. Maybe I am misunderstanding but that isnt what I saw
+
+**The ask, as far as this paste goes:**
+
+Hi @leeanne.bertrand , @chris.ruding ,
+
+We want to lock the contractor manager stats screen in the app. Please confirm the flow below, or tell us what to change.
+
+The manager sees only this contractor’s reps, territories, and homes. A manager cannot open another contractor’s dashboard.
+
+The dashboard has four cards. The default period is this week, meaning Monday through today in the manager’s local time. The manager can also choose today, yesterday, this year, or a custom start and end date. This year is 1 January through today. On a custom range, both dates are required, the end cannot be before the start, and both dates
+
+**Decision / impact:** Leeanne sees no necessary changes on what she reviewed. She asked Chris to review the Contractor Manager requirements and update any required changes. She did not say the stats screen is locked.
+
+Chris did not confirm that lock. He said what he opened still looks like the user interface. He asked why a “not for knocking” section is included, and said those homes should be hidden from the agent. He said they sell only Mega or Gig, and he does not recognize the tiers he saw. He said 2G may be added next year, and that should be something the admin portal can add. He asked whether the link was for the contractor manager. He expected functions for adding, deactivating, and assigning territories to agents, and he said that is not what he saw.
+
+The sale already uses Gig Sale and Mega Sale. His note matches that pair. Adding 2G later through the admin portal is what he described. It is not a lock of a third plan now.
+
+The [manager use cases](../locked-requirements.md) say the manager connects reps to territories and homes that already exist. Creating and editing a territory, including adding or removing homes, is on the admin panel. A manager does not change the territory or the homes. Chris’s expectation of adding territories is not the same as that text. An earlier 4 December note said the manager adds and deletes reps and territories. A later note the same night says the manager only removes a rep from a territory, and admins enable and disable reps on the admin panel. See [that note](#2026-12-23-not-for-knocking-is-already-removed-and-the-manager-only-removes-a-rep-from-a-territory).
+
+“Not for knocking” is a section on the client v6 homes list. Chris asked why it was included. A later note the same night says that section has already been removed from the build provided to the client, and the screenshots are from the initial UI prototype. See [that note](#2026-12-23-not-for-knocking-is-already-removed-and-the-manager-only-removes-a-rep-from-a-territory).
+
+The stats screen is not locked. The rest of the lock ask is not in this paste.
+
+**Status:** Logged 2026-12-23, about 11:40 PM PKT. Stats screen not locked. Chris’s review is open. The later note the same night records the build and the manager rule.
+
+---
+
 ## 2026-12-21 — Home status available, and a manager correction returns the home to open
 
 **Thread:** residential-customer-app-review. The paste on **21 Dec 2026** shows these times. The messages were sent.
