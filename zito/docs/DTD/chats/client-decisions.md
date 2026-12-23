@@ -4,6 +4,38 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-21 — Home status available, and a manager correction returns the home to open
+
+**Thread:** residential-customer-app-review. The paste on **21 Dec 2026** shows these times. The messages were sent.
+
+**Faisal (faisal_naseer),** about 1 hour ago. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/oe9rdzxenprddddgjzjhirc1rr).
+
+also the default status of the home is "available" in DTD database.
+
+**Chris (chris.ruding),** about 20 minutes ago. To Leeanne and Faisal. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/7k6aahiz1b8omgt9ruu6omfbme).
+
+@leeanne.bertrand @faisal_naseer having it default back to open after the manager corrects a not interested is fine.
+
+**Chris (chris.ruding),** about 19 minutes ago. To Faisal and Leeanne. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/9s5dkww1jpn6xd1493xp88t7pr).
+
+@faisal_naseer @leeanne.bertrand if the home is "available" in DTD, does that mean the current subs have been parsed out already?
+
+**Faisal (faisal_naseer),** about 18 minutes ago. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/rcn3kfpu3bnw5quxdmkdehj19r).
+
+@noman
+
+**Noman (noman),** about 15 minutes ago. To Chris. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/85xgnspq7bnw9bh57m1g8csd9y).
+
+@chris.ruding No. In DTD, “available” only means the home has been added and has not been worked yet. It is the starting status. Consider it open to be assigned.
+
+**Decision / impact:** Faisal said the default status of a home in the DTD database is `available`. Noman answered Chris: `available` does not mean the current subscribers have already been parsed out. It means the home has been added and has not been worked yet. It is the starting status, and it is open to be assigned.
+
+Chris said it is fine for the home to default back to open after the manager corrects a Not Interested. That matches the reopen in RAID **A-07**. He used the word open. Faisal and Noman used the word available for the starting status. These notes do not say whether the stored value after that correction is `available` or open. Chris did not restate that the home is then open to a sale, or that the rep can set any disposition. Whether the original save stays in the history is still open. Leeanne's 20 December note is [below](#2026-12-20-leeanne-a-manager-can-correct-a-wrong-not-interested).
+
+**Status:** Logged 2026-12-21, about 5:55 PM PKT.
+
+---
+
 ## 2026-12-20 — Jim: self-hosted Novu Community Edition
 
 **Thread:** residential-customer-app-review, **20 Dec 2026**. The paste shows 10:42 PM. Read 21 Dec 2026. To Dustin Kemp. Leeanne Bertrand and Fahad copied. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/imjfm688wbn7fjommag7jgqwby).
@@ -119,7 +151,7 @@ If the rep saves Not Interested on the wrong home, having the manager fix it is 
 
 **Assumption, 21 Dec 2026:** On the basis of her note and this chat, if Not Interested is set, a manager can change that status back to open. After that, the home is open to a sale again, and the rep can set any disposition. Her note names the wrong home and the manager. The reopen, the sale, and any disposition are the reading from this chat. This is RAID **A-07**. It is an assumption. It is not a new lock.
 
-**Status:** Logged 2026-12-21, about 9:53 AM PKT. Assumption added about 10:00 AM PKT. The 19 Dec draft is still logged as not sent.
+**Status:** Logged 2026-12-21, about 9:53 AM PKT. Assumption added about 10:00 AM PKT. The 19 Dec draft is still logged as not sent. On 21 Dec Chris said it is fine for the home to default back to open after the manager corrects a Not Interested. That later note is [2026-12-21](#2026-12-21-home-status-available-and-a-manager-correction-returns-the-home-to-open).
 
 ---
 
