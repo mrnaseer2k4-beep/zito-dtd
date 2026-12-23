@@ -14,7 +14,7 @@ The rep opens a home and picks one of the 15 names.
 
 1. **Visit disposition.** The app saves that name as the visit outcome. It does not ask for a date, and it does not start a sale.
 2. **Follow-up.** The app saves Follow Up / Go Back as the visit outcome. The rep picks a date and time. That date and time is the follow-up.
-3. **[Sale label](../../../web-docs/prototype-sale-flow.html#start-sale).** The app starts the sale and saves Gig Sale or Mega Sale on the sale. Gig Sale shows Gig Speed promos and prices. Mega Sale shows Mega promos and prices. The quoted price matches the screen. The rep then adds the required quantities of modem/ONU and/or eero. Resume sale continues a sale that was already saved. The steps are on that sale flow page.
+3. **[Sale label](../../../web-docs/prototype-sale-flow.html#start-sale).** The app starts the sale and saves Gig Sale or Mega Sale on the sale. Gig Sale shows Gig Speed promos and prices. Mega Sale shows Mega promos and prices. The quoted price matches the screen. The rep then adds the required quantities of modem/ONU and/or eero. Add-ons associated with that sale are calculated into the total. Resume sale continues a sale that was already saved. The steps are on that sale flow page. Whether a 1st Month Free discount reduces that monthly total is still open.
 
 With no signal, the visit or the sale draft stays on the phone. When the phone syncs, the server accepts it under that rep. Booking the installation waits until that sync.
 

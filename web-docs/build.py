@@ -211,7 +211,7 @@ DOD_API_SECTION = """
 OFFER_PACKAGE_GLOSSARY_ROW = (
     "<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package "
     "(prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. "
-    "ZiP is the source for offers and prices. The app stores the Zito_Franch_Pkg_Rate id that maps to the ZiP record. The app does not create the price. The admin updates those ids as they change. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Jim asked on 15 Dec 2026 whether everyone agrees. That agreement is not recorded. The id note does not answer that question.</td></tr>"
+    "ZiP is the source for offers and prices. The app stores the Zito_Franch_Pkg_Rate id that maps to the ZiP record. The app does not create the price. The admin looks up a ZiP package and associates it with Gig Sale or Mega Sale. Add-ons for that sale apply to every package of that sale and are calculated into the total. Leeanne confirmed on 23 Dec 2026 that association works for Lookup, Activate, and Inactivate. The Search Key lookup and the 1st Month Free credit are still open. Jim asked on 15 Dec 2026 whether everyone agrees. That agreement is not recorded. The id note does not answer that question.</td></tr>"
 )
 
 # Hash route for each page. GitHub Pages only has to serve index.html.

@@ -517,6 +517,48 @@
 <h1 id="dtd-client-requirements-decisions-from-chat"><span id="dtd--client-requirements-decisions-from-chat"></span>DTD — Client requirements & decisions (from chat)</h1>
 <p>Door-to-Door inspections & dispositions. Formal docs: <a href="client-requirements/">client-requirements</a>.</p>
 <hr>
+<h2 id="2026-12-23-draft-ask-in-app-stats-dashboard"><span id="2026-12-23--draft-ask-in-app-stats-dashboard"></span>2026-12-23 — Draft ask: in app stats dashboard (not sent)</h2>
+<p><strong>From:</strong> Faisal, <strong>23 Dec 2026 (Asia/Karachi)</strong>. This is not a client message. The note is composed and not sent.</p>
+<p><strong>Decision / impact:</strong> The manager assignment rules stay locked. The in app stats dashboard is a proposed manager flow. It is not locked until the client confirms it. The proposed flow is on <a href="#/requirements">Locked user requirements</a>, under Manager use cases.</p>
+<p>The proposed flow: the contractor manager sees that contractor’s reps, assignments, outcomes, and orders. Cross-contractor exceptions sit with Zito sales management. On this dashboard, Exceptions are that contractor’s Not Interested homes, reached through the filter. Four cards cover Assigned addresses, Visits completed, Sales submitted, and Exceptions. The default period is this week. Each card opens a home list. Search matches the street address. Filters are Reps, Territories, Dates, and Actioned. Sales sits on the Actioned tab as one parent check, with Gig Sale and Mega Sale under it. There is no separate Sales tab. The manager can set a Not Interested home back to available. The old outcome stays in history.</p>
+<p><strong>Status:</strong> Composed 2026-12-23. Not sent. Not locked.</p>
+<p><strong>Reply (Faisal, drafted 2026-12-23, not sent):</strong></p>
+<blockquote>
+<p>Hi Leeanne,</p>
+<p>We want to lock the contractor manager stats screen in the app. Please confirm the flow below, or tell us what to change.</p>
+<p>The contractor manager sees that contractor’s reps, assignments, outcomes, and orders. A manager cannot open another contractor’s dashboard. Cross-contractor exceptions sit with Zito sales management. On this dashboard, Exceptions are that contractor’s Not Interested homes, opened from the Exceptions card and narrowed with the filter.</p>
+<p>The dashboard has four cards. The default period is this week, meaning Monday through today in the manager’s local time. The manager can also choose today, yesterday, this year, or a custom start and end date. This year is 1 January through today. On a custom range, both dates are required, the end cannot be before the start, and both dates are included.</p>
+<ul>
+<li>Assigned addresses counts homes assigned to reps. It uses the assignment date.</li>
+<li>Visits completed counts homes where a rep recorded a visit, a follow-up, a sale, or Not Interested. It uses the date of that action.</li>
+<li>Sales submitted counts homes with a submitted Gig Sale or Mega Sale. It uses the date of that action.</li>
+<li>Exceptions counts homes whose current status is Not Interested. It uses the date of that action.</li>
+</ul>
+<p>A home is counted once on each card it belongs to. A submitted sale appears in Visits completed and in Sales submitted. A Not Interested home appears in Visits completed and in Exceptions.</p>
+<p>Tapping a card opens the home list for that card, with the same period. Each row is a home. The row shows the address, the territory, the assigned rep names, the current status, and the date. The status is No action, the visit name, Sale submitted, or Not Interested.</p>
+<p>The list has a search bar and a filter icon. Search matches the street address. The filter icon opens a filter screen. The left side has Reps, Territories, Dates, and Actioned. The right side shows the options for the selected tab.</p>
+<ul>
+<li>Reps is a multi-select. None selected means all reps. When reps are selected, their homes come first.</li>
+<li>Territories is a multi-select. The default is all territories.</li>
+<li>Dates is one choice: today, yesterday, this week, this year, or custom.</li>
+<li>Actioned is a multi-select of the real actions: No action, each visit name, Follow Up / Go Back, and Sales. There is no separate Visited choice, and there is no separate Sales tab. Selecting every visit action shows the homes that count as visits.</li>
+<li>Sales is one parent check on the Actioned tab. Under it are Gig Sale and Mega Sale. Checking Sales checks both. The manager can then keep only Gig Sale or only Mega Sale. If both are unchecked, Sales unchecks itself.</li>
+</ul>
+<p>Assigned addresses opens with every home, and Sales stays unchecked. Visits completed opens with every visit action selected, and Sales with both Gig Sale and Mega Sale. Sales submitted opens with Sales, Gig Sale, and Mega Sale selected. Exceptions opens with Not Interested selected, and Sales stays unchecked.</p>
+<p>Apply saves the filters. Reset returns the dates to this week and clears the other filters back to all, including Sales.</p>
+<p>On an Exceptions row, the manager can set that Not Interested home back to available. The old outcome stays in history, and the home leaves Exceptions.</p>
+<p>Please confirm this, or send the change you want. We will lock it after that.</p>
+<p>Thanks,<br>Faisal</p>
+</blockquote>
+<hr>
+<h2 id="2026-12-23-package-association-add-ons-and-the-1st-month-credit"><span id="2026-12-23--package-association-add-ons-and-the-1st-month-credit"></span>2026-12-23 — Package association, add-ons, and the 1st-month credit</h2>
+<p><strong>Thread:</strong> residential-customer-app-review. The paste was read at <strong>11:56 AM PKT on 23 Dec 2026</strong>. The messages say 11 hours ago and 10 hours ago. They were sent.</p>
+<p><strong>Faisal</strong> asked Leeanne to confirm that the admin fetches ZiP rate items and associates each one with Gig Sale or Mega Sale, so each mobile flow shows its own items. Shared add-ons for that sale, such as Wi-Fi equipment at $10.00/mo and estimated taxes and fees at $3.25/mo, stay the same across every package in that sale and are added on top of the base package. He asked how a negative promo price, such as 1st Month Free at -$49.95, should be shown, and whether it reduces the estimated monthly total or is a one-time credit.</p>
+<p>He added that the admin searches the package from ZiP, sees its details, and associates it with Gig Sale or Mega Sale. Add-ons are dynamic, associated with Gig or Mega, apply to every package of that sale, and are calculated into the total. An admin can add as many add-ons as needed, each with a title and a price.</p>
+<p><strong>Leeanne</strong> asked Chris whether a 1st Month Free package should be shown separately as a one-time credit and should not reduce the monthly Gig or Mega total. Faisal said he cannot open the admin panel from his home network. Leeanne then said package association works for Lookup, Activate, and Inactivate, and asked whether lookup can use the Search Key instead of the record id. Her example is Zito_Franch_Pkg_Rate_ID=1000484 with Search Key 1000130.</p>
+<p><strong>Decision / impact:</strong> Leeanne confirmed that package association works for Lookup, Activate, and Inactivate. The 1st-month credit is not locked. Chris has not answered. The Search Key lookup is not decided. The add-on rule is Faisal's note on what was built. Leeanne did not confirm it in this thread.</p>
+<p><strong>Status:</strong> Logged 2026-12-23, about 11:56 AM PKT. These messages were sent. The 1st-month credit and the Search Key lookup stay open.</p>
+<hr>
 <h2 id="2026-12-16-milestone-2-and-3-client-report"><span id="2026-12-16--milestone-2-and-3-client-report"></span>2026-12-16 — Milestone 2 and 3 client report</h2>
 <p><strong>From:</strong> Faisal, <strong>16 Dec 2026 (Asia/Karachi)</strong>. About 6:13 PM PKT. This is not a client message.</p>
 <p><strong>Decision / impact:</strong> <a href="#/milestones">Milestone 2 and 3 overview</a> is the milestone 2 and 3 report Faisal will share with the client. It describes the admin panel and the mobile app as prepared on 16 Dec 2026. It is not a new client decision. The logged decisions stay as they are.</p>
@@ -1183,7 +1225,7 @@
     <div class="hero">
       <div class="badge">Client review</div>
       <h1>Locked user requirements</h1>
-      <p>User provisioning, sales rep use cases, and manager use cases. · Source: <code>locked-requirements.md</code></p>
+      <p>User provisioning, sales rep use cases, and manager use cases. The in app stats dashboard is proposed and not locked. · Source: <code>locked-requirements.md</code></p>
     </div>
     <article class="panel">
 <div class="tabs" data-tabs>
@@ -1269,12 +1311,47 @@
 <p>The manager signs in with Keycloak and sees the reps of their contractor. Reps are split into unassigned and assigned. An assigned rep shows each territory, who assigned it, and since when.</p>
 <p>The manager connects reps to territories and homes. Creating and editing a territory, including adding or removing homes, is on the admin panel. A manager does not change the territory or the homes.</p>
 <p>A rep can hold several territories. A territory can have several active reps. The manager selects and unselects reps, then saves. History records who, when, and a short reason. Every assigned rep sees every home in that territory. Managers direct door splitting outside the app.</p>
-<p>ZiP is the source for offers and prices. The app stores the Zito_Franch_Pkg_Rate id. That id translates to M_Product and maps to the ZiP record. The same holds for Eero and equipment. The admin updates these records in the app as they change. The app does not create the price. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Reps sell the offers selected for the campaign. Jim asked on 15 Dec 2026 whether everyone agrees, and that agreement is not recorded. Leeanne's note on the id does not answer that question. See <a href="#/decisions/2026-12-15-jim-zip-owns-offers-and-prices">Jim's note</a> and <a href="#/decisions/2026-12-15-leeanne-the-app-stores-the-zip-package-id">Leeanne's note</a>. In a later milestone, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed.</p>
+<p>ZiP is the source for offers and prices. The app stores the Zito_Franch_Pkg_Rate id. That id translates to M_Product and maps to the ZiP record. The same holds for Eero and equipment. The admin updates these records in the app as they change. The app does not create the price. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Reps sell the offers selected for the campaign. Jim asked on 15 Dec 2026 whether everyone agrees, and that agreement is not recorded. Leeanne's note on the id does not answer that question. On 23 Dec 2026 Faisal described the setup: the admin looks up a ZiP package, sees its details, and associates it with Gig Sale or Mega Sale, and that package is then listed in that section. Add-ons are associated with Gig or Mega, apply to every package of that sale, and are calculated into the total. Leeanne confirmed that package association works for Lookup, Activate, and Inactivate. She asked whether lookup can use the Search Key instead of the record id. That question is open. Whether a 1st Month Free discount is a one-time credit that does not reduce the monthly total is also open: she asked Chris, and his answer is not in the log. See <a href="#/decisions/2026-12-15-jim-zip-owns-offers-and-prices">Jim's note</a>, <a href="#/decisions/2026-12-15-leeanne-the-app-stores-the-zip-package-id">Leeanne's note</a>, and <a href="#/decisions/2026-12-23-package-association-add-ons-and-the-1st-month-credit">the 23 Dec log</a>. In a later milestone, an admin can add or retire disposition names. Until then, the app uses the 15 names already composed.</p>
 <div class="chart" role="img" aria-label="Manager use cases">flowchart TD
   login["Sign in with Keycloak"] --> reps["See this contractor's reps"]
   reps --> connect["Connect reps to territories and homes that already exist"]
   connect --> hist["History records who, when, and a short reason"]
   hist --> see["Every assigned rep sees every home"]</div>
+<h2 id="in-app-stats-dashboard">In app stats dashboard</h2>
+<p><strong>Date:</strong> 2026-12-23<br><strong>Status:</strong> Proposed. Not locked. Waiting for client confirmation.</p>
+<p>The assignment rules above stay locked. This flow is the manager view of homes, visits, sales, and exceptions. It locks only after the client confirms it. The confirm note is <a href="#/decisions/2026-12-23-draft-ask-in-app-stats-dashboard">Client decisions</a>.</p>
+<p>The contractor manager sees that contractor’s reps, assignments, outcomes, and orders. A manager cannot open another contractor’s dashboard. Cross-contractor exceptions sit with Zito sales management. On this dashboard, Exceptions are that contractor’s Not Interested homes, opened from the Exceptions card and narrowed with the filter.</p>
+<p>The dashboard shows four cards for the selected period. The default period is this week. This week is Monday through today, in the manager's local time. Today and yesterday are single local days. This year is 1 January through today.</p>
+<ul>
+<li><strong>Assigned addresses</strong> counts homes assigned to reps. The date is the assignment date.</li>
+<li><strong>Visits completed</strong> counts homes where a rep recorded a visit, a follow-up, a sale, or Not Interested. The date is the action date.</li>
+<li><strong>Sales submitted</strong> counts homes with a submitted Gig Sale or Mega Sale. The date is the action date.</li>
+<li><strong>Exceptions</strong> counts homes whose current status is Not Interested. The date is the action date.</li>
+</ul>
+<p>A home is counted once on each card it belongs to. A submitted sale is in Visits completed and in Sales submitted. A Not Interested home is in Visits completed and in Exceptions.</p>
+<p>Clicking a card opens the home listing for that card. The listing uses the dashboard period. Each row is a home. The row shows the address, the territory, the assigned rep names, the current status, and the date. The current status is No action, the visit name, Sale submitted, or Not Interested. A submitted sale shows Sale submitted.</p>
+<p>The listing has a search bar and a filter icon. Search matches the street address. An empty search shows the filtered list. The filter icon opens a filter screen. Vertical tabs sit on the left. The selected tab shows its options on the right.</p>
+<ul>
+<li><strong>Reps</strong> is a dropdown multi-select. No reps selected means all reps. When reps are selected, homes for those reps come first.</li>
+<li><strong>Territories</strong> is a dropdown multi-select. The default is all territories. No territories selected means all territories.</li>
+<li><strong>Dates</strong> is a single choice: today, yesterday, this week, this year, or custom. Custom needs a start date and an end date. Both are included. The end cannot be before the start. Tapping a date field opens the calendar.</li>
+<li><strong>Actioned</strong> is a multi-select of the real actions: No action, each visit name, Follow Up / Go Back, and Sales. There is no separate Visited choice, and there is no separate Sales tab. Selecting every visit action means the homes that count as visits. No Actioned choice means all homes.</li>
+<li><strong>Sales</strong> sits on the Actioned tab as one parent check. Under it are two child checks: Gig Sale and Mega Sale. Checking Sales checks both children. The manager can then uncheck one child and keep the other. If both children are unchecked, Sales unchecks itself. If either child is checked, Sales stays checked. Gig Sale and Mega Sale appear only as those two children.</li>
+</ul>
+<p>Opening Assigned addresses leaves Actioned empty, and Sales stays unchecked. Opening Visits completed selects every visit name, Follow Up / Go Back, and Sales with both children. Opening Sales submitted selects Sales, Gig Sale, and Mega Sale. Opening Exceptions selects Not Interested and leaves Sales unchecked.</p>
+<p>The filter screen has Apply and Reset. Changes take effect on Apply. Reset returns Dates to this week and clears Reps, Territories, and Actioned back to all, including Sales and both children. The filter icon shows how many of those four groups are narrowed. A date other than this week counts as one. Actioned counts as narrowed when Sales is checked with only one child, or when any other Actioned choice is set.</p>
+<p>A home stays in the list when its assignment date or action date falls in the selected dates, and its current status is one of the selected actions.</p>
+<p>On an Exceptions row, the manager can set that Not Interested home back to available. The old outcome stays in history, and the home leaves Exceptions.</p>
+<div class="chart" role="img" aria-label="In app stats dashboard">flowchart TD
+  open["Open the in app stats dashboard"] --> cards["See the four cards for this week"]
+  cards --> period["Change the period"]
+  period --> cards
+  cards --> list["Open a card and see the homes"]
+  list --> search["Search by street address"]
+  list --> filters["Open filters: Reps, Territories, Dates, Actioned"]
+  filters --> apply["Apply or Reset"]
+  apply --> list
+  list --> reopen["On Exceptions, set Not Interested back to available"]</div>
 </div>
 </div>
     </article>
@@ -1534,7 +1611,7 @@
 <tr><td><strong>AD_User</strong></td><td>iDempiere/ZiP user identity (login principal)</td></tr>
 <tr><td><strong>backend</strong></td><td>CodesOrbit API layer for DTD (client-facing: say “backend”, not Nest)</td></tr>
 <tr><td><strong>critical-history</strong></td><td>Immutable who/what/when history for reassignment, roster/admin changes, deactivate, territory assignment (and sales history on reassignment)</td></tr>
-<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package (prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. ZiP is the source for offers and prices. The app stores the Zito_Franch_Pkg_Rate id that maps to the ZiP record. The app does not create the price. The admin updates those ids as they change. The admin panel selects which ZiP-approved offers a campaign can use. Prices are not created or maintained in the DTD app. A manager does not create them. Jim asked on 15 Dec 2026 whether everyone agrees. That agreement is not recorded. The id note does not answer that question.</td></tr></tbody></table>
+<tr><td><strong>Offer package</strong></td><td>The Fiber offers a rep picks on Choose a package (prototype samples: Fiber 300, Fiber 500, Fiber 1 Gig). The prototype hardcodes them. ZiP is the source for offers and prices. The app stores the Zito_Franch_Pkg_Rate id that maps to the ZiP record. The app does not create the price. The admin looks up a ZiP package and associates it with Gig Sale or Mega Sale. Add-ons for that sale apply to every package of that sale and are calculated into the total. Leeanne confirmed on 23 Dec 2026 that association works for Lookup, Activate, and Inactivate. The Search Key lookup and the 1st Month Free credit are still open. Jim asked on 15 Dec 2026 whether everyone agrees. That agreement is not recorded. The id note does not answer that question.</td></tr></tbody></table>
     </article>
 </section>
 

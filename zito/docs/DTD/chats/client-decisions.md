@@ -4,6 +4,111 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-23 — Draft ask: in app stats dashboard (not sent)
+
+**From:** Faisal, **23 Dec 2026 (Asia/Karachi)**. This is not a client message. The note is composed and not sent.
+
+**Decision / impact:** The manager assignment rules stay locked. The in app stats dashboard is a proposed manager flow. It is not locked until the client confirms it. The proposed flow is on [Locked user requirements](../locked-requirements.md), under Manager use cases. The paste text is in [the draft](draft-ask-in-app-stats-dashboard.md).
+
+The proposed flow:
+
+- The contractor manager sees that contractor’s reps, assignments, outcomes, and orders. Cross-contractor exceptions sit with Zito sales management. On this dashboard, Exceptions are that contractor’s Not Interested homes, reached through the filter.
+- Four cards: Assigned addresses, Visits completed, Sales submitted, and Exceptions. Default period is this week.
+- Assigned addresses uses the assignment date. The other three cards use the action date.
+- Visits completed includes sales and Not Interested. Exceptions is only Not Interested.
+- Each card opens a home list. Search matches the street address. Filters are Reps, Territories, Dates, and Actioned.
+- Sales sits on the Actioned tab as one parent check, with Gig Sale and Mega Sale under it. There is no separate Sales tab.
+- The manager can set a Not Interested home back to available. The old outcome stays in history.
+
+**Status:** Composed 2026-12-23. Not sent. Not locked.
+
+**Reply (Faisal, drafted 2026-12-23, not sent):**
+
+> Hi Leeanne,
+>
+> We want to lock the contractor manager stats screen in the app. Please confirm the flow below, or tell us what to change.
+>
+> The contractor manager sees that contractor’s reps, assignments, outcomes, and orders. A manager cannot open another contractor’s dashboard. Cross-contractor exceptions sit with Zito sales management. On this dashboard, Exceptions are that contractor’s Not Interested homes, opened from the Exceptions card and narrowed with the filter.
+>
+> The dashboard has four cards. The default period is this week, meaning Monday through today in the manager’s local time. The manager can also choose today, yesterday, this year, or a custom start and end date. This year is 1 January through today. On a custom range, both dates are required, the end cannot be before the start, and both dates are included.
+>
+> - Assigned addresses counts homes assigned to reps. It uses the assignment date.
+> - Visits completed counts homes where a rep recorded a visit, a follow-up, a sale, or Not Interested. It uses the date of that action.
+> - Sales submitted counts homes with a submitted Gig Sale or Mega Sale. It uses the date of that action.
+> - Exceptions counts homes whose current status is Not Interested. It uses the date of that action.
+>
+> A home is counted once on each card it belongs to. A submitted sale appears in Visits completed and in Sales submitted. A Not Interested home appears in Visits completed and in Exceptions.
+>
+> Tapping a card opens the home list for that card, with the same period. Each row is a home. The row shows the address, the territory, the assigned rep names, the current status, and the date. The status is No action, the visit name, Sale submitted, or Not Interested.
+>
+> The list has a search bar and a filter icon. Search matches the street address. The filter icon opens a filter screen. The left side has Reps, Territories, Dates, and Actioned. The right side shows the options for the selected tab.
+>
+> - Reps is a multi-select. None selected means all reps. When reps are selected, their homes come first.
+> - Territories is a multi-select. The default is all territories.
+> - Dates is one choice: today, yesterday, this week, this year, or custom.
+> - Actioned is a multi-select of the real actions: No action, each visit name, Follow Up / Go Back, and Sales. There is no separate Visited choice, and there is no separate Sales tab. Selecting every visit action shows the homes that count as visits.
+> - Sales is one parent check on the Actioned tab. Under it are Gig Sale and Mega Sale. Checking Sales checks both. The manager can then keep only Gig Sale or only Mega Sale. If both are unchecked, Sales unchecks itself.
+>
+> Assigned addresses opens with every home, and Sales stays unchecked. Visits completed opens with every visit action selected, and Sales with both Gig Sale and Mega Sale. Sales submitted opens with Sales, Gig Sale, and Mega Sale selected. Exceptions opens with Not Interested selected, and Sales stays unchecked.
+>
+> Apply saves the filters. Reset returns the dates to this week and clears the other filters back to all, including Sales.
+>
+> On an Exceptions row, the manager can set that Not Interested home back to available. The old outcome stays in history, and the home leaves Exceptions.
+>
+> Please confirm this, or send the change you want. We will lock it after that.
+>
+> Thanks,  
+> Faisal
+
+---
+
+## 2026-12-23 — Package association, add-ons, and the 1st-month credit
+
+**Thread:** residential-customer-app-review. The paste was read at **11:56 AM PKT on 23 Dec 2026**. The messages below say 11 hours ago and 10 hours ago. They were sent.
+
+**Faisal (faisal_naseer)**, to Leeanne, about 11 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/oef1pjpettyx5be5od8txoxsfw).
+
+He shared the Gig sales mobile mockup and the Admin Panel ZIP Packages screen, and asked her to confirm:
+
+1. Admin Panel Association (SALE TYPE). The admin fetches the rate items from ZiP and manually associates each one with either Gig Sale or Mega Sale. Because of that mapping, the Gig flow and the Mega flow in the mobile app each display their own set of associated items.
+2. Consistent tier add-ons. Certain items linked to a sale type, such as Wi-Fi equipment at $10.00/mo and Estimated taxes / fees at $3.25/mo, act as shared add-ons. They stay the same across every package inside that Gig or Mega sale, and they are added on top of the selected base package.
+3. Negative values. In ZiP, promo records come through with negative prices, for example Zito Gig Speed Internet - Discount- 1st Month Free at -$49.95 under Gig Sale. He asked how to display and calculate a negative-value item on the mobile summary card, and whether a 1st-month discount like -$49.95 should reduce the Estimated monthly total or be shown separately as a one-time credit.
+
+**Faisal**, about 11 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/xs3epe9uy3ryjx53t51hqi1y4e).
+
+The admin will search the package from ZiP. Its details will be displayed inside the admin panel, and the admin will associate that package with Gig Sale or Mega Sale. It will then be listed in that section.
+
+**Faisal**, about 11 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/dnaiehdjtjrdme3fonsnwpyuyh).
+
+Add-ons are dynamic and associated with Gig or Mega. Add-ons applied on Gig are part of all the packages associated with Gig Sale. The same holds for Mega Sale. An admin can add as many add-ons as needed, each with a title and a price. On the app side they are calculated into the total.
+
+**Leeanne (leeanne.bertrand)**, to Chris, about 11 hours before that paste, cc Faisal. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/cuydoqfhh3f47c7f15pbyomtdy).
+
+For item 3, if they ever wanted to include a 1st Month Free package, she asks Chris whether he agrees it should be displayed separately as a one-time credit and would not reduce the overall total monthly cost of the Gig or Mega price.
+
+**Faisal**, about 11 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/k7xe65xk4bfstnrz7bn66n37fa).
+
+He does not have access to the admin panel from his home network. He asks them to check the admin panel and the package association.
+
+**Leeanne**, to Faisal, about 10 hours before that paste. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/d3kty77zutgbfjpy8mkskqkxzc).
+
+The package association works for Lookup, Activate, and Inactivate. It is quite easy. She asks whether lookup and link can use the Search Key instead of the record id. Example: Zito_Franch_Pkg_Rate_ID=1000484 has Search Key 1000130. She thinks that would be easier for the admins.
+
+**Decision / impact:** This sits on the 14 Dec confirm that Gig Sale shows Gig Speed promos and Mega Sale shows Mega promos, and on the 15 Dec notes that ZiP owns the offers and the app stores the package id.
+
+- Leeanne confirmed that package association works for Lookup, Activate, and Inactivate.
+- Faisal's association rule, that the admin looks up a ZiP package and assigns it to Gig Sale or Mega Sale, is the setup he asked her to confirm. Her reply confirms the association actions. It does not restate the Gig and Mega split.
+- The dynamic add-on rule is Faisal's note on what was built. Leeanne did not confirm it in this thread.
+- The 1st-month credit is not locked. Leeanne asked Chris. Chris has not answered in this paste.
+- The Search Key lookup is a question to Faisal. It is not decided.
+- Faisal's home-network note is access, not a change to the sale flow. Network access is already RAID **I-03**.
+
+The sale steps are on the [client prototype sale flow](../../../web-docs/prototype-sale-flow.html#start-sale).
+
+**Status:** Logged 2026-12-23, about 11:56 AM PKT. These messages were sent. The 1st-month credit and the Search Key lookup stay open.
+
+---
+
 ## 2026-12-16 — Milestone 2 and 3 client report
 
 **From:** Faisal, **16 Dec 2026 (Asia/Karachi)**. About 6:13 PM PKT. This is not a client message.
