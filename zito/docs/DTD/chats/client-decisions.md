@@ -4,6 +4,50 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-23 — Leeanne and Chris on the contractor manager requirements
+
+**Thread:** residential-customer-app-review. The paste on **23 Dec 2026** shows Leeanne 3 hours ago and Chris 2 hours ago. Both messages were sent.
+
+Leeanne: [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/6tg4dc13zbd7idmwxebdk6y5gh).
+
+Chris: [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/wsk3f443ttf7789r5dh14u44iw).
+
+The same paste includes the start of the message those replies answer. That message asks to lock the contractor manager stats screen. The paste stops at “and both dates”. The rest of that sent message is not in this paste.
+
+**Leeanne (leeanne.bertrand):**
+
+@faisal_naseer , I don't see any necessary changes. @chris.ruding , would you review the Contractor Manager requirements and update any required changes?
+
+**Chris (chris.ruding):**
+
+@faisal_naseer @leeanne.bertrand Maybe I am missing something but this still looks like the user interface. Why are we including a section for "not for knocking"? Those should just be hidden from the agent/user. 2- We only sell either Mega or Gig speed service. I am not sure what those tiers are but we really only need those 2 at this point. We may add 2G next year to their offering, but that should be something we can add through the admin portal. Was the link for the contractor manager? I guess I was expecting to see more function for adding, deactivating and assigning territories to agents. Maybe I am misunderstanding but that isnt what I saw
+
+**The ask, as far as this paste goes:**
+
+Hi @leeanne.bertrand , @chris.ruding ,
+
+We want to lock the contractor manager stats screen in the app. Please confirm the flow below, or tell us what to change.
+
+The manager sees only this contractor’s reps, territories, and homes. A manager cannot open another contractor’s dashboard.
+
+The dashboard has four cards. The default period is this week, meaning Monday through today in the manager’s local time. The manager can also choose today, yesterday, this year, or a custom start and end date. This year is 1 January through today. On a custom range, both dates are required, the end cannot be before the start, and both dates
+
+**Decision / impact:** Leeanne sees no necessary changes on what she reviewed. She asked Chris to review the Contractor Manager requirements and update any required changes. She did not say the stats screen is locked.
+
+Chris did not confirm that lock. He said what he opened still looks like the user interface. He asked why a “not for knocking” section is included, and said those homes should be hidden from the agent. He said they sell only Mega or Gig, and he does not recognize the tiers he saw. He said 2G may be added next year, and that should be something the admin portal can add. He asked whether the link was for the contractor manager. He expected functions for adding, deactivating, and assigning territories to agents, and he said that is not what he saw.
+
+The sale already uses Gig Sale and Mega Sale. His note matches that pair. Adding 2G later through the admin portal is what he described. It is not a lock of a third plan now.
+
+The [manager use cases](../locked-requirements.md) say the manager connects reps to territories and homes that already exist. Creating and editing a territory, including adding or removing homes, is on the admin panel. A manager does not change the territory or the homes. Chris’s expectation of adding territories is not the same as that text. An earlier 4 December note said the manager adds and deletes reps and territories, and who creates the rep stayed open. This log does not pick a side.
+
+“Not for knocking” is a section on the client v6 homes list. Hiding those homes from the agent is what Chris asked. This log does not decide that.
+
+The stats screen is not locked. The rest of the lock ask is not in this paste.
+
+**Status:** Logged 2026-12-23, about 11:40 PM PKT. Stats screen not locked. Chris’s review is open.
+
+---
+
 ## 2026-12-20 — Jim: self-hosted Novu Community Edition
 
 **Thread:** residential-customer-app-review, **20 Dec 2026**. The paste shows 10:42 PM. Read 21 Dec 2026. To Dustin Kemp. Leeanne Bertrand and Fahad copied. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/imjfm688wbn7fjommag7jgqwby).
