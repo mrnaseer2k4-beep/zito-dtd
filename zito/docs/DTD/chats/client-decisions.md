@@ -4,6 +4,24 @@ Door-to-Door inspections & dispositions. Formal docs: [client-requirements](/cur
 
 ---
 
+## 2026-12-24 — Chris: ZiP is the source of the pricing, and he agrees
+
+**Thread:** residential-customer-app-review. The paste on **24 Dec 2026** shows **1:02 AM**. To Faisal. The message was sent. [Mattermost](https://chat.zitomedia.net/residential-customer-app-review/pl/a9q76tyqy7nxufebb7s3og1iqa). The paste is only this reply. The message he is answering, and the other sections he mentions, are not in this paste.
+
+**Chris (chris.ruding):**
+
+@faisal_naseer I am not sure I understand why there is a feeling that Jim and Leeanne's notes are different. I think your notes are correct in that the app doesnt generate or hold the pricing. It just presents what was built and passed along from Zip. That should confirm the point as to source of the pricing info. I am in agreement on the other sections as well.
+
+**Decision / impact:** Chris does not see a difference between [Jim's 15 December note](#2026-12-15-jim-zip-owns-offers-and-prices) and [Leeanne's 15 December note](#2026-12-15-leeanne-the-app-stores-the-zip-package-id). He agrees that the app does not generate or hold the pricing. The app presents what was built and passed along from ZiP. He says that confirms the source of the pricing. He is in agreement on the other sections as well. Those other sections are not in this paste.
+
+Jim said ZiP is the authoritative source for offers and pricing, and that pricing is not created or maintained independently in the DTD application. Leeanne said the app holds the Zito_Franch_Pkg_Rate id, that id maps to the ZiP record, and the admin updates those records in the app as they change. Chris is treating those two notes as the same rule. He wrote Zip. The earlier notes use ZiP.
+
+This records Chris’s agreement. It does not add a new price rule. Leeanne has not written a separate reply to Jim’s question on whether everyone agrees.
+
+**Status:** Logged 2026-12-24, about 10:40 AM PKT.
+
+---
+
 ## 2026-12-23 — Dustin: admins use the same SSO, and Keycloak Admin REST API is enough
 
 **Thread:** residential-customer-app-review. The paste on **23 Dec 2026** shows 5 hours ago, so about 6:50 PM PKT. To Faisal. The message was sent. The paste has no Mattermost link. He said he attached an updated version of the document. That attachment was not in the paste. The file was provided later on 23 December 2026 as `DTD Authentication Overview - Updated 12.22.26.pdf`. The PDF is signed Dustin Kemp, 22 December 2026. The markdown copy is [DTD Authentication Overview, updated 22 December](../dtd-authentication-overview-updated-2026-12-22.md). That copy is not a lock.
@@ -475,7 +493,9 @@ Example:
 
 This does not answer Jim's question on whether everyone agrees. That agreement stays unrecorded.
 
-**Status:** Logged 2026-12-15. The message was sent. Older drafts that were not sent stay unsent.
+Chris agreed on 24 December 2026. He said Jim’s note and this note are not different, and that the app presents what ZiP passed along. See [Chris’s note](#2026-12-24-chris-zip-is-the-source-of-the-pricing-and-he-agrees).
+
+**Status:** Logged 2026-12-15. The message was sent. Older drafts that were not sent stay unsent. Chris agreed on 24 December 2026.
 
 ---
 
@@ -493,7 +513,9 @@ Thanks, Jim.
 
 He asked whether everyone agrees. Leeanne, Chris, and Faisal are not recorded as having agreed. Leeanne's 10 Dec confirm, that the admin panel handles offer packages and a manager does not, stays as she wrote it.
 
-**Status:** Logged 2026-12-15. The message was sent. Older drafts that were not sent stay unsent. Agreement from the others is not recorded.
+Chris agreed on 24 December 2026. He said the app does not generate or hold the pricing, and that it presents what ZiP passed along. See [Chris’s note](#2026-12-24-chris-zip-is-the-source-of-the-pricing-and-he-agrees).
+
+**Status:** Logged 2026-12-15. The message was sent. Older drafts that were not sent stay unsent. Chris agreed on 24 December 2026. Leeanne has not written a separate reply to that question.
 
 ---
 
