@@ -9,6 +9,8 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - Mapbox vs Google Maps (homepage decision + page with Client facing / R&D tabs)
 - Locked user requirements (`#/requirements`): user provisioning, sales rep use cases, and manager use cases. Source: [`../zito/docs/DTD/locked-requirements.md`](../zito/docs/DTD/locked-requirements.md).
 - Admin provisioning & territory assignment ask (earlier). The locked flow is `#/requirements`.
+- Authentication flow using SSO (`#/sso`): two folder tabs. Docs is first and holds Dustin's outline. Flow is second and holds the side-by-side charts for rep and manager provisioning, and for rep and manager SSO login. Source: [`../zito/docs/DTD/sso-authentication.md`](../zito/docs/DTD/sso-authentication.md).
+- DTD Authentication Overview (`#/auth-overview`): markdown copy of the architecture Leeanne sent with Dustin. Source: [`../zito/docs/DTD/dtd-authentication-overview.md`](../zito/docs/DTD/dtd-authentication-overview.md).
 - Client decisions / chat log
 - Dispositions (`#/dispositions`): two folder tabs. Client facing is the locked list of 15 names and the three actions. R&D and decisions keeps the earlier working record. Sources: [`../zito/docs/DTD/dispositions-client.md`](../zito/docs/DTD/dispositions-client.md) and [`../zito/docs/DTD/dispositions.md`](../zito/docs/DTD/dispositions.md).  
 - Architecture & data ownership  
@@ -18,6 +20,8 @@ HTML pack for **client review**. It is one page: open [`index.html`](index.html)
 - Zito clarifications · Definition of done  
 - BigQuery integration (Beck draft 0.1: daily home list and event read)
 - Sprints (`#/sprints`): folder tabs, task cards, and tag colors from `metadata.json`
+- Handoffs to lock (`#/handoffs`): a separate DTD server with no network binding, SSO, the notification sign-off, and the other replies still needed. Source: [`../zito/docs/DTD/handoffs.md`](../zito/docs/DTD/handoffs.md).
+- Notification service (`#/notifications`): the five known notices, the recommendation to build a small service, and the Novu comparison. Its own topic on the home page. Source: [`../zito/docs/DTD/notifications.md`](../zito/docs/DTD/notifications.md).
 - Client prototype sale flow ([`prototype-sale-flow.html`](prototype-sale-flow.html)): start sale and resume sale for the sale label, with the locked disposition names. Linked from the homepage and from the disposition sheet. Kept as its own page (not a hash section). The clickable prototype file is left as it was.
 - User journey ([`user-journey.html`](user-journey.html)): points at `#/requirements`, where the provisioning, rep, and manager flows now sit.
 - Seed and mobile API ([`mobile-api.html`](mobile-api.html)) and Swagger ([`api.html`](api.html), [`openapi/dtd-mobile-v1.yaml`](openapi/dtd-mobile-v1.yaml)). Field-app contract only. Provisioning stays separate. Kept as their own pages.

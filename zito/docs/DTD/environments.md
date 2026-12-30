@@ -12,7 +12,7 @@ Staging URLs and deploy notes for the DTD Sales API (field app backend). Client-
 
 The DTD APIs and the admin panel are currently restricted to the internal DTD network. A tester outside this network, or without explicit network access, cannot use the app. This limitation will be resolved once public network configurations are finalized.
 
-This does not change who may sign in. The sign-in direction stays [Jim's 9 Dec note](chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in): contractors are not expected to use a VPN or the internal network, and the app uses HTTPS.
+This does not change who may sign in. The sign-in direction stays [Jim's 9 Dec note](chats/client-decisions.md#2026-12-09-jim-keycloak-for-manager-and-rep-sign-in): contractors are not expected to use a VPN or the internal network, and the app uses HTTPS. The outline and the working sign-in steps are [Authentication flow using SSO](sso-authentication.md).
 
 ## Staging
 
@@ -77,3 +77,14 @@ What an admin can do there:
 - Password: `Password123!`
 
 **Sales rep app (staging):** any sales rep already assigned in admin signs in with their real username and the shared password `Password123!`.
+
+**Interim sales rep and manager accounts (staging)**
+
+Leeanne created these on about 19 December 2026 for interim testing, until Keycloak is in place. The log is [Client decisions](chats/client-decisions.md#2026-12-19-leeanne-interim-sales-rep-and-manager-accounts-on-staging).
+
+| Role | Username | Password |
+|---|---|---|
+| Sales rep | `dtd.user1` through `dtd.user9` | `user1` through `user9` |
+| Manager | `dtd.manager1` through `dtd.manager9` | `manager1` through `manager9` |
+
+She wrote a space in `dtd.manager 2` and in `manager 2`. The other names in that note have no space.
